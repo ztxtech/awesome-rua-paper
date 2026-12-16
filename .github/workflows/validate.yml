@@ -47,7 +47,6 @@ jobs:
 
       - name: Validate dataset
         id: validation
-        if: always()
         shell: bash
         run: |
           mkdir -p .validation
@@ -90,6 +89,7 @@ jobs:
           name: validation-report
           path: .validation/
           if-no-files-found: error
+          include-hidden-files: true
           retention-days: 7
 
       - name: Fail when validation failed
