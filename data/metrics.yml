@@ -1,5 +1,5 @@
 schema_version: 1
-generated_at: '2026-12-16T16:37:16Z'
+generated_at: '2026-12-16T16:46:40Z'
 entries:
   agent-as-policy:
     updated_at: '2026-12-16'
@@ -210,13 +210,23 @@ entries:
     updated_at: '2026-12-16'
     citations:
       count: 0
-      source: none
+      source: semantic_scholar
       updated_at: '2026-12-16'
     heat:
-      score: 0.0
-      level: cold
+      score: 6.5
+      level: warm
       updated_at: '2026-12-16'
-    signals: []
+    signals:
+    - source: github
+      metric: stars
+      value: 359
+      url: https://github.com/RLinf/APXinf-robo
+      collected_at: '2026-12-16T16:46:41Z'
+    - source: github
+      metric: forks
+      value: 49
+      url: https://github.com/RLinf/APXinf-robo
+      collected_at: '2026-12-16T16:46:41Z'
   atomharness:
     updated_at: '2026-12-16'
     citations:
@@ -1443,7 +1453,7 @@ entries:
     updated_at: '2026-12-16'
     citations:
       count: 0
-      source: none
+      source: semantic_scholar
       updated_at: '2026-12-16'
     heat:
       score: 0.0
@@ -2215,7 +2225,7 @@ entries:
     updated_at: '2026-12-16'
     citations:
       count: 0
-      source: none
+      source: semantic_scholar
       updated_at: '2026-12-16'
     heat:
       score: 0.0

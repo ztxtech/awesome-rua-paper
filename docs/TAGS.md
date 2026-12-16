@@ -4,7 +4,7 @@
 
 Tags use the form `dimension/slug`. Every entry must carry at least one `topic/*` tag; social and video entries must also carry a `platform/*` tag. Tags are assigned in priority order because the README shows the first four.
 
-Last built: 2026-12-16T16:37:16Z
+Last built: 2026-12-16T16:47:11Z
 
 ## Technical topic (`topic/*`)
 
@@ -14,7 +14,7 @@ Research area, problem setting, or subfield.
 | --- | --- | --- | ---: |
 | `topic/robot-use-agents` | Robot-use agents | Foundation-model agents that operate robots through tools, code, or learned skills. _e.g._ `smoke-before-fire-sequential-vla-failure-detection-for-timely-robot-use`, `bayesian-rua` | 76 |
 | `topic/agentic-robotics` | Agentic robotics | Systems, roadmaps, and studies about agents that plan, act, and improve on robots. _e.g._ `atomharness`, `thinker-rsi` | 30 |
-| `topic/vla` | VLA policies | Vision-language-action models and generalist robot policies. _e.g._ `beyond-static-policies`, `gemini-robotics-1-5` | 4 |
+| `topic/vla` | VLA policies | Vision-language-action models and generalist robot policies. _e.g._ `smoke-before-fire-sequential-vla-failure-detection-for-timely-robot-use`, `beyond-static-policies` | 5 |
 | `topic/world-action-models` | World-action models | World models coupled with action prediction or robot control. | 0 |
 | `topic/embodied-ai` | Embodied AI | General embodied intelligence and physical AI. _e.g._ `levels-of-embodied-intelligence`, `towards-agentic-embodied-intelligence` | 14 |
 | `topic/embodied-reasoning` | Embodied reasoning | Reasoning and planning for physical tasks. _e.g._ `gemini-robotics-1-5`, `spatialclaw` | 11 |
@@ -38,7 +38,7 @@ Research area, problem setting, or subfield.
 | `topic/reinforcement-learning` | Reinforcement learning | RL for robot control and agent training. _e.g._ `insync`, `pear-native-robot-use` | 5 |
 | `topic/sim-to-real` | Sim-to-real | Transfer from simulation to physical robots. _e.g._ `strands-robots`, `marilyn-liu-real2sim2real-comeback` | 3 |
 | `topic/real-to-sim` | Real-to-sim | Reconstructing scenes, twins, and assets from real observations. _e.g._ `scenerig`, `percepttwin` | 6 |
-| `topic/safety-reliability` | Safety & reliability | Safety, recovery, verification, and failure handling. _e.g._ `bayesian-rua`, `human-in-loop-robot-replanning` | 14 |
+| `topic/safety-reliability` | Safety & reliability | Safety, recovery, verification, and failure handling. _e.g._ `smoke-before-fire-sequential-vla-failure-detection-for-timely-robot-use`, `bayesian-rua` | 16 |
 | `topic/evaluation` | Evaluation & benchmarks | Benchmarks, protocols, and empirical comparisons. _e.g._ `world-as-test-suite`, `reporting-guidelines-llm-hri` | 21 |
 | `topic/datasets` | Datasets | Dataset releases and data collection pipelines. _e.g._ `robocasa365`, `robocasa` | 2 |
 | `topic/surveys` | Surveys & tutorials | Surveys, tutorials, and roadmaps. _e.g._ `recursive-self-improvement-embodied`, `agentic-policies-tutorial` | 13 |
@@ -48,7 +48,7 @@ Research area, problem setting, or subfield.
 | `topic/computer-use-agents` | Computer-use agents | Agents that operate desktop and software interfaces. _e.g._ `multimodal-embodied-agents`, `computer-use-agents-embodied-generalists` | 15 |
 | `topic/voice-agents` | Voice agents | Real-time speech and voice interaction agents. _e.g._ `cadence-full-duplex`, `x-live` | 8 |
 | `topic/human-robot-interaction` | Human-robot interaction | Interaction design, turn-taking, and collaboration with people. _e.g._ `embodied-interaction-policy`, `reporting-guidelines-llm-hri` | 12 |
-| `topic/cloud-edge` | Cloud-edge collaboration | Splitting inference and control across cloud and local hardware. _e.g._ `making-rua-fast` | 1 |
+| `topic/cloud-edge` | Cloud-edge collaboration | Splitting inference and control across cloud and local hardware. _e.g._ `apxinf-race-an-efficient-robot-use-agent-system-via-cloud-edge`, `making-rua-fast` | 2 |
 | `topic/teleoperation` | Teleoperation | Remote control and kinesthetic teaching interfaces. | 0 |
 
 ## Action interface (`interface/*`)
@@ -95,7 +95,7 @@ Architecture, scheduling, and infrastructure.
 | `system/protocol-bridge` | Protocol bridge | Bridging an agent protocol to robot interfaces. _e.g._ `findgoodai-skydive-rua-robodive`, `roboparty-skydive-rua` | 2 |
 | `system/webrtc` | WebRTC | Real-time transport using WebRTC. _e.g._ `findgoodai-skydive-rua-robodive`, `roboparty-skydive-rua` | 2 |
 | `system/inference-serving` | Inference serving | Model serving, caching, and inference optimization. | 0 |
-| `system/routing` | Model routing | Routing requests across models, edge, and cloud. _e.g._ `cadence-full-duplex` | 1 |
+| `system/routing` | Model routing | Routing requests across models, edge, and cloud. _e.g._ `apxinf-race-an-efficient-robot-use-agent-system-via-cloud-edge`, `cadence-full-duplex` | 2 |
 
 ## Artifact type (`artifact/*`)
 
@@ -106,9 +106,9 @@ What the linked artifact is.
 | `artifact/article` | Article | Blog post, report, or news article. _e.g._ `findgoodai-skydive-rua-robodive`, `business-insider-skydive-reactions` | 18 |
 | `artifact/paper` | Paper | Research paper or preprint. _e.g._ `smoke-before-fire-sequential-vla-failure-detection-for-timely-robot-use`, `atomharness` | 90 |
 | `artifact/survey` | Survey | Survey, review, or tutorial paper. _e.g._ `recursive-self-improvement-embodied`, `agentic-policies-tutorial` | 12 |
-| `artifact/benchmark` | Benchmark | Benchmark or evaluation suite. _e.g._ `smoke-before-fire-sequential-vla-failure-detection-for-timely-robot-use`, `cap-x` | 11 |
+| `artifact/benchmark` | Benchmark | Benchmark or evaluation suite. _e.g._ `cap-x`, `robocasa365` | 10 |
 | `artifact/dataset` | Dataset | Dataset or data collection. _e.g._ `reflect` | 1 |
-| `artifact/open-source` | Open source | Public source code or framework. _e.g._ `atomharness`, `bayesian-rua` | 35 |
+| `artifact/open-source` | Open source | Public source code or framework. _e.g._ `atomharness`, `bayesian-rua` | 36 |
 | `artifact/open-weights` | Open weights | Publicly released model weights. _e.g._ `spar-native-robot-control`, `turborua` | 5 |
 | `artifact/system` | System | End-to-end system or agent framework. | 0 |
 | `artifact/position` | Position | Position paper, essay, or perspective. _e.g._ `envisioning-agentic-robotics`, `reporting-guidelines-llm-hri` | 7 |

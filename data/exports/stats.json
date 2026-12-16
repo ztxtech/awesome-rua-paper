@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T16:37:16Z",
+  "generated_at": "2026-12-16T16:47:11Z",
   "total_entries": 141,
   "featured_entries": 17,
   "by_source_type": {
@@ -34,12 +34,12 @@
   },
   "by_tag": {
     "artifact/article": 18,
-    "artifact/benchmark": 11,
+    "artifact/benchmark": 10,
     "artifact/dataset": 1,
     "artifact/demo": 9,
     "artifact/framework": 0,
     "artifact/model": 3,
-    "artifact/open-source": 35,
+    "artifact/open-source": 36,
     "artifact/open-weights": 5,
     "artifact/paper": 90,
     "artifact/position": 7,
@@ -84,14 +84,14 @@
     "system/asynchronous": 3,
     "system/inference-serving": 0,
     "system/protocol-bridge": 2,
-    "system/routing": 1,
+    "system/routing": 2,
     "system/scheduling": 3,
     "system/three-clock": 2,
     "system/webrtc": 2,
     "topic/aerial-robotics": 1,
     "topic/agent-harness": 25,
     "topic/agentic-robotics": 30,
-    "topic/cloud-edge": 1,
+    "topic/cloud-edge": 2,
     "topic/code-as-policies": 12,
     "topic/computer-use-agents": 15,
     "topic/datasets": 2,
@@ -115,7 +115,7 @@
     "topic/real-to-sim": 6,
     "topic/reinforcement-learning": 5,
     "topic/robot-use-agents": 76,
-    "topic/safety-reliability": 14,
+    "topic/safety-reliability": 16,
     "topic/self-improvement": 7,
     "topic/sim-to-real": 3,
     "topic/skills": 12,
@@ -123,7 +123,7 @@
     "topic/task-planning": 12,
     "topic/teleoperation": 0,
     "topic/tool-use": 7,
-    "topic/vla": 4,
+    "topic/vla": 5,
     "topic/voice-agents": 8,
     "topic/world-action-models": 0
   },
@@ -146,7 +146,7 @@
     },
     {
       "tag": "artifact/open-source",
-      "count": 35
+      "count": 36
     },
     {
       "tag": "topic/agentic-robotics",
@@ -185,6 +185,10 @@
       "count": 16
     },
     {
+      "tag": "topic/safety-reliability",
+      "count": 16
+    },
+    {
       "tag": "interface/skill-orchestration",
       "count": 15
     },
@@ -202,10 +206,6 @@
     },
     {
       "tag": "topic/manipulation",
-      "count": 14
-    },
-    {
-      "tag": "topic/safety-reliability",
       "count": 14
     },
     {
@@ -237,19 +237,19 @@
       "count": 12
     },
     {
-      "tag": "artifact/benchmark",
-      "count": 11
-    },
-    {
       "tag": "media/full-duplex",
       "count": 11
     },
     {
       "tag": "topic/embodied-reasoning",
       "count": 11
+    },
+    {
+      "tag": "artifact/benchmark",
+      "count": 10
     }
   ],
   "total_citations": 21380,
-  "entries_with_social_signals": 82,
+  "entries_with_social_signals": 83,
   "missing_metrics": []
 }

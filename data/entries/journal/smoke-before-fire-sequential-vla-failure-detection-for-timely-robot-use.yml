@@ -10,15 +10,15 @@ date: '2026-12-15'
 venue: arXiv
 venue_type: preprint
 url: https://arxiv.org/abs/2612.24820
-tldr: Early failure detection for frozen vision-language-action (VLA) policies remains a key challenge
-  for enabling timely intervention by upper-level robot-use agents (RUAs), as existing monitors rely on
-  monotonic accumulation or time-varying conformal bands that drift or destabilize across unseen tasks.
+tldr: Smoke Before Fire proposes ReSET, a lightweight causal monitor that detects failing VLA policy
+  rollouts from binary episode labels and triggers timely robot-use agent intervention and recovery.
 links: {}
 tags:
 - artifact/paper
 - platform/arxiv
 - topic/robot-use-agents
-- artifact/benchmark
+- topic/safety-reliability
+- topic/vla
 arxiv: '2612.24820'
 language: en
 featured: false

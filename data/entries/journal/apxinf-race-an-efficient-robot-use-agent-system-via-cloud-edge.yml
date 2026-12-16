@@ -17,13 +17,17 @@ date: '2026-12-13'
 venue: arXiv
 venue_type: preprint
 url: https://arxiv.org/abs/2612.20788
-tldr: Cloud-based foundation models have become a powerful reasoning backbone for robot-use agents (RUA),
-  but repeated API calls incur substantial costs and latency.
-links: {}
+tldr: APXInf-RACE is a cloud-edge robot-use agent system that combines importance-guided routing
+  search, concurrent model sharing, and runtime tool-interface compaction to cut cloud calls and latency.
+links:
+  code: https://github.com/RLinf/APXinf-robo
 tags:
 - artifact/paper
 - platform/arxiv
 - topic/robot-use-agents
+- topic/cloud-edge
+- system/routing
+- artifact/open-source
 arxiv: '2612.20788'
 language: en
 featured: false

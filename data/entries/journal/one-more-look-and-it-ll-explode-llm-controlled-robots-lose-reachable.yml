@@ -9,14 +9,15 @@ date: '2026-12-11'
 venue: arXiv
 venue_type: preprint
 url: https://arxiv.org/abs/2612.18240
-tldr: 'A robot is given a goal, not the number of decisions it will need. Any controller that commits
-  a physical stroke before it looks again faces the commitment-reachability problem: what does a commitment
-  leave possible for the intelligence that follows.'
+tldr: An Exact Recoverability Audit studies when LLM-controlled robot-use agents lose reachable goals,
+  showing that the first stroke often decides success and deriving covering and horizon laws plus
+  the iKUN first-command gate.
 links: {}
 tags:
 - artifact/paper
 - platform/arxiv
 - topic/robot-use-agents
+- topic/safety-reliability
 arxiv: '2612.18240'
 language: en
 featured: false

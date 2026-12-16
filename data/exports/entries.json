@@ -13,12 +13,13 @@
     "venue": "arXiv",
     "venue_type": "preprint",
     "url": "https://arxiv.org/abs/2612.24820",
-    "tldr": "Early failure detection for frozen vision-language-action (VLA) policies remains a key challenge for enabling timely intervention by upper-level robot-use agents (RUAs), as existing monitors rely on monotonic accumulation or time-varying conformal bands that drift or destabilize across unseen tasks.",
+    "tldr": "Smoke Before Fire proposes ReSET, a lightweight causal monitor that detects failing VLA policy rollouts from binary episode labels and triggers timely robot-use agent intervention and recovery.",
     "tags": [
       "artifact/paper",
       "platform/arxiv",
       "topic/robot-use-agents",
-      "artifact/benchmark"
+      "topic/safety-reliability",
+      "topic/vla"
     ],
     "links": {},
     "arxiv": "2612.24820",
@@ -26,7 +27,7 @@
     "language": "en",
     "featured": false,
     "citation_count": 0,
-    "citation_source": "none",
+    "citation_source": "semantic_scholar",
     "citation_updated_at": "2026-12-16",
     "heat_score": 0.0,
     "heat_level": "cold",
@@ -533,24 +534,44 @@
     "venue": "arXiv",
     "venue_type": "preprint",
     "url": "https://arxiv.org/abs/2612.20788",
-    "tldr": "Cloud-based foundation models have become a powerful reasoning backbone for robot-use agents (RUA), but repeated API calls incur substantial costs and latency.",
+    "tldr": "APXInf-RACE is a cloud-edge robot-use agent system that combines importance-guided routing search, concurrent model sharing, and runtime tool-interface compaction to cut cloud calls and latency.",
     "tags": [
       "artifact/paper",
       "platform/arxiv",
-      "topic/robot-use-agents"
+      "topic/robot-use-agents",
+      "topic/cloud-edge",
+      "system/routing",
+      "artifact/open-source"
     ],
-    "links": {},
+    "links": {
+      "code": "https://github.com/RLinf/APXinf-robo"
+    },
     "arxiv": "2612.20788",
     "doi": null,
     "language": "en",
     "featured": false,
     "citation_count": 0,
-    "citation_source": "none",
+    "citation_source": "semantic_scholar",
     "citation_updated_at": "2026-12-16",
-    "heat_score": 0.0,
-    "heat_level": "cold",
+    "heat_score": 6.5,
+    "heat_level": "warm",
     "heat_updated_at": "2026-12-16",
-    "signals": []
+    "signals": [
+      {
+        "source": "github",
+        "metric": "stars",
+        "value": 359,
+        "url": "https://github.com/RLinf/APXinf-robo",
+        "collected_at": "2026-12-16T16:46:41Z"
+      },
+      {
+        "source": "github",
+        "metric": "forks",
+        "value": 49,
+        "url": "https://github.com/RLinf/APXinf-robo",
+        "collected_at": "2026-12-16T16:46:41Z"
+      }
+    ]
   },
   {
     "id": "nav-rua",
@@ -809,11 +830,12 @@
     "venue": "arXiv",
     "venue_type": "preprint",
     "url": "https://arxiv.org/abs/2612.18240",
-    "tldr": "A robot is given a goal, not the number of decisions it will need. Any controller that commits a physical stroke before it looks again faces the commitment-reachability problem: what does a commitment leave possible for the intelligence that follows.",
+    "tldr": "An Exact Recoverability Audit studies when LLM-controlled robot-use agents lose reachable goals, showing that the first stroke often decides success and deriving covering and horizon laws plus the iKUN first-command gate.",
     "tags": [
       "artifact/paper",
       "platform/arxiv",
-      "topic/robot-use-agents"
+      "topic/robot-use-agents",
+      "topic/safety-reliability"
     ],
     "links": {},
     "arxiv": "2612.18240",
@@ -821,7 +843,7 @@
     "language": "en",
     "featured": false,
     "citation_count": 0,
-    "citation_source": "none",
+    "citation_source": "semantic_scholar",
     "citation_updated_at": "2026-12-16",
     "heat_score": 0.0,
     "heat_level": "cold",
