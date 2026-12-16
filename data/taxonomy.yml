@@ -1,0 +1,299 @@
+schema_version: 1
+dimensions:
+  topic:
+    name: Technical topic
+    description: Research area, problem setting, or subfield.
+    tags:
+      robot-use-agents:
+        name: Robot-use agents
+        description: Foundation-model agents that operate robots through tools, code, or learned skills.
+      agentic-robotics:
+        name: Agentic robotics
+        description: Systems, roadmaps, and studies about agents that plan, act, and improve on robots.
+      vla:
+        name: VLA policies
+        description: Vision-language-action models and generalist robot policies.
+      world-action-models:
+        name: World-action models
+        description: World models coupled with action prediction or robot control.
+      embodied-ai:
+        name: Embodied AI
+        description: General embodied intelligence and physical AI.
+      embodied-reasoning:
+        name: Embodied reasoning
+        description: Reasoning and planning for physical tasks.
+      manipulation:
+        name: Manipulation
+        description: Tabletop and general robotic manipulation.
+      mobile-manipulation:
+        name: Mobile manipulation
+        description: Manipulation from mobile bases or in open environments.
+      navigation:
+        name: Navigation
+        description: Navigation, object search, and spatial recall.
+      humanoid:
+        name: Humanoid robots
+        description: Humanoid platforms and whole-body loco-manipulation.
+      dexterous-manipulation:
+        name: Dexterous manipulation
+        description: Multi-finger hands, in-hand manipulation, and fine contact control.
+      legged-locomotion:
+        name: Legged locomotion
+        description: Walking, running, and legged platform control.
+      aerial-robotics:
+        name: Aerial robotics
+        description: Drones and aerial robot agents.
+      multi-robot:
+        name: Multi-robot systems
+        description: Coordination and task allocation across multiple robots.
+      task-planning:
+        name: Task & motion planning
+        description: Task decomposition, planning, and classical motion planning.
+      code-as-policies:
+        name: Code as policies
+        description: Agents that write and repair executable robot programs.
+      agent-harness:
+        name: Agent harness
+        description: Harnesses, runtimes, and orchestration layers around foundation models.
+      tool-use:
+        name: Tool use
+        description: Tool calling and interface use by agents.
+      skills:
+        name: Skills
+        description: Reusable skills, skill libraries, and skill discovery.
+      memory:
+        name: Memory
+        description: Context, experience, and long-term memory for robot agents.
+      self-improvement:
+        name: Self-improvement
+        description: Recursive self-improvement and experience reuse.
+      post-training:
+        name: Post-training
+        description: Fine-tuning, distillation, and reinforcement learning for agents.
+      imitation-learning:
+        name: Imitation learning
+        description: Learning from demonstrations and teleoperation.
+      reinforcement-learning:
+        name: Reinforcement learning
+        description: RL for robot control and agent training.
+      sim-to-real:
+        name: Sim-to-real
+        description: Transfer from simulation to physical robots.
+      real-to-sim:
+        name: Real-to-sim
+        description: Reconstructing scenes, twins, and assets from real observations.
+      safety-reliability:
+        name: Safety & reliability
+        description: Safety, recovery, verification, and failure handling.
+      evaluation:
+        name: Evaluation & benchmarks
+        description: Benchmarks, protocols, and empirical comparisons.
+      datasets:
+        name: Datasets
+        description: Dataset releases and data collection pipelines.
+      surveys:
+        name: Surveys & tutorials
+        description: Surveys, tutorials, and roadmaps.
+      hardware:
+        name: Hardware
+        description: Robot hardware, interfaces, and systems integration.
+      perception:
+        name: Perception
+        description: 3D perception, state estimation, and grounding.
+      foundation-models:
+        name: Foundation models
+        description: Frontier models used as policies, planners, or operators.
+      computer-use-agents:
+        name: Computer-use agents
+        description: Agents that operate desktop and software interfaces.
+      voice-agents:
+        name: Voice agents
+        description: Real-time speech and voice interaction agents.
+      human-robot-interaction:
+        name: Human-robot interaction
+        description: Interaction design, turn-taking, and collaboration with people.
+      cloud-edge:
+        name: Cloud-edge collaboration
+        description: Splitting inference and control across cloud and local hardware.
+      teleoperation:
+        name: Teleoperation
+        description: Remote control and kinesthetic teaching interfaces.
+  interface:
+    name: Action interface
+    description: What one agent decision commands or how the agent acts on the robot.
+    tags:
+      tool-calls:
+        name: Tool calls
+        description: Structured tool or API calls.
+      generated-code:
+        name: Generated code
+        description: Programs or scripts written by the agent.
+      skill-orchestration:
+        name: Skill orchestration
+        description: Calling learned skills such as VLA policies.
+      direct-control:
+        name: Direct control
+        description: Outputting poses, waypoints, or joint commands directly.
+      native-stack:
+        name: Native stack
+        description: Operating terminal, ROS, or OS interfaces directly.
+      visual-interface:
+        name: Visual interface
+        description: Acting through screenshots, cursors, or a GUI workspace.
+      motion-primitives:
+        name: Motion primitives
+        description: Composing parameterized motion or control primitives.
+  media:
+    name: Media & interaction
+    description: Modalities and real-time interaction properties.
+    tags:
+      full-duplex:
+        name: Full duplex
+        description: Listening, watching, speaking, or acting concurrently.
+      real-time:
+        name: Real-time
+        description: Low-latency live interaction.
+      streaming:
+        name: Streaming
+        description: Streaming audio, video, or action pipelines.
+      voice:
+        name: Voice
+        description: Spoken interaction and voice interfaces.
+      audio:
+        name: Audio
+        description: Audio understanding or generation.
+      video:
+        name: Video
+        description: Video input, output, or demonstrations.
+      omni-model:
+        name: Omni model
+        description: Omnimodal models covering text, audio, vision, or action.
+      turn-taking:
+        name: Turn-taking
+        description: Deciding when to speak, wait, or stop.
+      interruption:
+        name: Interruption
+        description: Handling barge-in and mid-course changes.
+      background-tasks:
+        name: Background tasks
+        description: Tool calls, reasoning, or jobs that keep running during interaction.
+      latency:
+        name: Latency
+        description: Latency analysis and optimization.
+  system:
+    name: Systems & orchestration
+    description: Architecture, scheduling, and infrastructure.
+    tags:
+      scheduling:
+        name: Scheduling
+        description: Multi-clock or concurrent scheduling for full-duplex and real-time systems.
+      asynchronous:
+        name: Asynchronous execution
+        description: Asynchronous loops, background workers, or non-blocking pipelines.
+      three-clock:
+        name: Three-clock streaming
+        description: Separating slow planning, mid-rate perception, and high-rate control clocks.
+      protocol-bridge:
+        name: Protocol bridge
+        description: Bridging an agent protocol to robot interfaces.
+      webrtc:
+        name: WebRTC
+        description: Real-time transport using WebRTC.
+      inference-serving:
+        name: Inference serving
+        description: Model serving, caching, and inference optimization.
+      routing:
+        name: Model routing
+        description: Routing requests across models, edge, and cloud.
+  artifact:
+    name: Artifact type
+    description: What the linked artifact is.
+    tags:
+      paper:
+        name: Paper
+        description: Research paper or preprint.
+      survey:
+        name: Survey
+        description: Survey, review, or tutorial paper.
+      benchmark:
+        name: Benchmark
+        description: Benchmark or evaluation suite.
+      dataset:
+        name: Dataset
+        description: Dataset or data collection.
+      open-source:
+        name: Open source
+        description: Public source code or framework.
+      open-weights:
+        name: Open weights
+        description: Publicly released model weights.
+      system:
+        name: System
+        description: End-to-end system or agent framework.
+      position:
+        name: Position
+        description: Position paper, essay, or perspective.
+      tutorial:
+        name: Tutorial
+        description: Tutorial, course, or practical guide.
+      framework:
+        name: Framework
+        description: Reusable framework or library.
+      model:
+        name: Model
+        description: Model release or model overview.
+      demo:
+        name: Demo
+        description: Demonstration or showcase.
+  platform:
+    name: Platform
+    description: Where the item was published or discovered.
+    tags:
+      arxiv:
+        name: arXiv
+        description: arXiv preprint server.
+      github:
+        name: GitHub
+        description: GitHub repository or project page.
+      huggingface:
+        name: Hugging Face
+        description: Hugging Face model, dataset, or blog.
+      x-twitter:
+        name: X / Twitter
+        description: X (Twitter) post or article.
+      hacker-news:
+        name: Hacker News
+        description: Hacker News story or discussion.
+      reddit:
+        name: Reddit
+        description: Reddit thread or community post.
+      youtube:
+        name: YouTube
+        description: YouTube video or livestream.
+      bilibili:
+        name: Bilibili
+        description: Bilibili video.
+      linux-do:
+        name: LINUX DO
+        description: LINUX DO community discussion.
+      zhihu:
+        name: Zhihu
+        description: Zhihu post or column.
+      rednote:
+        name: RedNote
+        description: RedNote (Xiaohongshu) post.
+      substack:
+        name: Substack
+        description: Substack essay or newsletter.
+      official-blog:
+        name: Official blog
+        description: Company or lab blog.
+      personal-blog:
+        name: Personal blog
+        description: Individual researcher blog.
+      project-page:
+        name: Project page
+        description: Project website or repository landing page.
+      news:
+        name: News
+        description: News article or report.

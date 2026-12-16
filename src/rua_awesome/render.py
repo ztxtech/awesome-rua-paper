@@ -1,0 +1,591 @@
+"""Markdown rendering for README, tag reference, and validation reports."""
+
+from __future__ import annotations
+
+import re
+from typing import Any
+
+from .config import REPO_URL
+from .heat import HEAT_DESCRIPTIONS, HEAT_THRESHOLDS
+from .models import SOURCE_SECTIONS, SOURCE_TYPES, Entry
+from .metrics import MetricsRecord
+from .taxonomy import Taxonomy, tag_slug
+
+LINK_LABELS: dict[str, str] = {
+    "paper": "Paper",
+    "code": "Code",
+    "project": "Project",
+    "video": "Video",
+    "demo": "Demo",
+    "dataset": "Data",
+    "weights": "Weights",
+    "social": "Post",
+    "blog": "Blog",
+    "model": "Model",
+    "leaderboard": "Leaderboard",
+    "news": "News",
+    "talk": "Talk",
+    "slides": "Slides",
+}
+TITLE_LINK_ORDER = ("code", "project", "video", "weights", "dataset", "demo", "leaderboard", "slides")
+VISIBLE_TAGS = 4
+
+
+def escape_cell(text: str) -> str:
+    r"""Escape text for use inside a Markdown table cell.
+
+    Args:
+        text: Raw text that may contain pipes or newlines.
+
+    Returns:
+        str: Single-line text safe inside a pipe table cell.
+
+    Examples:
+        ```python
+        escape_cell("a|b")
+        # 'a\\|b'
+        ```
+    """
+    collapsed = re.sub(r"\s+", " ", str(text)).strip()
+    return collapsed.replace("|", "\\|")
+
+
+def escape_link_text(text: str) -> str:
+    """Escape Markdown link labels inside table cells.
+
+    Args:
+        text: Raw title or label text.
+
+    Returns:
+        str: Text with brackets escaped and pipes neutralized.
+
+    Examples:
+        ```python
+        escape_link_text("[Draft] RUA")
+        ```
+    """
+    return escape_cell(text).replace("[", "\\[").replace("]", "\\]")
+
+
+def format_authors(authors: tuple[str, ...], limit: int = 3) -> str:
+    """Format an author list for compact display.
+
+    Args:
+        authors: Author names in publication order.
+        limit: Maximum names shown before adding ``et al.``.
+
+    Returns:
+        str: Comma-separated names, with ``et al.`` when truncated.
+
+    Examples:
+        ```python
+        format_authors(("A", "B", "C", "D"), 2)
+        # 'A, B, et al.'
+        ```
+    """
+    shown = list(authors[:limit])
+    suffix = " et al." if len(authors) > limit else ""
+    return ", ".join(shown) + suffix
+
+
+def format_title_cell(entry: Entry) -> str:
+    """Render the title cell with the primary link and up to three extra links.
+
+    Args:
+        entry: Entry being rendered.
+
+    Returns:
+        str: Markdown for the title cell.
+
+    Examples:
+        ```python
+        format_title_cell(entry)
+        ```
+    """
+    title = escape_link_text(entry.title)
+    parts = [f"[{title}]({entry.url})"]
+    extra: list[str] = []
+    for key in TITLE_LINK_ORDER:
+        url = entry.links.get(key)
+        if url and url.rstrip("/") != entry.url.rstrip("/"):
+            extra.append(f"[{LINK_LABELS[key]}]({url})")
+        if len(extra) == 3:
+            break
+    if extra:
+        parts.append(" · ".join(extra))
+    return " ".join(parts)
+
+
+def format_tags_cell(entry: Entry, visible: int = VISIBLE_TAGS) -> str:
+    """Render the first visible tags as code spans with an overflow counter.
+
+    Args:
+        entry: Entry being rendered.
+        visible: Maximum number of tags displayed.
+
+    Returns:
+        str: Markdown tag cell.
+
+    Examples:
+        ```python
+        format_tags_cell(entry)
+        ```
+    """
+    shown = [f"`{tag_slug(tag)}`" for tag in entry.tags[:visible]]
+    hidden = len(entry.tags) - len(shown)
+    suffix = f" +{hidden}" if hidden > 0 else ""
+    return " ".join(shown) + suffix
+
+
+def format_citations(citations: int) -> str:
+    """Format a citation count for the README table.
+
+    Args:
+        citations: Non-negative citation count.
+
+    Returns:
+        str: Number with thousands separators.
+
+    Examples:
+        ```python
+        format_citations(1234)
+        # '1,234'
+        ```
+    """
+    return f"{max(int(citations), 0):,}"
+
+
+def format_heat(record: MetricsRecord) -> str:
+    """Format a heat score for the README table.
+
+    Args:
+        record: Metrics record containing the stored heat score.
+
+    Returns:
+        str: One-decimal heat score.
+
+    Examples:
+        ```python
+        format_heat(record)
+        ```
+    """
+    return f"{record.heat_score:.1f}"
+
+
+def entry_table(entries: list[Entry], records: dict[str, MetricsRecord]) -> list[str]:
+    """Render a Markdown table for a list of entries.
+
+    Args:
+        entries: Entries to render, already sorted.
+        records: Metrics records keyed by entry id.
+
+    Returns:
+        list[str]: Markdown table lines, empty when there are no entries.
+
+    Examples:
+        ```python
+        entry_table(entries, records)
+        ```
+    """
+    if not entries:
+        return ["_No entries yet._"]
+    lines = [
+        "| Date | Title | Venue | Citations | Heat | TLDR | Tags |",
+        "| --- | --- | --- | ---: | ---: | --- | --- |",
+    ]
+    for entry in entries:
+        record = records[entry.id]
+        lines.append(
+            "| "
+            + " | ".join(
+                [
+                    entry.date,
+                    format_title_cell(entry),
+                    escape_cell(entry.venue),
+                    format_citations(record.citations),
+                    format_heat(record),
+                    escape_cell(entry.tldr),
+                    format_tags_cell(entry),
+                ]
+            )
+            + " |"
+        )
+    return lines
+
+
+def sort_entries_for_display(entries: list[Entry]) -> list[Entry]:
+    """Sort entries by date descending, then title ascending.
+
+    Args:
+        entries: Entries to sort.
+
+    Returns:
+        list[Entry]: New sorted list without mutating the input.
+
+    Examples:
+        ```python
+        sort_entries_for_display(entries)
+        ```
+    """
+    return sorted(entries, key=lambda item: (item.date, item.title.lower()), reverse=True)
+
+
+def render_readme(
+    entries: list[Entry],
+    records: dict[str, MetricsRecord],
+    taxonomy: Taxonomy,
+    *,
+    stats: dict[str, Any],
+    generated_at: str,
+) -> str:
+    """Render the complete generated README.
+
+    Args:
+        entries: All validated entries.
+        records: Complete metrics records keyed by entry id.
+        taxonomy: Tag vocabulary for counts and links.
+        stats: Statistics mapping produced by ``build.build_stats``.
+        generated_at: ISO timestamp shown in the footer.
+
+    Returns:
+        str: README Markdown text ending with a newline.
+
+    Examples:
+        ```python
+        render_readme(entries, records, taxonomy, stats=stats, generated_at=now)
+        ```
+    """
+    generated_date = generated_at[:10]
+    by_source: dict[str, list[Entry]] = {source: [] for source in SOURCE_TYPES}
+    for entry in entries:
+        by_source[entry.source_type].append(entry)
+    for source in SOURCE_TYPES:
+        by_source[source] = sort_entries_for_display(by_source[source])
+    featured = sort_entries_for_display([entry for entry in entries if entry.featured])
+
+    lines: list[str] = [
+        "<!-- Generated by `rua-awesome build` from data/entries, data/taxonomy.yml, "
+        "and data/metrics.yml. Do not edit this file directly. -->",
+        "",
+        "# Awesome RUA Papers [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)",
+        "",
+        "[![Code: MIT](https://img.shields.io/badge/code-MIT-blue.svg)](LICENSE) "
+        "[![Data: CC0-1.0](https://img.shields.io/badge/data-CC0--1.0-lightgrey.svg)](LICENSES/CC0-1.0.txt) "
+        "[![SQLite](https://img.shields.io/badge/storage-SQLite-003B57.svg?logo=sqlite&logoColor=white)](data/rua.sqlite) "
+        "[![Auto-updated](https://img.shields.io/badge/metrics-auto--updated-brightgreen.svg)](docs/AUTOMATION.md) "
+        "[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)",
+        "",
+        '<p align="center"><img src="assets/banner.svg" alt="Awesome RUA Papers: robot-use agents across journals, conferences, blogs, social media, and video platforms" width="900"></p>',
+        "",
+        "A curated, continuously updated index of **Robot-Use Agents (RUA)** — foundation-model "
+        "agents that use tools, code, skills, and execution feedback to operate robots — plus the "
+        "full-duplex models and real-time scheduling systems that make robot-use practical. "
+        "Entries are grouped by where they appear: **Journal**, **Conference**, **Blog**, "
+        "**Social Media**, and **Video Platform**. Every entry carries a publication date, "
+        "citation count, social-heat score, detailed tags, and a one-line TLDR, and the whole "
+        "dataset is stored in SQLite.",
+        "",
+        f"**{stats['total_entries']} entries** · **Last built {generated_date}** · "
+        f"[SQLite database](data/rua.sqlite) · [JSON](data/exports/entries.json) · "
+        f"[CSV](data/exports/entries.csv) · [Tags](docs/TAGS.md) · "
+        f"[Contributing](CONTRIBUTING.md) · [Automation](docs/AUTOMATION.md)",
+        "",
+        "## Contents",
+        "",
+        "- [Overview](#overview)",
+        "- [Featured](#featured)",
+    ]
+    for source in SOURCE_TYPES:
+        section = SOURCE_SECTIONS[source]
+        lines.append(f"- [{section['title']}](#{source}) ({len(by_source[source])})")
+    lines.extend(
+        [
+            "- [Tags](#tags)",
+            "- [Data Access](#data-access)",
+            "- [Contributing](#contributing)",
+            "- [License](#license)",
+            "",
+            "## Overview",
+            "",
+            "| Source | Entries | What it covers |",
+            "| --- | ---: | --- |",
+        ]
+    )
+    for source in SOURCE_TYPES:
+        section = SOURCE_SECTIONS[source]
+        lines.append(
+            f"| [{section['title']}](#{source}) | {len(by_source[source])} | "
+            f"{escape_cell(section['subtitle'])} |"
+        )
+    lines.extend(
+        [
+            "",
+            "**Columns.** `Date` is the first public release date (YYYY-MM-DD). `Venue` is the "
+            "journal, conference, blog, channel, or platform. `Citations` is the latest citation "
+            "count from Semantic Scholar or OpenAlex (or a manual correction). `Heat` is a "
+            "0–100-style weighted log score over public engagement signals such as GitHub stars, "
+            "Hacker News points, X likes, YouTube views, and Bilibili plays; it is a discovery "
+            "aid, not a quality rating. `TLDR` is a one-sentence summary, and `Tags` are the "
+            "entry's first four taxonomy tags; the SQLite database stores all of them.",
+            "",
+            "## Featured",
+            "",
+        ]
+    )
+    if featured:
+        lines.extend(entry_table(featured, records))
+    else:
+        lines.append("_No featured entries yet._")
+
+    for source in SOURCE_TYPES:
+        section = SOURCE_SECTIONS[source]
+        lines.extend(
+            [
+                "",
+                f'<a id="{source}"></a>',
+                f"## {section['title']}",
+                "",
+                f"{escape_cell(section['subtitle'])} "
+                f"{len(by_source[source])} entries, newest first.",
+                "",
+            ]
+        )
+        lines.extend(entry_table(by_source[source], records))
+
+    lines.extend(
+        [
+            "",
+            "## Tags",
+            "",
+            "Every entry carries fine-grained, namespaced tags across six dimensions: "
+            "technical topic, action interface, media and interaction, systems and orchestration, "
+            "artifact type, and platform. Tag definitions, counts, and examples live in "
+            "[docs/TAGS.md](docs/TAGS.md).",
+            "",
+            "| Dimension | Description | Tags |",
+            "| --- | --- | ---: |",
+        ]
+    )
+    for dimension, meta in taxonomy.dimensions.items():
+        count = len(taxonomy.dimension_tags(dimension))
+        lines.append(
+            f"| {escape_cell(meta['name'])} (`{dimension}/*`) | "
+            f"{escape_cell(meta['description'])} | {count} |"
+        )
+
+    lines.extend(
+        [
+            "",
+            "## Data Access",
+            "",
+            "The canonical dataset is [data/rua.sqlite](data/rua.sqlite) with tables `entries`, "
+            "`tags`, `entry_tags`, `metrics`, and an FTS5 index `entries_fts`. Machine-readable "
+            "exports are regenerated on every build: [JSON](data/exports/entries.json), "
+            "[CSV](data/exports/entries.csv), and [stats](data/exports/stats.json). See "
+            "[docs/DATA_MODEL.md](docs/DATA_MODEL.md) for the full schema.",
+            "",
+            "```sql",
+            "-- Newest journal articles and preprints with citations and heat",
+            "SELECT date, title, venue, citation_count, heat_score",
+            "FROM entries WHERE source_type = 'journal'",
+            "ORDER BY date DESC LIMIT 10;",
+            "",
+            "-- Full-text search across titles, TLDRs, venues, authors, and tags",
+            "SELECT id, title, date FROM entries_fts",
+            "WHERE entries_fts MATCH 'full-duplex' LIMIT 10;",
+            "```",
+            "",
+            "```bash",
+            "sqlite3 data/rua.sqlite \"SELECT source_type, COUNT(*) FROM entries GROUP BY source_type;\"",
+            "```",
+            "",
+            "## Contributing",
+            "",
+            "Contributions are welcome! The easiest route is to open the "
+            "[submission form](https://github.com/ztxtech/awesome-rua-paper/issues/new/choose) "
+            "or add one YAML file under `data/entries/<source-type>/` and open a pull request. "
+            "A GitHub bot validates schema, tags, duplicates, and generated artifacts, then "
+            "posts a report on your PR. After merge, the dataset, SQLite database, exports, "
+            "README, citations, and social heat update automatically.",
+            "",
+            "Read [CONTRIBUTING.md](CONTRIBUTING.md) for the PR workflow, TLDR and tagging rules, "
+            "and local checks (`python -m rua_awesome validate` and `python -m rua_awesome build`). "
+            "Maintenance and bot behavior are documented in "
+            "[docs/MAINTAINING.md](docs/MAINTAINING.md), [docs/AUTOMATION.md](docs/AUTOMATION.md), "
+            "and [docs/BOT.md](docs/BOT.md).",
+            "",
+            "## License",
+            "",
+            "Curated data and documentation are released under "
+            "[CC0 1.0](LICENSES/CC0-1.0.txt); source code is released under the "
+            "[MIT License](LICENSE).",
+            "",
+            f"<sub>Generated {generated_at} by `rua-awesome build` from "
+            f"[{REPO_URL}]({REPO_URL}).</sub>",
+            "",
+        ]
+    )
+    return "\n".join(lines)
+
+
+def render_tags_doc(
+    taxonomy: Taxonomy,
+    entries: list[Entry],
+    *,
+    generated_at: str,
+) -> str:
+    """Render ``docs/TAGS.md`` with tag definitions and usage counts.
+
+    Args:
+        taxonomy: Tag vocabulary.
+        entries: All validated entries.
+        generated_at: ISO timestamp shown in the footer.
+
+    Returns:
+        str: Markdown tag reference ending with a newline.
+
+    Examples:
+        ```python
+        render_tags_doc(taxonomy, entries, generated_at=now)
+        ```
+    """
+    counts: dict[str, int] = {tag_id: 0 for tag_id in taxonomy.tags}
+    examples: dict[str, list[str]] = {tag_id: [] for tag_id in taxonomy.tags}
+    for entry in entries:
+        for tag_id in entry.tags:
+            if tag_id in counts:
+                counts[tag_id] += 1
+                if len(examples[tag_id]) < 3:
+                    examples[tag_id].append(entry.id)
+    lines: list[str] = [
+        "<!-- Generated by `rua-awesome build`. Do not edit directly. -->",
+        "",
+        "# Tag Reference",
+        "",
+        "Tags use the form `dimension/slug`. Every entry must carry at least one `topic/*` tag; "
+        "social and video entries must also carry a `platform/*` tag. Tags are assigned in "
+        "priority order because the README shows the first four.",
+        "",
+        f"Last built: {generated_at}",
+        "",
+    ]
+    for dimension, meta in taxonomy.dimensions.items():
+        lines.extend(
+            [
+                f"## {meta['name']} (`{dimension}/*`)",
+                "",
+                f"{meta['description']}",
+                "",
+                "| Tag | Name | Description | Entries |",
+                "| --- | --- | --- | ---: |",
+            ]
+        )
+        for tag in taxonomy.dimension_tags(dimension):
+            example_text = ", ".join(f"`{slug}`" for slug in examples[tag.id][:2])
+            name = escape_cell(tag.name)
+            description = escape_cell(tag.description)
+            if example_text:
+                description = f"{description} _e.g._ {example_text}"
+            lines.append(f"| `{tag.id}` | {name} | {description} | {counts[tag.id]} |")
+        lines.append("")
+    lines.extend(
+        [
+            "## Adding a tag",
+            "",
+            "Add the tag under the right dimension in `data/taxonomy.yml` with a `name` and a "
+            "one-sentence `description`, then reference it as `dimension/slug` in an entry. "
+            "Keep the vocabulary small: reuse an existing tag before creating a near-duplicate.",
+            "",
+        ]
+    )
+    return "\n".join(lines)
+
+
+def heat_legend() -> str:
+    """Return a Markdown legend for heat levels and their thresholds.
+
+    Returns:
+        str: Comma-separated level thresholds.
+
+    Examples:
+        ```python
+        heat_legend()
+        ```
+    """
+    return "; ".join(
+        f"**{level}**: {HEAT_DESCRIPTIONS[level]}" for level, _ in HEAT_THRESHOLDS
+    )
+
+
+def render_validation_report(
+    *,
+    errors: list[str],
+    warnings: list[str],
+    checked_entries: int,
+    changed: list[dict[str, str]] | None = None,
+    base_ref: str | None = None,
+) -> str:
+    """Render a Markdown validation report for local use and PR comments.
+
+    Args:
+        errors: Blocking validation errors.
+        warnings: Non-blocking warnings.
+        checked_entries: Number of entries checked.
+        changed: Changed entry summaries with ``path``, ``status``, and ``message`` keys.
+        base_ref: Base branch or commit used to compute changes, when known.
+
+    Returns:
+        str: Markdown report ending with a newline.
+
+    Examples:
+        ```python
+        render_validation_report(errors=[], warnings=[], checked_entries=10)
+        ```
+    """
+    lines = [
+        "## Awesome RUA Papers validation",
+        "",
+        f"**Status:** {'✅ passed' if not errors else '❌ failed'} "
+        f"({checked_entries} entries checked{', base ' + base_ref if base_ref else ''})",
+        "",
+    ]
+    if changed:
+        lines.extend(
+            [
+                "### Changed entries",
+                "",
+                "| Entry file | Status | Details |",
+                "| --- | --- | --- |",
+            ]
+        )
+        for item in changed:
+            lines.append(
+                f"| `{escape_cell(item['path'])}` | {escape_cell(item['status'])} | "
+                f"{escape_cell(item['message'])} |"
+            )
+        lines.append("")
+    if errors:
+        lines.extend(["### Blocking errors", ""])
+        lines.extend(f"- {escape_cell(message)}" for message in errors[:50])
+        if len(errors) > 50:
+            lines.append(f"- …and {len(errors) - 50} more.")
+        lines.append("")
+    if warnings:
+        lines.extend(["### Warnings", ""])
+        lines.extend(f"- {escape_cell(message)}" for message in warnings[:50])
+        if len(warnings) > 50:
+            lines.append(f"- …and {len(warnings) - 50} more.")
+        lines.append("")
+    if not errors:
+        lines.extend(
+            [
+                "### Next steps",
+                "",
+                "- Edit the YAML entry files only; generated files are rebuilt by the bot.",
+                "- Keep `tldr` to one neutral sentence ending with a period.",
+                "- Add missing tags in `data/taxonomy.yml` first if a tag is unknown.",
+                "- Metrics (citations and social heat) are refreshed automatically after merge.",
+                "",
+            ]
+        )
+    return "\n".join(lines)
