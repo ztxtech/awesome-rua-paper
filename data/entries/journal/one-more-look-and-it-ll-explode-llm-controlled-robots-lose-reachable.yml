@@ -1,0 +1,22 @@
+id: one-more-look-and-it-ll-explode-llm-controlled-robots-lose-reachable
+source_type: journal
+kind: paper
+title: 'One More Look and It''ll Explode: LLM-Controlled Robots Lose Reachable Goals Before They Look
+  Again'
+authors:
+- Ruotong Wang
+date: '2026-12-11'
+venue: arXiv
+venue_type: preprint
+url: https://arxiv.org/abs/2612.18240
+tldr: 'A robot is given a goal, not the number of decisions it will need. Any controller that commits
+  a physical stroke before it looks again faces the commitment-reachability problem: what does a commitment
+  leave possible for the intelligence that follows.'
+links: {}
+tags:
+- artifact/paper
+- platform/arxiv
+- topic/robot-use-agents
+arxiv: '2612.18240'
+language: en
+featured: false

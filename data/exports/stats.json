@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-16T16:31:06Z",
-  "total_entries": 138,
+  "generated_at": "2026-12-16T16:37:16Z",
+  "total_entries": 141,
   "featured_entries": 17,
   "by_source_type": {
-    "journal": 52,
+    "journal": 55,
     "conference": 35,
     "blog": 27,
     "social": 16,
@@ -13,7 +13,7 @@
     "blog": 10,
     "model": 3,
     "news": 2,
-    "paper": 87,
+    "paper": 90,
     "post": 16,
     "project": 10,
     "report": 2,
@@ -25,7 +25,7 @@
     "journal": 10,
     "model": 3,
     "news": 2,
-    "preprint": 42,
+    "preprint": 45,
     "project": 10,
     "report": 2,
     "social": 16,
@@ -34,14 +34,14 @@
   },
   "by_tag": {
     "artifact/article": 18,
-    "artifact/benchmark": 10,
+    "artifact/benchmark": 11,
     "artifact/dataset": 1,
     "artifact/demo": 9,
     "artifact/framework": 0,
     "artifact/model": 3,
     "artifact/open-source": 35,
     "artifact/open-weights": 5,
-    "artifact/paper": 87,
+    "artifact/paper": 90,
     "artifact/position": 7,
     "artifact/survey": 12,
     "artifact/system": 0,
@@ -64,7 +64,7 @@
     "media/turn-taking": 5,
     "media/video": 2,
     "media/voice": 2,
-    "platform/arxiv": 83,
+    "platform/arxiv": 86,
     "platform/bilibili": 2,
     "platform/github": 48,
     "platform/hacker-news": 1,
@@ -114,7 +114,7 @@
     "topic/post-training": 7,
     "topic/real-to-sim": 6,
     "topic/reinforcement-learning": 5,
-    "topic/robot-use-agents": 73,
+    "topic/robot-use-agents": 76,
     "topic/safety-reliability": 14,
     "topic/self-improvement": 7,
     "topic/sim-to-real": 3,
@@ -130,15 +130,15 @@
   "top_tags": [
     {
       "tag": "artifact/paper",
-      "count": 87
+      "count": 90
     },
     {
       "tag": "platform/arxiv",
-      "count": 83
+      "count": 86
     },
     {
       "tag": "topic/robot-use-agents",
-      "count": 73
+      "count": 76
     },
     {
       "tag": "platform/github",
@@ -237,16 +237,16 @@
       "count": 12
     },
     {
+      "tag": "artifact/benchmark",
+      "count": 11
+    },
+    {
       "tag": "media/full-duplex",
       "count": 11
     },
     {
       "tag": "topic/embodied-reasoning",
       "count": 11
-    },
-    {
-      "tag": "artifact/benchmark",
-      "count": 10
     }
   ],
   "total_citations": 21380,

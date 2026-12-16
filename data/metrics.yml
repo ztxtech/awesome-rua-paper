@@ -1,5 +1,5 @@
 schema_version: 1
-generated_at: '2026-12-16T16:26:17Z'
+generated_at: '2026-12-16T16:37:16Z'
 entries:
   agent-as-policy:
     updated_at: '2026-12-16'
@@ -206,6 +206,17 @@ entries:
       value: 0
       url: https://news.ycombinator.com/item?id=48980787
       collected_at: '2026-12-16T16:11:55Z'
+  apxinf-race-an-efficient-robot-use-agent-system-via-cloud-edge:
+    updated_at: '2026-12-16'
+    citations:
+      count: 0
+      source: none
+      updated_at: '2026-12-16'
+    heat:
+      score: 0.0
+      level: cold
+      updated_at: '2026-12-16'
+    signals: []
   atomharness:
     updated_at: '2026-12-16'
     citations:
@@ -1428,6 +1439,17 @@ entries:
       value: 44
       url: https://github.com/ok-robot/ok-robot
       collected_at: '2026-12-16T16:11:55Z'
+  one-more-look-and-it-ll-explode-llm-controlled-robots-lose-reachable:
+    updated_at: '2026-12-16'
+    citations:
+      count: 0
+      source: none
+      updated_at: '2026-12-16'
+    heat:
+      score: 0.0
+      level: cold
+      updated_at: '2026-12-16'
+    signals: []
   openai-skydive-youtube:
     updated_at: '2026-12-16'
     citations:
@@ -2189,6 +2211,17 @@ entries:
       value: 14965
       url: https://x.com/i/status/2129968746865521130
       collected_at: '2026-12-16T16:11:55Z'
+  smoke-before-fire-sequential-vla-failure-detection-for-timely-robot-use:
+    updated_at: '2026-12-16'
+    citations:
+      count: 0
+      source: none
+      updated_at: '2026-12-16'
+    heat:
+      score: 0.0
+      level: cold
+      updated_at: '2026-12-16'
+    signals: []
   spar-native-robot-control:
     updated_at: '2026-12-16'
     citations:
