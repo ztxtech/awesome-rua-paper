@@ -4,7 +4,7 @@
 
 Tags use the form `dimension/slug`. Every entry must carry at least one `topic/*` tag; social and video entries must also carry a `platform/*` tag. Tags are assigned in priority order because the README shows the first four.
 
-Last built: 2026-12-16T16:31:06Z
+Last built: 2026-12-16T16:37:16Z
 
 ## Technical topic (`topic/*`)
 
@@ -12,7 +12,7 @@ Research area, problem setting, or subfield.
 
 | Tag | Name | Description | Entries |
 | --- | --- | --- | ---: |
-| `topic/robot-use-agents` | Robot-use agents | Foundation-model agents that operate robots through tools, code, or learned skills. _e.g._ `bayesian-rua`, `emerge-harness` | 73 |
+| `topic/robot-use-agents` | Robot-use agents | Foundation-model agents that operate robots through tools, code, or learned skills. _e.g._ `smoke-before-fire-sequential-vla-failure-detection-for-timely-robot-use`, `bayesian-rua` | 76 |
 | `topic/agentic-robotics` | Agentic robotics | Systems, roadmaps, and studies about agents that plan, act, and improve on robots. _e.g._ `atomharness`, `thinker-rsi` | 30 |
 | `topic/vla` | VLA policies | Vision-language-action models and generalist robot policies. _e.g._ `beyond-static-policies`, `gemini-robotics-1-5` | 4 |
 | `topic/world-action-models` | World-action models | World models coupled with action prediction or robot control. | 0 |
@@ -104,9 +104,9 @@ What the linked artifact is.
 | Tag | Name | Description | Entries |
 | --- | --- | --- | ---: |
 | `artifact/article` | Article | Blog post, report, or news article. _e.g._ `findgoodai-skydive-rua-robodive`, `business-insider-skydive-reactions` | 18 |
-| `artifact/paper` | Paper | Research paper or preprint. _e.g._ `atomharness`, `bayesian-rua` | 87 |
+| `artifact/paper` | Paper | Research paper or preprint. _e.g._ `smoke-before-fire-sequential-vla-failure-detection-for-timely-robot-use`, `atomharness` | 90 |
 | `artifact/survey` | Survey | Survey, review, or tutorial paper. _e.g._ `recursive-self-improvement-embodied`, `agentic-policies-tutorial` | 12 |
-| `artifact/benchmark` | Benchmark | Benchmark or evaluation suite. _e.g._ `cap-x`, `robocasa365` | 10 |
+| `artifact/benchmark` | Benchmark | Benchmark or evaluation suite. _e.g._ `smoke-before-fire-sequential-vla-failure-detection-for-timely-robot-use`, `cap-x` | 11 |
 | `artifact/dataset` | Dataset | Dataset or data collection. _e.g._ `reflect` | 1 |
 | `artifact/open-source` | Open source | Public source code or framework. _e.g._ `atomharness`, `bayesian-rua` | 35 |
 | `artifact/open-weights` | Open weights | Publicly released model weights. _e.g._ `spar-native-robot-control`, `turborua` | 5 |
@@ -123,7 +123,7 @@ Where the item was published or discovered.
 
 | Tag | Name | Description | Entries |
 | --- | --- | --- | ---: |
-| `platform/arxiv` | arXiv | arXiv preprint server. _e.g._ `atomharness`, `bayesian-rua` | 83 |
+| `platform/arxiv` | arXiv | arXiv preprint server. _e.g._ `smoke-before-fire-sequential-vla-failure-detection-for-timely-robot-use`, `atomharness` | 86 |
 | `platform/github` | GitHub | GitHub repository or project page. _e.g._ `atomharness`, `bayesian-rua` | 48 |
 | `platform/huggingface` | Hugging Face | Hugging Face model, dataset, or blog. _e.g._ `huggingface-nvidia-reachy-mini` | 1 |
 | `platform/x-twitter` | X / Twitter | X (Twitter) post or article. _e.g._ `joshgruenstein-skydive-robot-foundation-model`, `yusen-xie-agentic-robot-x` | 14 |

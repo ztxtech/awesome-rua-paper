@@ -1,0 +1,29 @@
+id: apxinf-race-an-efficient-robot-use-agent-system-via-cloud-edge
+source_type: journal
+kind: paper
+title: 'APXInf-RACE: An Efficient Robot-Use Agent System via Cloud-Edge Collaboration from Routing Policy
+  Search to Execution'
+authors:
+- Jinhao Li
+- Xiaotian Qiu
+- Shan Huang
+- Jinchen Han
+- Chenxi He
+- Chao Yu
+- Shulin Zeng
+- Yu Wang
+- Guohao Dai
+date: '2026-12-13'
+venue: arXiv
+venue_type: preprint
+url: https://arxiv.org/abs/2612.20788
+tldr: Cloud-based foundation models have become a powerful reasoning backbone for robot-use agents (RUA),
+  but repeated API calls incur substantial costs and latency.
+links: {}
+tags:
+- artifact/paper
+- platform/arxiv
+- topic/robot-use-agents
+arxiv: '2612.20788'
+language: en
+featured: false

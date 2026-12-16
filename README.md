@@ -8,13 +8,13 @@
 
 A curated, continuously updated index of **Robot-Use Agents (RUA)** — foundation-model agents that use tools, code, skills, and execution feedback to operate robots — plus the full-duplex models and real-time scheduling systems that make robot-use practical. Entries are grouped by where they appear: **Journal**, **Conference**, **Blog**, **Social Media**, and **Video Platform**. Every entry carries a publication date, citation count, social-heat score, detailed tags, and a one-line TLDR, and the whole dataset is stored in SQLite.
 
-**138 entries** · **Last built 2026-12-16** · [SQLite database](data/rua.sqlite) · [JSON](data/exports/entries.json) · [CSV](data/exports/entries.csv) · [Tags](docs/TAGS.md) · [Contributing](CONTRIBUTING.md) · [Automation](docs/AUTOMATION.md)
+**141 entries** · **Last built 2026-12-16** · [SQLite database](data/rua.sqlite) · [JSON](data/exports/entries.json) · [CSV](data/exports/entries.csv) · [Tags](docs/TAGS.md) · [Contributing](CONTRIBUTING.md) · [Automation](docs/AUTOMATION.md)
 
 ## Contents
 
 - [Overview](#overview)
 - [Featured](#featured)
-- [Journal](#journal) (52)
+- [Journal](#journal) (55)
 - [Conference](#conference) (35)
 - [Blog](#blog) (27)
 - [Social Media](#social) (16)
@@ -28,7 +28,7 @@ A curated, continuously updated index of **Robot-Use Agents (RUA)** — foundati
 
 | Source | Entries | What it covers |
 | --- | ---: | --- |
-| [Journal](#journal) | 52 | Peer-reviewed journal articles and preprints (arXiv and technical reports). The venue column distinguishes the two. |
+| [Journal](#journal) | 55 | Peer-reviewed journal articles and preprints (arXiv and technical reports). The venue column distinguishes the two. |
 | [Conference](#conference) | 35 | Conference and workshop papers. |
 | [Blog](#blog) | 27 | Research blogs, technical reports, model notes, and project write-ups. |
 | [Social Media](#social) | 16 | X / Twitter, Hacker News, Reddit, LINUX DO, Zhihu, RedNote, and similar posts. |
@@ -61,10 +61,11 @@ A curated, continuously updated index of **Robot-Use Agents (RUA)** — foundati
 <a id="journal"></a>
 ## Journal
 
-Peer-reviewed journal articles and preprints (arXiv and technical reports). The venue column distinguishes the two. 52 entries, newest first.
+Peer-reviewed journal articles and preprints (arXiv and technical reports). The venue column distinguishes the two. 55 entries, newest first.
 
 | Date | Title | Venue | Citations | Heat | TLDR | Tags |
 | --- | --- | --- | ---: | ---: | --- | --- |
+| 2026-12-15 | [Smoke Before Fire: Sequential VLA Failure Detection for Timely Robot-Use Agent Intervention](https://arxiv.org/abs/2612.24820) | arXiv | 0 | 0.0 | Early failure detection for frozen vision-language-action (VLA) policies remains a key challenge for enabling timely intervention by upper-level robot-use agents (RUAs), as existing monitors rely on monotonic accumulation or time-varying conformal bands that drift or destabilize across unseen tasks. | `paper` `arxiv` `robot-use-agents` `benchmark` |
 | 2026-12-14 | [Uni-MapX: Metric Point Clouds as Shared State for Robot-Use Agents](https://arxiv.org/abs/2612.22483) | arXiv | 0 | 0.0 | Uni-MapX shares a metric 3D point cloud across perception, planning, and manipulation so robot-use agents can ground control in geometry rather than images alone. | `robot-use-agents` `perception` `manipulation` `paper` +1 |
 | 2026-12-14 | [Think Faster, Act Better: Scaling Down Tool-Free Robot-Use Agents](https://arxiv.org/abs/2612.21840) [Code](https://github.com/Littleor/TurboRUA) · [Project](https://littleor.github.io/TurboRUA) · [Weights](https://huggingface.co/collections/336labs/turborua) | arXiv | 1 | 3.9 | TurboRUA trains a compact tool-free robot-use agent through mixed trajectory supervision, online reinforcement learning, and context management for faster long-horizon control. | `robot-use-agents` `post-training` `foundation-models` `direct-control` +4 |
 | 2026-12-14 | [Scaling Native Robot Control in Foundation Models from Pre-Training to Real-Time Deployment](https://arxiv.org/abs/2612.22941) [Code](https://github.com/manyuan97/spar) · [Project](https://manyuan97.github.io/spar/) · [Weights](https://huggingface.co/collections/manyuan97/spar) | arXiv | 0 | 8.0 | SPAR trains Qwen vision-language models for native text-based robot control through embodied pre-training, supervised fine-tuning, and online reinforcement learning, with single-GPU serving. | `robot-use-agents` `post-training` `real-time` `direct-control` +4 |
@@ -74,10 +75,12 @@ Peer-reviewed journal articles and preprints (arXiv and technical reports). The 
 | 2026-12-14 | [Bayesian-RUA: Posterior-Guided Epistemic Control Across Robot-Use Agents](https://arxiv.org/abs/2612.22791) [Code](https://github.com/DataArcTech/Bayesian-RUA) | arXiv | 0 | 1.7 | Bayesian-RUA treats perception and execution estimates as probabilistic beliefs, using posterior-guided control to maintain robot-use decisions under depth drift, noise, and mask dropouts. | `robot-use-agents` `safety-reliability` `manipulation` `direct-control` +4 |
 | 2026-12-14 | [AtomHarness: Atomic-Level Harnessing for Efficient Agentic Robots](https://arxiv.org/abs/2612.22959) [Code](https://github.com/BWR-hhh/AtomHarness) · [Project](https://bwr-hhh.github.io/AtomHarness/) | arXiv | 0 | 1.3 | AtomHarness decomposes manipulation into checkable atomic actions routed to analytic primitives or a frozen VLA, invoking a language agent only for planning and recovery. | `agentic-robotics` `agent-harness` `skill-orchestration` `motion-primitives` +4 |
 | 2026-12-13 | [Nav-RUA: A Robot-Use Agent for Generalized Navigation Tasks](https://arxiv.org/abs/2612.20497) [Code](https://github.com/leilegelei1/nav-rua) | arXiv | 0 | 1.3 | Nav-RUA connects a frozen vision-language model to navigation tools and a reloadable scene atlas for mapping, recall, object search, and instruction following. | `robot-use-agents` `navigation` `memory` `tool-calls` +4 |
+| 2026-12-13 | [APXInf-RACE: An Efficient Robot-Use Agent System via Cloud-Edge Collaboration from Routing Policy Search to Execution](https://arxiv.org/abs/2612.20788) | arXiv | 0 | 0.0 | Cloud-based foundation models have become a powerful reasoning backbone for robot-use agents (RUA), but repeated API calls incur substantial costs and latency. | `paper` `arxiv` `robot-use-agents` |
 | 2026-12-12 | [Self-Shot In-Context Learning for Robot-Use Agents](https://arxiv.org/abs/2612.20074) [Code](https://github.com/ai-nuts/self-shot-code) · [Project](https://ai-nuts.github.io/self-shot/) | arXiv | 0 | 1.9 | Self-Shot builds in-context demonstrations online from the agent's own gripper interactions and before-after frames, including imperfect rollouts, without expert demonstrations. | `robot-use-agents` `memory` `direct-control` `paper` +3 |
 | 2026-12-12 | [DemoEvo: Agentic Evolution beyond a Single Human Demonstration toward Deployable Robot Skills](https://arxiv.org/abs/2612.19550) [Project](https://xinchen-stars.github.io/demoevo-website/) | arXiv | 0 | 0.0 | DemoEvo starts from one human demonstration, evolves a robot program across simulated layouts with a coding agent, and distills the resulting edits into reusable skills. | `robot-use-agents` `skills` `imitation-learning` `paper` +1 |
 | 2026-12-11 | [Thinker-RSI: A Self-Improving Agentic Harness for Humanoid Robot](https://arxiv.org/abs/2612.18668) [Project](https://thinkercosmos.ubtrobot.com/thinker-rsi/) | arXiv | 0 | 0.0 | Thinker-RSI is a three-system humanoid harness that coordinates reasoning, heterogeneous skills, and real-time control while using execution feedback to improve the harness and policies. | `humanoid` `agentic-robotics` `self-improvement` `agent-harness` +3 |
 | 2026-12-11 | [PLAMI: Efficient Robot Agents for Long-Horizon Manipulation](https://arxiv.org/abs/2612.19034) [Project](https://www.di.ens.fr/willow/research/plami/) | arXiv | 0 | 0.0 | PLAMI coordinates a frozen VLA with structured execution reports and compact visual summaries, invoking an agent for selective monitoring and recovery when direct intervention is needed. | `robot-use-agents` `manipulation` `agent-harness` `skill-orchestration` +3 |
+| 2026-12-11 | [One More Look and It'll Explode: LLM-Controlled Robots Lose Reachable Goals Before They Look Again](https://arxiv.org/abs/2612.18240) | arXiv | 0 | 0.0 | A robot is given a goal, not the number of decisions it will need. Any controller that commits a physical stroke before it looks again faces the commitment-reachability problem: what does a commitment leave possible for the intelligence that follows. | `paper` `arxiv` `robot-use-agents` |
 | 2026-12-11 | [Lento 1.0: Unlocking Real-time Generalist Robot-Use Agents via Minimal-Complete Interfaces](https://arxiv.org/abs/2612.18627) [Code](https://github.com/RLinf/RPent) · [Project](https://lento-1.github.io/) · [Weights](https://huggingface.co/RLinf/Lento-1.0) | arXiv | 0 | 8.4 | Lento 1.0 trains an open-weight, chain-of-thought-free robot-use agent around a minimal-complete interface and closed-loop simulation supervision for faster control. | `robot-use-agents` `real-time` `generated-code` `direct-control` +4 |
 | 2026-12-10 | [CodeScaff: From Agent-Written Programs to Zero-Shot Mobile Bimanual Visuomotor Policies](https://arxiv.org/abs/2612.16912) | arXiv | 0 | 0.0 | CodeScaff uses agent-written manipulation programs as scaffolds for reinforcement learning, producing visuomotor policies that tolerate shifts in object pose and grasp failures. | `robot-use-agents` `manipulation` `imitation-learning` `paper` +1 |
 | 2026-12-10 | [Cadence: Rethinking Real-Time Communication for Full-Duplex Omni-Model Interaction](https://arxiv.org/abs/2612.16276) | arXiv | 0 | 0.0 | Cadence treats a full-duplex omni-model as a stateful computational middlebox that coordinates network transport, model serving, and user playback for real-time interaction. | `voice-agents` `full-duplex` `real-time` `streaming` +4 |
@@ -278,4 +281,4 @@ Read [CONTRIBUTING.md](CONTRIBUTING.md) for the PR workflow, TLDR and tagging ru
 
 Curated data and documentation are released under [CC0 1.0](LICENSES/CC0-1.0.txt); source code is released under the [MIT License](LICENSE).
 
-<sub>Generated 2026-12-16T16:31:06Z by `rua-awesome build` from [https://github.com/ztxtech/awesome-rua-paper](https://github.com/ztxtech/awesome-rua-paper).</sub>
+<sub>Generated 2026-12-16T16:37:16Z by `rua-awesome build` from [https://github.com/ztxtech/awesome-rua-paper](https://github.com/ztxtech/awesome-rua-paper).</sub>

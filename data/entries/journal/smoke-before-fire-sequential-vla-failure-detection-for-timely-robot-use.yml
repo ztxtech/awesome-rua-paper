@@ -1,0 +1,24 @@
+id: smoke-before-fire-sequential-vla-failure-detection-for-timely-robot-use
+source_type: journal
+kind: paper
+title: 'Smoke Before Fire: Sequential VLA Failure Detection for Timely Robot-Use Agent Intervention'
+authors:
+- Guiyi Wu
+- Zhuzi Cheng
+- Siyuan Xu
+date: '2026-12-15'
+venue: arXiv
+venue_type: preprint
+url: https://arxiv.org/abs/2612.24820
+tldr: Early failure detection for frozen vision-language-action (VLA) policies remains a key challenge
+  for enabling timely intervention by upper-level robot-use agents (RUAs), as existing monitors rely on
+  monotonic accumulation or time-varying conformal bands that drift or destabilize across unseen tasks.
+links: {}
+tags:
+- artifact/paper
+- platform/arxiv
+- topic/robot-use-agents
+- artifact/benchmark
+arxiv: '2612.24820'
+language: en
+featured: false

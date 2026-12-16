@@ -1,5 +1,39 @@
 [
   {
+    "id": "smoke-before-fire-sequential-vla-failure-detection-for-timely-robot-use",
+    "source_type": "journal",
+    "kind": "paper",
+    "title": "Smoke Before Fire: Sequential VLA Failure Detection for Timely Robot-Use Agent Intervention",
+    "authors": [
+      "Guiyi Wu",
+      "Zhuzi Cheng",
+      "Siyuan Xu"
+    ],
+    "date": "2026-12-15",
+    "venue": "arXiv",
+    "venue_type": "preprint",
+    "url": "https://arxiv.org/abs/2612.24820",
+    "tldr": "Early failure detection for frozen vision-language-action (VLA) policies remains a key challenge for enabling timely intervention by upper-level robot-use agents (RUAs), as existing monitors rely on monotonic accumulation or time-varying conformal bands that drift or destabilize across unseen tasks.",
+    "tags": [
+      "artifact/paper",
+      "platform/arxiv",
+      "topic/robot-use-agents",
+      "artifact/benchmark"
+    ],
+    "links": {},
+    "arxiv": "2612.24820",
+    "doi": null,
+    "language": "en",
+    "featured": false,
+    "citation_count": 0,
+    "citation_source": "none",
+    "citation_updated_at": "2026-12-16",
+    "heat_score": 0.0,
+    "heat_level": "cold",
+    "heat_updated_at": "2026-12-16",
+    "signals": []
+  },
+  {
     "id": "atomharness",
     "source_type": "journal",
     "kind": "paper",
@@ -480,6 +514,45 @@
     "signals": []
   },
   {
+    "id": "apxinf-race-an-efficient-robot-use-agent-system-via-cloud-edge",
+    "source_type": "journal",
+    "kind": "paper",
+    "title": "APXInf-RACE: An Efficient Robot-Use Agent System via Cloud-Edge Collaboration from Routing Policy Search to Execution",
+    "authors": [
+      "Jinhao Li",
+      "Xiaotian Qiu",
+      "Shan Huang",
+      "Jinchen Han",
+      "Chenxi He",
+      "Chao Yu",
+      "Shulin Zeng",
+      "Yu Wang",
+      "Guohao Dai"
+    ],
+    "date": "2026-12-13",
+    "venue": "arXiv",
+    "venue_type": "preprint",
+    "url": "https://arxiv.org/abs/2612.20788",
+    "tldr": "Cloud-based foundation models have become a powerful reasoning backbone for robot-use agents (RUA), but repeated API calls incur substantial costs and latency.",
+    "tags": [
+      "artifact/paper",
+      "platform/arxiv",
+      "topic/robot-use-agents"
+    ],
+    "links": {},
+    "arxiv": "2612.20788",
+    "doi": null,
+    "language": "en",
+    "featured": false,
+    "citation_count": 0,
+    "citation_source": "none",
+    "citation_updated_at": "2026-12-16",
+    "heat_score": 0.0,
+    "heat_level": "cold",
+    "heat_updated_at": "2026-12-16",
+    "signals": []
+  },
+  {
     "id": "nav-rua",
     "source_type": "journal",
     "kind": "paper",
@@ -723,6 +796,37 @@
         "collected_at": "2026-12-16T16:11:55Z"
       }
     ]
+  },
+  {
+    "id": "one-more-look-and-it-ll-explode-llm-controlled-robots-lose-reachable",
+    "source_type": "journal",
+    "kind": "paper",
+    "title": "One More Look and It'll Explode: LLM-Controlled Robots Lose Reachable Goals Before They Look Again",
+    "authors": [
+      "Ruotong Wang"
+    ],
+    "date": "2026-12-11",
+    "venue": "arXiv",
+    "venue_type": "preprint",
+    "url": "https://arxiv.org/abs/2612.18240",
+    "tldr": "A robot is given a goal, not the number of decisions it will need. Any controller that commits a physical stroke before it looks again faces the commitment-reachability problem: what does a commitment leave possible for the intelligence that follows.",
+    "tags": [
+      "artifact/paper",
+      "platform/arxiv",
+      "topic/robot-use-agents"
+    ],
+    "links": {},
+    "arxiv": "2612.18240",
+    "doi": null,
+    "language": "en",
+    "featured": false,
+    "citation_count": 0,
+    "citation_source": "none",
+    "citation_updated_at": "2026-12-16",
+    "heat_score": 0.0,
+    "heat_level": "cold",
+    "heat_updated_at": "2026-12-16",
+    "signals": []
   },
   {
     "id": "plami",
