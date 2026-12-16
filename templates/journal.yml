@@ -1,0 +1,27 @@
+# Journal or preprint entry template.
+# Copy this file to data/entries/journal/<id>.yml, rename it to match id,
+# and replace every illustrative value with verified metadata.
+
+id: example-journal-rua-agent              # Lowercase slug; must equal the filename stem.
+source_type: journal                       # Must match the journal/ directory.
+kind: paper                                # Journal and conference entries use kind: paper.
+title: Example Robot-Use Agent with Execution Feedback
+authors:                                   # YAML list of 1-50 names or organizations.
+  - Example Author
+  - Example Organization
+date: "2026-12-16"                         # Quote YYYY-MM-DD; use the first public date.
+venue: arXiv                               # Journal name, conference, or arXiv.
+venue_type: preprint                       # journal or preprint for source_type: journal.
+url: https://example.com/example-journal  # Canonical http(s) primary URL.
+tldr: An example journal entry describes a robot-use agent that writes executable manipulation programs and repairs them from execution feedback.
+tags:                                      # Ordered tags from data/taxonomy.yml; at least one topic/*.
+  - topic/robot-use-agents
+  - interface/generated-code
+  - artifact/paper
+  - platform/arxiv
+links:                                     # Optional extra links; allowed keys only.
+  code: https://github.com/example/example-journal-code
+arxiv: null                                # Replace with a verified arXiv id, or remove when not applicable.
+doi: null                                  # Replace with a verified DOI beginning with 10., or remove.
+language: en                               # Primary language code, for example en or zh.
+featured: false                            # Use true only for a clearly justified featured entry.

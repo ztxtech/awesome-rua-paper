@@ -1,0 +1,21 @@
+id: findgoodai-skydive-rua-robodive
+source_type: blog
+kind: report
+title: Skydive 接机器人两条开源路线对比：协议桥接与三时钟流式调度
+authors:
+- FindGoodAI
+date: '2026-12-16'
+venue: FindGoodAI
+venue_type: report
+url: https://www.findgoodai.com/zh/skydive-rua-robodive-robot-control/
+tldr: FindGoodAI compares skydive-RUA's WebRTC protocol bridge with OpenDCAI Robodive's three-clock streaming architecture, examining latency, control loops, and why both projects remain limited to simulations.
+tags:
+- system/scheduling
+- system/three-clock
+- system/protocol-bridge
+- system/webrtc
+- topic/robot-use-agents
+- artifact/article
+- platform/news
+language: zh
+featured: false

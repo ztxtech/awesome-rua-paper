@@ -1,0 +1,31 @@
+id: ok-robot
+source_type: conference
+kind: paper
+title: 'OK-Robot: What Really Matters in Integrating Open-Knowledge Models for Robotics'
+authors:
+- Peiqi Liu
+- Yaswanth Orru
+- Jay Vakil
+- Chris Paxton
+- Nur Muhammad Mahi Shafiullah
+- Lerrel Pinto
+date: '2024-01-22'
+venue: RSS 2024
+venue_type: conference
+url: https://www.roboticsproceedings.org/rss20/p091.html
+tldr: OK-Robot integrates open-vocabulary perception, navigation, and grasping modules into a mobile manipulation system evaluated for pick-and-drop tasks in real homes.
+tags:
+- topic/mobile-manipulation
+- topic/navigation
+- topic/robot-use-agents
+- interface/tool-calls
+- artifact/paper
+- artifact/open-source
+- platform/arxiv
+- platform/github
+arxiv: '2401.12202'
+language: en
+featured: false
+links:
+  project: https://ok-robot.github.io/
+  code: https://github.com/ok-robot/ok-robot

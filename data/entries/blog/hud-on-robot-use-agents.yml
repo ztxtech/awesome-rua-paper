@@ -1,0 +1,19 @@
+id: hud-on-robot-use-agents
+source_type: blog
+kind: blog
+title: On robot-use agents
+authors:
+- HUD
+date: '2026-11-17'
+venue: HUD
+venue_type: blog
+url: https://rua.hud.ai/blog/launch
+tldr: HUD outlines how frontier models that operate robots change robotics research assumptions and identifies open directions for robot-use agents.
+tags:
+- topic/robot-use-agents
+- topic/agentic-robotics
+- topic/agent-harness
+- artifact/position
+- platform/official-blog
+language: en
+featured: false

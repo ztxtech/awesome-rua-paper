@@ -1,0 +1,32 @@
+id: spar-native-robot-control
+source_type: journal
+kind: paper
+title: Scaling Native Robot Control in Foundation Models from Pre-Training to Real-Time Deployment
+authors:
+- Manyuan Zhang
+- Pingrui Zhang
+- Jinjia Lin
+- Guanglu Wan
+- Jie Hu
+date: '2026-12-14'
+venue: arXiv
+venue_type: preprint
+url: https://arxiv.org/abs/2612.22941
+tldr: SPAR trains Qwen vision-language models for native text-based robot control through embodied pre-training, supervised fine-tuning, and online reinforcement learning, with single-GPU serving.
+tags:
+- topic/robot-use-agents
+- topic/post-training
+- media/real-time
+- interface/direct-control
+- artifact/paper
+- artifact/open-weights
+- platform/arxiv
+- platform/github
+arxiv: '2612.22941'
+language: en
+featured: false
+links:
+  project: https://manyuan97.github.io/spar/
+  code: https://github.com/manyuan97/spar
+  dataset: https://huggingface.co/datasets/manyuan97/SPAR-CPT-RoboDesk
+  weights: https://huggingface.co/collections/manyuan97/spar

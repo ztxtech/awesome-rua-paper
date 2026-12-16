@@ -1,0 +1,22 @@
+id: scarecrows-in-oz
+source_type: journal
+kind: paper
+title: 'Scarecrows in Oz: The Use of Large Language Models in HRI'
+authors:
+- Tom Williams
+- Cynthia Matuszek
+- Ross Mead
+- Nick DePalma
+date: '2024-01-30'
+venue: ACM Transactions on Human-Robot Interaction
+venue_type: journal
+url: https://doi.org/10.1145/3606261
+tldr: This article studies how large language models are used in human-robot interaction and examines the opportunities and limitations of language-based robot behavior.
+tags:
+- topic/human-robot-interaction
+- topic/foundation-models
+- topic/evaluation
+- artifact/paper
+doi: 10.1145/3606261
+language: en
+featured: false

@@ -1,0 +1,37 @@
+id: real-mobile-manipulation
+source_type: conference
+kind: paper
+title: 'Exploratory, Communicative, and Deployable: Vision-Driven Embodied Agents for Open-World Mobile Manipulation'
+authors:
+- Boyu Mi
+- Mengchen Ma
+- Yifei Yao
+- Xing Gao
+- Junting Chen
+- Yangzi Li
+- Zihou Zhu
+- Guohao Li
+- Zhenfei Yin
+- Tai Wang
+- Yao Mu
+- Jiangmiao Pang
+- Hanqing Wang
+date: '2026-07-15'
+venue: ECCV 2026
+venue_type: conference
+url: https://arxiv.org/abs/2607.13653
+tldr: REAL combines RGB-based exploration, model-context-protocol robot tools, and interactive intent clarification for open-world mobile manipulation across simulation and real robots.
+tags:
+- topic/mobile-manipulation
+- topic/robot-use-agents
+- topic/human-robot-interaction
+- interface/tool-calls
+- artifact/paper
+- artifact/open-source
+- platform/arxiv
+- platform/github
+arxiv: '2607.13653'
+language: en
+featured: false
+links:
+  code: https://github.com/InternRobotics/REAL

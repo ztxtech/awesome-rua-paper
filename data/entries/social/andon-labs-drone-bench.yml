@@ -1,0 +1,20 @@
+id: andon-labs-drone-bench
+source_type: social
+kind: post
+title: Drone-Bench
+authors:
+- Andon Labs
+date: '2026-09-10'
+venue: X / Twitter
+venue_type: social
+url: https://x.com/andonlabs/status/2098103320208712049
+tldr: Andon Labs shows GPT-6 Astra navigating a drone through an office to find and follow a person, reporting that it beat a human baseline on each Drone-Bench task in at least one attempt.
+tags:
+- topic/aerial-robotics
+- topic/navigation
+- topic/agentic-robotics
+- topic/evaluation
+- artifact/demo
+- platform/x-twitter
+language: en
+featured: false

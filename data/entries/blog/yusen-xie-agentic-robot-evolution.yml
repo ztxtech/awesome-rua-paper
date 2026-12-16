@@ -1,0 +1,23 @@
+id: yusen-xie-agentic-robot-evolution
+source_type: blog
+kind: blog
+title: Agentic Robot 这一年：从规则拼接到后训练与编排闭环
+authors:
+- Yusen Xie
+date: '2026-12-11'
+venue: Yusen Xie Blog
+venue_type: blog
+url: https://yusenthebot.github.io/blog/posts/agentic-robot-evolution/
+tldr: Yusen Xie traces the 2025-2026 evolution of agentic robots from rule-based composition and runtime skill graphs to post-trained models, in-context learning, and a four-layer closed-loop orchestration architecture.
+tags:
+- topic/agentic-robotics
+- topic/robot-use-agents
+- topic/agent-harness
+- topic/post-training
+- topic/skills
+- artifact/article
+- platform/personal-blog
+links:
+  social: https://x.com/YusenTheBot/status/2131324410074480797
+language: zh
+featured: false

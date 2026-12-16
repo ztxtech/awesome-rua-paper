@@ -1,0 +1,20 @@
+id: shuo-yang-physical-alignment-foundation-models
+source_type: social
+kind: post
+title: Physical Alignment of Foundation Models
+authors:
+- Shuo Yang
+date: '2026-12-07'
+venue: X / Twitter
+venue_type: social
+url: https://x.com/ShuoYangAIR/status/2129968746865521130
+tldr: Shuo Yang's post-CoRL essay argues that general physical alignment of foundation models remains far from solved, leaving substantial room for roboticists to contribute domain expertise and evaluation methods.
+tags:
+- topic/embodied-ai
+- topic/agentic-robotics
+- topic/foundation-models
+- topic/safety-reliability
+- artifact/position
+- platform/x-twitter
+language: en
+featured: false

@@ -1,0 +1,33 @@
+id: codebotler
+source_type: journal
+kind: paper
+title: Deploying and Evaluating LLMs to Program Service Mobile Robots
+authors:
+- Zichao Hu
+- Francesca Lucchetti
+- Claire Schlesinger
+- Yash Saxena
+- Anders Freeman
+- Sadanand Modak
+- Arjun Guha
+- Joydeep Biswas
+date: '2023-11-18'
+venue: IEEE Robotics and Automation Letters
+venue_type: journal
+url: https://doi.org/10.1109/LRA.2024.3360020
+tldr: CodeBotler prompts LLMs with a Python embedded domain-specific language to program service mobile robots, and RoboEval checks execution traces against temporal-logic properties.
+tags:
+- topic/robot-use-agents
+- topic/code-as-policies
+- interface/generated-code
+- topic/evaluation
+- artifact/paper
+- platform/arxiv
+- platform/github
+doi: 10.1109/LRA.2024.3360020
+language: en
+featured: false
+arxiv: '2311.11183'
+links:
+  code: https://github.com/ut-amrl/codebotler
+  project: https://amrl.cs.utexas.edu/codebotler/

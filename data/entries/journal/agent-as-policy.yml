@@ -1,0 +1,31 @@
+id: agent-as-policy
+source_type: journal
+kind: paper
+title: Agent as Policy for Robotic Manipulation
+authors:
+- Mengzhao Jia
+- Yang Lin
+- Xixin Zhang
+- Zhihan Zhang
+- Meng Jiang
+date: '2026-09-11'
+venue: arXiv
+venue_type: preprint
+url: https://arxiv.org/abs/2609.12541
+tldr: Agent as Policy places planning and execution under a general coding agent that reads visual feedback, writes robot programs, and revises them during physical tasks.
+tags:
+- topic/robot-use-agents
+- topic/code-as-policies
+- interface/generated-code
+- interface/direct-control
+- artifact/paper
+- artifact/open-source
+- platform/arxiv
+- platform/github
+arxiv: '2609.12541'
+language: en
+featured: false
+links:
+  project: https://agent-as-policy-2026.github.io/
+  code: https://github.com/agent-as-policy-2026/agent-as-policy
+  dataset: https://huggingface.co/datasets/Agent-as-Policy/agent-as-policy

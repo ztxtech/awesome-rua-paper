@@ -1,0 +1,28 @@
+# Conference or workshop paper entry template.
+# Copy this file to data/entries/conference/<id>.yml, rename it to match id,
+# and replace every illustrative value with verified metadata.
+
+id: example-conference-rua-agent            # Lowercase slug; must equal the filename stem.
+source_type: conference                     # Must match the conference/ directory.
+kind: paper                                 # Journal and conference entries use kind: paper.
+title: Example Conference Paper on Skill Orchestration
+authors:                                    # YAML list of 1-50 names or organizations.
+  - Example Author
+  - Example Coauthor
+date: "2026-12-16"                          # Quote YYYY-MM-DD; use the first public date.
+venue: Example Conference 2026               # Conference or workshop name.
+venue_type: conference                      # conference or workshop for source_type: conference.
+url: https://example.com/example-conference # Canonical http(s) primary URL.
+tldr: An example conference paper studies how a robot-use agent orchestrates learned skills and checks execution feedback during manipulation.
+tags:                                       # Ordered tags from data/taxonomy.yml; at least one topic/*.
+  - topic/manipulation
+  - interface/skill-orchestration
+  - artifact/paper
+  - platform/github
+links:                                      # Optional extra links; allowed keys only.
+  code: https://github.com/example/example-conference-code
+  project: https://example.com/example-conference-project
+arxiv: null                                 # Replace with a verified arXiv id, or remove when not applicable.
+doi: null                                   # Replace with a verified DOI beginning with 10., or remove.
+language: en                                # Primary language code, for example en or zh.
+featured: false                             # Use true only for a clearly justified featured entry.

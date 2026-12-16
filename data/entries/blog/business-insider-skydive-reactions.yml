@@ -1,0 +1,19 @@
+id: business-insider-skydive-reactions
+source_type: blog
+kind: news
+title: OpenAI's Skydive Sparks Iron Man Memes, Praise and Warnings From Users
+authors:
+- Georgia Hennessy
+date: '2026-12-15'
+venue: Business Insider
+venue_type: news
+url: https://www.businessinsider.com/openai-skydive-chatgpt-reactions-iron-man-memes-praise-warnings-2026-12
+tldr: Business Insider covers early reactions to OpenAI's Skydive, including comparisons to Iron Man, praise for fast desktop control, and concerns about cost and mistakes.
+tags:
+- topic/computer-use-agents
+- topic/robot-use-agents
+- topic/safety-reliability
+- artifact/article
+- platform/news
+language: en
+featured: false

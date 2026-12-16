@@ -1,0 +1,58 @@
+id: lento-1-0
+source_type: journal
+kind: paper
+title: 'Lento 1.0: Unlocking Real-time Generalist Robot-Use Agents via Minimal-Complete Interfaces'
+authors:
+- Yixian Zhang
+- Yi Nie
+- Zuojun Li
+- Huanming Zhang
+- Jing Wei
+- Zhipeng Hu
+- Wenbo Li
+- Jiakai Zhou
+- Ke Cheng
+- Xu Fu
+- Zhijun Chen
+- Chunyang Zhu
+- Xin Xu
+- Jiaji Rao
+- Xi Luo
+- Lei Ke
+- Wenhao Tang
+- Qiuyi Gu
+- Xu Chen
+- Rui Ao
+- Kangyu Li
+- Minhang Huang
+- Chao Chen
+- Yuzhuo Miao
+- Jialin Zhang
+- Baodong Wu
+- Quanlu Zhang
+- Boxun Li
+- Wenbo Ding
+- Yu Wang
+- Feng Gao
+- Chao Yu
+date: '2026-12-11'
+venue: arXiv
+venue_type: preprint
+url: https://arxiv.org/abs/2612.18627
+tldr: Lento 1.0 trains an open-weight, chain-of-thought-free robot-use agent around a minimal-complete interface and closed-loop simulation supervision for faster control.
+tags:
+- topic/robot-use-agents
+- media/real-time
+- interface/generated-code
+- interface/direct-control
+- artifact/paper
+- artifact/open-weights
+- platform/arxiv
+- platform/github
+arxiv: '2612.18627'
+language: en
+featured: false
+links:
+  project: https://lento-1.github.io/
+  code: https://github.com/RLinf/RPent
+  weights: https://huggingface.co/RLinf/Lento-1.0

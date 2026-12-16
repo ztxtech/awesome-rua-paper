@@ -1,0 +1,20 @@
+id: hebbian-rua
+source_type: blog
+kind: project
+title: Hebbian Robot-Use Agents
+authors:
+- Hebbian Robotics
+date: '2026-11-14'
+venue: Hebbian Robotics
+venue_type: project
+url: https://github.com/Hebbian-Robotics/rua
+tldr: Hebbian RUA is an MIT-licensed SDK and runtime with Python, Rust, and TypeScript clients that compile model-requested actions and validate them against live robot state before execution.
+tags:
+- topic/robot-use-agents
+- topic/agent-harness
+- topic/perception
+- topic/safety-reliability
+- artifact/open-source
+- platform/github
+language: en
+featured: false

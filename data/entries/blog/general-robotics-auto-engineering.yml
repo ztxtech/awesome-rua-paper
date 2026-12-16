@@ -1,0 +1,21 @@
+id: general-robotics-auto-engineering
+source_type: blog
+kind: blog
+title: Introducing Auto Engineering for Robotics
+authors:
+- General Robotics
+date: '2026-12-03'
+venue: General Robotics
+venue_type: blog
+url: https://www.generalrobotics.company/post/introducing-auto-engineering-for-robotics
+tldr: General Robotics introduces GRID, an agent-driven workflow that develops robot integration, simulation, skills, and deployment tests while using execution feedback to diagnose and repair failures.
+tags:
+- topic/robot-use-agents
+- topic/real-to-sim
+- topic/skills
+- topic/self-improvement
+- topic/agent-harness
+- artifact/article
+- platform/official-blog
+language: en
+featured: false

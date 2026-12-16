@@ -1,0 +1,35 @@
+id: towards-agentic-embodied-intelligence
+source_type: journal
+kind: paper
+title: Towards Agentic Embodied Intelligence
+authors:
+- Shengjun Zhang
+- Simin Huang
+- Chong Xia
+- Chensheng Dai
+- Cheng Nian
+- Xin Fei
+- Diankun Wu
+- Weichen Lyu
+- Min Chen
+- Mingyu Dong
+- Zhang Zhang
+- Yiwen Shen
+- Yueqi Duan
+date: '2026-11-30'
+venue: arXiv
+venue_type: preprint
+url: https://arxiv.org/abs/2611.40518
+tldr: This survey describes a shift from monolithic sensorimotor policies toward agentic embodied intelligence, covering models, infrastructure, safety, data, environments, and evaluation.
+tags:
+- topic/agentic-robotics
+- topic/embodied-ai
+- topic/surveys
+- artifact/paper
+- artifact/survey
+- platform/arxiv
+arxiv: '2611.40518'
+language: en
+featured: false
+links:
+  project: https://agenticei.github.io/AEI-Survey-page/

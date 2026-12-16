@@ -1,0 +1,20 @@
+id: robot-harness
+source_type: blog
+kind: project
+title: Robot Harness
+authors:
+- xiao-yang25
+date: '2026-09-14'
+venue: GitHub
+venue_type: project
+url: https://github.com/xiao-yang25/robot-harness
+tldr: Robot Harness is a C++17 runtime that sits between agent proposals, robot skills, and executors, recording ownership, progress, cancellation, and limited recovery in ROS 2 and Gazebo.
+tags:
+- topic/robot-use-agents
+- topic/agent-harness
+- topic/skills
+- topic/safety-reliability
+- artifact/open-source
+- platform/github
+language: en
+featured: false

@@ -1,0 +1,21 @@
+id: bingao-chen-framework-agentic-robotics
+source_type: social
+kind: post
+title: A Framework for Understanding Agentic Robotics
+authors:
+- Bingao Chen
+date: '2026-12-08'
+venue: X / Twitter
+venue_type: social
+url: https://x.com/bingao_chen/status/2130295900228784160
+tldr: Bingao Chen divides agentic robotics into runtime Robot-Use Agents and development-time Robot-Dev Agents, then proposes four questions for identifying a paper's action interface, executor, and learning signal.
+tags:
+- topic/agentic-robotics
+- topic/robot-use-agents
+- topic/code-as-policies
+- topic/skills
+- topic/evaluation
+- artifact/article
+- platform/x-twitter
+language: en
+featured: false

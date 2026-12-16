@@ -1,0 +1,175 @@
+name: Submit an entry
+description: Suggest a paper, article, post, or video for the dataset.
+title: "[Entry] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for suggesting an entry. Complete the fields below with a real primary source and a neutral one-sentence TLDR.
+        A maintainer or the repository bot will convert accepted submissions into `data/entries/<source-type>/<id>.yml`.
+        You can also follow [CONTRIBUTING.md](https://github.com/ztxtech/awesome-rua-paper/blob/main/CONTRIBUTING.md) and open a pull request directly.
+
+  - type: dropdown
+    id: source_type
+    attributes:
+      label: Source type
+      description: Where the item was published. This must match the directory under data/entries/.
+      options:
+        - journal
+        - conference
+        - blog
+        - social
+        - video
+    validations:
+      required: true
+
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind
+      description: What the item is. journal or conference requires paper; social requires post; video requires video.
+      options:
+        - paper
+        - blog
+        - report
+        - project
+        - model
+        - news
+        - post
+        - video
+    validations:
+      required: true
+
+  - type: input
+    id: title
+    attributes:
+      label: Title
+      description: The exact title, on one line (4 to 220 characters).
+      placeholder: Exact title of the paper, post, or video
+    validations:
+      required: true
+
+  - type: input
+    id: authors
+    attributes:
+      label: Authors
+      description: Comma-separated author names, people, or organizations.
+      placeholder: Example Author, Example Organization
+    validations:
+      required: true
+
+  - type: input
+    id: date
+    attributes:
+      label: Publication date
+      description: First public release date in YYYY-MM-DD format.
+      placeholder: "2026-12-16"
+    validations:
+      required: true
+
+  - type: input
+    id: venue
+    attributes:
+      label: Venue
+      description: Journal, conference, blog, channel, platform, or publisher (at most 120 characters).
+      placeholder: arXiv, CoRL 2026, Example Lab Blog, YouTube
+    validations:
+      required: true
+
+  - type: dropdown
+    id: venue_type
+    attributes:
+      label: Venue type
+      description: Must be compatible with the source type. See the source-type matrix in CONTRIBUTING.md.
+      options:
+        - journal
+        - preprint
+        - conference
+        - workshop
+        - blog
+        - report
+        - project
+        - model
+        - news
+        - social
+        - video
+    validations:
+      required: true
+
+  - type: input
+    id: url
+    attributes:
+      label: Primary URL
+      description: Canonical public http(s) URL for the item.
+      placeholder: https://example.com/item
+    validations:
+      required: true
+
+  - type: textarea
+    id: tldr
+    attributes:
+      label: TLDR
+      description: One neutral sentence, 30 to 450 characters, ending with a period. Avoid hype and marketing language.
+      placeholder: The work introduces a robot-use agent that writes and repairs control programs using execution feedback.
+      render: text
+    validations:
+      required: true
+
+  - type: input
+    id: tags
+    attributes:
+      label: Tags
+      description: Comma-separated namespaced tags from data/taxonomy.yml. Include at least one topic/* tag; social and video entries also need platform/*.
+      placeholder: topic/robot-use-agents, interface/generated-code, artifact/paper, platform/arxiv
+    validations:
+      required: true
+
+  - type: textarea
+    id: links
+    attributes:
+      label: Additional links
+      description: Optional. One key=URL per line. Allowed keys include paper, code, project, video, demo, dataset, weights, social, blog, model, leaderboard, news, talk, and slides.
+      placeholder: |
+        code=https://github.com/example/project
+        project=https://example.com/project
+      render: text
+    validations:
+      required: false
+
+  - type: textarea
+    id: why_include
+    attributes:
+      label: Why include it?
+      description: Optional. Explain its relevance to Robot-Use Agents, full-duplex models, or real-time robot scheduling.
+    validations:
+      required: false
+
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence and verification notes
+      description: Optional. Add links to the canonical source, venue page, code, or other evidence for the date and metadata.
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: duplicate_check
+    attributes:
+      label: Duplicate check
+      options:
+        - label: I checked the dataset and open issues and did not find this item.
+          required: true
+
+  - type: checkboxes
+    id: real_source
+    attributes:
+      label: Source check
+      options:
+        - label: The primary URL resolves to a real public source that I reviewed.
+          required: true
+
+  - type: markdown
+    attributes:
+      value: |
+        A maintainer or bot may ask for clarification, correct metadata, or convert this issue into a pull request.
+        Do not paste secrets, private links, or material you are not allowed to share.

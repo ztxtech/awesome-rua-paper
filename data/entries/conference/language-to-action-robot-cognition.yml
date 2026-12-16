@@ -1,0 +1,27 @@
+id: language-to-action-robot-cognition
+source_type: conference
+kind: paper
+title: 'From Language to Action: Can LLM-Based Agents Be Used for Embodied Robot Cognition?'
+authors:
+- Shinas Shaji
+- Fabian Huppertz
+- Alex Mitrevski
+- Sebastian Houben
+date: '2026-03-03'
+venue: ICRA 2026
+venue_type: conference
+url: https://arxiv.org/abs/2603.03148
+tldr: This study connects an LLM agent with perception, navigation, and manipulation tools plus episodic memory to assess embodied reasoning and failure recovery in household tasks.
+tags:
+- topic/embodied-reasoning
+- topic/mobile-manipulation
+- topic/memory
+- interface/tool-calls
+- artifact/paper
+- platform/arxiv
+- platform/project-page
+arxiv: '2603.03148'
+language: en
+featured: false
+links:
+  project: https://shinasshaji.github.io/icra-llm-robot-cognition/

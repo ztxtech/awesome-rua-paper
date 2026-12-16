@@ -1,0 +1,36 @@
+id: envisioning-agentic-robotics
+source_type: journal
+kind: paper
+title: 'Envisioning Agentic Robotics: A New Era of Robotic Systems'
+authors:
+- Grid Robotics
+- ' :'
+- Qingfeng Lan
+- Duo Li
+- Siyao Li
+- Yiheng Lyu
+- Shijian Lu
+- Zhenghao Qi
+- Shizun Wang
+- Xinchao Wang
+- Ming Yang
+- Zhiqin Yang
+- Zuhao Yang
+- Tao Yu
+date: '2026-11-13'
+venue: arXiv
+venue_type: preprint
+url: https://arxiv.org/abs/2611.18359
+tldr: This position and roadmap paper frames agentic robotics as a foundation model coupled to an embodied harness and proposes an evaluation framework and development path.
+tags:
+- topic/agentic-robotics
+- topic/surveys
+- topic/embodied-ai
+- artifact/paper
+- artifact/position
+- platform/arxiv
+arxiv: '2611.18359'
+language: en
+featured: false
+links:
+  project: https://grid-robotics-official.github.io/agentic-robotics-roadmap/

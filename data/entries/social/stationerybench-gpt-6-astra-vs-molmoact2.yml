@@ -1,0 +1,19 @@
+id: stationerybench-gpt-6-astra-vs-molmoact2
+source_type: social
+kind: post
+title: 'StationeryBench: GPT-6 Astra versus MolmoAct2'
+authors:
+- Jay Chooi
+date: '2026-09-11'
+venue: X / Twitter
+venue_type: social
+url: https://x.com/chooi_jeq/status/2098427488787730636
+tldr: RoboCurve's StationeryBench comparison reports that GPT-6 Astra averaged 46% progress versus 12% for MolmoAct2 across 200 bimanual manipulation trials in five tasks.
+tags:
+- topic/evaluation
+- topic/robot-use-agents
+- topic/manipulation
+- artifact/benchmark
+- platform/x-twitter
+language: en
+featured: false

@@ -1,0 +1,143 @@
+name: Discover papers
+
+on:
+  schedule:
+    - cron: "43 7 * * *"
+  workflow_dispatch:
+    inputs:
+      days:
+        description: Lookback window in days
+        required: false
+        default: "14"
+        type: string
+      limit:
+        description: Maximum number of new entries
+        required: false
+        default: "25"
+        type: string
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+concurrency:
+  group: discover
+  cancel-in-progress: false
+
+jobs:
+  discover:
+    name: Discover arXiv papers
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: pyproject.toml
+
+      - name: Install package
+        run: python -m pip install -e '.[dev]'
+
+      - name: Ensure labels exist
+        run: |
+          gh label create auto-discovered --color "0e8a16" --description "Created by automated paper discovery" --force
+          gh label create source:journal --color "1d76db" --description "Journal or preprint source" --force
+          gh label create needs:review --color "fbca04" --description "Needs maintainer review" --force
+          gh label create needs:metrics --color "d4c5f9" --description "Metrics will be populated after merge" --force
+          gh label create automation-failure --color "d93f0b" --description "A scheduled or manual repository automation failed" --force
+
+      - name: Discover new papers
+        env:
+          DAYS: ${{ github.event.inputs.days || '14' }}
+          LIMIT: ${{ github.event.inputs.limit || '25' }}
+        run: python -m rua_awesome discover --days "$DAYS" --limit "$LIMIT"
+
+      - name: Validate dataset
+        run: python -m rua_awesome validate
+
+      - name: Test
+        run: pytest -q
+
+      - name: Detect changes
+        id: changes
+        shell: bash
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "No new or modified files; nothing to publish."
+          fi
+
+      - name: Commit discovery branch
+        if: steps.changes.outputs.changed == 'true'
+        shell: bash
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c bot/discover
+          git add -A
+          git commit -m "chore(discover): add auto-discovered RUA papers"
+          git push --force origin bot/discover
+
+      - name: Create or update pull request
+        if: steps.changes.outputs.changed == 'true'
+        shell: bash
+        run: |
+          CHANGED_ENTRIES="$(git diff --name-only origin/main...HEAD -- data/entries | wc -l | tr -d ' ')"
+          ENTRY_COUNT="$(find data/entries -type f \( -name '*.yml' -o -name '*.yaml' \) | wc -l | tr -d ' ')"
+          TITLE="chore(discover): add auto-discovered RUA papers ($(date -u +%F))"
+          BODY_FILE="$(mktemp)"
+          cat > "$BODY_FILE" <<EOF
+          ## Automated paper discovery
+
+          - Workflow run: ${RUN_URL}
+          - Changed entry files: ${CHANGED_ENTRIES}
+          - Total entry files after discovery: ${ENTRY_COUNT}
+
+          Validation and tests passed in this workflow. The discovery command also rebuilt the generated artifacts included in this pull request.
+
+          **Review required:** verify every TLDR, title, author list, date, venue, and tag. Discovery metadata and tags are heuristic.
+
+          This pull request was created with GITHUB_TOKEN, so GitHub does not run pull_request workflows for it. The Discover papers workflow already ran validation, tests, and the dataset build.
+          EOF
+          PR_NUMBER="$(gh pr list --head bot/discover --base main --state open --json number --jq '.[0].number // empty')"
+          if [ -n "$PR_NUMBER" ]; then
+            gh pr edit "$PR_NUMBER" \
+              --title "$TITLE" \
+              --body-file "$BODY_FILE" \
+              --add-label auto-discovered \
+              --add-label source:journal \
+              --add-label needs:review \
+              --add-label needs:metrics
+          else
+            gh pr create \
+              --base main \
+              --head bot/discover \
+              --title "$TITLE" \
+              --body-file "$BODY_FILE" \
+              --label auto-discovered \
+              --label source:journal \
+              --label needs:review \
+              --label needs:metrics
+          fi
+          rm -f "$BODY_FILE"
+
+      - name: Auto-merge discovered pull request
+        if: steps.changes.outputs.changed == 'true' && vars.RUA_AUTO_MERGE_DISCOVERED == 'true'
+        shell: bash
+        run: |
+          gh pr merge bot/discover --squash --delete-branch || {
+            echo "::warning::Automatic merge was unavailable; review and merge the pull request manually."
+          }

@@ -1,0 +1,41 @@
+id: multimodal-embodied-agents
+source_type: journal
+kind: paper
+title: 'Multimodal Embodied Agents: A Unified Capability-centric Perspective from Computer-Use to Robot-Use'
+authors:
+- Yanzhe Chen
+- Ziyi Yang
+- Jifeng Zhu
+- Qiming Huang
+- Ruihe An
+- Peiyao Xu
+- Hesen Yang
+- Runda Liu
+- Chang Gong
+- Zhijun Cao
+- Zechen Bai
+- Wenzheng Zeng
+- Yiqi Lin
+- Guoqiang Liang
+- Kevin Yuchen Ma
+- Kevin Qinghong Lin
+- Mike Zheng Shou
+date: '2026-10-21'
+venue: arXiv
+venue_type: preprint
+url: https://arxiv.org/abs/2610.30108
+tldr: This survey compares computer-use and robot-use agents through the five capabilities of perceiving, anticipating, planning, acting, and verifying.
+tags:
+- topic/embodied-ai
+- topic/surveys
+- topic/computer-use-agents
+- artifact/paper
+- artifact/survey
+- platform/arxiv
+- platform/github
+arxiv: '2610.30108'
+language: en
+featured: false
+links:
+  project: https://showlab.github.io/Awesome-Multimodal-Embodied-Agent/
+  code: https://github.com/showlab/Awesome-Multimodal-Embodied-Agent

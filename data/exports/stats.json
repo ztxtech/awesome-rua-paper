@@ -1,111 +1,255 @@
 {
-  "generated_at": "2026-12-16T15:47:20Z",
-  "total_entries": 0,
-  "featured_entries": 0,
+  "generated_at": "2026-12-16T16:27:18Z",
+  "total_entries": 138,
+  "featured_entries": 17,
   "by_source_type": {
-    "journal": 0,
-    "conference": 0,
-    "blog": 0,
-    "social": 0,
-    "video": 0
+    "journal": 52,
+    "conference": 35,
+    "blog": 27,
+    "social": 16,
+    "video": 8
   },
-  "by_kind": {},
-  "by_venue_type": {},
+  "by_kind": {
+    "blog": 10,
+    "model": 3,
+    "news": 2,
+    "paper": 87,
+    "post": 16,
+    "project": 10,
+    "report": 2,
+    "video": 8
+  },
+  "by_venue_type": {
+    "blog": 10,
+    "conference": 33,
+    "journal": 10,
+    "model": 3,
+    "news": 2,
+    "preprint": 42,
+    "project": 10,
+    "report": 2,
+    "social": 16,
+    "video": 8,
+    "workshop": 2
+  },
   "by_tag": {
-    "artifact/benchmark": 0,
-    "artifact/dataset": 0,
-    "artifact/demo": 0,
+    "artifact/article": 18,
+    "artifact/benchmark": 10,
+    "artifact/dataset": 1,
+    "artifact/demo": 9,
     "artifact/framework": 0,
-    "artifact/model": 0,
-    "artifact/open-source": 0,
-    "artifact/open-weights": 0,
-    "artifact/paper": 0,
-    "artifact/position": 0,
-    "artifact/survey": 0,
+    "artifact/model": 3,
+    "artifact/open-source": 35,
+    "artifact/open-weights": 5,
+    "artifact/paper": 87,
+    "artifact/position": 7,
+    "artifact/survey": 12,
     "artifact/system": 0,
-    "artifact/tutorial": 0,
-    "interface/direct-control": 0,
-    "interface/generated-code": 0,
-    "interface/motion-primitives": 0,
-    "interface/native-stack": 0,
-    "interface/skill-orchestration": 0,
-    "interface/tool-calls": 0,
-    "interface/visual-interface": 0,
-    "media/audio": 0,
-    "media/background-tasks": 0,
-    "media/full-duplex": 0,
-    "media/interruption": 0,
-    "media/latency": 0,
-    "media/omni-model": 0,
-    "media/real-time": 0,
-    "media/streaming": 0,
-    "media/turn-taking": 0,
-    "media/video": 0,
-    "media/voice": 0,
-    "platform/arxiv": 0,
-    "platform/bilibili": 0,
-    "platform/github": 0,
-    "platform/hacker-news": 0,
-    "platform/huggingface": 0,
-    "platform/linux-do": 0,
-    "platform/news": 0,
-    "platform/official-blog": 0,
-    "platform/personal-blog": 0,
-    "platform/project-page": 0,
+    "artifact/tutorial": 6,
+    "interface/direct-control": 13,
+    "interface/generated-code": 16,
+    "interface/motion-primitives": 1,
+    "interface/native-stack": 1,
+    "interface/skill-orchestration": 15,
+    "interface/tool-calls": 16,
+    "interface/visual-interface": 1,
+    "media/audio": 1,
+    "media/background-tasks": 1,
+    "media/full-duplex": 11,
+    "media/interruption": 3,
+    "media/latency": 4,
+    "media/omni-model": 3,
+    "media/real-time": 17,
+    "media/streaming": 8,
+    "media/turn-taking": 5,
+    "media/video": 2,
+    "media/voice": 2,
+    "platform/arxiv": 83,
+    "platform/bilibili": 2,
+    "platform/github": 48,
+    "platform/hacker-news": 1,
+    "platform/huggingface": 1,
+    "platform/linux-do": 1,
+    "platform/news": 3,
+    "platform/official-blog": 8,
+    "platform/personal-blog": 4,
+    "platform/podcast": 1,
+    "platform/project-page": 17,
     "platform/reddit": 0,
     "platform/rednote": 0,
     "platform/substack": 0,
-    "platform/x-twitter": 0,
-    "platform/youtube": 0,
+    "platform/x-twitter": 14,
+    "platform/youtube": 6,
     "platform/zhihu": 0,
-    "system/asynchronous": 0,
+    "system/asynchronous": 3,
     "system/inference-serving": 0,
-    "system/protocol-bridge": 0,
-    "system/routing": 0,
-    "system/scheduling": 0,
-    "system/three-clock": 0,
-    "system/webrtc": 0,
-    "topic/aerial-robotics": 0,
-    "topic/agent-harness": 0,
-    "topic/agentic-robotics": 0,
-    "topic/cloud-edge": 0,
-    "topic/code-as-policies": 0,
-    "topic/computer-use-agents": 0,
-    "topic/datasets": 0,
+    "system/protocol-bridge": 2,
+    "system/routing": 1,
+    "system/scheduling": 3,
+    "system/three-clock": 2,
+    "system/webrtc": 2,
+    "topic/aerial-robotics": 1,
+    "topic/agent-harness": 25,
+    "topic/agentic-robotics": 30,
+    "topic/cloud-edge": 1,
+    "topic/code-as-policies": 12,
+    "topic/computer-use-agents": 15,
+    "topic/datasets": 2,
     "topic/dexterous-manipulation": 0,
-    "topic/embodied-ai": 0,
-    "topic/embodied-reasoning": 0,
-    "topic/evaluation": 0,
-    "topic/foundation-models": 0,
-    "topic/hardware": 0,
-    "topic/human-robot-interaction": 0,
-    "topic/humanoid": 0,
-    "topic/imitation-learning": 0,
+    "topic/embodied-ai": 14,
+    "topic/embodied-reasoning": 11,
+    "topic/evaluation": 21,
+    "topic/foundation-models": 23,
+    "topic/hardware": 1,
+    "topic/human-robot-interaction": 12,
+    "topic/humanoid": 2,
+    "topic/imitation-learning": 5,
     "topic/legged-locomotion": 0,
-    "topic/manipulation": 0,
-    "topic/memory": 0,
-    "topic/mobile-manipulation": 0,
-    "topic/multi-robot": 0,
-    "topic/navigation": 0,
-    "topic/perception": 0,
-    "topic/post-training": 0,
-    "topic/real-to-sim": 0,
-    "topic/reinforcement-learning": 0,
-    "topic/robot-use-agents": 0,
-    "topic/safety-reliability": 0,
-    "topic/self-improvement": 0,
-    "topic/sim-to-real": 0,
-    "topic/skills": 0,
-    "topic/surveys": 0,
-    "topic/task-planning": 0,
+    "topic/manipulation": 14,
+    "topic/memory": 7,
+    "topic/mobile-manipulation": 3,
+    "topic/multi-robot": 5,
+    "topic/navigation": 4,
+    "topic/perception": 4,
+    "topic/post-training": 7,
+    "topic/real-to-sim": 6,
+    "topic/reinforcement-learning": 5,
+    "topic/robot-use-agents": 73,
+    "topic/safety-reliability": 14,
+    "topic/self-improvement": 7,
+    "topic/sim-to-real": 3,
+    "topic/skills": 12,
+    "topic/surveys": 13,
+    "topic/task-planning": 12,
     "topic/teleoperation": 0,
-    "topic/tool-use": 0,
-    "topic/vla": 0,
-    "topic/voice-agents": 0,
+    "topic/tool-use": 7,
+    "topic/vla": 4,
+    "topic/voice-agents": 8,
     "topic/world-action-models": 0
   },
-  "top_tags": [],
-  "total_citations": 0,
-  "entries_with_social_signals": 0,
+  "top_tags": [
+    {
+      "tag": "artifact/paper",
+      "count": 87
+    },
+    {
+      "tag": "platform/arxiv",
+      "count": 83
+    },
+    {
+      "tag": "topic/robot-use-agents",
+      "count": 73
+    },
+    {
+      "tag": "platform/github",
+      "count": 48
+    },
+    {
+      "tag": "artifact/open-source",
+      "count": 35
+    },
+    {
+      "tag": "topic/agentic-robotics",
+      "count": 30
+    },
+    {
+      "tag": "topic/agent-harness",
+      "count": 25
+    },
+    {
+      "tag": "topic/foundation-models",
+      "count": 23
+    },
+    {
+      "tag": "topic/evaluation",
+      "count": 21
+    },
+    {
+      "tag": "artifact/article",
+      "count": 18
+    },
+    {
+      "tag": "media/real-time",
+      "count": 17
+    },
+    {
+      "tag": "platform/project-page",
+      "count": 17
+    },
+    {
+      "tag": "interface/generated-code",
+      "count": 16
+    },
+    {
+      "tag": "interface/tool-calls",
+      "count": 16
+    },
+    {
+      "tag": "interface/skill-orchestration",
+      "count": 15
+    },
+    {
+      "tag": "topic/computer-use-agents",
+      "count": 15
+    },
+    {
+      "tag": "platform/x-twitter",
+      "count": 14
+    },
+    {
+      "tag": "topic/embodied-ai",
+      "count": 14
+    },
+    {
+      "tag": "topic/manipulation",
+      "count": 14
+    },
+    {
+      "tag": "topic/safety-reliability",
+      "count": 14
+    },
+    {
+      "tag": "interface/direct-control",
+      "count": 13
+    },
+    {
+      "tag": "topic/surveys",
+      "count": 13
+    },
+    {
+      "tag": "artifact/survey",
+      "count": 12
+    },
+    {
+      "tag": "topic/code-as-policies",
+      "count": 12
+    },
+    {
+      "tag": "topic/human-robot-interaction",
+      "count": 12
+    },
+    {
+      "tag": "topic/skills",
+      "count": 12
+    },
+    {
+      "tag": "topic/task-planning",
+      "count": 12
+    },
+    {
+      "tag": "media/full-duplex",
+      "count": 11
+    },
+    {
+      "tag": "topic/embodied-reasoning",
+      "count": 11
+    },
+    {
+      "tag": "artifact/benchmark",
+      "count": 10
+    }
+  ],
+  "total_citations": 21380,
+  "entries_with_social_signals": 82,
   "missing_metrics": []
 }

@@ -1,0 +1,20 @@
+id: kevablack-agentic-robotics-behind-schedule
+source_type: social
+kind: post
+title: Agentic robotics is behind schedule, actually
+authors:
+- Kevin Black
+date: '2026-12-04'
+venue: X / Twitter
+venue_type: social
+url: https://x.com/kvablack/status/2128919996499972173
+tldr: Kevin Black points readers to a critical essay that contrasts recent frontier-model robot demonstrations with persistent weaknesses in spatial reasoning, reliability, and deployment.
+tags:
+- topic/agentic-robotics
+- topic/robot-use-agents
+- topic/evaluation
+- topic/safety-reliability
+- artifact/position
+- platform/x-twitter
+language: en
+featured: false

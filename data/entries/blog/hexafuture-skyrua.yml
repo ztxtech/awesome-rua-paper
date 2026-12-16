@@ -1,0 +1,19 @@
+id: hexafuture-skyrua
+source_type: blog
+kind: project
+title: SkyRUA
+authors:
+- HexaFuture
+date: '2026-12-15'
+venue: HexaFuture
+venue_type: project
+url: https://github.com/HexaFuture/SkyRUA
+tldr: SkyRUA exposes a RoboDojo robot benchmark through a web page so a computer-use agent can inspect camera feeds and type Python commands that operate simulated or supported physical arms.
+tags:
+- topic/robot-use-agents
+- topic/computer-use-agents
+- topic/agent-harness
+- artifact/open-source
+- platform/github
+language: en
+featured: false

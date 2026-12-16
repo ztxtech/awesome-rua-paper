@@ -1,0 +1,36 @@
+id: emerge-icl
+source_type: journal
+kind: paper
+title: 'Emerge-ICL: A Unified Interaction Context for Robot Use Agent System'
+authors:
+- Ziyang Chen
+- Longfei Li
+- Fan Du
+- Qingchi Yu
+- Xinrun Xu
+- Bin Qian
+- Lu Enqiao
+- Du Qiang
+- Zhirui Fang
+- Shuyan Li
+- Weijian Deng
+- Xiu Li
+date: '2026-12-14'
+venue: arXiv
+venue_type: preprint
+url: https://arxiv.org/abs/2612.22199
+tldr: Emerge-ICL builds a unified interaction context from reference examples and execution history so a robot-use agent can condition the next action on what actually happened.
+tags:
+- topic/robot-use-agents
+- topic/memory
+- interface/skill-orchestration
+- artifact/paper
+- artifact/open-source
+- platform/arxiv
+- platform/github
+arxiv: '2612.22199'
+language: en
+featured: false
+links:
+  project: https://emerge-policy.github.io/EMERGE-ICL/
+  code: https://github.com/EMERGE-Policy/EMERGE-ICL

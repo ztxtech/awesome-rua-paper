@@ -1,0 +1,26 @@
+id: demoevo
+source_type: journal
+kind: paper
+title: 'DemoEvo: Agentic Evolution beyond a Single Human Demonstration toward Deployable Robot Skills'
+authors:
+- Xin Chen
+- Bohang He
+- Tianyu Huang
+- Zipeng Ye
+- Yuchen Xie
+date: '2026-12-12'
+venue: arXiv
+venue_type: preprint
+url: https://arxiv.org/abs/2612.19550
+tldr: DemoEvo starts from one human demonstration, evolves a robot program across simulated layouts with a coding agent, and distills the resulting edits into reusable skills.
+tags:
+- topic/robot-use-agents
+- topic/skills
+- topic/imitation-learning
+- artifact/paper
+- platform/arxiv
+arxiv: '2612.19550'
+language: en
+featured: false
+links:
+  project: https://xinchen-stars.github.io/demoevo-website/

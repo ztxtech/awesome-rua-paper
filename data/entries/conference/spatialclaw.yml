@@ -1,0 +1,35 @@
+id: spatialclaw
+source_type: conference
+kind: paper
+title: 'SpatialClaw: Rethinking Action Interface for Agentic Spatial Reasoning'
+authors:
+- Seokju Cho
+- Ryo Hachiuma
+- Abhishek Badki
+- Hang Su
+- Byung-Kwan Lee
+- Chan Hee Song
+- Sifei Liu
+- Subhashree Radhakrishnan
+- Seungryong Kim
+- Yu-Chiang Frank Wang
+- Min-Hung Chen
+date: '2026-06-11'
+venue: NeurIPS 2026
+venue_type: conference
+url: https://arxiv.org/abs/2606.13673
+tldr: SpatialClaw gives vision-language agents a stateful Python kernel with perception and geometry tools plus visual feedback for iterative 3D spatial reasoning.
+tags:
+- topic/embodied-reasoning
+- topic/perception
+- interface/generated-code
+- artifact/paper
+- artifact/open-source
+- platform/arxiv
+- platform/github
+arxiv: '2606.13673'
+language: en
+featured: false
+links:
+  project: https://spatialclaw.github.io/
+  code: https://github.com/NVlabs/SpatialClaw

@@ -1,0 +1,36 @@
+id: robota-rsi
+source_type: journal
+kind: paper
+title: 'Robota-RSI: Toward Unified Harness Pre-Training, Consolidation, and Post-Training for Robot-Use Agents'
+authors:
+- Yunze Liu
+- Jing Wang
+- Jin Cao
+- Haonan Ge
+- Wenkun He
+- Zhuoyang Zhang
+- Dantong Niu
+- Yunong Liu
+- Boyi Li
+- Zhen Dong
+- Yuke Zhu
+- Linxi "Jim" Fan
+- Song Han
+- Han Cai
+date: '2026-12-08'
+venue: arXiv
+venue_type: preprint
+url: https://arxiv.org/abs/2612.13193
+tldr: Robota-RSI uses coding agents to revise robot-use harness instructions and tools from execution feedback, packaging reusable skills while keeping model weights fixed.
+tags:
+- topic/agentic-robotics
+- topic/self-improvement
+- topic/agent-harness
+- artifact/paper
+- platform/arxiv
+- platform/project-page
+arxiv: '2612.13193'
+language: en
+featured: false
+links:
+  project: https://robota-ai.github.io/robota-rsi/

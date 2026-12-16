@@ -1,0 +1,24 @@
+id: codescaff
+source_type: journal
+kind: paper
+title: 'CodeScaff: From Agent-Written Programs to Zero-Shot Mobile Bimanual Visuomotor Policies'
+authors:
+- Jinhe Tang
+- Yuhao Wei
+- Ruixiao Dai
+- Yanan Zhou
+- Weiming Zhi
+date: '2026-12-10'
+venue: arXiv
+venue_type: preprint
+url: https://arxiv.org/abs/2612.16912
+tldr: CodeScaff uses agent-written manipulation programs as scaffolds for reinforcement learning, producing visuomotor policies that tolerate shifts in object pose and grasp failures.
+tags:
+- topic/robot-use-agents
+- topic/manipulation
+- topic/imitation-learning
+- artifact/paper
+- platform/arxiv
+arxiv: '2612.16912'
+language: en
+featured: false

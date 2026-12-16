@@ -1,0 +1,20 @@
+id: cleanrua
+source_type: blog
+kind: project
+title: 'CleanRUA: Clean Implementations of Robot-Use Agents'
+authors:
+- Agentic Intelligence Lab
+date: '2026-11-16'
+venue: Agentic Intelligence Lab
+venue_type: project
+url: https://github.com/Agentic-Intelligence-Lab/CleanRUA
+tldr: CleanRUA collects single-file Python robot-use agents for code-as-policy, direct control, delegation, and monitoring in Gymnasium environments, with results on RoboDojo and DexJoCo.
+tags:
+- topic/robot-use-agents
+- topic/code-as-policies
+- topic/evaluation
+- topic/agent-harness
+- artifact/open-source
+- platform/github
+language: en
+featured: false

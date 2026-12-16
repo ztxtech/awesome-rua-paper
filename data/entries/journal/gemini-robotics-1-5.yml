@@ -1,0 +1,22 @@
+id: gemini-robotics-1-5
+source_type: journal
+kind: paper
+title: 'Gemini Robotics 1.5: Pushing the Frontier of Generalist Robots with Advanced Embodied Reasoning, Thinking, and Motion Transfer'
+authors:
+- ' Gemini Robotics Team'
+- et al.
+date: '2025-10-02'
+venue: arXiv
+venue_type: preprint
+url: https://arxiv.org/abs/2510.03342
+tldr: This report introduces Gemini Robotics 1.5, a multi-embodiment vision-language-action model, and Gemini Robotics-ER 1.5 for embodied reasoning, thinking, and motion transfer.
+tags:
+- topic/vla
+- topic/embodied-reasoning
+- topic/foundation-models
+- interface/skill-orchestration
+- artifact/paper
+- platform/arxiv
+arxiv: '2510.03342'
+language: en
+featured: false

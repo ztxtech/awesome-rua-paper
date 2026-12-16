@@ -1,0 +1,31 @@
+id: openrua
+source_type: journal
+kind: paper
+title: 'OpenRUA: Robot-Use Agents Are Zero-Shot Visuomotor Policies'
+authors:
+- Zhaoyang Chu
+- Earl T. Barr
+- Claire Le Goues
+- Peter O'Hearn
+- Mark Harman
+- Federica Sarro
+- He Ye
+date: '2026-10-01'
+venue: arXiv
+venue_type: preprint
+url: https://arxiv.org/abs/2610.02459
+tldr: OpenRUA gives off-the-shelf coding agents terminal access to native ROS 2 interfaces, showing that a workspace-as-harness design can act as a zero-shot visuomotor policy.
+tags:
+- topic/robot-use-agents
+- topic/agent-harness
+- interface/native-stack
+- interface/generated-code
+- artifact/paper
+- artifact/open-source
+- platform/arxiv
+- platform/github
+arxiv: '2610.02459'
+language: en
+featured: true
+links:
+  code: https://github.com/terminalworld/OpenRUA

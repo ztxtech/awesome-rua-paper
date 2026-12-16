@@ -1,0 +1,32 @@
+id: amphionlive
+source_type: journal
+kind: paper
+title: 'AmphionLive: An Open-Source Full-Duplex Voice Interaction Agent'
+authors:
+- Jiaqi Li
+- Yutong Bian
+- Yanglin Zhang
+- Zihao Wang
+- Wancheng Niu
+- Luoyuan Zhang
+- Junjie Ma
+- Yingda Shen
+- Yuxiang Wang
+- Zhizheng Wu
+date: '2026-12-08'
+venue: arXiv
+venue_type: preprint
+url: https://arxiv.org/abs/2612.13684
+tldr: AmphionLive pairs an always-on spoken frontend with an asynchronous backend agent so users can converse, hear task progress, interrupt, or redirect ongoing work.
+tags:
+- topic/voice-agents
+- media/full-duplex
+- media/real-time
+- media/voice
+- media/interruption
+- artifact/paper
+- artifact/open-source
+- platform/arxiv
+arxiv: '2612.13684'
+language: en
+featured: false

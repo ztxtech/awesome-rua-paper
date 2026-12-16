@@ -1,0 +1,21 @@
+id: waddle-labs-introducing-waddle
+source_type: blog
+kind: blog
+title: 'Introducing Waddle: agents that control robots'
+authors:
+- Hanming Ye
+- Yiding Song
+date: '2026-07-01'
+venue: Waddle Labs
+venue_type: blog
+url: https://www.waddlelabs.ai/research/introducing-waddle
+tldr: Waddle Labs describes an agent stack that decomposes robot tasks, writes control programs, calls action models as tools, verifies outcomes, and replans after failures.
+tags:
+- topic/robot-use-agents
+- topic/agentic-robotics
+- topic/code-as-policies
+- topic/skills
+- artifact/article
+- platform/official-blog
+language: en
+featured: false

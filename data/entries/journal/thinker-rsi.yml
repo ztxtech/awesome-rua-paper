@@ -1,0 +1,36 @@
+id: thinker-rsi
+source_type: journal
+kind: paper
+title: 'Thinker-RSI: A Self-Improving Agentic Harness for Humanoid Robot'
+authors:
+- ' Thinker Team'
+- Peng Gao
+- Jichao Jiao
+- Wenhao Li
+- Chen Liao
+- Daqin Luo
+- Zihao Mao
+- Baiyu Pan
+- Xiao Ren
+- Jiyuan Wang
+- Yiming Wang
+- Xiongwei Zhao
+- Yu Zheng
+date: '2026-12-11'
+venue: arXiv
+venue_type: preprint
+url: https://arxiv.org/abs/2612.18668
+tldr: Thinker-RSI is a three-system humanoid harness that coordinates reasoning, heterogeneous skills, and real-time control while using execution feedback to improve the harness and policies.
+tags:
+- topic/humanoid
+- topic/agentic-robotics
+- topic/self-improvement
+- topic/agent-harness
+- interface/skill-orchestration
+- artifact/paper
+- platform/arxiv
+arxiv: '2612.18668'
+language: en
+featured: false
+links:
+  project: https://thinkercosmos.ubtrobot.com/thinker-rsi/

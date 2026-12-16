@@ -1,0 +1,22 @@
+id: yusen-xie-agentic-robot-x
+source_type: social
+kind: post
+title: Agentic Robot：Physical AI 最有可能的道路
+authors:
+- Yusen Xie
+date: '2026-12-11'
+venue: X / Twitter
+venue_type: social
+url: https://x.com/YusenTheBot/status/2131324410074480797
+tldr: Yusen Xie argues that agentic robots are Physical AI's most plausible path, tracing the shift from rule-based orchestration and skill graphs to general models, post-training, and in-context learning while outlining remaining engineering bottlenecks.
+tags:
+- topic/agentic-robotics
+- topic/robot-use-agents
+- topic/foundation-models
+- topic/agent-harness
+- artifact/article
+- platform/x-twitter
+links:
+  blog: https://yusenthebot.github.io/blog/posts/agentic-robot-evolution/
+language: zh
+featured: false

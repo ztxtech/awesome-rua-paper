@@ -1,0 +1,21 @@
+id: huggingface-nvidia-reachy-mini
+source_type: blog
+kind: blog
+title: NVIDIA brings agents to life with DGX Spark and Reachy Mini
+authors:
+- Hugging Face
+- NVIDIA
+date: '2026-01-05'
+venue: Hugging Face
+venue_type: blog
+url: https://huggingface.co/blog/nvidia-reachy-mini
+tldr: Hugging Face and NVIDIA connect Nemotron models, the NeMo Agent Toolkit, and Pipecat to Reachy Mini so the desktop robot can respond to voice and camera input through tool calls.
+tags:
+- topic/robot-use-agents
+- topic/voice-agents
+- topic/tool-use
+- topic/human-robot-interaction
+- artifact/tutorial
+- platform/huggingface
+language: en
+featured: false

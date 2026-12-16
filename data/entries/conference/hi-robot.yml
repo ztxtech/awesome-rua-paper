@@ -1,0 +1,38 @@
+id: hi-robot
+source_type: conference
+kind: paper
+title: 'Hi Robot: Open-Ended Instruction Following with Hierarchical Vision-Language-Action Models'
+authors:
+- Lucy Xiaoyang Shi
+- Brian Ichter
+- Michael Equi
+- Liyiming Ke
+- Karl Pertsch
+- Quan Vuong
+- James Tanner
+- Anna Walling
+- Haohuan Wang
+- Niccolo Fusai
+- Adrian Li-Bell
+- Danny Driess
+- Lachy Groom
+- Sergey Levine
+- Chelsea Finn
+date: '2025-02-26'
+venue: ICML 2025
+venue_type: conference
+url: https://arxiv.org/abs/2502.19417
+tldr: Hi Robot uses a high-level vision-language model to interpret complex instructions and user feedback while a low-level VLA executes the selected subtask.
+tags:
+- topic/robot-use-agents
+- topic/vla
+- topic/human-robot-interaction
+- interface/skill-orchestration
+- artifact/paper
+- platform/arxiv
+- platform/project-page
+arxiv: '2502.19417'
+language: en
+featured: true
+links:
+  project: https://www.physicalintelligence.company/research/hirobot

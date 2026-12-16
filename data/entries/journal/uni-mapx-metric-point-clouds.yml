@@ -1,0 +1,28 @@
+id: uni-mapx-metric-point-clouds
+source_type: journal
+kind: paper
+title: 'Uni-MapX: Metric Point Clouds as Shared State for Robot-Use Agents'
+authors:
+- Zhaolin Sun
+- Fengyu Yang
+- Sifan Zhou
+- Ziyao Zeng
+- Zhi Tao
+- Zequn Qin
+- Hanbin Zhao
+- Hui Qian
+- Alex Wong
+date: '2026-12-14'
+venue: arXiv
+venue_type: preprint
+url: https://arxiv.org/abs/2612.22483
+tldr: Uni-MapX shares a metric 3D point cloud across perception, planning, and manipulation so robot-use agents can ground control in geometry rather than images alone.
+tags:
+- topic/robot-use-agents
+- topic/perception
+- topic/manipulation
+- artifact/paper
+- platform/arxiv
+arxiv: '2612.22483'
+language: en
+featured: false

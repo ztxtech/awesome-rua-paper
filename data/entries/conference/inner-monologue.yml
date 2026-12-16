@@ -1,0 +1,39 @@
+id: inner-monologue
+source_type: conference
+kind: paper
+title: 'Inner Monologue: Embodied Reasoning through Planning with Language Models'
+authors:
+- Wenlong Huang
+- Fei Xia
+- Ted Xiao
+- Harris Chan
+- Jacky Liang
+- Pete Florence
+- Andy Zeng
+- Jonathan Tompson
+- Igor Mordatch
+- Yevgen Chebotar
+- Pierre Sermanet
+- Noah Brown
+- Tomas Jackson
+- Linda Luu
+- Sergey Levine
+- Karol Hausman
+- Brian Ichter
+date: '2022-07-12'
+venue: CoRL 2022
+venue_type: conference
+url: https://proceedings.mlr.press/v205/huang23c.html
+tldr: Inner Monologue feeds scene descriptions, success signals, and human feedback back into a language-model planner to support closed-loop embodied reasoning.
+tags:
+- topic/embodied-reasoning
+- topic/task-planning
+- interface/skill-orchestration
+- artifact/paper
+- platform/arxiv
+- platform/project-page
+arxiv: '2207.05608'
+language: en
+featured: false
+links:
+  project: https://innermonologue.github.io/

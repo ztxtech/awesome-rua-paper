@@ -1,0 +1,31 @@
+id: atomharness
+source_type: journal
+kind: paper
+title: 'AtomHarness: Atomic-Level Harnessing for Efficient Agentic Robots'
+authors:
+- Wenrui Bao
+- Anh Dao
+- Chetan Choudhary
+- Huanrui Yang
+- Di Wu
+- Yuzhang Shang
+date: '2026-12-14'
+venue: arXiv
+venue_type: preprint
+url: https://arxiv.org/abs/2612.22959
+tldr: AtomHarness decomposes manipulation into checkable atomic actions routed to analytic primitives or a frozen VLA, invoking a language agent only for planning and recovery.
+tags:
+- topic/agentic-robotics
+- topic/agent-harness
+- interface/skill-orchestration
+- interface/motion-primitives
+- artifact/paper
+- artifact/open-source
+- platform/arxiv
+- platform/github
+arxiv: '2612.22959'
+language: en
+featured: false
+links:
+  project: https://bwr-hhh.github.io/AtomHarness/
+  code: https://github.com/BWR-hhh/AtomHarness

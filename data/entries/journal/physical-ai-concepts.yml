@@ -1,0 +1,22 @@
+id: physical-ai-concepts
+source_type: journal
+kind: paper
+title: 'Physical AI: Concepts, Techniques, and Challenges'
+authors:
+- Weinan Zhang
+- et al.
+date: '2026-10-19'
+venue: arXiv
+venue_type: preprint
+url: https://arxiv.org/abs/2610.27045
+tldr: This monograph defines physical AI through a perception-modeling-action loop and reviews world models, embodied foundation models, robot control, simulation, and deployment challenges.
+tags:
+- topic/embodied-ai
+- topic/surveys
+- topic/foundation-models
+- artifact/paper
+- artifact/survey
+- platform/arxiv
+arxiv: '2610.27045'
+language: en
+featured: false

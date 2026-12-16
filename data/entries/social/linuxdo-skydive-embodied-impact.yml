@@ -1,0 +1,20 @@
+id: linuxdo-skydive-embodied-impact
+source_type: social
+kind: post
+title: Skydive 对具身行业的冲击太大了
+authors:
+- mps
+date: '2026-12-15'
+venue: LINUX DO
+venue_type: social
+url: https://linux.do/t/topic/3367198
+tldr: LINUX DO users debate whether Skydive's low-latency computer control could reshape embodied AI, discussing robot controllers, general model capabilities, costs, and two linked Bilibili demos.
+tags:
+- topic/robot-use-agents
+- topic/computer-use-agents
+- topic/foundation-models
+- media/latency
+- artifact/article
+- platform/linux-do
+language: zh
+featured: false

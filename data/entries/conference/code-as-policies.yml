@@ -1,0 +1,30 @@
+id: code-as-policies
+source_type: conference
+kind: paper
+title: 'Code as Policies: Language Model Programs for Embodied Control'
+authors:
+- Jacky Liang
+- Wenlong Huang
+- Fei Xia
+- Peng Xu
+- Karol Hausman
+- Brian Ichter
+- Pete Florence
+- Andy Zeng
+date: '2022-09-16'
+venue: ICRA 2023
+venue_type: conference
+url: https://doi.org/10.1109/ICRA48891.2023.10160591
+tldr: Code as Policies prompts code-writing language models to synthesize robot control programs that call perception and action APIs from natural-language commands.
+tags:
+- topic/code-as-policies
+- topic/robot-use-agents
+- interface/generated-code
+- artifact/paper
+- platform/arxiv
+- platform/project-page
+arxiv: '2209.07753'
+language: en
+featured: true
+links:
+  project: https://code-as-policies.github.io/

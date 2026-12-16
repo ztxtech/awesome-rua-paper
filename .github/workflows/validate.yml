@@ -1,0 +1,100 @@
+name: Validate PR
+
+on:
+  pull_request:
+    paths:
+      - "data/entries/**"
+      - "data/taxonomy.yml"
+      - "src/**"
+      - "tests/**"
+      - "docs/**"
+      - "templates/**"
+      - "pyproject.toml"
+      - ".github/workflows/**"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: validate-pr-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: Validate dataset
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: pyproject.toml
+
+      - name: Install package
+        run: python -m pip install -e '.[dev]'
+
+      - name: Lint
+        run: ruff check src tests
+
+      - name: Test
+        run: pytest -q
+
+      - name: Validate dataset
+        id: validation
+        if: always()
+        shell: bash
+        run: |
+          mkdir -p .validation
+          set +e
+          python -m rua_awesome validate \
+            --base-ref "${{ github.event.pull_request.base.sha }}" \
+            --report .validation/report.md \
+            --labels .validation/labels.json
+          exit_code=$?
+          set -e
+          echo "exit_code=${exit_code}" >> "$GITHUB_OUTPUT"
+          if [ -f .validation/report.md ]; then
+            cat .validation/report.md >> "$GITHUB_STEP_SUMMARY"
+          fi
+          exit 0
+
+      - name: Build dataset
+        if: success() && steps.validation.outputs.exit_code == '0'
+        run: python -m rua_awesome build
+
+      - name: Ensure validation report exists
+        if: always()
+        shell: bash
+        run: |
+          mkdir -p .validation
+          if [ ! -f .validation/report.md ]; then
+            cat > .validation/report.md <<'EOF'
+          ## Awesome RUA Papers validation
+
+          **Status:** report unavailable
+
+          The validation command did not produce a report. Open the workflow logs to inspect the earlier failure.
+          EOF
+          fi
+
+      - name: Upload validation report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: validation-report
+          path: .validation/
+          if-no-files-found: error
+          retention-days: 7
+
+      - name: Fail when validation failed
+        if: always() && steps.validation.outputs.exit_code != '0'
+        shell: bash
+        run: |
+          echo "Dataset validation failed with exit code ${{ steps.validation.outputs.exit_code }}."
+          exit 1

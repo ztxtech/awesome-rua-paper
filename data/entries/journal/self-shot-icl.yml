@@ -1,0 +1,39 @@
+id: self-shot-icl
+source_type: journal
+kind: paper
+title: Self-Shot In-Context Learning for Robot-Use Agents
+authors:
+- Qihao Zhao
+- Zeyang Guan
+- Yangyu Huang
+- Yalun Dai
+- Lingao Xiao
+- Rui Gong
+- Haozhe Du
+- Xuehui Yu
+- Hao Li
+- Yunqi Cao
+- Luming Zhan
+- Ye Lu
+- Haowen Bai
+- Scarlett Li
+- Kim-Hui Yap
+date: '2026-12-12'
+venue: arXiv
+venue_type: preprint
+url: https://arxiv.org/abs/2612.20074
+tldr: Self-Shot builds in-context demonstrations online from the agent's own gripper interactions and before-after frames, including imperfect rollouts, without expert demonstrations.
+tags:
+- topic/robot-use-agents
+- topic/memory
+- interface/direct-control
+- artifact/paper
+- artifact/open-source
+- platform/arxiv
+- platform/github
+arxiv: '2612.20074'
+language: en
+featured: false
+links:
+  project: https://ai-nuts.github.io/self-shot/
+  code: https://github.com/ai-nuts/self-shot-code

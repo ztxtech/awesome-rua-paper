@@ -1,0 +1,28 @@
+id: agentic-policies-tutorial
+source_type: journal
+kind: paper
+title: 'Agentic Policies: A Tutorial'
+authors:
+- Benjamin A. Christie
+- Simon Stepputtis
+- Dylan P. Losey
+date: '2026-12-03'
+venue: arXiv
+venue_type: preprint
+url: https://arxiv.org/abs/2612.06301
+tldr: This tutorial formalizes agentic robot policies that pair off-the-shelf language or vision-language models with tools, prompts, and a runtime, illustrated with a runnable Push-T example.
+tags:
+- topic/agentic-robotics
+- topic/robot-use-agents
+- topic/surveys
+- artifact/paper
+- artifact/survey
+- artifact/tutorial
+- platform/arxiv
+- platform/github
+arxiv: '2612.06301'
+language: en
+featured: false
+links:
+  project: https://agenticpolicies.org/
+  code: https://github.com/VT-Collab/agentic-tutorial

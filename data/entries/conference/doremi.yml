@@ -1,0 +1,26 @@
+id: doremi
+source_type: conference
+kind: paper
+title: 'DoReMi: Grounding Language Model by Detecting and Recovering from Plan-Execution Misalignment'
+authors:
+- Yanjiang Guo
+- Yen-Jen Wang
+- Lihan Zha
+- Jianyu Chen
+date: '2023-07-01'
+venue: IROS 2024
+venue_type: conference
+url: https://arxiv.org/abs/2307.00329
+tldr: DoReMi has an LLM generate plans and constraints that expose plan-execution misalignment, which a vision-language checker uses to trigger recovery during robot tasks.
+tags:
+- topic/safety-reliability
+- topic/manipulation
+- interface/tool-calls
+- artifact/paper
+- platform/arxiv
+- platform/project-page
+arxiv: '2307.00329'
+language: en
+featured: false
+links:
+  project: https://sites.google.com/view/doremi-paper

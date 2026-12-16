@@ -1,0 +1,20 @@
+id: strands-robots
+source_type: blog
+kind: project
+title: Strands Robots
+authors:
+- Strands Labs
+date: '2026-02-19'
+venue: Strands Labs
+venue_type: project
+url: https://github.com/strands-labs/robots
+tldr: Strands Robots packages robot tools for Strands Agents, connecting MuJoCo simulation or physical hardware with policy execution, data recording, and training workflows.
+tags:
+- topic/robot-use-agents
+- topic/tool-use
+- topic/agent-harness
+- topic/sim-to-real
+- artifact/open-source
+- platform/github
+language: en
+featured: false

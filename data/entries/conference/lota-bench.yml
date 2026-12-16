@@ -1,0 +1,27 @@
+id: lota-bench
+source_type: conference
+kind: paper
+title: 'LoTa-Bench: Benchmarking Language-oriented Task Planners for Embodied Agents'
+authors:
+- Jae-Woo Choi
+- Youngwoo Yoon
+- Hyobin Ong
+- Jaehong Kim
+- Minsu Jang
+date: '2024-02-13'
+venue: ICLR 2024
+venue_type: conference
+url: https://arxiv.org/abs/2402.08178
+tldr: LoTa-Bench automatically evaluates language-oriented task planners for embodied agents in simulated household environments and studies prompt and model design choices.
+tags:
+- topic/evaluation
+- topic/task-planning
+- artifact/paper
+- artifact/benchmark
+- platform/arxiv
+- platform/project-page
+arxiv: '2402.08178'
+language: en
+featured: false
+links:
+  project: https://choi-jaewoo.github.io/LoTa-Bench/

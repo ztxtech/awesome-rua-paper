@@ -1,0 +1,22 @@
+id: boson-higgs-realtime-duplex
+source_type: blog
+kind: model
+title: 'Higgs Realtime Duplex: Face to Face, Working in the Background'
+authors:
+- Boson AI
+date: '2026-11-05'
+venue: Boson AI
+venue_type: model
+url: https://www.boson.ai/blog/higgs-realtime-duplex
+tldr: Boson AI's Higgs Realtime Duplex continuously accepts audio, video, and text while speaking, reasoning, calling tools, and rendering a live face without pausing the conversation.
+tags:
+- topic/voice-agents
+- media/full-duplex
+- media/omni-model
+- media/turn-taking
+- media/interruption
+- media/real-time
+- artifact/model
+- platform/official-blog
+language: en
+featured: true

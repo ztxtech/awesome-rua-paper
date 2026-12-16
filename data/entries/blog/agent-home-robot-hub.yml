@@ -1,0 +1,20 @@
+id: agent-home-robot-hub
+source_type: blog
+kind: project
+title: agent-home-robot-hub
+authors:
+- ianhequn
+date: '2026-11-17'
+venue: GitHub
+venue_type: project
+url: https://github.com/ianhequn/agent-home-robot-hub
+tldr: agent-home-robot-hub provides an embodied feedback harness and sensor-onboarding skill for a ROS 2 home robot, including validation of timestamps, frames, units, and observation delays.
+tags:
+- topic/robot-use-agents
+- topic/skills
+- topic/perception
+- topic/hardware
+- artifact/open-source
+- platform/github
+language: en
+featured: false

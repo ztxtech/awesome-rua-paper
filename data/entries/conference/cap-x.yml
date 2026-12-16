@@ -1,0 +1,41 @@
+id: cap-x
+source_type: conference
+kind: paper
+title: 'CaP-X: A Framework for Benchmarking and Improving Coding Agents for Robot Manipulation'
+authors:
+- Letian Fu
+- Justin Yu
+- Karim El-Refai
+- Ethan Kou
+- Haoru Xue
+- Huang Huang
+- Wenli Xiao
+- Guanzhi Wang
+- Dantong Niu
+- Fei-Fei Li
+- Guanya Shi
+- Jiajun Wu
+- Shankar Sastry
+- Yuke Zhu
+- Ken Goldberg
+- Linxi "Jim" Fan
+date: '2026-03-23'
+venue: ICML 2026
+venue_type: conference
+url: https://proceedings.mlr.press/v306/fu26u.html
+tldr: CaP-X provides CaP-Gym and CaP-Bench to study coding agents that control robots through generated programs, comparing action abstractions and feedback settings.
+tags:
+- topic/code-as-policies
+- topic/evaluation
+- interface/generated-code
+- artifact/paper
+- artifact/benchmark
+- artifact/open-source
+- platform/arxiv
+- platform/github
+arxiv: '2603.22435'
+language: en
+featured: false
+links:
+  project: https://capgym.github.io/
+  code: https://github.com/capgym/cap-x

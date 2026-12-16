@@ -1,0 +1,22 @@
+id: boson-higgs-realtime-1-5
+source_type: blog
+kind: model
+title: 'Higgs Realtime 1.5: smarter, faster, cheaper'
+authors:
+- Boson AI
+date: '2026-12-03'
+venue: Boson AI
+venue_type: model
+url: https://www.boson.ai/blog/higgs-realtime-1-5
+tldr: Boson AI reports that Higgs Realtime 1.5 improves call completion, response speed, and cost relative to earlier realtime voice models while keeping asynchronous background work available.
+tags:
+- topic/voice-agents
+- topic/human-robot-interaction
+- media/full-duplex
+- media/real-time
+- media/latency
+- media/turn-taking
+- artifact/model
+- platform/official-blog
+language: en
+featured: false

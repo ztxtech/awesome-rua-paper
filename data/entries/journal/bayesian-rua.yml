@@ -1,0 +1,29 @@
+id: bayesian-rua
+source_type: journal
+kind: paper
+title: 'Bayesian-RUA: Posterior-Guided Epistemic Control Across Robot-Use Agents'
+authors:
+- Xiaojun Wu
+- Cehao Yang
+- Chengjin Xu
+- Jia Li
+- Jian Guo
+date: '2026-12-14'
+venue: arXiv
+venue_type: preprint
+url: https://arxiv.org/abs/2612.22791
+tldr: Bayesian-RUA treats perception and execution estimates as probabilistic beliefs, using posterior-guided control to maintain robot-use decisions under depth drift, noise, and mask dropouts.
+tags:
+- topic/robot-use-agents
+- topic/safety-reliability
+- topic/manipulation
+- interface/direct-control
+- artifact/paper
+- artifact/open-source
+- platform/arxiv
+- platform/github
+arxiv: '2612.22791'
+language: en
+featured: false
+links:
+  code: https://github.com/DataArcTech/Bayesian-RUA

@@ -1,0 +1,26 @@
+id: priora
+source_type: journal
+kind: paper
+title: 'PRIORA: Integrating Multimodal Reasoning and Learned Action Priors for Generalist Robot Manipulation'
+authors:
+- Yuanzhe Ni
+- Zhangzheng Tu
+- Yao Mu
+date: '2026-12-14'
+venue: arXiv
+venue_type: preprint
+url: https://arxiv.org/abs/2612.22936
+tldr: PRIORA combines multimodal reasoning with learned action priors so an agent can call action foundation models for contact-rich steps that are hard to specify as code.
+tags:
+- topic/robot-use-agents
+- topic/manipulation
+- interface/skill-orchestration
+- artifact/paper
+- artifact/open-source
+- platform/arxiv
+- platform/github
+arxiv: '2612.22936'
+language: en
+featured: false
+links:
+  code: https://github.com/EchO-NN/PRIORA

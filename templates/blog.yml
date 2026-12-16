@@ -1,0 +1,27 @@
+# Blog, research report, project, model page, or news entry template.
+# Copy this file to data/entries/blog/<id>.yml, rename it to match id,
+# and replace every illustrative value with verified metadata.
+
+id: example-blog-rua-project                # Lowercase slug; must equal the filename stem.
+source_type: blog                           # Must match the blog/ directory.
+kind: project                               # blog, report, project, model, or news.
+title: Example Open Robot-Use Agent Runtime
+authors:                                    # YAML list of 1-50 people, labs, or organizations.
+  - Example Lab
+date: "2026-12-16"                          # Quote YYYY-MM-DD; use the first public date.
+venue: Example Lab                           # Blog, publisher, project, or platform name.
+venue_type: project                         # blog, report, project, model, or news.
+url: https://example.com/example-project    # Canonical http(s) primary URL.
+tldr: An example project page documents an open robot-use agent runtime that exposes robot skills as tool calls and records execution traces.
+tags:                                       # Ordered tags from data/taxonomy.yml; at least one topic/*.
+  - topic/robot-use-agents
+  - interface/tool-calls
+  - artifact/open-source
+  - platform/github
+links:                                      # Optional extra links; allowed keys only.
+  code: https://github.com/example/example-project
+  blog: https://example.com/example-project-notes
+arxiv: null                                 # Usually omitted for blog entries.
+doi: null                                   # Usually omitted for blog entries.
+language: en                                # Primary language code, for example en or zh.
+featured: false                             # Use true only for a clearly justified featured entry.

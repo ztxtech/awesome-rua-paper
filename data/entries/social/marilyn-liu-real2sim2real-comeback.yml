@@ -1,0 +1,20 @@
+id: marilyn-liu-real2sim2real-comeback
+source_type: social
+kind: post
+title: Why Is Real2Sim2Real Making a Comeback, and What’s Still Missing?
+authors:
+- Marilyn Liu
+date: '2026-12-04'
+venue: X / Twitter
+venue_type: social
+url: https://x.com/MarilynLiu97/status/2128681942363304107
+tldr: Marilyn Liu examines how coding agents and Astra are reviving Real2Sim2Real for environment construction, demonstration generation, and policy post-training, while physical modeling remains a bottleneck.
+tags:
+- topic/real-to-sim
+- topic/sim-to-real
+- topic/agentic-robotics
+- topic/post-training
+- artifact/article
+- platform/x-twitter
+language: en
+featured: false

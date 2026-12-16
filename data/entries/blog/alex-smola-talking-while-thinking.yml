@@ -1,0 +1,20 @@
+id: alex-smola-talking-while-thinking
+source_type: blog
+kind: blog
+title: Talking while thinking
+authors:
+- Alex Smola
+date: '2026-11-05'
+venue: Alex Smola
+venue_type: blog
+url: https://alex.smola.org/posts/50-talking-while-thinking/
+tldr: Alex Smola explains why full-duplex voice agents need to listen, speak, reason, and call tools concurrently, using Higgs Realtime Duplex as an example of separating fast interaction from slower background work.
+tags:
+- topic/voice-agents
+- media/full-duplex
+- media/turn-taking
+- media/background-tasks
+- artifact/position
+- platform/personal-blog
+language: en
+featured: false

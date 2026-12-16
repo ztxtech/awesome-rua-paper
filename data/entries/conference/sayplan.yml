@@ -1,0 +1,28 @@
+id: sayplan
+source_type: conference
+kind: paper
+title: 'SayPlan: Grounding Large Language Models using 3D Scene Graphs for Scalable Robot Task Planning'
+authors:
+- Krishan Rana
+- Jesse Haviland
+- Sourav Garg
+- Jad Abou-Chakra
+- Ian Reid
+- Niko Suenderhauf
+date: '2023-07-12'
+venue: CoRL 2023
+venue_type: conference
+url: https://proceedings.mlr.press/v229/rana23a.html
+tldr: SayPlan grounds language-model planning in large 3D scene graphs, searching task-relevant regions and revising plans with simulator feedback across multi-room environments.
+tags:
+- topic/task-planning
+- topic/navigation
+- interface/tool-calls
+- artifact/paper
+- platform/arxiv
+- platform/project-page
+arxiv: '2307.06135'
+language: en
+featured: false
+links:
+  project: https://sayplan.github.io/

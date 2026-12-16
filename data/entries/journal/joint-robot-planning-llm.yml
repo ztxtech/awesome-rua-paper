@@ -1,0 +1,22 @@
+id: joint-robot-planning-llm
+source_type: journal
+kind: paper
+title: Human–robot interaction through joint robot planning with large language models
+authors:
+- Kosi Asuzu
+- Harjinder Singh
+- Moad Idrissi
+date: '2025-01-17'
+venue: Intelligent Service Robotics
+venue_type: journal
+url: https://doi.org/10.1007/s11370-024-00570-1
+tldr: This article presents a human-robot interaction approach in which a large language model and a robot jointly generate and revise plans for manipulation tasks.
+tags:
+- topic/human-robot-interaction
+- topic/task-planning
+- topic/foundation-models
+- interface/tool-calls
+- artifact/paper
+doi: 10.1007/s11370-024-00570-1
+language: en
+featured: false

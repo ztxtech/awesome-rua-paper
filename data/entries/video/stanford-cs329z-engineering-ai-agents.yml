@@ -1,0 +1,20 @@
+id: stanford-cs329z-engineering-ai-agents
+source_type: video
+kind: video
+title: Stanford CS329Z Engineering AI Agents | Autumn 2026
+authors:
+- Stanford Online
+date: '2026-11-06'
+venue: YouTube
+venue_type: video
+url: https://www.youtube.com/playlist?list=PLPRcF5HR02_U
+tldr: Stanford's CS329Z Fall 2026 lecture playlist covers AI agent internals, retrieval, tool use, orchestration, memory, evaluation, safety, and coding-agent case studies.
+tags:
+- topic/agent-harness
+- topic/tool-use
+- topic/memory
+- topic/evaluation
+- artifact/tutorial
+- platform/youtube
+language: en
+featured: false

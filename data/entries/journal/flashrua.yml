@@ -1,0 +1,21 @@
+id: flashrua
+source_type: journal
+kind: paper
+title: 'FlashRUA: Slow-Early, Fast-Late Robot-Use Agents via Amortized Action Queues, Quick Preemption, and Queue-Level RL'
+authors:
+- Lin Yao
+date: '2026-12-08'
+venue: arXiv
+venue_type: preprint
+url: https://arxiv.org/abs/2612.13580
+tldr: FlashRUA combines preemptible execution, amortized action queues, and queue-level reinforcement learning to move from slow step-by-step replanning toward faster robot-use control.
+tags:
+- topic/robot-use-agents
+- system/asynchronous
+- media/real-time
+- interface/direct-control
+- artifact/paper
+- platform/arxiv
+arxiv: '2612.13580'
+language: en
+featured: false

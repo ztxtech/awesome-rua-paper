@@ -1,0 +1,44 @@
+id: partnr
+source_type: conference
+kind: paper
+title: 'PARTNR: A Benchmark for Planning and Reasoning in Embodied Multi-agent Tasks'
+authors:
+- Matthew Chang
+- Gunjan Chhablani
+- Alexander Clegg
+- Mikael Dallaire Cote
+- Ruta Desai
+- Michal Hlavac
+- Vladimir Karashchuk
+- Jacob Krantz
+- Roozbeh Mottaghi
+- Priyam Parashar
+- Siddharth Patki
+- Ishita Prasad
+- Xavier Puig
+- Akshara Rai
+- Ram Ramrakhya
+- Daniel Tran
+- Joanne Truong
+- John M. Turner
+- Eric Undersander
+- Tsung-Yen Yang
+date: '2024-10-31'
+venue: ICLR 2025
+venue_type: conference
+url: https://arxiv.org/abs/2411.00081
+tldr: PARTNR benchmarks planning and reasoning in human-robot household tasks, with 100,000 natural-language tasks across 60 houses and 5,819 objects.
+tags:
+- topic/human-robot-interaction
+- topic/multi-robot
+- topic/evaluation
+- artifact/paper
+- artifact/benchmark
+- platform/arxiv
+- platform/github
+arxiv: '2411.00081'
+language: en
+featured: false
+links:
+  project: https://aihabitat.org/partnr/
+  code: https://github.com/facebookresearch/partnr-planner

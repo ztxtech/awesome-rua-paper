@@ -1,0 +1,31 @@
+id: robocerebra
+source_type: conference
+kind: paper
+title: 'RoboCerebra: A Large-scale Benchmark for Long-horizon Robotic Manipulation Evaluation'
+authors:
+- Songhao Han
+- Boxiang Qiu
+- Yue Liao
+- Siyuan Huang
+- Chen Gao
+- Shuicheng Yan
+- Si Liu
+date: '2025-06-07'
+venue: NeurIPS 2025
+venue_type: conference
+url: https://arxiv.org/abs/2506.06677
+tldr: RoboCerebra pairs long-horizon household manipulation tasks with a VLM-planner and VLA-controller framework to evaluate planning, reflection, and memory.
+tags:
+- topic/evaluation
+- topic/manipulation
+- topic/memory
+- artifact/paper
+- artifact/benchmark
+- platform/arxiv
+- platform/github
+arxiv: '2506.06677'
+language: en
+featured: false
+links:
+  project: https://robocerebra.github.io/
+  code: https://github.com/qiuboxiang/RoboCerebra

@@ -1,0 +1,19 @@
+id: joshgruenstein-skydive-robot-foundation-model
+source_type: social
+kind: post
+title: Skydive is a robot foundation model!
+authors:
+- Josh Gruenstein
+date: '2026-12-15'
+venue: X / Twitter
+venue_type: social
+url: https://x.com/joshgruenstein/status/2132690652102037679
+tldr: Tutor Intelligence CEO Josh Gruenstein reports that a hastily built interface let Skydive control a robot zero-shot from a voice instruction using video and computer-use actions at 5 Hz.
+tags:
+- topic/robot-use-agents
+- topic/computer-use-agents
+- media/real-time
+- artifact/demo
+- platform/x-twitter
+language: en
+featured: true

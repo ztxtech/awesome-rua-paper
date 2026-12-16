@@ -1,0 +1,20 @@
+id: embodied-ai-101-skydive-transcript
+source_type: blog
+kind: report
+title: 'Skydive: Is Zero-Shot Robot Control Enough for a Foundation Model?'
+authors:
+- Embodied AI 101
+date: '2026-12-15'
+venue: Embodied AI 101
+venue_type: report
+url: https://embodied.transistor.fm/episodes/skydive-is-zero-shot-robot-control-enough-for-a-foundation-model/transcript
+tldr: An Embodied AI 101 transcript examines Tutor Intelligence's Skydive robot demonstration and asks how much embodied capability can come from presenting a robot through an existing computer-use interface.
+tags:
+- topic/robot-use-agents
+- topic/computer-use-agents
+- topic/foundation-models
+- media/real-time
+- artifact/article
+- platform/podcast
+language: en
+featured: false

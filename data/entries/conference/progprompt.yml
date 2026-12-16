@@ -1,0 +1,31 @@
+id: progprompt
+source_type: conference
+kind: paper
+title: 'ProgPrompt: Generating Situated Robot Task Plans using Large Language Models'
+authors:
+- Ishika Singh
+- Valts Blukis
+- Arsalan Mousavian
+- Ankit Goyal
+- Danfei Xu
+- Jonathan Tremblay
+- Dieter Fox
+- Jesse Thomason
+- Animesh Garg
+date: '2022-09-22'
+venue: ICRA 2023
+venue_type: conference
+url: https://arxiv.org/abs/2209.11302
+tldr: ProgPrompt represents available actions, objects, and examples as structured programs so a language model can generate situated robot task plans.
+tags:
+- topic/task-planning
+- topic/embodied-reasoning
+- interface/generated-code
+- artifact/paper
+- platform/arxiv
+- platform/project-page
+arxiv: '2209.11302'
+language: en
+featured: false
+links:
+  project: https://progprompt.github.io/

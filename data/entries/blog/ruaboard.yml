@@ -1,0 +1,19 @@
+id: ruaboard
+source_type: blog
+kind: project
+title: RUABoard
+authors:
+- Agentic Intelligence Lab
+date: '2026-12-06'
+venue: Agentic Intelligence Lab
+venue_type: project
+url: https://github.com/Agentic-Intelligence-Lab/ruaboard
+tldr: RUABoard provides a TensorBoard-based dashboard and episode logger for robot-use agents, recording visual observations, model responses, execution output, timing breakdowns, and scalar metrics.
+tags:
+- topic/robot-use-agents
+- topic/evaluation
+- topic/agent-harness
+- artifact/open-source
+- platform/github
+language: en
+featured: false

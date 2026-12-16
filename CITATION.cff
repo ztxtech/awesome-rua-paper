@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this dataset or code, please cite it using these metadata."
+title: "Awesome RUA Papers"
+type: software
+version: "0.1.0"
+date-released: "2026-12-16"
+authors:
+  - name: "ztxtech"
+repository-code: "https://github.com/ztxtech/awesome-rua-paper"
+url: "https://github.com/ztxtech/awesome-rua-paper"
+license: "CC0-1.0"
+keywords:
+  - "robot-use agents"
+  - "agentic robotics"
+  - "full-duplex"
+  - "embodied AI"
+  - "SQLite"
+  - "awesome list"

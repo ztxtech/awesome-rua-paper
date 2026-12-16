@@ -1,0 +1,42 @@
+id: fast-rua
+source_type: journal
+kind: paper
+title: 'Fast-RUA: Post-Training a Real-Time Robot-Use Agent'
+authors:
+- Yanjiang Guo
+- Haodong Yan
+- Zhide Zhong
+- Tun Ban
+- Jingyue Gao
+- Xiang Ji
+- Chenxin Liu
+- Yichen Liu
+- Qingzhou Lu
+- Yibo Ma
+- Chengming Shi
+- Qingyuan Yang
+- Puzhen Yuan
+- Shunkai Zhou
+- Xiang Zhu
+- Haoang Li
+- Jianyu Chen
+date: '2026-12-03'
+venue: arXiv
+venue_type: preprint
+url: https://arxiv.org/abs/2612.06021
+tldr: Fast-RUA post-trains an open-weight model with concise reasoning, 3D perception tools, and simulation reinforcement learning for sub-second robot-use control.
+tags:
+- topic/robot-use-agents
+- topic/post-training
+- media/real-time
+- interface/direct-control
+- artifact/paper
+- artifact/open-source
+- platform/arxiv
+- platform/github
+arxiv: '2612.06021'
+language: en
+featured: false
+links:
+  project: https://roboterax.github.io/Fast-RUA/
+  code: https://github.com/roboterax/Fast-RUA

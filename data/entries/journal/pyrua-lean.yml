@@ -1,0 +1,40 @@
+id: pyrua-lean
+source_type: journal
+kind: paper
+title: 'Fewer Tokens, Better Action: GPT-6 Astra Robot Agents with 14% Higher Success Rate but 65% Fewer Tokens'
+authors:
+- Ruiyang Si
+- Jianxin Bi
+- Shunyu Yang
+- Rui Ni
+- Wenbo Huang
+- Qiang Wang
+- Shulong Jiang
+- Yintianrun Zhang
+- Feixiang Ruan
+- Kewei Zhang
+- Duomin Wang
+- Xiuyu Li
+- Haiwen Feng
+- Zhen Dong
+- Daquan Zhou
+date: '2026-10-01'
+venue: arXiv
+venue_type: preprint
+url: https://arxiv.org/abs/2610.01939
+tldr: PyRUA-Lean composes robot primitives and frozen VLA policies in persistent, self-checking Python cells to cut redundant observations and model calls while improving task success.
+tags:
+- topic/robot-use-agents
+- topic/code-as-policies
+- interface/generated-code
+- interface/skill-orchestration
+- artifact/paper
+- artifact/open-source
+- platform/arxiv
+- platform/github
+arxiv: '2610.01939'
+language: en
+featured: false
+links:
+  project: https://dagroup-pku.github.io/PyRUA-Lean/
+  code: https://github.com/DAGroup-PKU/PyRUA-Lean

@@ -1,0 +1,22 @@
+id: yifan-post-astra-robotics
+source_type: blog
+kind: blog
+title: Post-Astra Robotics
+authors:
+- Yifan
+date: '2026-11-12'
+venue: Yifan
+venue_type: blog
+url: https://yifank.github.io/post-astra-robotics/
+tldr: Yifan reflects on CoRL 2026 and argues that frontier coding agents leading RoboDojo changes how robotics researchers should frame abstractions, latency, and remaining open problems.
+tags:
+- topic/agentic-robotics
+- topic/robot-use-agents
+- topic/foundation-models
+- topic/task-planning
+- artifact/article
+- platform/personal-blog
+links:
+  social: https://x.com/kyiiiifan/status/2122389760903659532
+language: en
+featured: false

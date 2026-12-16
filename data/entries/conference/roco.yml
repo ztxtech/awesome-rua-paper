@@ -1,0 +1,27 @@
+id: roco
+source_type: conference
+kind: paper
+title: 'RoCo: Dialectic Multi-Robot Collaboration with Large Language Models'
+authors:
+- Zhao Mandi
+- Shreeya Jain
+- Shuran Song
+date: '2023-07-10'
+venue: ICRA 2024
+venue_type: conference
+url: https://arxiv.org/abs/2307.04738
+tldr: RoCo equips multiple robot arms with language models that negotiate strategies in dialogue and generate subtask plans and waypoints for a motion planner.
+tags:
+- topic/multi-robot
+- topic/task-planning
+- interface/generated-code
+- artifact/paper
+- artifact/open-source
+- platform/arxiv
+- platform/github
+arxiv: '2307.04738'
+language: en
+featured: false
+links:
+  project: https://project-roco.github.io/
+  code: https://github.com/MandiZhao/robot-collab

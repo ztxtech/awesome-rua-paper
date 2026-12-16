@@ -1,0 +1,29 @@
+id: robotgpt
+source_type: journal
+kind: paper
+title: 'RobotGPT: Robot Manipulation Learning from ChatGPT'
+authors:
+- Yixiang Jin
+- Dingzhe Li
+- Yong A
+- Jun Shi
+- Peng Hao
+- Fuchun Sun
+- Jianwei Zhang
+- Bin Fang
+date: '2023-12-03'
+venue: IEEE Robotics and Automation Letters
+venue_type: journal
+url: https://doi.org/10.1109/LRA.2024.3357432
+tldr: RobotGPT uses ChatGPT to translate instructions into executable Python and integrates reinforcement learning for robot manipulation.
+tags:
+- topic/robot-use-agents
+- topic/manipulation
+- topic/foundation-models
+- interface/generated-code
+- artifact/paper
+- platform/arxiv
+doi: 10.1109/LRA.2024.3357432
+language: en
+featured: false
+arxiv: '2312.01421'

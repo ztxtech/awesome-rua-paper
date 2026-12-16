@@ -1,0 +1,19 @@
+id: robo-curve-block-placement-agent-policy
+source_type: social
+kind: post
+title: GPT-6 Astra achieves 95% on a robot control task
+authors:
+- Jay Chooi
+date: '2026-09-05'
+venue: X / Twitter
+venue_type: social
+url: https://x.com/chooi_jeq/status/2096064315115839904
+tldr: RoboCurve reports that GPT-6 Astra completed 95% of a robot block-placement task versus 40% for Fable 5.1 while using fewer output tokens and lower cost.
+tags:
+- topic/agentic-robotics
+- topic/robot-use-agents
+- topic/evaluation
+- artifact/demo
+- platform/x-twitter
+language: en
+featured: false

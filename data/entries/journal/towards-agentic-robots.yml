@@ -1,0 +1,39 @@
+id: towards-agentic-robots
+source_type: journal
+kind: paper
+title: 'Towards Agentic Robots: Model, Data, Environment, and Harness'
+authors:
+- Chonghan Qin
+- Dongming Wu
+- Kaituo Feng
+- Jiaxu Wang
+- Xinlei Yu
+- Peiwen Sun
+- Yijia Fan
+- Xilin He
+- Bingao Chen
+- Weitong Lian
+- Ryan Ji
+- Wenqi Ren
+- Xiaobin Hu
+- Dahua Lin
+- Yu-Gang Jiang
+- Xiangyu Yue
+date: '2026-10-14'
+venue: arXiv
+venue_type: preprint
+url: https://arxiv.org/abs/2610.20442
+tldr: This survey organizes agentic-robot research into model, data, environment, and harness domains, tracing the shift from vision-language-action policies to orchestrating agents.
+tags:
+- topic/agentic-robotics
+- topic/surveys
+- topic/robot-use-agents
+- artifact/paper
+- artifact/survey
+- platform/arxiv
+- platform/github
+arxiv: '2610.20442'
+language: en
+featured: false
+links:
+  code: https://github.com/chonghanqin/Awesome-Agentic-Robots

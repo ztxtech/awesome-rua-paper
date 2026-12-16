@@ -1,0 +1,21 @@
+id: hu-po-agentic-robotics
+source_type: video
+kind: video
+title: Agentic Robotics
+authors:
+- hu-po
+date: '2026-10-10'
+venue: YouTube
+venue_type: video
+url: https://www.youtube.com/watch?v=Hco-tpjsEuc
+tldr: hu-po walks through ENPIRE, ASPIRE, and GaP to explain how coding agents build, run, and iteratively improve reusable robot skills and policies.
+tags:
+- topic/agentic-robotics
+- topic/robot-use-agents
+- topic/tool-use
+- topic/skills
+- topic/self-improvement
+- artifact/tutorial
+- platform/youtube
+language: en
+featured: false

@@ -1,0 +1,25 @@
+id: percepttwin
+source_type: conference
+kind: paper
+title: 'PerceptTwin: Semantic Scene Reconstruction for Iterative LLM Planning and Verification'
+authors:
+- Charlie Gauthier
+- Sacha Morin
+- Liam Paull
+date: '2026-06-02'
+venue: ICRA 2026
+venue_type: conference
+url: https://arxiv.org/abs/2606.04226
+tldr: PerceptTwin reconstructs interactive semantic scenes so skill preconditions and LLM-guided verification can refine robot plans before execution.
+tags:
+- topic/task-planning
+- topic/real-to-sim
+- interface/tool-calls
+- artifact/paper
+- platform/arxiv
+- platform/project-page
+arxiv: '2606.04226'
+language: en
+featured: false
+links:
+  project: https://percept-twin.github.io/

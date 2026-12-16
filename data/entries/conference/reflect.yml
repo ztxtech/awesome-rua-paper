@@ -1,0 +1,27 @@
+id: reflect
+source_type: conference
+kind: paper
+title: 'REFLECT: Summarizing Robot Experiences for Failure Explanation and Correction'
+authors:
+- Zeyi Liu
+- Arpit Bahety
+- Shuran Song
+date: '2023-06-27'
+venue: CoRL 2023
+venue_type: conference
+url: https://arxiv.org/abs/2306.15724
+tldr: REFLECT summarizes multisensory robot logs into hierarchical text so a language model can explain failures and propose corrections, supported by the RoboFail dataset.
+tags:
+- topic/safety-reliability
+- topic/memory
+- interface/tool-calls
+- artifact/paper
+- artifact/dataset
+- platform/arxiv
+- platform/github
+arxiv: '2306.15724'
+language: en
+featured: false
+links:
+  project: https://robot-reflect.github.io/
+  code: https://github.com/real-stanford/reflect

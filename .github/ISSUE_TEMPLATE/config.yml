@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Contribution guide
+    url: https://github.com/ztxtech/awesome-rua-paper/blob/main/CONTRIBUTING.md
+    about: Read the schema, taxonomy, validation rules, and pull-request workflow before contributing.
+  - name: Query the SQLite dataset
+    url: https://github.com/ztxtech/awesome-rua-paper/blob/main/data/rua.sqlite
+    about: Open or download the generated SQLite database instead of opening an issue for a data query.

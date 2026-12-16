@@ -1,0 +1,27 @@
+# Video platform entry template.
+# Copy this file to data/entries/video/<id>.yml, rename it to match id,
+# and replace every illustrative value with verified metadata.
+
+id: example-video-rua-demo                  # Lowercase slug; must equal the filename stem.
+source_type: video                          # Must match the video/ directory.
+kind: video                                 # Video entries use kind: video.
+title: Example Video Demonstration of a Robot-Use Agent
+authors:                                    # Use the channel, creator, or organization.
+  - Example Lab
+date: "2026-12-16"                          # Quote YYYY-MM-DD; use the video's publication date.
+venue: YouTube                              # Video platform or channel name.
+venue_type: video                           # video is the only valid venue_type for video entries.
+url: https://example.com/example-video      # Canonical video http(s) URL.
+tldr: An example video demonstrates a robot-use agent translating a natural-language request into a sequence of tabletop manipulation steps.
+tags:                                       # At least one topic/* and one platform/* tag.
+  - topic/robot-use-agents
+  - media/video
+  - artifact/demo
+  - platform/youtube
+links:                                      # Optional extra links; allowed keys only.
+  project: https://example.com/example-video-project
+  code: https://github.com/example/example-video-code
+arxiv: null                                 # Usually omitted for video entries.
+doi: null                                   # Usually omitted for video entries.
+language: en                                # Primary language code, for example en or zh.
+featured: false                             # Use true only for a clearly justified featured entry.

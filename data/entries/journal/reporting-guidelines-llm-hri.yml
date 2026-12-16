@@ -1,0 +1,26 @@
+id: reporting-guidelines-llm-hri
+source_type: journal
+kind: paper
+title: Reporting Guidelines for Large Language Models in Human–Robot Interaction
+authors:
+- Cynthia Matuszek
+- Tom Williams
+- Nicholas DePalma
+- Ross Mead
+- Ruchen Wen
+- Eike Schneiders
+- Casey Kennington
+- Alemitu Bezabih
+date: '2025-11-27'
+venue: ACM Transactions on Human-Robot Interaction
+venue_type: journal
+url: https://doi.org/10.1145/3777552
+tldr: This article proposes reporting guidelines for studies that use large language models in human-robot interaction, aimed at improving transparency and comparability.
+tags:
+- topic/human-robot-interaction
+- topic/evaluation
+- artifact/paper
+- artifact/position
+doi: 10.1145/3777552
+language: en
+featured: false

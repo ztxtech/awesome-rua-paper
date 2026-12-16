@@ -1,0 +1,20 @@
+id: hu-po-real2sim2real
+source_type: video
+kind: video
+title: Real2Sim2Real
+authors:
+- hu-po
+date: '2025-02-08'
+venue: YouTube
+venue_type: video
+url: https://www.youtube.com/watch?v=9YioJzz0tpk
+tldr: hu-po reviews real-to-simulation-to-real learning, digital twins, and reinforcement learning, focusing on ASAP's whole-body humanoid skills and the pipeline from real data back to hardware.
+tags:
+- topic/real-to-sim
+- topic/sim-to-real
+- topic/reinforcement-learning
+- topic/humanoid
+- artifact/tutorial
+- platform/youtube
+language: en
+featured: false

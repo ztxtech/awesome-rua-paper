@@ -1,0 +1,27 @@
+# Social post entry template.
+# Copy this file to data/entries/social/<id>.yml, rename it to match id,
+# and replace every illustrative value with verified metadata.
+
+id: example-social-rua-post                 # Lowercase slug; must equal the filename stem.
+source_type: social                         # Must match the social/ directory.
+kind: post                                  # Social entries use kind: post.
+title: Example Robot Arm Demo from a Robot-Use Agent
+authors:                                    # Use the display name or organization; add a handle if useful.
+  - Example Researcher (@example)
+date: "2026-12-16"                          # Quote YYYY-MM-DD; use the post's first public date.
+venue: X / Twitter                          # Platform name.
+venue_type: social                          # social is the only valid venue_type for social entries.
+url: https://example.com/example-social     # Canonical post http(s) URL.
+tldr: An example post demonstrates a robot-use agent controlling a tabletop arm through generated code in a short live demonstration.
+tags:                                       # At least one topic/* and one platform/* tag.
+  - topic/robot-use-agents
+  - artifact/demo
+  - media/real-time
+  - platform/x-twitter
+links:                                      # Optional extra links; allowed keys only.
+  project: https://example.com/example-social-project
+  video: https://example.com/example-social-video
+arxiv: null                                 # Usually omitted for social entries.
+doi: null                                   # Usually omitted for social entries.
+language: en                                # Primary language code, for example en or zh.
+featured: false                             # Use true only for a clearly justified featured entry.

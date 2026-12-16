@@ -1,0 +1,24 @@
+id: opendcai-robodive-three-clock
+source_type: blog
+kind: project
+title: 'Robodive: Real-Time Zero-Oracle Robot-Use Agent Harness'
+authors:
+- OpenDCAI
+date: '2026-12-15'
+venue: OpenDCAI
+venue_type: project
+url: https://opendcai.github.io/Robodive/
+tldr: OpenDCAI's Robodive project describes a zero-oracle robot-use agent harness that separates slow cloud planning, medium-rate RGB-D perception, and fast trajectory control into three concurrent clocks.
+tags:
+- system/scheduling
+- system/three-clock
+- media/full-duplex
+- media/real-time
+- topic/robot-use-agents
+- topic/agent-harness
+- artifact/open-source
+- platform/github
+links:
+  code: https://github.com/OpenDCAI/Robodive
+language: en
+featured: true

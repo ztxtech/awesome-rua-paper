@@ -1,0 +1,68 @@
+name: Report a correction
+description: Report an incorrect date, citation, heat score, TLDR, tag, or link in an existing entry.
+title: "[Correction] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this form for metadata or content errors in an existing entry. For a new item, use the **Submit an entry** form.
+        Include a public evidence URL so a maintainer can verify the change.
+
+  - type: input
+    id: entry_url
+    attributes:
+      label: Entry URL or id
+      description: Paste the entry's canonical URL or its dataset id when known.
+      placeholder: https://example.com/item or example-entry-id
+    validations:
+      required: true
+
+  - type: input
+    id: entry_title
+    attributes:
+      label: Entry title
+      description: The title shown in the dataset, if known.
+    validations:
+      required: false
+
+  - type: dropdown
+    id: issue_type
+    attributes:
+      label: What is wrong?
+      description: Choose the field or aspect that needs correction.
+      options:
+        - date
+        - citation
+        - heat
+        - TLDR
+        - tags
+        - link
+        - other
+    validations:
+      required: true
+
+  - type: textarea
+    id: current_value
+    attributes:
+      label: What does the entry currently say?
+      description: Optional. Quote the current value or describe the problem.
+    validations:
+      required: false
+
+  - type: textarea
+    id: correct_value
+    attributes:
+      label: Correct value
+      description: State the accurate value or the exact replacement text.
+      placeholder: Describe the correct metadata or wording.
+    validations:
+      required: true
+
+  - type: input
+    id: evidence_url
+    attributes:
+      label: Evidence URL
+      description: Public source that verifies the correction.
+      placeholder: https://example.com/primary-source
+    validations:
+      required: true

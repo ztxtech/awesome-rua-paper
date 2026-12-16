@@ -1,0 +1,24 @@
+id: robocasa365
+source_type: conference
+kind: paper
+title: 'RoboCasa365: A Large-Scale Simulation Framework for Training and Benchmarking Generalist Robots'
+authors:
+- Soroush Nasiriany
+- Sepehr Nasiriany
+- Abhiram Maddukuri
+- Yuke Zhu
+date: '2026-03-04'
+venue: ICLR 2026
+venue_type: conference
+url: https://arxiv.org/abs/2603.04356
+tldr: RoboCasa365 provides 365 household tasks across 2,500 kitchen scenes with human and generated demonstrations for multi-task, foundation-model, and lifelong robot learning.
+tags:
+- topic/datasets
+- topic/evaluation
+- topic/embodied-ai
+- artifact/paper
+- artifact/benchmark
+- platform/arxiv
+arxiv: '2603.04356'
+language: en
+featured: false

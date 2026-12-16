@@ -1,0 +1,19 @@
+id: cmu-ai-agents-fall-2026-playlist
+source_type: video
+kind: video
+title: 'CMU 11-768, AI Agents: Fall 2026'
+authors:
+- Graham Neubig
+date: '2026-09-08'
+venue: YouTube
+venue_type: video
+url: https://www.youtube.com/playlist?list=PLSN0qpDfUvTM
+tldr: CMU's 11-768 Fall 2026 lecture playlist covers how language-model agents work, use tools, manage context, and operate within broader agent systems.
+tags:
+- topic/agent-harness
+- topic/tool-use
+- topic/foundation-models
+- artifact/tutorial
+- platform/youtube
+language: en
+featured: false

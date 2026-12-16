@@ -1,0 +1,20 @@
+id: corl-2026-agentic-robotics-workshop
+source_type: video
+kind: video
+title: CoRL 2026 Agentic Robotics Workshop — Speakers’ Presentations
+authors:
+- Siyi Chen
+date: '2026-11-12'
+venue: YouTube
+venue_type: video
+url: https://www.youtube.com/watch?v=SuZwqlS-weA
+tldr: Recorded talks from the CoRL 2026 Agentic Robotics Workshop cover real-robot reasoning, tools, memory, recovery, and open directions for robot-use agents.
+tags:
+- topic/agentic-robotics
+- topic/robot-use-agents
+- topic/agent-harness
+- topic/skills
+- artifact/demo
+- platform/youtube
+language: en
+featured: false

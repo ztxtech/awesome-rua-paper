@@ -1,0 +1,39 @@
+id: embodied-agent-interface
+source_type: conference
+kind: paper
+title: 'Embodied Agent Interface: Benchmarking LLMs for Embodied Decision Making'
+authors:
+- Manling Li
+- Shiyu Zhao
+- Qineng Wang
+- Kangrui Wang
+- Yu Zhou
+- Sanjana Srivastava
+- Cem Gokmen
+- Tony Lee
+- Li Erran Li
+- Ruohan Zhang
+- Weiyu Liu
+- Percy Liang
+- Li Fei-Fei
+- Jiayuan Mao
+- Jiajun Wu
+date: '2024-10-09'
+venue: NeurIPS D&B 2024
+venue_type: conference
+url: https://arxiv.org/abs/2410.07166
+tldr: Embodied Agent Interface decomposes language-model embodied decision making into goal interpretation, subgoal decomposition, action sequencing, and transition modeling for fine-grained evaluation.
+tags:
+- topic/evaluation
+- topic/embodied-reasoning
+- artifact/paper
+- artifact/benchmark
+- artifact/open-source
+- platform/arxiv
+- platform/github
+arxiv: '2410.07166'
+language: en
+featured: false
+links:
+  project: https://embodied-agent-interface.github.io/
+  code: https://github.com/embodied-agent-interface/embodied-agent-interface

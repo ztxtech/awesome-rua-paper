@@ -1,0 +1,21 @@
+id: anthropic-claude-plays-robotics
+source_type: blog
+kind: blog
+title: Claude plays robotics
+authors:
+- Anthropic
+date: '2026-07-09'
+venue: Anthropic
+venue_type: blog
+url: https://www.anthropic.com/research/claude-plays-robotics
+tldr: Anthropic compares direct motor commands, model-written controllers, supervision of pretrained policies, and reinforcement learning as ways for Claude to control simulated and physical robots.
+tags:
+- topic/robot-use-agents
+- topic/embodied-ai
+- topic/imitation-learning
+- topic/reinforcement-learning
+- topic/safety-reliability
+- artifact/article
+- platform/official-blog
+language: en
+featured: false

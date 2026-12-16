@@ -1,0 +1,22 @@
+id: openai-skydive-youtube
+source_type: video
+kind: video
+title: 'Introducing Skydive in ChatGPT: Use your computer at the speed of thought'
+authors:
+- OpenAI
+date: '2026-12-14'
+venue: YouTube
+venue_type: video
+url: https://www.youtube.com/watch?v=suIHOhNhgao
+tldr: OpenAI's launch video demonstrates Skydive watching the screen, clicking, typing, and navigating a Mac at interactive speed while a user redirects the work by voice.
+tags:
+- topic/computer-use-agents
+- topic/robot-use-agents
+- topic/foundation-models
+- media/real-time
+- media/streaming
+- media/video
+- artifact/demo
+- platform/youtube
+language: en
+featured: true

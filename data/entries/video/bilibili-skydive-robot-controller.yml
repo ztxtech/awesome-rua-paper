@@ -1,0 +1,20 @@
+id: bilibili-skydive-robot-controller
+source_type: video
+kind: video
+title: Skydive开箱实测，从零搭建Skydive Robot控制器
+authors:
+- 盒子桥
+date: '2026-12-15'
+venue: Bilibili
+venue_type: video
+url: https://www.bilibili.com/video/BV1iJUTzWEhP/
+tldr: A Bilibili test video shows how Skydive can be connected to a robot control setup by writing a controller on the robot computer, linked from the LINUX DO discussion.
+tags:
+- topic/robot-use-agents
+- topic/computer-use-agents
+- topic/agent-harness
+- media/real-time
+- artifact/demo
+- platform/bilibili
+language: zh
+featured: false

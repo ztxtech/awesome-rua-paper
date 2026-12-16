@@ -1,0 +1,21 @@
+id: yifan-post-astra-robotics-x
+source_type: social
+kind: post
+title: Post-Astra Robotics
+authors:
+- Yifan
+date: '2026-11-16'
+venue: X / Twitter
+venue_type: social
+url: https://x.com/kyiiiifan/status/2122389760903659532
+tldr: Yifan points to a post reflecting on why frontier coding agents now lead the RoboDojo simulation benchmark and what their rise leaves for classical robotics abstractions.
+tags:
+- topic/agentic-robotics
+- topic/robot-use-agents
+- topic/foundation-models
+- artifact/article
+- platform/x-twitter
+links:
+  blog: https://yifank.github.io/post-astra-robotics/
+language: en
+featured: false

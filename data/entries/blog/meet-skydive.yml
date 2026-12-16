@@ -1,0 +1,22 @@
+id: meet-skydive
+source_type: blog
+kind: blog
+title: Meet Skydive
+authors:
+- OpenAI
+date: '2026-12-14'
+venue: OpenAI
+venue_type: blog
+url: https://openai.com/index/meet-skydive/
+tldr: OpenAI introduces Skydive, a ChatGPT desktop interface for macOS that watches the screen and performs clicks, typing, and navigation from typed or spoken instructions in real time.
+tags:
+- topic/computer-use-agents
+- topic/robot-use-agents
+- topic/foundation-models
+- media/real-time
+- media/streaming
+- media/latency
+- artifact/article
+- platform/official-blog
+language: en
+featured: true

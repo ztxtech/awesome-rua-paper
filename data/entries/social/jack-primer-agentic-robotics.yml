@@ -1,0 +1,20 @@
+id: jack-primer-agentic-robotics
+source_type: social
+kind: post
+title: 'The Primer: Agentic Robotics'
+authors:
+- Jack
+date: '2026-12-08'
+venue: X / Twitter
+venue_type: social
+url: https://x.com/JacklouisP/status/2130329499149451609
+tldr: Jack's X article surveys agentic robotics, recent robot benchmark results, and the reasons general foundation models are beginning to outperform specialist robot policies.
+tags:
+- topic/agentic-robotics
+- topic/robot-use-agents
+- topic/foundation-models
+- topic/embodied-ai
+- artifact/article
+- platform/x-twitter
+language: en
+featured: false

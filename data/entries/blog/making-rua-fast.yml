@@ -1,0 +1,21 @@
+id: making-rua-fast
+source_type: blog
+kind: project
+title: Making RUA Fast
+authors:
+- fast-rua
+date: '2026-11-17'
+venue: fast-rua
+venue_type: project
+url: https://github.com/fast-rua/making-rua-fast
+tldr: Making RUA Fast is an open-source stack in which a sandboxed coding agent queues Python actions on a 250 Hz execution daemon that enforces joint and workspace limits.
+tags:
+- topic/robot-use-agents
+- topic/agent-harness
+- topic/code-as-policies
+- media/latency
+- topic/cloud-edge
+- artifact/open-source
+- platform/github
+language: en
+featured: false

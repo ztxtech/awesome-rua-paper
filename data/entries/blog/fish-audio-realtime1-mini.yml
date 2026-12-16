@@ -1,0 +1,25 @@
+id: fish-audio-realtime1-mini
+source_type: blog
+kind: model
+title: Fish Audio 开源 Realtime1-Mini：全双工语音智能体
+authors:
+- Fish Audio
+date: '2026-12-14'
+venue: Fish Audio
+venue_type: model
+url: https://fish.audio/zh-CN/blog/fish-audio-realtime1-mini/
+tldr: Fish Audio releases Realtime1-Mini as an open full-duplex voice agent that combines a causal streaming audio encoder, a 35B-A3B mixture-of-experts thinker, 320-millisecond ATD turn detection, and streaming TTS.
+tags:
+- topic/voice-agents
+- media/full-duplex
+- media/turn-taking
+- media/streaming
+- artifact/open-source
+- artifact/open-weights
+- artifact/model
+- platform/official-blog
+links:
+  code: https://github.com/fishaudio/fish-realtime
+  weights: https://huggingface.co/collections/fishaudio/fish-audio-realtime1-mini
+language: zh
+featured: true

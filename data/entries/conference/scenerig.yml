@@ -1,0 +1,29 @@
+id: scenerig
+source_type: conference
+kind: paper
+title: 'SceneRig: An Agentic System for Simulation-Ready 3D Scene Reconstruction from Single Images'
+authors:
+- Rundong Luo
+- Yunong Liu
+- Di Cao
+- Matthew Tancik
+- Shyamal Buch
+- Colton Stearns
+- Wenqi Xian
+date: '2026-10-20'
+venue: CoRL 2026 Agentic Robotics Workshop
+venue_type: workshop
+url: https://arxiv.org/abs/2610.28585
+tldr: SceneRig uses geometric, visual, and physical tools to reconstruct editable, simulation-ready 3D scenes from single images and iteratively stabilize objects in a physics simulator.
+tags:
+- topic/real-to-sim
+- topic/agentic-robotics
+- interface/tool-calls
+- artifact/paper
+- platform/arxiv
+- platform/project-page
+arxiv: '2610.28585'
+language: en
+featured: false
+links:
+  project: https://red-fairy.github.io/SceneRig/

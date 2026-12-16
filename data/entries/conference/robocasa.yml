@@ -1,0 +1,28 @@
+id: robocasa
+source_type: conference
+kind: paper
+title: 'RoboCasa: Large-Scale Simulation of Everyday Tasks for Generalist Robots'
+authors:
+- Soroush Nasiriany
+- Abhiram Maddukuri
+- Lance Zhang
+- Adeet Parikh
+- Aaron Lo
+- Abhishek Joshi
+- Ajay Mandlekar
+- Yuke Zhu
+date: '2024-06-04'
+venue: RSS 2024
+venue_type: conference
+url: https://arxiv.org/abs/2406.02523
+tldr: RoboCasa is a large-scale kitchen simulation with thousands of assets, 100 everyday tasks, and human plus generated demonstrations for generalist robot learning.
+tags:
+- topic/datasets
+- topic/embodied-ai
+- topic/manipulation
+- artifact/paper
+- artifact/benchmark
+- platform/arxiv
+arxiv: '2406.02523'
+language: en
+featured: false

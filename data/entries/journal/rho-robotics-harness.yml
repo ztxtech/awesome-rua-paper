@@ -1,0 +1,31 @@
+id: rho-robotics-harness
+source_type: journal
+kind: paper
+title: 'RHO: Your Coding Agent is Secretly a Roboticist'
+authors:
+- Karim Elmaaroufi
+- Justin Svegliato
+- Sarunas Kalade
+- Graham Schelle
+- Sanjit A. Seshia
+- Matei Zaharia
+date: '2026-06-15'
+venue: arXiv
+venue_type: preprint
+url: https://arxiv.org/abs/2606.16458
+tldr: RHO uses coding agents offline to search and optimize multi-file robot policy repositories, reducing the need for repeated multi-turn code generation during real-time control.
+tags:
+- topic/robot-use-agents
+- topic/agent-harness
+- topic/code-as-policies
+- interface/generated-code
+- artifact/paper
+- artifact/open-source
+- platform/arxiv
+- platform/github
+arxiv: '2606.16458'
+language: en
+featured: false
+links:
+  project: https://rho-robotics.github.io/
+  code: https://github.com/KE7/helix

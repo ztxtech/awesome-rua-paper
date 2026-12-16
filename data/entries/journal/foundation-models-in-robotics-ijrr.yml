@@ -1,0 +1,23 @@
+id: foundation-models-in-robotics-ijrr
+source_type: journal
+kind: paper
+title: 'Foundation Models in Robotics: Applications, Challenges, and the Future'
+authors:
+- Rafael Firoozi
+- et al.
+date: '2023-12-13'
+venue: The International Journal of Robotics Research
+venue_type: journal
+url: https://doi.org/10.1177/02783649241281508
+tldr: This survey reviews foundation models for robotics across perception, planning, and control, covering applications, open challenges, and directions toward general-purpose robots.
+tags:
+- topic/foundation-models
+- topic/surveys
+- topic/embodied-ai
+- artifact/paper
+- artifact/survey
+- platform/arxiv
+doi: 10.1177/02783649241281508
+language: en
+featured: false
+arxiv: '2312.07843'

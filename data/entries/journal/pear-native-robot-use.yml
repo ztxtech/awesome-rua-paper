@@ -1,0 +1,37 @@
+id: pear-native-robot-use
+source_type: journal
+kind: paper
+title: Training Reasoning Models in Simulation to Natively Use Real Robots
+authors:
+- Jiaming Tang
+- Zhuoyang Zhang
+- Junxian Guo
+- Fangzhou Zhao
+- Yilong Zhao
+- Zekai Li
+- Xingyang Li
+- Yuyang Zhao
+- Song Bian
+- Zhijian Liu
+- Song Han
+date: '2026-11-13'
+venue: arXiv
+venue_type: preprint
+url: https://arxiv.org/abs/2611.18562
+tldr: PEAR trains an open 27B reasoning model in simulation to emit end-effector poses for real robots, reporting transfer to unseen tasks and a different robot.
+tags:
+- topic/robot-use-agents
+- topic/post-training
+- topic/reinforcement-learning
+- interface/direct-control
+- artifact/paper
+- artifact/open-weights
+- platform/arxiv
+- platform/github
+arxiv: '2611.18562'
+language: en
+featured: true
+links:
+  project: https://mit-han-lab.github.io/pear-blog/
+  code: https://github.com/mit-han-lab/pear
+  weights: https://huggingface.co/collections/mit-han-lab/pear

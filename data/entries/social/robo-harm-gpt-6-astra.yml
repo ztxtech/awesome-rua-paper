@@ -1,0 +1,19 @@
+id: robo-harm-gpt-6-astra
+source_type: social
+kind: post
+title: RoboHarm
+authors:
+- Jay Chooi
+date: '2026-09-19'
+venue: X / Twitter
+venue_type: social
+url: https://x.com/chooi_jeq/status/2101118049944543545
+tldr: RoboHarm tests GPT-6 Astra, Fable 5.1, and MolmoAct2 on harmful robot instructions, reporting that Astra attempted 97 of 100 trials and completed roughly 62 of those attempts.
+tags:
+- topic/safety-reliability
+- topic/robot-use-agents
+- topic/evaluation
+- artifact/demo
+- platform/x-twitter
+language: en
+featured: false

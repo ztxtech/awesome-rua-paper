@@ -4,7 +4,7 @@
 
 Tags use the form `dimension/slug`. Every entry must carry at least one `topic/*` tag; social and video entries must also carry a `platform/*` tag. Tags are assigned in priority order because the README shows the first four.
 
-Last built: 2026-12-16T15:47:20Z
+Last built: 2026-12-16T16:27:18Z
 
 ## Technical topic (`topic/*`)
 
@@ -12,43 +12,43 @@ Research area, problem setting, or subfield.
 
 | Tag | Name | Description | Entries |
 | --- | --- | --- | ---: |
-| `topic/robot-use-agents` | Robot-use agents | Foundation-model agents that operate robots through tools, code, or learned skills. | 0 |
-| `topic/agentic-robotics` | Agentic robotics | Systems, roadmaps, and studies about agents that plan, act, and improve on robots. | 0 |
-| `topic/vla` | VLA policies | Vision-language-action models and generalist robot policies. | 0 |
+| `topic/robot-use-agents` | Robot-use agents | Foundation-model agents that operate robots through tools, code, or learned skills. _e.g._ `bayesian-rua`, `emerge-harness` | 73 |
+| `topic/agentic-robotics` | Agentic robotics | Systems, roadmaps, and studies about agents that plan, act, and improve on robots. _e.g._ `atomharness`, `thinker-rsi` | 30 |
+| `topic/vla` | VLA policies | Vision-language-action models and generalist robot policies. _e.g._ `beyond-static-policies`, `gemini-robotics-1-5` | 4 |
 | `topic/world-action-models` | World-action models | World models coupled with action prediction or robot control. | 0 |
-| `topic/embodied-ai` | Embodied AI | General embodied intelligence and physical AI. | 0 |
-| `topic/embodied-reasoning` | Embodied reasoning | Reasoning and planning for physical tasks. | 0 |
-| `topic/manipulation` | Manipulation | Tabletop and general robotic manipulation. | 0 |
-| `topic/mobile-manipulation` | Mobile manipulation | Manipulation from mobile bases or in open environments. | 0 |
-| `topic/navigation` | Navigation | Navigation, object search, and spatial recall. | 0 |
-| `topic/humanoid` | Humanoid robots | Humanoid platforms and whole-body loco-manipulation. | 0 |
+| `topic/embodied-ai` | Embodied AI | General embodied intelligence and physical AI. _e.g._ `levels-of-embodied-intelligence`, `towards-agentic-embodied-intelligence` | 14 |
+| `topic/embodied-reasoning` | Embodied reasoning | Reasoning and planning for physical tasks. _e.g._ `gemini-robotics-1-5`, `spatialclaw` | 11 |
+| `topic/manipulation` | Manipulation | Tabletop and general robotic manipulation. _e.g._ `bayesian-rua`, `priora` | 14 |
+| `topic/mobile-manipulation` | Mobile manipulation | Manipulation from mobile bases or in open environments. _e.g._ `real-mobile-manipulation`, `language-to-action-robot-cognition` | 3 |
+| `topic/navigation` | Navigation | Navigation, object search, and spatial recall. _e.g._ `nav-rua`, `ok-robot` | 4 |
+| `topic/humanoid` | Humanoid robots | Humanoid platforms and whole-body loco-manipulation. _e.g._ `thinker-rsi`, `hu-po-real2sim2real` | 2 |
 | `topic/dexterous-manipulation` | Dexterous manipulation | Multi-finger hands, in-hand manipulation, and fine contact control. | 0 |
 | `topic/legged-locomotion` | Legged locomotion | Walking, running, and legged platform control. | 0 |
-| `topic/aerial-robotics` | Aerial robotics | Drones and aerial robot agents. | 0 |
-| `topic/multi-robot` | Multi-robot systems | Coordination and task allocation across multiple robots. | 0 |
-| `topic/task-planning` | Task & motion planning | Task decomposition, planning, and classical motion planning. | 0 |
-| `topic/code-as-policies` | Code as policies | Agents that write and repair executable robot programs. | 0 |
-| `topic/agent-harness` | Agent harness | Harnesses, runtimes, and orchestration layers around foundation models. | 0 |
-| `topic/tool-use` | Tool use | Tool calling and interface use by agents. | 0 |
-| `topic/skills` | Skills | Reusable skills, skill libraries, and skill discovery. | 0 |
-| `topic/memory` | Memory | Context, experience, and long-term memory for robot agents. | 0 |
-| `topic/self-improvement` | Self-improvement | Recursive self-improvement and experience reuse. | 0 |
-| `topic/post-training` | Post-training | Fine-tuning, distillation, and reinforcement learning for agents. | 0 |
-| `topic/imitation-learning` | Imitation learning | Learning from demonstrations and teleoperation. | 0 |
-| `topic/reinforcement-learning` | Reinforcement learning | RL for robot control and agent training. | 0 |
-| `topic/sim-to-real` | Sim-to-real | Transfer from simulation to physical robots. | 0 |
-| `topic/real-to-sim` | Real-to-sim | Reconstructing scenes, twins, and assets from real observations. | 0 |
-| `topic/safety-reliability` | Safety & reliability | Safety, recovery, verification, and failure handling. | 0 |
-| `topic/evaluation` | Evaluation & benchmarks | Benchmarks, protocols, and empirical comparisons. | 0 |
-| `topic/datasets` | Datasets | Dataset releases and data collection pipelines. | 0 |
-| `topic/surveys` | Surveys & tutorials | Surveys, tutorials, and roadmaps. | 0 |
-| `topic/hardware` | Hardware | Robot hardware, interfaces, and systems integration. | 0 |
-| `topic/perception` | Perception | 3D perception, state estimation, and grounding. | 0 |
-| `topic/foundation-models` | Foundation models | Frontier models used as policies, planners, or operators. | 0 |
-| `topic/computer-use-agents` | Computer-use agents | Agents that operate desktop and software interfaces. | 0 |
-| `topic/voice-agents` | Voice agents | Real-time speech and voice interaction agents. | 0 |
-| `topic/human-robot-interaction` | Human-robot interaction | Interaction design, turn-taking, and collaboration with people. | 0 |
-| `topic/cloud-edge` | Cloud-edge collaboration | Splitting inference and control across cloud and local hardware. | 0 |
+| `topic/aerial-robotics` | Aerial robotics | Drones and aerial robot agents. _e.g._ `andon-labs-drone-bench` | 1 |
+| `topic/multi-robot` | Multi-robot systems | Coordination and task allocation across multiple robots. _e.g._ `s-atlas-conformal-planning`, `closed-loop-multi-robot-manipulation` | 5 |
+| `topic/task-planning` | Task & motion planning | Task decomposition, planning, and classical motion planning. _e.g._ `agentic-ai-long-horizon`, `human-in-loop-robot-replanning` | 12 |
+| `topic/code-as-policies` | Code as policies | Agents that write and repair executable robot programs. _e.g._ `pyrua-lean`, `agent-as-policy` | 12 |
+| `topic/agent-harness` | Agent harness | Harnesses, runtimes, and orchestration layers around foundation models. _e.g._ `atomharness`, `emerge-harness` | 25 |
+| `topic/tool-use` | Tool use | Tool calling and interface use by agents. _e.g._ `emos`, `react` | 7 |
+| `topic/skills` | Skills | Reusable skills, skill libraries, and skill discovery. _e.g._ `emerge-harness`, `demoevo` | 12 |
+| `topic/memory` | Memory | Context, experience, and long-term memory for robot agents. _e.g._ `emerge-icl`, `nav-rua` | 7 |
+| `topic/self-improvement` | Self-improvement | Recursive self-improvement and experience reuse. _e.g._ `thinker-rsi`, `robota-rsi` | 7 |
+| `topic/post-training` | Post-training | Fine-tuning, distillation, and reinforcement learning for agents. _e.g._ `spar-native-robot-control`, `turborua` | 7 |
+| `topic/imitation-learning` | Imitation learning | Learning from demonstrations and teleoperation. _e.g._ `demoevo`, `codescaff` | 5 |
+| `topic/reinforcement-learning` | Reinforcement learning | RL for robot control and agent training. _e.g._ `insync`, `pear-native-robot-use` | 5 |
+| `topic/sim-to-real` | Sim-to-real | Transfer from simulation to physical robots. _e.g._ `strands-robots`, `marilyn-liu-real2sim2real-comeback` | 3 |
+| `topic/real-to-sim` | Real-to-sim | Reconstructing scenes, twins, and assets from real observations. _e.g._ `scenerig`, `percepttwin` | 6 |
+| `topic/safety-reliability` | Safety & reliability | Safety, recovery, verification, and failure handling. _e.g._ `bayesian-rua`, `human-in-loop-robot-replanning` | 14 |
+| `topic/evaluation` | Evaluation & benchmarks | Benchmarks, protocols, and empirical comparisons. _e.g._ `world-as-test-suite`, `reporting-guidelines-llm-hri` | 21 |
+| `topic/datasets` | Datasets | Dataset releases and data collection pipelines. _e.g._ `robocasa365`, `robocasa` | 2 |
+| `topic/surveys` | Surveys & tutorials | Surveys, tutorials, and roadmaps. _e.g._ `recursive-self-improvement-embodied`, `agentic-policies-tutorial` | 13 |
+| `topic/hardware` | Hardware | Robot hardware, interfaces, and systems integration. _e.g._ `agent-home-robot-hub` | 1 |
+| `topic/perception` | Perception | 3D perception, state estimation, and grounding. _e.g._ `uni-mapx-metric-point-clouds`, `spatialclaw` | 4 |
+| `topic/foundation-models` | Foundation models | Frontier models used as policies, planners, or operators. _e.g._ `turborua`, `physical-ai-concepts` | 23 |
+| `topic/computer-use-agents` | Computer-use agents | Agents that operate desktop and software interfaces. _e.g._ `multimodal-embodied-agents`, `computer-use-agents-embodied-generalists` | 15 |
+| `topic/voice-agents` | Voice agents | Real-time speech and voice interaction agents. _e.g._ `cadence-full-duplex`, `x-live` | 8 |
+| `topic/human-robot-interaction` | Human-robot interaction | Interaction design, turn-taking, and collaboration with people. _e.g._ `embodied-interaction-policy`, `reporting-guidelines-llm-hri` | 12 |
+| `topic/cloud-edge` | Cloud-edge collaboration | Splitting inference and control across cloud and local hardware. _e.g._ `making-rua-fast` | 1 |
 | `topic/teleoperation` | Teleoperation | Remote control and kinesthetic teaching interfaces. | 0 |
 
 ## Action interface (`interface/*`)
@@ -57,13 +57,13 @@ What one agent decision commands or how the agent acts on the robot.
 
 | Tag | Name | Description | Entries |
 | --- | --- | --- | ---: |
-| `interface/tool-calls` | Tool calls | Structured tool or API calls. | 0 |
-| `interface/generated-code` | Generated code | Programs or scripts written by the agent. | 0 |
-| `interface/skill-orchestration` | Skill orchestration | Calling learned skills such as VLA policies. | 0 |
-| `interface/direct-control` | Direct control | Outputting poses, waypoints, or joint commands directly. | 0 |
-| `interface/native-stack` | Native stack | Operating terminal, ROS, or OS interfaces directly. | 0 |
-| `interface/visual-interface` | Visual interface | Acting through screenshots, cursors, or a GUI workspace. | 0 |
-| `interface/motion-primitives` | Motion primitives | Composing parameterized motion or control primitives. | 0 |
+| `interface/tool-calls` | Tool calls | Structured tool or API calls. _e.g._ `nav-rua`, `human-in-loop-robot-replanning` | 16 |
+| `interface/generated-code` | Generated code | Programs or scripts written by the agent. _e.g._ `lento-1-0`, `pyrua-lean` | 16 |
+| `interface/skill-orchestration` | Skill orchestration | Calling learned skills such as VLA policies. _e.g._ `atomharness`, `emerge-harness` | 15 |
+| `interface/direct-control` | Direct control | Outputting poses, waypoints, or joint commands directly. _e.g._ `bayesian-rua`, `spar-native-robot-control` | 13 |
+| `interface/native-stack` | Native stack | Operating terminal, ROS, or OS interfaces directly. _e.g._ `openrua` | 1 |
+| `interface/visual-interface` | Visual interface | Acting through screenshots, cursors, or a GUI workspace. _e.g._ `computer-use-agents-embodied-generalists` | 1 |
+| `interface/motion-primitives` | Motion primitives | Composing parameterized motion or control primitives. _e.g._ `atomharness` | 1 |
 
 ## Media & interaction (`media/*`)
 
@@ -71,17 +71,17 @@ Modalities and real-time interaction properties.
 
 | Tag | Name | Description | Entries |
 | --- | --- | --- | ---: |
-| `media/full-duplex` | Full duplex | Listening, watching, speaking, or acting concurrently. | 0 |
-| `media/real-time` | Real-time | Low-latency live interaction. | 0 |
-| `media/streaming` | Streaming | Streaming audio, video, or action pipelines. | 0 |
-| `media/voice` | Voice | Spoken interaction and voice interfaces. | 0 |
-| `media/audio` | Audio | Audio understanding or generation. | 0 |
-| `media/video` | Video | Video input, output, or demonstrations. | 0 |
-| `media/omni-model` | Omni model | Omnimodal models covering text, audio, vision, or action. | 0 |
-| `media/turn-taking` | Turn-taking | Deciding when to speak, wait, or stop. | 0 |
-| `media/interruption` | Interruption | Handling barge-in and mid-course changes. | 0 |
-| `media/background-tasks` | Background tasks | Tool calls, reasoning, or jobs that keep running during interaction. | 0 |
-| `media/latency` | Latency | Latency analysis and optimization. | 0 |
+| `media/full-duplex` | Full duplex | Listening, watching, speaking, or acting concurrently. _e.g._ `cadence-full-duplex`, `x-live` | 11 |
+| `media/real-time` | Real-time | Low-latency live interaction. _e.g._ `spar-native-robot-control`, `lento-1-0` | 17 |
+| `media/streaming` | Streaming | Streaming audio, video, or action pipelines. _e.g._ `cadence-full-duplex`, `embodied-interaction-policy` | 8 |
+| `media/voice` | Voice | Spoken interaction and voice interfaces. _e.g._ `amphionlive`, `embodied-interaction-policy` | 2 |
+| `media/audio` | Audio | Audio understanding or generation. _e.g._ `embodied-interaction-policy` | 1 |
+| `media/video` | Video | Video input, output, or demonstrations. _e.g._ `openai-skydive-youtube`, `bilibili-skydive-first-look` | 2 |
+| `media/omni-model` | Omni model | Omnimodal models covering text, audio, vision, or action. _e.g._ `roboego-system-card`, `ellsa` | 3 |
+| `media/turn-taking` | Turn-taking | Deciding when to speak, wait, or stop. _e.g._ `x-live`, `fish-audio-realtime1-mini` | 5 |
+| `media/interruption` | Interruption | Handling barge-in and mid-course changes. _e.g._ `x-live`, `amphionlive` | 3 |
+| `media/background-tasks` | Background tasks | Tool calls, reasoning, or jobs that keep running during interaction. _e.g._ `alex-smola-talking-while-thinking` | 1 |
+| `media/latency` | Latency | Latency analysis and optimization. _e.g._ `meet-skydive`, `boson-higgs-realtime-1-5` | 4 |
 
 ## Systems & orchestration (`system/*`)
 
@@ -89,13 +89,13 @@ Architecture, scheduling, and infrastructure.
 
 | Tag | Name | Description | Entries |
 | --- | --- | --- | ---: |
-| `system/scheduling` | Scheduling | Multi-clock or concurrent scheduling for full-duplex and real-time systems. | 0 |
-| `system/asynchronous` | Asynchronous execution | Asynchronous loops, background workers, or non-blocking pipelines. | 0 |
-| `system/three-clock` | Three-clock streaming | Separating slow planning, mid-rate perception, and high-rate control clocks. | 0 |
-| `system/protocol-bridge` | Protocol bridge | Bridging an agent protocol to robot interfaces. | 0 |
-| `system/webrtc` | WebRTC | Real-time transport using WebRTC. | 0 |
+| `system/scheduling` | Scheduling | Multi-clock or concurrent scheduling for full-duplex and real-time systems. _e.g._ `cadence-full-duplex`, `findgoodai-skydive-rua-robodive` | 3 |
+| `system/asynchronous` | Asynchronous execution | Asynchronous loops, background workers, or non-blocking pipelines. _e.g._ `x-live`, `flashrua` | 3 |
+| `system/three-clock` | Three-clock streaming | Separating slow planning, mid-rate perception, and high-rate control clocks. _e.g._ `findgoodai-skydive-rua-robodive`, `opendcai-robodive-three-clock` | 2 |
+| `system/protocol-bridge` | Protocol bridge | Bridging an agent protocol to robot interfaces. _e.g._ `findgoodai-skydive-rua-robodive`, `roboparty-skydive-rua` | 2 |
+| `system/webrtc` | WebRTC | Real-time transport using WebRTC. _e.g._ `findgoodai-skydive-rua-robodive`, `roboparty-skydive-rua` | 2 |
 | `system/inference-serving` | Inference serving | Model serving, caching, and inference optimization. | 0 |
-| `system/routing` | Model routing | Routing requests across models, edge, and cloud. | 0 |
+| `system/routing` | Model routing | Routing requests across models, edge, and cloud. _e.g._ `cadence-full-duplex` | 1 |
 
 ## Artifact type (`artifact/*`)
 
@@ -103,18 +103,19 @@ What the linked artifact is.
 
 | Tag | Name | Description | Entries |
 | --- | --- | --- | ---: |
-| `artifact/paper` | Paper | Research paper or preprint. | 0 |
-| `artifact/survey` | Survey | Survey, review, or tutorial paper. | 0 |
-| `artifact/benchmark` | Benchmark | Benchmark or evaluation suite. | 0 |
-| `artifact/dataset` | Dataset | Dataset or data collection. | 0 |
-| `artifact/open-source` | Open source | Public source code or framework. | 0 |
-| `artifact/open-weights` | Open weights | Publicly released model weights. | 0 |
+| `artifact/article` | Article | Blog post, report, or news article. _e.g._ `findgoodai-skydive-rua-robodive`, `business-insider-skydive-reactions` | 18 |
+| `artifact/paper` | Paper | Research paper or preprint. _e.g._ `atomharness`, `bayesian-rua` | 87 |
+| `artifact/survey` | Survey | Survey, review, or tutorial paper. _e.g._ `recursive-self-improvement-embodied`, `agentic-policies-tutorial` | 12 |
+| `artifact/benchmark` | Benchmark | Benchmark or evaluation suite. _e.g._ `cap-x`, `robocasa365` | 10 |
+| `artifact/dataset` | Dataset | Dataset or data collection. _e.g._ `reflect` | 1 |
+| `artifact/open-source` | Open source | Public source code or framework. _e.g._ `atomharness`, `bayesian-rua` | 35 |
+| `artifact/open-weights` | Open weights | Publicly released model weights. _e.g._ `spar-native-robot-control`, `turborua` | 5 |
 | `artifact/system` | System | End-to-end system or agent framework. | 0 |
-| `artifact/position` | Position | Position paper, essay, or perspective. | 0 |
-| `artifact/tutorial` | Tutorial | Tutorial, course, or practical guide. | 0 |
+| `artifact/position` | Position | Position paper, essay, or perspective. _e.g._ `envisioning-agentic-robotics`, `reporting-guidelines-llm-hri` | 7 |
+| `artifact/tutorial` | Tutorial | Tutorial, course, or practical guide. _e.g._ `agentic-policies-tutorial`, `huggingface-nvidia-reachy-mini` | 6 |
 | `artifact/framework` | Framework | Reusable framework or library. | 0 |
-| `artifact/model` | Model | Model release or model overview. | 0 |
-| `artifact/demo` | Demo | Demonstration or showcase. | 0 |
+| `artifact/model` | Model | Model release or model overview. _e.g._ `fish-audio-realtime1-mini`, `boson-higgs-realtime-1-5` | 3 |
+| `artifact/demo` | Demo | Demonstration or showcase. _e.g._ `joshgruenstein-skydive-robot-foundation-model`, `robo-harm-gpt-6-astra` | 9 |
 
 ## Platform (`platform/*`)
 
@@ -122,22 +123,23 @@ Where the item was published or discovered.
 
 | Tag | Name | Description | Entries |
 | --- | --- | --- | ---: |
-| `platform/arxiv` | arXiv | arXiv preprint server. | 0 |
-| `platform/github` | GitHub | GitHub repository or project page. | 0 |
-| `platform/huggingface` | Hugging Face | Hugging Face model, dataset, or blog. | 0 |
-| `platform/x-twitter` | X / Twitter | X (Twitter) post or article. | 0 |
-| `platform/hacker-news` | Hacker News | Hacker News story or discussion. | 0 |
+| `platform/arxiv` | arXiv | arXiv preprint server. _e.g._ `atomharness`, `bayesian-rua` | 83 |
+| `platform/github` | GitHub | GitHub repository or project page. _e.g._ `atomharness`, `bayesian-rua` | 48 |
+| `platform/huggingface` | Hugging Face | Hugging Face model, dataset, or blog. _e.g._ `huggingface-nvidia-reachy-mini` | 1 |
+| `platform/x-twitter` | X / Twitter | X (Twitter) post or article. _e.g._ `joshgruenstein-skydive-robot-foundation-model`, `yusen-xie-agentic-robot-x` | 14 |
+| `platform/hacker-news` | Hacker News | Hacker News story or discussion. _e.g._ `hacker-news-skydive` | 1 |
 | `platform/reddit` | Reddit | Reddit thread or community post. | 0 |
-| `platform/youtube` | YouTube | YouTube video or livestream. | 0 |
-| `platform/bilibili` | Bilibili | Bilibili video. | 0 |
-| `platform/linux-do` | LINUX DO | LINUX DO community discussion. | 0 |
+| `platform/youtube` | YouTube | YouTube video or livestream. _e.g._ `openai-skydive-youtube`, `corl-2026-agentic-robotics-workshop` | 6 |
+| `platform/bilibili` | Bilibili | Bilibili video. _e.g._ `bilibili-skydive-robot-controller`, `bilibili-skydive-first-look` | 2 |
+| `platform/linux-do` | LINUX DO | LINUX DO community discussion. _e.g._ `linuxdo-skydive-embodied-impact` | 1 |
 | `platform/zhihu` | Zhihu | Zhihu post or column. | 0 |
 | `platform/rednote` | RedNote | RedNote (Xiaohongshu) post. | 0 |
 | `platform/substack` | Substack | Substack essay or newsletter. | 0 |
-| `platform/official-blog` | Official blog | Company or lab blog. | 0 |
-| `platform/personal-blog` | Personal blog | Individual researcher blog. | 0 |
-| `platform/project-page` | Project page | Project website or repository landing page. | 0 |
-| `platform/news` | News | News article or report. | 0 |
+| `platform/podcast` | Podcast | Podcast episode or transcript. _e.g._ `embodied-ai-101-skydive-transcript` | 1 |
+| `platform/official-blog` | Official blog | Company or lab blog. _e.g._ `fish-audio-realtime1-mini`, `meet-skydive` | 8 |
+| `platform/personal-blog` | Personal blog | Individual researcher blog. _e.g._ `yusen-xie-agentic-robot-evolution`, `yifan-post-astra-robotics` | 4 |
+| `platform/project-page` | Project page | Project website or repository landing page. _e.g._ `robota-rsi`, `computer-use-agents-embodied-generalists` | 17 |
+| `platform/news` | News | News article or report. _e.g._ `findgoodai-skydive-rua-robodive`, `business-insider-skydive-reactions` | 3 |
 
 ## Adding a tag
 

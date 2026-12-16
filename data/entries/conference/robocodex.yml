@@ -1,0 +1,38 @@
+id: robocodex
+source_type: conference
+kind: paper
+title: 'RoboCodeX: Multimodal Code Generation for Robotic Behavior Synthesis'
+authors:
+- Yao Mu
+- Junting Chen
+- Qinglong Zhang
+- Shoufa Chen
+- Qiaojun Yu
+- Chongjian Ge
+- Runjian Chen
+- Zhixuan Liang
+- Mengkang Hu
+- Chaofan Tao
+- Peize Sun
+- Haibao Yu
+- Chao Yang
+- Wenqi Shao
+- Wenhai Wang
+- Jifeng Dai
+- Yu Qiao
+- Mingyu Ding
+- Ping Luo
+date: '2024-02-25'
+venue: ICML 2024
+venue_type: conference
+url: https://proceedings.mlr.press/v235/mu24a.html
+tldr: RoboCodeX generates robot behavior programs that combine multimodal grounding with control APIs for object-centric manipulation tasks.
+tags:
+- topic/code-as-policies
+- topic/manipulation
+- interface/generated-code
+- artifact/paper
+- platform/arxiv
+arxiv: '2402.16117'
+language: en
+featured: false

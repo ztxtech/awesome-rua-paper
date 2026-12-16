@@ -6,41 +6,41 @@ import math
 from collections.abc import Iterable, Mapping
 from typing import Any
 
-CITATION_WEIGHT = 2.5
+CITATION_WEIGHT = 2.0
 
 # Each metric contributes weight * log10(1 + value) to the heat score.
 WEIGHT_BY_SIGNAL: dict[tuple[str, str], float] = {
-    ("github", "stars"): 2.0,
+    ("github", "stars"): 2.2,
     ("github", "forks"): 0.5,
-    ("hacker_news", "points"): 1.4,
-    ("hacker_news", "comments"): 0.4,
-    ("reddit", "score"): 1.0,
-    ("reddit", "comments"): 0.35,
-    ("x", "likes"): 1.0,
-    ("x", "reposts"): 0.8,
-    ("x", "replies"): 0.35,
-    ("x", "bookmarks"): 0.5,
-    ("x", "views"): 0.35,
-    ("youtube", "views"): 0.9,
-    ("youtube", "likes"): 0.35,
-    ("youtube", "comments"): 0.25,
-    ("bilibili", "views"): 0.9,
-    ("bilibili", "likes"): 0.35,
-    ("bilibili", "comments"): 0.25,
-    ("huggingface", "likes"): 0.8,
-    ("huggingface", "downloads"): 0.5,
+    ("hacker_news", "points"): 2.0,
+    ("hacker_news", "comments"): 0.6,
+    ("reddit", "score"): 1.5,
+    ("reddit", "comments"): 0.5,
+    ("x", "likes"): 1.5,
+    ("x", "reposts"): 1.2,
+    ("x", "replies"): 0.5,
+    ("x", "bookmarks"): 0.7,
+    ("x", "views"): 0.6,
+    ("youtube", "views"): 1.8,
+    ("youtube", "likes"): 0.5,
+    ("youtube", "comments"): 0.3,
+    ("bilibili", "views"): 1.8,
+    ("bilibili", "likes"): 0.5,
+    ("bilibili", "comments"): 0.3,
+    ("huggingface", "likes"): 1.0,
+    ("huggingface", "downloads"): 0.6,
 }
 
 HEAT_THRESHOLDS: tuple[tuple[str, float], ...] = (
     ("blazing", 20.0),
     ("hot", 12.0),
-    ("warm", 6.0),
+    ("warm", 5.0),
     ("cold", 0.0),
 )
 
 HEAT_DESCRIPTIONS: dict[str, str] = {
-    "cold": "Below 6.0",
-    "warm": "6.0 to 11.9",
+    "cold": "Below 5.0",
+    "warm": "5.0 to 11.9",
     "hot": "12.0 to 19.9",
     "blazing": "20.0 and above",
 }
@@ -83,7 +83,7 @@ def compute_heat(citations: int, signals: Iterable[Mapping[str, Any]]) -> dict[s
     Examples:
         ```python
         compute_heat(10, [{"source": "github", "metric": "stars", "value": 100}])
-        # {'score': 6.6, 'level': 'warm'}
+        # {'score': 6.5, 'level': 'warm'}
         ```
     """
     raw = CITATION_WEIGHT * math.log10(1 + max(int(citations), 0))

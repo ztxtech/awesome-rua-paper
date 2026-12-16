@@ -1,0 +1,21 @@
+id: ken-goldberg-goosebumps-agentic-robotics
+source_type: social
+kind: post
+title: 'Goosebumps: a Paradigm Shift is Occurring in Robotics'
+authors:
+- Ken Goldberg
+date: '2026-09-18'
+venue: X / Twitter
+venue_type: social
+url: https://x.com/Ken_Goldberg/status/2100986412762087909
+tldr: Ken Goldberg argues that coding agents can write, test, and refine modular robot programs offline, creating an agentic robotics path that connects model-based engineering with robot learning.
+tags:
+- topic/agentic-robotics
+- topic/robot-use-agents
+- topic/code-as-policies
+- topic/real-to-sim
+- topic/skills
+- artifact/article
+- platform/x-twitter
+language: en
+featured: false

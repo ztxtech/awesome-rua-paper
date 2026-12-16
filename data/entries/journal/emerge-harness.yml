@@ -1,0 +1,40 @@
+id: emerge-harness
+source_type: journal
+kind: paper
+title: 'Emerge-Harness: Harnessing Skill-Specialized VLA for Robot Use Agent System'
+authors:
+- Peixuan Song
+- Qingchi Yu
+- Yezhen Wang
+- Ruping Chen
+- Samith Va
+- He Yin
+- Bin Qian
+- Fan Du
+- Xinrun Xu
+- Zhe Li
+- Zhirui Fang
+- Ziwei Wang
+- Weijian Deng
+- Xiu Li
+date: '2026-12-14'
+venue: arXiv
+venue_type: preprint
+url: https://arxiv.org/abs/2612.22178
+tldr: Emerge-Harness organizes robot capabilities into callable skill-specific harnesses, letting a robot-use agent select, invoke, and improve individual vision-language-action skills.
+tags:
+- topic/robot-use-agents
+- topic/agent-harness
+- topic/skills
+- interface/skill-orchestration
+- artifact/paper
+- artifact/open-source
+- platform/arxiv
+- platform/github
+arxiv: '2612.22178'
+language: en
+featured: false
+links:
+  project: https://emerge-policy.github.io/EMERGE-Harness/
+  code: https://github.com/EMERGE-Policy/EMERGE-Harness
+  weights: https://huggingface.co/THU-SIGS-EILAB/Emerge-Harness

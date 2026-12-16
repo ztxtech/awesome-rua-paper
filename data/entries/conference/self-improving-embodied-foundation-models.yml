@@ -1,0 +1,24 @@
+id: self-improving-embodied-foundation-models
+source_type: conference
+kind: paper
+title: Self-Improving Embodied Foundation Models
+authors:
+- Seyed Kamyar Seyed Ghasemipour
+- Ayzaan Wahid
+- Jonathan Tompson
+- Pannag Sanketi
+- Igor Mordatch
+date: '2025-09-18'
+venue: NeurIPS 2025
+venue_type: conference
+url: https://arxiv.org/abs/2509.15155
+tldr: Self-Improving Embodied Foundation Models combines demonstration learning with learned success and progress estimates and autonomous practice to improve robot policies.
+tags:
+- topic/self-improvement
+- topic/imitation-learning
+- topic/reinforcement-learning
+- artifact/paper
+- platform/arxiv
+arxiv: '2509.15155'
+language: en
+featured: false

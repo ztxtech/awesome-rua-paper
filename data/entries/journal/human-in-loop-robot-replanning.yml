@@ -1,0 +1,24 @@
+id: human-in-loop-robot-replanning
+source_type: journal
+kind: paper
+title: A Human-in-the-loop Approach to Robot Action Replanning through LLM Common-Sense Reasoning
+authors:
+- Elena Merlo
+- Marta Lagomarsino
+- Arash Ajoudani
+date: '2025-07-28'
+venue: IEEE Robotics and Automation Letters
+venue_type: journal
+url: https://doi.org/10.1109/LRA.2025.3604702
+tldr: This paper presents a human-in-the-loop method that uses LLM common-sense reasoning to replan robot actions after execution failures while keeping the operator in control.
+tags:
+- topic/human-robot-interaction
+- topic/safety-reliability
+- topic/task-planning
+- interface/tool-calls
+- artifact/paper
+- platform/arxiv
+doi: 10.1109/LRA.2025.3604702
+language: en
+featured: false
+arxiv: '2507.20870'

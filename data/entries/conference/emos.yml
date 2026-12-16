@@ -1,0 +1,34 @@
+id: emos
+source_type: conference
+kind: paper
+title: 'EMOS: Embodiment-aware Heterogeneous Multi-robot Operating System with LLM Agents'
+authors:
+- Junting Chen
+- Checheng Yu
+- Xunzhe Zhou
+- Tianqi Xu
+- Yao Mu
+- Mengkang Hu
+- Wenqi Shao
+- Yikai Wang
+- Guohao Li
+- Lin Shao
+date: '2024-10-30'
+venue: ICLR 2025
+venue_type: conference
+url: https://arxiv.org/abs/2410.22662
+tldr: EMOS lets LLM agents read robot descriptions and call kinematic tools to build capability profiles, then coordinate heterogeneous robots for planning and execution.
+tags:
+- topic/multi-robot
+- topic/tool-use
+- interface/tool-calls
+- artifact/paper
+- artifact/open-source
+- platform/arxiv
+- platform/github
+arxiv: '2410.22662'
+language: en
+featured: false
+links:
+  project: https://emos-project.github.io/
+  code: https://github.com/SgtVincent/EMOS

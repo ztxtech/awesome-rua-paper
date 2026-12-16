@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="1600"
+     height="360"
+     viewBox="0 0 1600 360"
+     role="img"
+     aria-labelledby="banner-title banner-desc"
+     font-family="Inter, SF Pro Display, Segoe UI, Arial, sans-serif">
+  <title id="banner-title">Awesome RUA Papers</title>
+  <desc id="banner-desc">Robot-Use Agents · Journals · Conferences · Blogs · Social Media · Video</desc>
+
+  <defs>
+    <pattern id="editorial-grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M 48 0 L 0 0 0 48" fill="none" stroke="#94A3B8" stroke-opacity="0.07" stroke-width="1"/>
+    </pattern>
+    <pattern id="subtle-dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.2" fill="#38BDF8" fill-opacity="0.18"/>
+    </pattern>
+    <linearGradient id="fade-right" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#0F172A" stop-opacity="0"/>
+      <stop offset="0.35" stop-color="#0F172A" stop-opacity="0.72"/>
+      <stop offset="1" stop-color="#0F172A" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="fade-bottom" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0F172A" stop-opacity="0"/>
+      <stop offset="1" stop-color="#0F172A" stop-opacity="0.8"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1600" height="360" fill="#0F172A"/>
+  <rect width="1600" height="360" fill="url(#editorial-grid)"/>
+  <rect x="860" y="0" width="740" height="360" fill="url(#subtle-dots)"/>
+  <rect x="1070" y="275" width="530" height="85" fill="url(#fade-bottom)"/>
+
+  <circle cx="1390" cy="176" r="165" fill="none" stroke="#38BDF8" stroke-opacity="0.10" stroke-width="1"/>
+  <circle cx="1390" cy="176" r="128" fill="none" stroke="#38BDF8" stroke-opacity="0.14" stroke-width="1" stroke-dasharray="3 9"/>
+  <circle cx="1390" cy="176" r="72" fill="none" stroke="#A78BFA" stroke-opacity="0.12" stroke-width="1"/>
+
+  <rect x="60" y="76" width="4" height="174" rx="2" fill="#38BDF8"/>
+
+  <g>
+    <text x="96" y="110" fill="#38BDF8" font-size="12" font-weight="700" letter-spacing="2.6">OPEN INDEX · CURATED DATA</text>
+    <text x="94" y="168" fill="#F8FAFC" font-size="66" font-weight="750" letter-spacing="-2.4">Awesome RUA Papers</text>
+    <text x="98" y="212" fill="#CBD5E1" font-size="20" font-weight="450" letter-spacing="0.1">Robot-Use Agents · Journals · Conferences · Blogs · Social Media · Video</text>
+  </g>
+
+  <g aria-label="Five source sections">
+    <line x1="108" y1="274" x2="448" y2="274" stroke="#334155" stroke-width="2"/>
+    <circle cx="108" cy="274" r="6" fill="#38BDF8"/>
+    <circle cx="193" cy="274" r="6" fill="#A78BFA"/>
+    <circle cx="278" cy="274" r="6" fill="#FBBF24"/>
+    <circle cx="363" cy="274" r="6" fill="#FB7185"/>
+    <circle cx="448" cy="274" r="6" fill="#2DD4BF"/>
+    <g fill="#94A3B8" font-size="11" font-weight="600" letter-spacing="1.2" text-anchor="middle">
+      <text x="108" y="301">JOURNAL</text>
+      <text x="193" y="301">CONFERENCE</text>
+      <text x="278" y="301">BLOG</text>
+      <text x="363" y="301">SOCIAL</text>
+      <text x="448" y="301">VIDEO</text>
+    </g>
+  </g>
+
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 1188 292 L 1188 234" stroke="#64748B" stroke-width="5"/>
+    <path d="M 1142 292 L 1234 292" stroke="#64748B" stroke-width="5"/>
+    <path d="M 1188 234 L 1084 164 L 1300 112" stroke="#E2E8F0" stroke-width="6"/>
+    <path d="M 1300 112 L 1368 148" stroke="#E2E8F0" stroke-width="6"/>
+    <path d="M 1368 148 L 1414 121" stroke="#FBBF24" stroke-width="5"/>
+    <path d="M 1368 148 L 1418 176" stroke="#FBBF24" stroke-width="5"/>
+    <path d="M 1340 75 A 104 104 0 0 1 1462 205" stroke="#38BDF8" stroke-opacity="0.42" stroke-width="2" stroke-dasharray="5 8"/>
+  </g>
+
+  <g>
+    <circle cx="1188" cy="234" r="13" fill="#0F172A" stroke="#38BDF8" stroke-width="5"/>
+    <circle cx="1084" cy="164" r="11" fill="#0F172A" stroke="#A78BFA" stroke-width="5"/>
+    <circle cx="1300" cy="112" r="11" fill="#0F172A" stroke="#38BDF8" stroke-width="5"/>
+    <circle cx="1368" cy="148" r="8" fill="#0F172A" stroke="#FBBF24" stroke-width="4"/>
+    <circle cx="1188" cy="234" r="3.5" fill="#E2E8F0"/>
+    <circle cx="1084" cy="164" r="3" fill="#E2E8F0"/>
+    <circle cx="1300" cy="112" r="3" fill="#E2E8F0"/>
+  </g>
+
+  <g>
+    <rect x="1454" y="147" width="32" height="32" rx="5" fill="none" stroke="#2DD4BF" stroke-opacity="0.8" stroke-width="2"/>
+    <circle cx="1470" cy="163" r="4" fill="#2DD4BF"/>
+  </g>
+
+  <path d="M 60 332 H 1540" stroke="#334155" stroke-opacity="0.55" stroke-width="1"/>
+  <circle cx="1520" cy="332" r="3" fill="#38BDF8"/>
+</svg>

@@ -1,0 +1,24 @@
+id: llms-for-hri-review
+source_type: journal
+kind: paper
+title: 'Large language models for human–robot interaction: A review'
+authors:
+- Ceng Zhang
+- Junxin Chen
+- Jiatong Li
+- Yanhong Peng
+- Zebing Mao
+date: '2023-10-28'
+venue: Biomimetic Intelligence and Robotics
+venue_type: journal
+url: https://doi.org/10.1016/j.birob.2023.100131
+tldr: This review examines how large language models support human-robot interaction, organizing their roles in instruction understanding, planning, dialogue, and robot control.
+tags:
+- topic/human-robot-interaction
+- topic/surveys
+- topic/foundation-models
+- artifact/paper
+- artifact/survey
+doi: 10.1016/j.birob.2023.100131
+language: en
+featured: false

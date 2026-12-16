@@ -1,0 +1,28 @@
+id: plami
+source_type: journal
+kind: paper
+title: 'PLAMI: Efficient Robot Agents for Long-Horizon Manipulation'
+authors:
+- Sara Pieri
+- Paul Pacaud
+- Josef Sivic
+- Shizhe Chen
+- Cordelia Schmid
+date: '2026-12-11'
+venue: arXiv
+venue_type: preprint
+url: https://arxiv.org/abs/2612.19034
+tldr: PLAMI coordinates a frozen VLA with structured execution reports and compact visual summaries, invoking an agent for selective monitoring and recovery when direct intervention is needed.
+tags:
+- topic/robot-use-agents
+- topic/manipulation
+- topic/agent-harness
+- interface/skill-orchestration
+- interface/direct-control
+- artifact/paper
+- platform/arxiv
+arxiv: '2612.19034'
+language: en
+featured: false
+links:
+  project: https://www.di.ens.fr/willow/research/plami/

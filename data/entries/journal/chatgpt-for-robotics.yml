@@ -1,0 +1,30 @@
+id: chatgpt-for-robotics
+source_type: journal
+kind: paper
+title: 'ChatGPT for Robotics: Design Principles and Model Abilities'
+authors:
+- Sai H. Vemprala
+- Rogerio Bonatti
+- Arthur Bucker
+- Ashish Kapoor
+date: '2023-02-20'
+venue: IEEE Access
+venue_type: journal
+url: https://doi.org/10.1109/ACCESS.2024.3387941
+tldr: This paper studies prompting ChatGPT with a high-level function library for robot tasks and introduces PromptCraft for sharing robot-oriented prompts.
+tags:
+- topic/robot-use-agents
+- topic/foundation-models
+- interface/tool-calls
+- interface/generated-code
+- artifact/paper
+- artifact/open-source
+- platform/arxiv
+- platform/github
+doi: 10.1109/ACCESS.2024.3387941
+language: en
+featured: false
+arxiv: '2306.17582'
+links:
+  code: https://github.com/microsoft/PromptCraft-Robotics
+  project: https://www.microsoft.com/en-us/research/articles/chatgpt-for-robotics/

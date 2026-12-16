@@ -1,0 +1,36 @@
+id: world-as-test-suite
+source_type: journal
+kind: paper
+title: 'When the World Is the Test Suite: Agentic Intelligence for the Physical World'
+authors:
+- Kaixin Li
+- Meng Luo
+- Yanlin Li
+- Yuchen Tian
+- Xiang Liu
+- Xiangru Jian
+- Yan Yang
+- Zhiheng Xi
+- Yang Zhang
+- Ziyang Luo
+- Mingfei Cheng
+- Hongzhan Lin
+date: '2026-11-17'
+venue: arXiv
+venue_type: preprint
+url: https://arxiv.org/abs/2611.22291
+tldr: This survey examines coding agents that write and repair programs for robots, laboratories, and industrial controllers, focusing on physical testing, costs, safety, and retained experience.
+tags:
+- topic/agentic-robotics
+- topic/evaluation
+- topic/surveys
+- artifact/paper
+- artifact/survey
+- platform/arxiv
+- platform/github
+arxiv: '2611.22291'
+language: en
+featured: false
+links:
+  project: https://physicalworldagent.github.io
+  code: https://github.com/PhysicalWorldAgent/Awesome-PhysicalWorldAgent

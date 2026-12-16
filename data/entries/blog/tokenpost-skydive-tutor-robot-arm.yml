@@ -1,0 +1,19 @@
+id: tokenpost-skydive-tutor-robot-arm
+source_type: blog
+kind: news
+title: OpenAI’s Skydive Controls Robot Arm in Tutor Intelligence Demo
+authors:
+- TokenPost
+date: '2026-12-15'
+venue: TokenPost
+venue_type: news
+url: https://www.tokenpost.com/news/technology/75414
+tldr: TokenPost reports that Tutor Intelligence's CEO connected Skydive to a robot arm through a button-based computer interface and used it to place a block in a box in roughly 66 seconds.
+tags:
+- topic/robot-use-agents
+- topic/computer-use-agents
+- media/real-time
+- artifact/article
+- platform/news
+language: en
+featured: false

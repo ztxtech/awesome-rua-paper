@@ -1,0 +1,26 @@
+id: agentic-ai-long-horizon
+source_type: journal
+kind: paper
+title: 'Agentic AI for Long-Horizon Robotic Tasks: A Qualitative Comparison of Design Approaches'
+authors:
+- Michal Johnson
+- Charith Munasinghe
+- Lei Fu
+- Jorge Peña Queralta
+- Thomas Michael Bohnert
+- Giovanni Toffetti
+date: '2026-12-01'
+venue: arXiv
+venue_type: preprint
+url: https://arxiv.org/abs/2612.01746
+tldr: This qualitative survey compares long-horizon agentic robot frameworks by planning structure, feedback, grounding, memory, and agent topology, highlighting missing shared evaluation protocols.
+tags:
+- topic/agentic-robotics
+- topic/task-planning
+- topic/surveys
+- artifact/paper
+- artifact/survey
+- platform/arxiv
+arxiv: '2612.01746'
+language: en
+featured: false

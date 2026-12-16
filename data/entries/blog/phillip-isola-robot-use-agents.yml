@@ -1,0 +1,20 @@
+id: phillip-isola-robot-use-agents
+source_type: blog
+kind: blog
+title: Robot-Use Agents
+authors:
+- Phillip Isola
+date: '2026-09-07'
+venue: MIT
+venue_type: blog
+url: https://web.mit.edu/phillipi/www/writing/robot-use-agents.html
+tldr: Phillip Isola argues that LLMs can use a robot as a tool through sensor and actuator APIs, while latency, spatial reasoning, reliability, and physical understanding remain central challenges.
+tags:
+- topic/robot-use-agents
+- topic/agentic-robotics
+- topic/computer-use-agents
+- topic/safety-reliability
+- artifact/position
+- platform/personal-blog
+language: en
+featured: true

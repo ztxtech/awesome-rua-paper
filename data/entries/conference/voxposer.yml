@@ -1,0 +1,29 @@
+id: voxposer
+source_type: conference
+kind: paper
+title: 'VoxPoser: Composable 3D Value Maps for Robotic Manipulation with Language Models'
+authors:
+- Wenlong Huang
+- Chen Wang
+- Ruohan Zhang
+- Yunzhu Li
+- Jiajun Wu
+- Li Fei-Fei
+date: '2023-07-12'
+venue: CoRL 2023
+venue_type: conference
+url: https://arxiv.org/abs/2307.05973
+tldr: VoxPoser has language models compose 3D value maps for goals and obstacles, which motion planners use to synthesize robot manipulation trajectories.
+tags:
+- topic/manipulation
+- topic/embodied-reasoning
+- interface/generated-code
+- interface/direct-control
+- artifact/paper
+- platform/arxiv
+- platform/project-page
+arxiv: '2307.05973'
+language: en
+featured: false
+links:
+  project: https://voxposer.github.io/

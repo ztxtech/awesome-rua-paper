@@ -1,0 +1,35 @@
+id: insync
+source_type: journal
+kind: paper
+title: 'InSync: Aligning System 1 and System 2 in Agentic Robotics via Reinforcement Learning'
+authors:
+- Junwei Yu
+- Tsung-Han Wu
+- Zirui Wang
+- Fangzhou Zhao
+- Guanyou Li
+- Joseph E. Gonzalez
+- Adam Yala
+- David M. Chan
+- XuDong Wang
+- Trevor Darrell
+date: '2026-12-01'
+venue: arXiv
+venue_type: preprint
+url: https://arxiv.org/abs/2612.04415
+tldr: InSync applies reinforcement learning to align a high-level VLM planner with low-level policy outcomes so subsequent commands reflect the robot's actual execution state.
+tags:
+- topic/robot-use-agents
+- topic/post-training
+- topic/reinforcement-learning
+- interface/skill-orchestration
+- artifact/paper
+- platform/arxiv
+- platform/github
+arxiv: '2612.04415'
+language: en
+featured: false
+links:
+  project: https://InSync-robotics.github.io/
+  code: https://github.com/InSync-robotics/InSync
+  weights: https://huggingface.co/insync-robotics

@@ -1,0 +1,34 @@
+id: hamster
+source_type: conference
+kind: paper
+title: 'HAMSTER: Hierarchical Action Models For Open-World Robot Manipulation'
+authors:
+- Yi Li
+- Yuquan Deng
+- Jesse Zhang
+- Joel Jang
+- Marius Memmel
+- Raymond Yu
+- Caelan Reed Garrett
+- Fabio Ramos
+- Dieter Fox
+- Anqi Li
+- Abhishek Gupta
+- Ankit Goyal
+date: '2025-02-08'
+venue: ICLR 2025
+venue_type: conference
+url: https://openreview.net/forum?id=h7aQxzKbq6
+tldr: HAMSTER separates open-world reasoning from low-level control, using a high-level vision-language model to produce 2D paths for a 3D manipulation policy.
+tags:
+- topic/robot-use-agents
+- topic/vla
+- interface/skill-orchestration
+- artifact/paper
+- platform/arxiv
+- platform/project-page
+arxiv: '2502.05485'
+language: en
+featured: false
+links:
+  project: https://hamster-robot.github.io/

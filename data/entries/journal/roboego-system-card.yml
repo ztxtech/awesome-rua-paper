@@ -1,0 +1,27 @@
+id: roboego-system-card
+source_type: journal
+kind: paper
+title: 'RoboEgo System Card: An Omnimodal Model with Native Full Duplexity'
+authors:
+- Yiqun Yao
+- Xiang Li
+- Xin Jiang
+- Xuezhi Fang
+- Naitong Yu
+- Aixin Sun
+- Yequan Wang
+date: '2025-06-02'
+venue: arXiv
+venue_type: preprint
+url: https://arxiv.org/abs/2506.01934
+tldr: The RoboEgo system card describes an omnimodal model with native full duplexity for processing vision, audio, and other signals concurrently in embodied settings.
+tags:
+- topic/embodied-ai
+- media/full-duplex
+- media/omni-model
+- media/streaming
+- artifact/paper
+- platform/arxiv
+arxiv: '2506.01934'
+language: en
+featured: false

@@ -1,0 +1,20 @@
+id: bilibili-skydive-first-look
+source_type: video
+kind: video
+title: 只动嘴，不动手！OpenAI Skydive 新功能初体验！｜ 极速版Computer use
+authors:
+- 神烦老狗
+date: '2026-12-14'
+venue: Bilibili
+venue_type: video
+url: https://www.bilibili.com/video/BV1NEUPz4EK9/
+tldr: A Bilibili first-look video demonstrates OpenAI Skydive performing desktop tasks through voice-driven computer control and comments on its interactive speed.
+tags:
+- topic/computer-use-agents
+- topic/foundation-models
+- artifact/demo
+- media/real-time
+- media/video
+- platform/bilibili
+language: zh
+featured: false

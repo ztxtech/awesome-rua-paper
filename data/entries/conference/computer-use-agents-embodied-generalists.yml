@@ -1,0 +1,24 @@
+id: computer-use-agents-embodied-generalists
+source_type: conference
+kind: paper
+title: Computer-Use Agents Are Embodied Generalists
+authors:
+- Pranjal Aggarwal
+- Sean Welleck
+date: '2026-11-06'
+venue: ECCV 2026 Workshops
+venue_type: workshop
+url: https://arxiv.org/abs/2611.09847
+tldr: This paper formulates embodied tasks as on-screen software interaction and shows that a computer-use agent can compete across embodied-AI workshop settings by changing the software wrapper.
+tags:
+- topic/computer-use-agents
+- topic/embodied-ai
+- interface/visual-interface
+- artifact/paper
+- platform/arxiv
+- platform/project-page
+arxiv: '2611.09847'
+language: en
+featured: false
+links:
+  project: https://pranjal2041.github.io/cua-embodied

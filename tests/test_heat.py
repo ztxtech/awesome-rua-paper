@@ -31,7 +31,7 @@ def test_compute_heat_example() -> None:
         ```
     """
     heat = compute_heat(10, [{"source": "github", "metric": "stars", "value": 100}])
-    assert heat == {"score": 6.6, "level": "warm"}
+    assert heat == {"score": 6.5, "level": "warm"}
 
 
 def test_compute_heat_ignores_unknown_and_negative() -> None:
@@ -61,8 +61,8 @@ def test_heat_level_thresholds() -> None:
         ```
     """
     assert heat_level_for(0.0) == "cold"
-    assert heat_level_for(5.9) == "cold"
-    assert heat_level_for(6.0) == "warm"
+    assert heat_level_for(4.9) == "cold"
+    assert heat_level_for(5.0) == "warm"
     assert heat_level_for(11.9) == "warm"
     assert heat_level_for(12.0) == "hot"
     assert heat_level_for(19.9) == "hot"

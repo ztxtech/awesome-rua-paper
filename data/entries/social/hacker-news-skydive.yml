@@ -1,0 +1,19 @@
+id: hacker-news-skydive
+source_type: social
+kind: post
+title: Skydive
+authors:
+- amima
+date: '2026-12-14'
+venue: Hacker News
+venue_type: social
+url: https://news.ycombinator.com/item?id=50895017
+tldr: Hacker News discussion of OpenAI's Meet Skydive post covers fast voice-driven desktop control, practical usability, privacy, and possible implications for computer-use agents.
+tags:
+- topic/computer-use-agents
+- topic/robot-use-agents
+- topic/foundation-models
+- artifact/article
+- platform/hacker-news
+language: en
+featured: false

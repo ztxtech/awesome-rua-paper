@@ -1,0 +1,26 @@
+id: levels-of-embodied-intelligence
+source_type: journal
+kind: paper
+title: 'Levels of Embodied Intelligence: A Vision and Roadmap toward Self-Evolving Robots'
+authors:
+- Shiyu Huang
+- et al.
+date: '2026-12-03'
+venue: arXiv
+venue_type: preprint
+url: https://arxiv.org/abs/2612.05701
+tldr: Levels of Embodied Intelligence proposes a six-level taxonomy, evaluation protocol, and roadmap for systems that acquire and retain capabilities through deployment experience.
+tags:
+- topic/embodied-ai
+- topic/self-improvement
+- topic/surveys
+- artifact/paper
+- artifact/survey
+- platform/arxiv
+- platform/github
+arxiv: '2612.05701'
+language: en
+featured: false
+links:
+  project: https://roban-ai.github.io/blog/levels-of-embodied-intelligence/
+  code: https://github.com/Roban-AI/levels-of-embodied-intelligence

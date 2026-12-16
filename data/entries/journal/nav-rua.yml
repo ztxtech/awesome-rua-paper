@@ -1,0 +1,25 @@
+id: nav-rua
+source_type: journal
+kind: paper
+title: 'Nav-RUA: A Robot-Use Agent for Generalized Navigation Tasks'
+authors:
+- Lei Zhang
+date: '2026-12-13'
+venue: arXiv
+venue_type: preprint
+url: https://arxiv.org/abs/2612.20497
+tldr: Nav-RUA connects a frozen vision-language model to navigation tools and a reloadable scene atlas for mapping, recall, object search, and instruction following.
+tags:
+- topic/robot-use-agents
+- topic/navigation
+- topic/memory
+- interface/tool-calls
+- artifact/paper
+- artifact/open-source
+- platform/arxiv
+- platform/github
+arxiv: '2612.20497'
+language: en
+featured: false
+links:
+  code: https://github.com/leilegelei1/nav-rua

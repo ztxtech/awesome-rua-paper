@@ -1,0 +1,20 @@
+id: wenli-xiao-physical-icl-gpt-6-astra
+source_type: social
+kind: post
+title: Physical ICL with GPT-6 Astra
+authors:
+- Wenli Xiao
+date: '2026-09-09'
+venue: X / Twitter
+venue_type: social
+url: https://x.com/_wenlixiao/status/2097801944119349455
+tldr: Wenli Xiao describes giving GPT-6 Astra a video of a person performing a new task and prompting it to drive a robot arm in the same way, reporting first-pass physical in-context imitation.
+tags:
+- topic/robot-use-agents
+- topic/imitation-learning
+- topic/foundation-models
+- topic/computer-use-agents
+- artifact/demo
+- platform/x-twitter
+language: en
+featured: false

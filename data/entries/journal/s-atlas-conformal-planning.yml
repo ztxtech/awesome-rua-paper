@@ -1,0 +1,24 @@
+id: s-atlas-conformal-planning
+source_type: journal
+kind: paper
+title: Probabilistically Correct Language-based Multi-Robot Planning using Conformal Prediction
+authors:
+- Jun Wang
+- Guocheng He
+- Yiannis Kantaros
+date: '2024-02-23'
+venue: IEEE Robotics and Automation Letters
+venue_type: journal
+url: https://doi.org/10.1109/LRA.2024.3504233
+tldr: S-ATLAS combines in-context learning with conformal prediction to give language-based multi-robot planners probabilistically valid task assignments.
+tags:
+- topic/multi-robot
+- topic/task-planning
+- topic/safety-reliability
+- interface/tool-calls
+- artifact/paper
+- platform/arxiv
+doi: 10.1109/LRA.2024.3504233
+language: en
+featured: false
+arxiv: '2402.15368'

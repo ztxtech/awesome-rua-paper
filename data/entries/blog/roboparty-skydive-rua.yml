@@ -1,0 +1,22 @@
+id: roboparty-skydive-rua
+source_type: blog
+kind: project
+title: skydive-RUA
+authors:
+- RoboParty
+date: '2026-12-16'
+venue: RoboParty
+venue_type: project
+url: https://github.com/Roboparty/skydive-RUA
+tldr: RoboParty's skydive-RUA provides a Go WebRTC service and Python executor that let a vision model issue direct robot actions while the simulator and controller continue running asynchronously.
+tags:
+- system/protocol-bridge
+- system/webrtc
+- system/asynchronous
+- media/streaming
+- topic/robot-use-agents
+- topic/agent-harness
+- artifact/open-source
+- platform/github
+language: en
+featured: true

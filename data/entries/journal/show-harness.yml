@@ -1,0 +1,37 @@
+id: show-harness
+source_type: journal
+kind: paper
+title: 'Show-Harness: Just a VLM Agent Can Play Robots'
+authors:
+- Yanzhe Chen
+- Zechen Bai
+- Zhijun Cao
+- Wenzheng Zeng
+- Kevin Qinghong Lin
+- Yiqi Lin
+- Guoqiang Liang
+- Kevin Yuchen Ma
+- Qiming Huang
+- Mike Zheng Shou
+date: '2026-09-09'
+venue: arXiv
+venue_type: preprint
+url: https://arxiv.org/abs/2609.10522
+tldr: Show-Harness exposes discrete semantic action units that VLM agents select while robot-specific interpreters convert them into actions, supporting zero-shot control and light adaptation.
+tags:
+- topic/robot-use-agents
+- topic/agent-harness
+- interface/direct-control
+- interface/skill-orchestration
+- artifact/paper
+- artifact/open-source
+- platform/arxiv
+- platform/github
+arxiv: '2609.10522'
+language: en
+featured: true
+links:
+  project: https://showlab.github.io/Show-Harness/
+  code: https://github.com/showlab/Show-Harness
+  dataset: https://huggingface.co/datasets/showlab/Show-Harness-Data
+  weights: https://huggingface.co/showlab/Show-Harness-VLMs

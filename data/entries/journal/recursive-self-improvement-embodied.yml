@@ -1,0 +1,24 @@
+id: recursive-self-improvement-embodied
+source_type: journal
+kind: paper
+title: 'Recursive Self-Improvement in Embodied Agents: What the Robot Experiments Show'
+authors:
+- Zhaoqing He
+- Hang Li
+- Xian Pu
+- Li Wang
+date: '2026-12-04'
+venue: arXiv
+venue_type: preprint
+url: https://arxiv.org/abs/2612.06775
+tldr: This survey reviews robot experiments on recursive self-improvement and asks whether experience changes the next learning procedure across policies, skills, rewards, curricula, and hardware.
+tags:
+- topic/self-improvement
+- topic/agentic-robotics
+- topic/surveys
+- artifact/paper
+- artifact/survey
+- platform/arxiv
+arxiv: '2612.06775'
+language: en
+featured: false

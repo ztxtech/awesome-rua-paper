@@ -1,0 +1,35 @@
+id: turborua
+source_type: journal
+kind: paper
+title: 'Think Faster, Act Better: Scaling Down Tool-Free Robot-Use Agents'
+authors:
+- Dengming Zhang
+- Jun-Tao Tang
+- Kengyi Wang
+- Xiru Hu
+- Chenyu Wang
+- Minghao Liu
+- Enrong Xie
+- Yilin Yang
+- Mingda Chen
+date: '2026-12-14'
+venue: arXiv
+venue_type: preprint
+url: https://arxiv.org/abs/2612.21840
+tldr: TurboRUA trains a compact tool-free robot-use agent through mixed trajectory supervision, online reinforcement learning, and context management for faster long-horizon control.
+tags:
+- topic/robot-use-agents
+- topic/post-training
+- topic/foundation-models
+- interface/direct-control
+- artifact/paper
+- artifact/open-weights
+- platform/arxiv
+- platform/github
+arxiv: '2612.21840'
+language: en
+featured: false
+links:
+  project: https://littleor.github.io/TurboRUA
+  code: https://github.com/Littleor/TurboRUA
+  weights: https://huggingface.co/collections/336labs/turborua

@@ -1,0 +1,28 @@
+id: embodied-interaction-policy
+source_type: journal
+kind: paper
+title: 'Embodied Interaction Policy: A Unified Model for Full-Duplex Human-Robot Interaction'
+authors:
+- Youqiang Gui
+- Yunfei Liu
+- Lijian Lin
+- Ye Zhu
+- Jianan Wang
+- Cheng Peng
+- Yu Li
+date: '2026-11-20'
+venue: arXiv
+venue_type: preprint
+url: https://arxiv.org/abs/2611.27327
+tldr: Embodied Interaction Policy couples an audio-interaction expert with a motion expert in a streaming framework for concurrent listening, speaking, and physical behavior in human-robot interaction.
+tags:
+- topic/human-robot-interaction
+- media/full-duplex
+- media/streaming
+- media/audio
+- media/voice
+- artifact/paper
+- platform/arxiv
+arxiv: '2611.27327'
+language: en
+featured: false

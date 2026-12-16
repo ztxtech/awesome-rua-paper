@@ -1,0 +1,27 @@
+id: x-live
+source_type: journal
+kind: paper
+title: 'X-Live: Concurrent Speaking and Acting in Real-Time Voice Agents'
+authors:
+- Hengtao Wu
+- Zhanxun Liu
+- Ningkai Wu
+- Yifan Duan
+- Xie Chen
+date: '2026-12-09'
+venue: arXiv
+venue_type: preprint
+url: https://arxiv.org/abs/2612.14829
+tldr: X-Live enables real-time voice agents to keep speaking while long-running actions execute concurrently, rather than coupling dialogue generation to backend task completion.
+tags:
+- topic/voice-agents
+- media/full-duplex
+- media/real-time
+- media/turn-taking
+- media/interruption
+- system/asynchronous
+- artifact/paper
+- platform/arxiv
+arxiv: '2612.14829'
+language: en
+featured: true

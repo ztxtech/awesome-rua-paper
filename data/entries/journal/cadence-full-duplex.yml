@@ -1,0 +1,28 @@
+id: cadence-full-duplex
+source_type: journal
+kind: paper
+title: 'Cadence: Rethinking Real-Time Communication for Full-Duplex Omni-Model Interaction'
+authors:
+- Ziqian Liu
+- Minghao Li
+- Zhaoyi Li
+- Haiping Wang
+- Hebin Yu
+- Yiming Qiu
+date: '2026-12-10'
+venue: arXiv
+venue_type: preprint
+url: https://arxiv.org/abs/2612.16276
+tldr: Cadence treats a full-duplex omni-model as a stateful computational middlebox that coordinates network transport, model serving, and user playback for real-time interaction.
+tags:
+- topic/voice-agents
+- media/full-duplex
+- media/real-time
+- media/streaming
+- system/scheduling
+- system/routing
+- artifact/paper
+- platform/arxiv
+arxiv: '2612.16276'
+language: en
+featured: true

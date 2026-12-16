@@ -1,0 +1,25 @@
+id: beyond-static-policies
+source_type: journal
+kind: paper
+title: 'Beyond Static Policies: Deployment-Time Intelligence Across the Execution Timeline of Vision-Language-Action Models'
+authors:
+- Xuan Dong
+- Tianhao Niu
+- Zhe Han
+- Qingfu Zhu
+- Wanxiang Che
+date: '2026-12-02'
+venue: arXiv
+venue_type: preprint
+url: https://arxiv.org/abs/2612.03897
+tldr: This survey organizes deployment-time intelligence for VLA models across thinking, steering, verification, online adaptation, and reuse of execution state.
+tags:
+- topic/vla
+- topic/agentic-robotics
+- topic/surveys
+- artifact/paper
+- artifact/survey
+- platform/arxiv
+arxiv: '2612.03897'
+language: en
+featured: false

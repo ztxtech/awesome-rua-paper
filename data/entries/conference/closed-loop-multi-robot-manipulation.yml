@@ -1,0 +1,29 @@
+id: closed-loop-multi-robot-manipulation
+source_type: conference
+kind: paper
+title: A Closed-Loop Multi-Agent Framework for Robust Multi-Robot Manipulation
+authors:
+- Yi-Xiang He
+- Lan Wei
+- Haoming Cen
+- Jian-Jian Jiang
+- Zhuohao Li
+- Guanxing Lu
+- Yihan Yang
+- Dandan Zhang
+- Wei-Shi Zheng
+date: '2026-07-08'
+venue: RSS 2026
+venue_type: conference
+url: https://arxiv.org/abs/2607.06990
+tldr: This framework coordinates a task planner, per-robot manipulation agents, and visual verifiers so failed subtasks trigger local retries or global task reallocation.
+tags:
+- topic/multi-robot
+- topic/agentic-robotics
+- topic/manipulation
+- interface/tool-calls
+- artifact/paper
+- platform/arxiv
+arxiv: '2607.06990'
+language: en
+featured: false
