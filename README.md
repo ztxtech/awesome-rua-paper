@@ -281,4 +281,4 @@ Read [CONTRIBUTING.md](CONTRIBUTING.md) for the PR workflow, TLDR and tagging ru
 
 Curated data and documentation are released under [CC0 1.0](LICENSES/CC0-1.0.txt); source code is released under the [MIT License](LICENSE).
 
-<sub>Generated 2026-12-16T16:52:29Z by `rua-awesome build` from [https://github.com/ztxtech/awesome-rua-paper](https://github.com/ztxtech/awesome-rua-paper).</sub>
+<sub>Generated 2026-12-16T16:53:49Z by `rua-awesome build` from [https://github.com/ztxtech/awesome-rua-paper](https://github.com/ztxtech/awesome-rua-paper).</sub>
