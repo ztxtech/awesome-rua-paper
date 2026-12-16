@@ -323,9 +323,10 @@ def render_readme(
             "**Columns.** `Date` is the first public release date (YYYY-MM-DD). `Venue` is the "
             "journal, conference, blog, channel, or platform. `Citations` is the latest citation "
             "count from Semantic Scholar or OpenAlex (or a manual correction). `Heat` is a "
-            "0–100-style weighted log score over public engagement signals such as GitHub stars, "
-            "Hacker News points, X likes, YouTube views, and Bilibili plays; it is a discovery "
-            "aid, not a quality rating. `TLDR` is a one-sentence summary, and `Tags` are the "
+            "non-negative weighted log score over public engagement signals such as GitHub "
+            "stars, Hacker News points, X likes, YouTube views, and Bilibili plays "
+            "(cold < 6.0, warm 6.0–11.9, hot 12.0–19.9, blazing ≥ 20.0); it is a discovery aid, "
+            "not a quality rating. `TLDR` is a one-sentence summary, and `Tags` are the "
             "entry's first four taxonomy tags; the SQLite database stores all of them.",
             "",
             "## Featured",
