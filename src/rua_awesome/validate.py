@@ -16,7 +16,9 @@ from .build import RepositoryState, load_repository
 from .config import USER_AGENT
 from .models import SOURCE_TYPES, ValidationError
 
-ENTRY_PATH_PATTERN = re.compile(r"^data/entries/(%s)/[^/]+\.ya?ml$" % "|".join(SOURCE_TYPES))
+ENTRY_PATH_PATTERN = re.compile(
+    "^data/entries/({})/[^/]+\\.ya?ml$".format("|".join(SOURCE_TYPES))
+)
 URL_OK_STATUSES = {401, 403, 405, 429}
 URL_TIMEOUT_SECONDS = 10.0
 URL_MAX_WORKERS = 8

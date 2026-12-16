@@ -17,7 +17,7 @@ REPO_URL = "https://github.com/ztxtech/awesome-rua-paper"
 
 @dataclass(frozen=True)
 class RepoPaths:
-    """Resolved paths inside one repository checkout.
+    """Resolved paths inside one repository tree.
 
     Attributes:
         root: Repository root directory.
@@ -58,7 +58,7 @@ class RepoPaths:
         """Resolve all repository paths from a root directory.
 
         Args:
-            root: Repository checkout root or a path inside it.
+            root: Repository root or a path inside it.
 
         Returns:
             RepoPaths: Absolute paths for the repository.

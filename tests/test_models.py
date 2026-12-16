@@ -1,0 +1,250 @@
+"""Tests for entry schema validation and normalization helpers."""
+
+from __future__ import annotations
+
+from datetime import date
+from typing import Any
+
+from rua_awesome.models import (
+    Entry,
+    find_duplicate_errors,
+    normalize_url,
+    parse_entry,
+    slugify,
+    validate_entry,
+)
+
+TAG_IDS = {
+    "topic/robot-use-agents",
+    "topic/full-duplex",
+    "artifact/paper",
+    "artifact/article",
+    "platform/arxiv",
+}
+
+
+def make_entry(**overrides: Any) -> dict[str, Any]:
+    """Build a valid entry mapping with optional overrides.
+
+    Args:
+        **overrides: Fields to replace or add in the base mapping.
+
+    Returns:
+        dict[str, Any]: Entry mapping ready for validation.
+
+    Examples:
+        ```python
+        make_entry(source_type="blog", kind="blog", venue_type="blog")
+        ```
+    """
+    base: dict[str, Any] = {
+        "id": "sample-entry",
+        "source_type": "journal",
+        "kind": "paper",
+        "title": "A Sample Robot-Use Agent Paper",
+        "authors": ["Ada Lovelace", "Grace Hopper"],
+        "date": "2026-12-01",
+        "venue": "arXiv",
+        "venue_type": "preprint",
+        "url": "https://arxiv.org/abs/2612.00001",
+        "tldr": "Presents a sample robot-use agent that composes tools and checks execution feedback.",
+        "tags": ["topic/robot-use-agents", "artifact/paper", "platform/arxiv"],
+        "links": {"code": "https://github.com/example/sample"},
+        "arxiv": "2612.00001",
+        "language": "en",
+        "featured": False,
+    }
+    base.update(overrides)
+    return base
+
+
+def test_slugify_basic() -> None:
+    """Titles become lowercase hyphenated ASCII slugs.
+
+    Returns:
+        None: Asserts slug output.
+
+    Examples:
+        ```python
+        test_slugify_basic()
+        ```
+    """
+    assert slugify("OpenRUA: Robot-Use Agents!") == "openrua-robot-use-agents"
+    assert slugify("全双工模型 Full-Duplex") == "full-duplex"
+
+
+def test_normalize_url_strips_tracking_and_slash() -> None:
+    """URL normalization removes fragments, tracking params, and trailing slashes.
+
+    Returns:
+        None: Asserts normalized URL output.
+
+    Examples:
+        ```python
+        test_normalize_url_strips_tracking_and_slash()
+        ```
+    """
+    assert (
+        normalize_url("https://Example.com/a/?utm_source=x&b=2&a=1#top")
+        == "https://example.com/a?a=1&b=2"
+    )
+
+
+def test_parse_entry_accepts_valid_mapping() -> None:
+    """A complete mapping parses into an Entry without errors.
+
+    Returns:
+        None: Asserts parsed fields.
+
+    Examples:
+        ```python
+        test_parse_entry_accepts_valid_mapping()
+        ```
+    """
+    entry, errors = parse_entry(
+        make_entry(),
+        tag_ids=TAG_IDS,
+        today=date(2026, 12, 16),
+        expected_id="sample-entry",
+        expected_source_type="journal",
+    )
+    assert errors == []
+    assert entry is not None
+    assert entry.id == "sample-entry"
+    assert entry.authors == ("Ada Lovelace", "Grace Hopper")
+    assert entry.source_type == "journal"
+
+
+def test_validate_entry_rejects_unknown_tag_and_bad_tldr() -> None:
+    """Unknown tags, placeholders, and missing periods are reported.
+
+    Returns:
+        None: Asserts validation errors mention affected fields.
+
+    Examples:
+        ```python
+        test_validate_entry_rejects_unknown_tag_and_bad_tldr()
+        ```
+    """
+    errors = validate_entry(
+        make_entry(tags=["topic/unknown"], tldr="TODO summary"),
+        tag_ids=TAG_IDS,
+        today=date(2026, 12, 16),
+    )
+    joined = "\n".join(errors)
+    assert "Unknown tag 'topic/unknown'" in joined
+    assert "placeholder" in joined
+    assert "end with a period" in joined
+
+
+def test_validate_entry_rejects_future_date_and_bad_source_venue_pair() -> None:
+    """Future dates and incompatible source/venue types are rejected.
+
+    Returns:
+        None: Asserts validation errors mention date and venue_type.
+
+    Examples:
+        ```python
+        test_validate_entry_rejects_future_date_and_bad_source_venue_pair()
+        ```
+    """
+    errors = validate_entry(
+        make_entry(date="2030-01-01", venue_type="conference"),
+        tag_ids=TAG_IDS,
+        today=date(2026, 12, 16),
+    )
+    joined = "\n".join(errors)
+    assert "future" in joined
+    assert "venue_type" in joined
+
+
+def test_validate_entry_requires_platform_tag_for_social() -> None:
+    """Social entries must include at least one platform tag.
+
+    Returns:
+        None: Asserts the platform tag requirement is enforced.
+
+    Examples:
+        ```python
+        test_validate_entry_requires_platform_tag_for_social()
+        ```
+    """
+    errors = validate_entry(
+        make_entry(
+            source_type="social",
+            kind="post",
+            venue_type="social",
+            tags=["topic/robot-use-agents"],
+        ),
+        tag_ids=TAG_IDS,
+        today=date(2026, 12, 16),
+    )
+    assert any("platform/*" in message for message in errors)
+
+
+def test_validate_entry_rejects_bad_links_and_id_mismatch() -> None:
+    """Unknown link keys and filename mismatches are reported.
+
+    Returns:
+        None: Asserts validation errors mention links and filename.
+
+    Examples:
+        ```python
+        test_validate_entry_rejects_bad_links_and_id_mismatch()
+        ```
+    """
+    errors = validate_entry(
+        make_entry(links={"unknown": "https://example.com"}),
+        tag_ids=TAG_IDS,
+        today=date(2026, 12, 16),
+        expected_id="other-id",
+    )
+    joined = "\n".join(errors)
+    assert "filename stem" in joined
+    assert "Unknown link key" in joined
+
+
+def test_find_duplicate_errors() -> None:
+    """Duplicate ids, URLs, and arXiv identifiers are detected.
+
+    Returns:
+        None: Asserts duplicate diagnostics are returned.
+
+    Examples:
+        ```python
+        test_find_duplicate_errors()
+        ```
+    """
+    first = Entry(
+        id="first-entry",
+        source_type="journal",
+        kind="paper",
+        title="First Entry",
+        authors=("A",),
+        date="2026-12-01",
+        venue="arXiv",
+        venue_type="preprint",
+        url="https://arxiv.org/abs/2612.00001/",
+        tldr="A first entry that ends with a period and is long enough.",
+        tags=("topic/robot-use-agents",),
+        arxiv="2612.00001",
+    )
+    second = Entry(
+        id="first-entry",
+        source_type="journal",
+        kind="paper",
+        title="Second Entry",
+        authors=("B",),
+        date="2026-12-01",
+        venue="arXiv",
+        venue_type="preprint",
+        url="https://arxiv.org/abs/2612.00001",
+        tldr="A second entry that ends with a period and is long enough.",
+        tags=("topic/robot-use-agents",),
+        arxiv="2612.00001v2",
+    )
+    errors = find_duplicate_errors([first, second])
+    joined = "\n".join(errors)
+    assert "Duplicate entry id" in joined
+    assert "Duplicate URL" in joined
+    assert "Duplicate arXiv id" in joined

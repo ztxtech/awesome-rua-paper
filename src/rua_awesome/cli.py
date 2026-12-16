@@ -51,7 +51,7 @@ def resolve_root(value: str | None) -> Path:
 
     Args:
         value: User-supplied ``--root`` path; ``None`` probes the current directory,
-            then the package checkout root.
+            then the package repository root.
 
     Returns:
         Path: Absolute repository root.

@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import re
 from dataclasses import dataclass, field
-from datetime import date, datetime, timezone
+from datetime import UTC, date, datetime
 from pathlib import Path
 from typing import Any
 from urllib.parse import urlparse
@@ -97,7 +97,7 @@ def today_utc() -> str:
         len(today_utc()) == 10
         ```
     """
-    return datetime.now(timezone.utc).date().isoformat()
+    return datetime.now(UTC).date().isoformat()
 
 
 def now_utc() -> str:
@@ -111,7 +111,7 @@ def now_utc() -> str:
         now_utc().endswith("Z")
         ```
     """
-    return datetime.now(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
+    return datetime.now(UTC).replace(microsecond=0).isoformat().replace("+00:00", "Z")
 
 
 def default_record(now_date: str | None = None) -> MetricsRecord:

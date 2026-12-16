@@ -7,8 +7,8 @@ from typing import Any
 
 from .config import REPO_URL
 from .heat import HEAT_DESCRIPTIONS, HEAT_THRESHOLDS
-from .models import SOURCE_SECTIONS, SOURCE_TYPES, Entry
 from .metrics import MetricsRecord
+from .models import SOURCE_SECTIONS, SOURCE_TYPES, Entry
 from .taxonomy import Taxonomy, tag_slug
 
 LINK_LABELS: dict[str, str] = {
@@ -392,7 +392,7 @@ def render_readme(
             "",
             "-- Full-text search across titles, TLDRs, venues, authors, and tags",
             "SELECT id, title, date FROM entries_fts",
-            "WHERE entries_fts MATCH 'full-duplex' LIMIT 10;",
+            "WHERE entries_fts MATCH '\"full-duplex\"' LIMIT 10;",
             "```",
             "",
             "```bash",

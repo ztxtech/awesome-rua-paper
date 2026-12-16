@@ -209,6 +209,9 @@ dimensions:
     name: Artifact type
     description: What the linked artifact is.
     tags:
+      article:
+        name: Article
+        description: Blog post, report, or news article.
       paper:
         name: Paper
         description: Research paper or preprint.
@@ -285,6 +288,9 @@ dimensions:
       substack:
         name: Substack
         description: Substack essay or newsletter.
+      podcast:
+        name: Podcast
+        description: Podcast episode or transcript.
       official-blog:
         name: Official blog
         description: Company or lab blog.

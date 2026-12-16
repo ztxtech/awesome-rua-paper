@@ -8,8 +8,8 @@ from pathlib import Path
 from typing import Any
 
 from .config import SCHEMA_VERSION
-from .models import Entry, SOURCE_TYPES
 from .metrics import MetricsRecord
+from .models import SOURCE_TYPES, Entry
 from .taxonomy import Taxonomy
 
 SCHEMA_SQL = """

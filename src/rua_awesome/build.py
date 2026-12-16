@@ -11,20 +11,20 @@ from typing import Any
 
 import yaml
 
-from .config import RepoPaths, SCHEMA_VERSION
-from .models import (
-    SOURCE_TYPES,
-    Entry,
-    ValidationError,
-    find_duplicate_errors,
-    parse_entry,
-)
+from .config import SCHEMA_VERSION, RepoPaths
 from .metrics import (
     MetricsFile,
     MetricsRecord,
     load_metrics,
     merge_default_records,
     now_utc,
+)
+from .models import (
+    SOURCE_TYPES,
+    Entry,
+    ValidationError,
+    find_duplicate_errors,
+    parse_entry,
 )
 from .render import render_readme, render_tags_doc
 from .store import write_database
