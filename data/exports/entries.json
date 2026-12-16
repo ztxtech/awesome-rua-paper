@@ -4356,11 +4356,11 @@
     "doi": null,
     "language": "en",
     "featured": false,
-    "citation_count": 0,
-    "citation_source": "none",
+    "citation_count": 15806,
+    "citation_source": "openalex",
     "citation_updated_at": "2026-12-16",
-    "heat_score": 5.0,
-    "heat_level": "warm",
+    "heat_score": 13.4,
+    "heat_level": "hot",
     "heat_updated_at": "2026-12-16",
     "signals": [
       {

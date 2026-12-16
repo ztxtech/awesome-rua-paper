@@ -1,5 +1,5 @@
 schema_version: 1
-generated_at: '2026-12-16T16:49:42Z'
+generated_at: '2026-12-16T16:52:29Z'
 entries:
   agent-as-policy:
     updated_at: '2026-12-16'
@@ -1690,12 +1690,12 @@ entries:
   react:
     updated_at: '2026-12-16'
     citations:
-      count: 0
-      source: none
+      count: 15806
+      source: openalex
       updated_at: '2026-12-16'
     heat:
-      score: 5.0
-      level: warm
+      score: 13.4
+      level: hot
       updated_at: '2026-12-16'
     signals:
     - source: hacker_news
