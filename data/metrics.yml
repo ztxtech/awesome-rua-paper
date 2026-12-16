@@ -1,10 +1,10 @@
 schema_version: 1
-generated_at: '2026-12-16T16:46:40Z'
+generated_at: '2026-12-16T16:49:42Z'
 entries:
   agent-as-policy:
     updated_at: '2026-12-16'
     citations:
-      count: 66
+      count: 65
       source: semantic_scholar
       updated_at: '2026-12-16'
     heat:
@@ -16,22 +16,22 @@ entries:
       metric: stars
       value: 69
       url: https://github.com/agent-as-policy-2026/agent-as-policy
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
     - source: github
       metric: forks
       value: 4
       url: https://github.com/agent-as-policy-2026/agent-as-policy
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
     - source: huggingface
       metric: likes
       value: 4
       url: https://huggingface.co/datasets/Agent-as-Policy/agent-as-policy
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
     - source: huggingface
       metric: downloads
       value: 4269
       url: https://huggingface.co/datasets/Agent-as-Policy/agent-as-policy
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
   agent-home-robot-hub:
     updated_at: '2026-12-16'
     citations:
@@ -47,12 +47,12 @@ entries:
       metric: stars
       value: 198
       url: https://github.com/ianhequn/agent-home-robot-hub
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
     - source: github
       metric: forks
       value: 0
       url: https://github.com/ianhequn/agent-home-robot-hub
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
   agentic-ai-long-horizon:
     updated_at: '2026-12-16'
     citations:
@@ -79,12 +79,12 @@ entries:
       metric: stars
       value: 0
       url: https://github.com/VT-Collab/agentic-tutorial
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
     - source: github
       metric: forks
       value: 1
       url: https://github.com/VT-Collab/agentic-tutorial
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
   aha-failure-reasoning:
     updated_at: '2026-12-16'
     citations:
@@ -100,12 +100,12 @@ entries:
       metric: stars
       value: 79
       url: https://github.com/NVlabs/AHA
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
     - source: github
       metric: forks
       value: 9
       url: https://github.com/NVlabs/AHA
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
   alex-smola-talking-while-thinking:
     updated_at: '2026-12-16'
     citations:
@@ -132,12 +132,12 @@ entries:
       metric: stars
       value: 934
       url: https://github.com/alfworld/alfworld
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
     - source: github
       metric: forks
       value: 108
       url: https://github.com/alfworld/alfworld
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
   amphionlive:
     updated_at: '2026-12-16'
     citations:
@@ -164,27 +164,27 @@ entries:
       metric: likes
       value: 2124
       url: https://x.com/i/status/2098103320208712049
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
     - source: x
       metric: reposts
       value: 237
       url: https://x.com/i/status/2098103320208712049
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
     - source: x
       metric: replies
       value: 310
       url: https://x.com/i/status/2098103320208712049
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
     - source: x
       metric: bookmarks
       value: 854
       url: https://x.com/i/status/2098103320208712049
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
     - source: x
       metric: views
-      value: 1985038
+      value: 1985041
       url: https://x.com/i/status/2098103320208712049
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
   anthropic-claude-plays-robotics:
     updated_at: '2026-12-16'
     citations:
@@ -200,12 +200,12 @@ entries:
       metric: points
       value: 3
       url: https://news.ycombinator.com/item?id=48980787
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
     - source: hacker_news
       metric: comments
       value: 0
       url: https://news.ycombinator.com/item?id=48980787
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
   apxinf-race-an-efficient-robot-use-agent-system-via-cloud-edge:
     updated_at: '2026-12-16'
     citations:
@@ -221,12 +221,12 @@ entries:
       metric: stars
       value: 359
       url: https://github.com/RLinf/APXinf-robo
-      collected_at: '2026-12-16T16:46:41Z'
+      collected_at: '2026-12-16T16:49:42Z'
     - source: github
       metric: forks
       value: 49
       url: https://github.com/RLinf/APXinf-robo
-      collected_at: '2026-12-16T16:46:41Z'
+      collected_at: '2026-12-16T16:49:42Z'
   atomharness:
     updated_at: '2026-12-16'
     citations:
@@ -242,12 +242,12 @@ entries:
       metric: stars
       value: 3
       url: https://github.com/BWR-hhh/AtomHarness
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
     - source: github
       metric: forks
       value: 0
       url: https://github.com/BWR-hhh/AtomHarness
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
   bayesian-rua:
     updated_at: '2026-12-16'
     citations:
@@ -263,12 +263,12 @@ entries:
       metric: stars
       value: 5
       url: https://github.com/DataArcTech/Bayesian-RUA
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
     - source: github
       metric: forks
       value: 0
       url: https://github.com/DataArcTech/Bayesian-RUA
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
   beyond-static-policies:
     updated_at: '2026-12-16'
     citations:
@@ -293,19 +293,19 @@ entries:
     signals:
     - source: bilibili
       metric: views
-      value: 142924
+      value: 143870
       url: https://www.bilibili.com/video/BV1NEUPz4EK9
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
     - source: bilibili
       metric: likes
-      value: 2984
+      value: 2999
       url: https://www.bilibili.com/video/BV1NEUPz4EK9
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
     - source: bilibili
       metric: comments
-      value: 1087
+      value: 1093
       url: https://www.bilibili.com/video/BV1NEUPz4EK9
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
   bilibili-skydive-robot-controller:
     updated_at: '2026-12-16'
     citations:
@@ -319,19 +319,19 @@ entries:
     signals:
     - source: bilibili
       metric: views
-      value: 57719
+      value: 58216
       url: https://www.bilibili.com/video/BV1iJUTzWEhP
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
     - source: bilibili
       metric: likes
-      value: 1157
+      value: 1168
       url: https://www.bilibili.com/video/BV1iJUTzWEhP
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
     - source: bilibili
       metric: comments
-      value: 573
+      value: 577
       url: https://www.bilibili.com/video/BV1iJUTzWEhP
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
   bingao-chen-framework-agentic-robotics:
     updated_at: '2026-12-16'
     citations:
@@ -347,27 +347,27 @@ entries:
       metric: likes
       value: 278
       url: https://x.com/i/status/2130295900228784160
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
     - source: x
       metric: reposts
       value: 31
       url: https://x.com/i/status/2130295900228784160
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
     - source: x
       metric: replies
       value: 11
       url: https://x.com/i/status/2130295900228784160
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
     - source: x
       metric: bookmarks
       value: 351
       url: https://x.com/i/status/2130295900228784160
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
     - source: x
       metric: views
-      value: 20995
+      value: 21000
       url: https://x.com/i/status/2130295900228784160
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
   boson-higgs-realtime-1-5:
     updated_at: '2026-12-16'
     citations:
@@ -383,12 +383,12 @@ entries:
       metric: points
       value: 2
       url: https://news.ycombinator.com/item?id=50800636
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
     - source: hacker_news
       metric: comments
       value: 0
       url: https://news.ycombinator.com/item?id=50800636
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
   boson-higgs-realtime-duplex:
     updated_at: '2026-12-16'
     citations:
@@ -425,7 +425,7 @@ entries:
   cap-x:
     updated_at: '2026-12-16'
     citations:
-      count: 295
+      count: 292
       source: semantic_scholar
       updated_at: '2026-12-16'
     heat:
@@ -437,20 +437,20 @@ entries:
       metric: stars
       value: 980
       url: https://github.com/capgym/cap-x
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
     - source: github
       metric: forks
       value: 143
       url: https://github.com/capgym/cap-x
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
   chatgpt-for-robotics:
     updated_at: '2026-12-16'
     citations:
-      count: 419
-      source: crossref
+      count: 806
+      source: semantic_scholar
       updated_at: '2026-12-16'
     heat:
-      score: 13.7
+      score: 14.3
       level: hot
       updated_at: '2026-12-16'
     signals:
@@ -458,12 +458,12 @@ entries:
       metric: stars
       value: 2126
       url: https://github.com/microsoft/PromptCraft-Robotics
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
     - source: github
       metric: forks
       value: 220
       url: https://github.com/microsoft/PromptCraft-Robotics
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
   cleanrua:
     updated_at: '2026-12-16'
     citations:
@@ -479,12 +479,12 @@ entries:
       metric: stars
       value: 98
       url: https://github.com/Agentic-Intelligence-Lab/CleanRUA
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
     - source: github
       metric: forks
       value: 3
       url: https://github.com/Agentic-Intelligence-Lab/CleanRUA
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
   closed-loop-multi-robot-manipulation:
     updated_at: '2026-12-16'
     citations:
@@ -510,7 +510,7 @@ entries:
   code-as-policies:
     updated_at: '2026-12-16'
     citations:
-      count: 2674
+      count: 2671
       source: semantic_scholar
       updated_at: '2026-12-16'
     heat:
@@ -521,11 +521,11 @@ entries:
   codebotler:
     updated_at: '2026-12-16'
     citations:
-      count: 39
-      source: crossref
+      count: 77
+      source: semantic_scholar
       updated_at: '2026-12-16'
     heat:
-      score: 6.7
+      score: 7.2
       level: warm
       updated_at: '2026-12-16'
     signals:
@@ -533,12 +533,12 @@ entries:
       metric: stars
       value: 26
       url: https://github.com/ut-amrl/codebotler
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
     - source: github
       metric: forks
       value: 3
       url: https://github.com/ut-amrl/codebotler
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
   codescaff:
     updated_at: '2026-12-16'
     citations:
@@ -565,12 +565,12 @@ entries:
       metric: points
       value: 1
       url: https://news.ycombinator.com/item?id=50399612
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
     - source: hacker_news
       metric: comments
       value: 0
       url: https://news.ycombinator.com/item?id=50399612
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
   corl-2026-agentic-robotics-workshop:
     updated_at: '2026-12-16'
     citations:
@@ -584,9 +584,9 @@ entries:
     signals:
     - source: youtube
       metric: views
-      value: 1631
+      value: 1629
       url: https://www.youtube.com/watch?v=SuZwqlS-weA
-      collected_at: '2026-12-16T16:26:18Z'
+      collected_at: '2026-12-16T16:49:42Z'
   demoevo:
     updated_at: '2026-12-16'
     citations:
@@ -635,12 +635,12 @@ entries:
       metric: stars
       value: 307
       url: https://github.com/embodied-agent-interface/embodied-agent-interface
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
     - source: github
       metric: forks
       value: 28
       url: https://github.com/embodied-agent-interface/embodied-agent-interface
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
   embodied-ai-101-skydive-transcript:
     updated_at: '2026-12-16'
     citations:
@@ -678,12 +678,12 @@ entries:
       metric: stars
       value: 370
       url: https://github.com/EmbodiedBench/EmbodiedBench
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
     - source: github
       metric: forks
       value: 43
       url: https://github.com/EmbodiedBench/EmbodiedBench
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
   emerge-harness:
     updated_at: '2026-12-16'
     citations:
@@ -699,12 +699,12 @@ entries:
       metric: stars
       value: 6
       url: https://github.com/EMERGE-Policy/EMERGE-Harness
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
     - source: github
       metric: forks
       value: 0
       url: https://github.com/EMERGE-Policy/EMERGE-Harness
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
   emerge-icl:
     updated_at: '2026-12-16'
     citations:
@@ -720,12 +720,12 @@ entries:
       metric: stars
       value: 0
       url: https://github.com/EMERGE-Policy/EMERGE-ICL
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
     - source: github
       metric: forks
       value: 0
       url: https://github.com/EMERGE-Policy/EMERGE-ICL
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
   emos:
     updated_at: '2026-12-16'
     citations:
@@ -741,12 +741,12 @@ entries:
       metric: stars
       value: 81
       url: https://github.com/SgtVincent/EMOS
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
     - source: github
       metric: forks
       value: 12
       url: https://github.com/SgtVincent/EMOS
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
   envisioning-agentic-robotics:
     updated_at: '2026-12-16'
     citations:
@@ -773,12 +773,12 @@ entries:
       metric: stars
       value: 787
       url: https://github.com/roboterax/Fast-RUA
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
     - source: github
       metric: forks
-      value: 48
+      value: 49
       url: https://github.com/roboterax/Fast-RUA
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
   findgoodai-skydive-rua-robodive:
     updated_at: '2026-12-16'
     citations:
@@ -805,12 +805,12 @@ entries:
       metric: stars
       value: 199
       url: https://github.com/fishaudio/fish-realtime
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
     - source: github
       metric: forks
       value: 17
       url: https://github.com/fishaudio/fish-realtime
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
   flashrua:
     updated_at: '2026-12-16'
     citations:
@@ -825,12 +825,12 @@ entries:
   foundation-models-in-robotics-ijrr:
     updated_at: '2026-12-16'
     citations:
-      count: 272
-      source: crossref
+      count: 511
+      source: semantic_scholar
       updated_at: '2026-12-16'
     heat:
-      score: 4.9
-      level: cold
+      score: 5.4
+      level: warm
       updated_at: '2026-12-16'
     signals: []
   gemini-robotics-1-5:
@@ -868,14 +868,14 @@ entries:
     signals:
     - source: hacker_news
       metric: points
-      value: 1682
+      value: 1683
       url: https://news.ycombinator.com/item?id=50895017
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
     - source: hacker_news
       metric: comments
       value: 418
       url: https://news.ycombinator.com/item?id=50895017
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
   hamster:
     updated_at: '2026-12-16'
     citations:
@@ -900,14 +900,14 @@ entries:
     signals:
     - source: github
       metric: stars
-      value: 163
+      value: 164
       url: https://github.com/Hebbian-Robotics/rua
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
     - source: github
       metric: forks
       value: 24
       url: https://github.com/Hebbian-Robotics/rua
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
   hexafuture-skyrua:
     updated_at: '2026-12-16'
     citations:
@@ -923,16 +923,16 @@ entries:
       metric: stars
       value: 14
       url: https://github.com/HexaFuture/SkyRUA
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
     - source: github
       metric: forks
       value: 0
       url: https://github.com/HexaFuture/SkyRUA
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
   hi-robot:
     updated_at: '2026-12-16'
     citations:
-      count: 427
+      count: 426
       source: semantic_scholar
       updated_at: '2026-12-16'
     heat:
@@ -953,9 +953,9 @@ entries:
     signals:
     - source: youtube
       metric: views
-      value: 2987
+      value: 2988
       url: https://www.youtube.com/watch?v=Hco-tpjsEuc
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
   hu-po-real2sim2real:
     updated_at: '2026-12-16'
     citations:
@@ -971,7 +971,7 @@ entries:
       metric: views
       value: 2062
       url: https://www.youtube.com/watch?v=9YioJzz0tpk
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
   hud-on-robot-use-agents:
     updated_at: '2026-12-16'
     citations:
@@ -998,20 +998,20 @@ entries:
       metric: points
       value: 3
       url: https://news.ycombinator.com/item?id=46514069
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
     - source: hacker_news
       metric: comments
       value: 0
       url: https://news.ycombinator.com/item?id=46514069
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
   human-in-loop-robot-replanning:
     updated_at: '2026-12-16'
     citations:
-      count: 11
-      source: crossref
+      count: 10
+      source: semantic_scholar
       updated_at: '2026-12-16'
     heat:
-      score: 2.2
+      score: 2.1
       level: cold
       updated_at: '2026-12-16'
     signals: []
@@ -1030,12 +1030,12 @@ entries:
       metric: points
       value: 2
       url: https://news.ycombinator.com/item?id=32358477
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
     - source: hacker_news
       metric: comments
       value: 1
       url: https://news.ycombinator.com/item?id=32358477
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
   insync:
     updated_at: '2026-12-16'
     citations:
@@ -1051,12 +1051,12 @@ entries:
       metric: stars
       value: 128
       url: https://github.com/InSync-robotics/InSync
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
     - source: github
       metric: forks
       value: 4
       url: https://github.com/InSync-robotics/InSync
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
   jack-primer-agentic-robotics:
     updated_at: '2026-12-16'
     citations:
@@ -1072,32 +1072,32 @@ entries:
       metric: likes
       value: 559
       url: https://x.com/i/status/2130329499149451609
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
     - source: x
       metric: reposts
       value: 76
       url: https://x.com/i/status/2130329499149451609
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
     - source: x
       metric: replies
       value: 72
       url: https://x.com/i/status/2130329499149451609
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
     - source: x
       metric: bookmarks
       value: 821
       url: https://x.com/i/status/2130329499149451609
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
     - source: x
       metric: views
-      value: 109485
+      value: 109516
       url: https://x.com/i/status/2130329499149451609
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
   joint-robot-planning-llm:
     updated_at: '2026-12-16'
     citations:
-      count: 31
-      source: crossref
+      count: 30
+      source: semantic_scholar
       updated_at: '2026-12-16'
     heat:
       score: 3.0
@@ -1117,29 +1117,29 @@ entries:
     signals:
     - source: x
       metric: likes
-      value: 1168
+      value: 1170
       url: https://x.com/i/status/2132690652102037679
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
     - source: x
       metric: reposts
       value: 110
       url: https://x.com/i/status/2132690652102037679
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
     - source: x
       metric: replies
       value: 47
       url: https://x.com/i/status/2132690652102037679
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
     - source: x
       metric: bookmarks
-      value: 538
+      value: 539
       url: https://x.com/i/status/2132690652102037679
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
     - source: x
       metric: views
-      value: 309539
+      value: 311489
       url: https://x.com/i/status/2132690652102037679
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
   ken-goldberg-goosebumps-agentic-robotics:
     updated_at: '2026-12-16'
     citations:
@@ -1155,37 +1155,37 @@ entries:
       metric: points
       value: 3
       url: https://news.ycombinator.com/item?id=49765295
-      collected_at: '2026-12-16T16:09:42Z'
+      collected_at: '2026-12-16T16:49:42Z'
     - source: hacker_news
       metric: comments
       value: 0
       url: https://news.ycombinator.com/item?id=49765295
-      collected_at: '2026-12-16T16:09:42Z'
+      collected_at: '2026-12-16T16:49:42Z'
     - source: x
       metric: likes
       value: 893
       url: https://x.com/i/status/2100986412762087909
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
     - source: x
       metric: reposts
       value: 120
       url: https://x.com/i/status/2100986412762087909
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
     - source: x
       metric: replies
       value: 35
       url: https://x.com/i/status/2100986412762087909
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
     - source: x
       metric: bookmarks
       value: 1103
       url: https://x.com/i/status/2100986412762087909
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
     - source: x
       metric: views
-      value: 1103542
+      value: 1103550
       url: https://x.com/i/status/2100986412762087909
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
   kevablack-agentic-robotics-behind-schedule:
     updated_at: '2026-12-16'
     citations:
@@ -1201,27 +1201,27 @@ entries:
       metric: likes
       value: 268
       url: https://x.com/i/status/2128919996499972173
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
     - source: x
       metric: reposts
       value: 24
       url: https://x.com/i/status/2128919996499972173
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
     - source: x
       metric: replies
       value: 14
       url: https://x.com/i/status/2128919996499972173
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
     - source: x
       metric: bookmarks
       value: 180
       url: https://x.com/i/status/2128919996499972173
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
     - source: x
       metric: views
-      value: 536170
+      value: 536196
       url: https://x.com/i/status/2128919996499972173
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
   language-to-action-robot-cognition:
     updated_at: '2026-12-16'
     citations:
@@ -1248,12 +1248,12 @@ entries:
       metric: stars
       value: 1947
       url: https://github.com/RLinf/RPent
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
     - source: github
       metric: forks
       value: 199
       url: https://github.com/RLinf/RPent
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
   levels-of-embodied-intelligence:
     updated_at: '2026-12-16'
     citations:
@@ -1269,12 +1269,12 @@ entries:
       metric: stars
       value: 18
       url: https://github.com/Roban-AI/levels-of-embodied-intelligence
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
     - source: github
       metric: forks
       value: 1
       url: https://github.com/Roban-AI/levels-of-embodied-intelligence
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
   linuxdo-skydive-embodied-impact:
     updated_at: '2026-12-16'
     citations:
@@ -1289,12 +1289,12 @@ entries:
   llms-for-hri-review:
     updated_at: '2026-12-16'
     citations:
-      count: 259
-      source: crossref
+      count: 328
+      source: semantic_scholar
       updated_at: '2026-12-16'
     heat:
-      score: 4.8
-      level: cold
+      score: 5.0
+      level: warm
       updated_at: '2026-12-16'
     signals: []
   lota-bench:
@@ -1323,12 +1323,12 @@ entries:
       metric: stars
       value: 40
       url: https://github.com/fast-rua/making-rua-fast
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
     - source: github
       metric: forks
       value: 2
       url: https://github.com/fast-rua/making-rua-fast
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
   marilyn-liu-real2sim2real-comeback:
     updated_at: '2026-12-16'
     citations:
@@ -1344,27 +1344,27 @@ entries:
       metric: likes
       value: 256
       url: https://x.com/i/status/2128681942363304107
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
     - source: x
       metric: reposts
       value: 23
       url: https://x.com/i/status/2128681942363304107
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
     - source: x
       metric: replies
       value: 6
       url: https://x.com/i/status/2128681942363304107
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
     - source: x
       metric: bookmarks
       value: 335
       url: https://x.com/i/status/2128681942363304107
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
     - source: x
       metric: views
-      value: 26541
+      value: 26552
       url: https://x.com/i/status/2128681942363304107
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
   meet-skydive:
     updated_at: '2026-12-16'
     citations:
@@ -1378,14 +1378,14 @@ entries:
     signals:
     - source: hacker_news
       metric: points
-      value: 1682
+      value: 1683
       url: https://news.ycombinator.com/item?id=50895017
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
     - source: hacker_news
       metric: comments
       value: 1464
       url: https://news.ycombinator.com/item?id=50895017
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
   multimodal-embodied-agents:
     updated_at: '2026-12-16'
     citations:
@@ -1401,12 +1401,12 @@ entries:
       metric: stars
       value: 285
       url: https://github.com/showlab/Awesome-Multimodal-Embodied-Agent
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
     - source: github
       metric: forks
       value: 16
       url: https://github.com/showlab/Awesome-Multimodal-Embodied-Agent
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
   nav-rua:
     updated_at: '2026-12-16'
     citations:
@@ -1422,12 +1422,12 @@ entries:
       metric: stars
       value: 3
       url: https://github.com/leilegelei1/nav-rua
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
     - source: github
       metric: forks
       value: 0
       url: https://github.com/leilegelei1/nav-rua
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
   ok-robot:
     updated_at: '2026-12-16'
     citations:
@@ -1443,12 +1443,12 @@ entries:
       metric: stars
       value: 622
       url: https://github.com/ok-robot/ok-robot
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
     - source: github
       metric: forks
       value: 44
       url: https://github.com/ok-robot/ok-robot
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
   one-more-look-and-it-ll-explode-llm-controlled-robots-lose-reachable:
     updated_at: '2026-12-16'
     citations:
@@ -1473,9 +1473,9 @@ entries:
     signals:
     - source: youtube
       metric: views
-      value: 2895262
+      value: 2912884
       url: https://www.youtube.com/watch?v=suIHOhNhgao
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
   opendcai-robodive-three-clock:
     updated_at: '2026-12-16'
     citations:
@@ -1489,22 +1489,22 @@ entries:
     signals:
     - source: github
       metric: stars
-      value: 126
+      value: 128
       url: https://github.com/OpenDCAI/Robodive
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
     - source: github
       metric: forks
       value: 8
       url: https://github.com/OpenDCAI/Robodive
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
   openrua:
     updated_at: '2026-12-16'
     citations:
-      count: 52
+      count: 50
       source: semantic_scholar
       updated_at: '2026-12-16'
     heat:
-      score: 8.6
+      score: 8.5
       level: warm
       updated_at: '2026-12-16'
     signals:
@@ -1512,12 +1512,12 @@ entries:
       metric: stars
       value: 144
       url: https://github.com/terminalworld/OpenRUA
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
     - source: github
       metric: forks
       value: 4
       url: https://github.com/terminalworld/OpenRUA
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
   partnr:
     updated_at: '2026-12-16'
     citations:
@@ -1533,26 +1533,26 @@ entries:
       metric: stars
       value: 419
       url: https://github.com/facebookresearch/partnr-planner
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
     - source: github
       metric: forks
       value: 57
       url: https://github.com/facebookresearch/partnr-planner
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
     - source: hacker_news
       metric: points
       value: 1
       url: https://news.ycombinator.com/item?id=42979341
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
     - source: hacker_news
       metric: comments
       value: 0
       url: https://news.ycombinator.com/item?id=42979341
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
   pear-native-robot-use:
     updated_at: '2026-12-16'
     citations:
-      count: 26
+      count: 25
       source: semantic_scholar
       updated_at: '2026-12-16'
     heat:
@@ -1564,22 +1564,22 @@ entries:
       metric: stars
       value: 1400
       url: https://github.com/mit-han-lab/pear
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
     - source: github
       metric: forks
       value: 83
       url: https://github.com/mit-han-lab/pear
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
     - source: hacker_news
       metric: points
       value: 1
       url: https://news.ycombinator.com/item?id=50585532
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
     - source: hacker_news
       metric: comments
       value: 0
       url: https://news.ycombinator.com/item?id=50585532
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
   percepttwin:
     updated_at: '2026-12-16'
     citations:
@@ -1606,12 +1606,12 @@ entries:
       metric: points
       value: 2
       url: https://news.ycombinator.com/item?id=50642904
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
     - source: hacker_news
       metric: comments
       value: 0
       url: https://news.ycombinator.com/item?id=50642904
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
   physical-ai-concepts:
     updated_at: '2026-12-16'
     citations:
@@ -1649,12 +1649,12 @@ entries:
       metric: stars
       value: 4
       url: https://github.com/EchO-NN/PRIORA
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
     - source: github
       metric: forks
       value: 0
       url: https://github.com/EchO-NN/PRIORA
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
   progprompt:
     updated_at: '2026-12-16'
     citations:
@@ -1669,7 +1669,7 @@ entries:
   pyrua-lean:
     updated_at: '2026-12-16'
     citations:
-      count: 75
+      count: 74
       source: semantic_scholar
       updated_at: '2026-12-16'
     heat:
@@ -1681,12 +1681,12 @@ entries:
       metric: stars
       value: 511
       url: https://github.com/DAGroup-PKU/PyRUA-Lean
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
     - source: github
       metric: forks
       value: 22
       url: https://github.com/DAGroup-PKU/PyRUA-Lean
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
   react:
     updated_at: '2026-12-16'
     citations:
@@ -1702,20 +1702,20 @@ entries:
       metric: points
       value: 108
       url: https://news.ycombinator.com/item?id=35238937
-      collected_at: '2026-12-16T16:26:18Z'
+      collected_at: '2026-12-16T16:49:42Z'
     - source: hacker_news
       metric: comments
       value: 29
       url: https://news.ycombinator.com/item?id=35238937
-      collected_at: '2026-12-16T16:26:18Z'
+      collected_at: '2026-12-16T16:49:42Z'
   real-mobile-manipulation:
     updated_at: '2026-12-16'
     citations:
-      count: 9
+      count: 8
       source: semantic_scholar
       updated_at: '2026-12-16'
     heat:
-      score: 6.1
+      score: 6.0
       level: warm
       updated_at: '2026-12-16'
     signals:
@@ -1723,12 +1723,12 @@ entries:
       metric: stars
       value: 63
       url: https://github.com/InternRobotics/REAL
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
     - source: github
       metric: forks
       value: 1
       url: https://github.com/InternRobotics/REAL
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
   recursive-self-improvement-embodied:
     updated_at: '2026-12-16'
     citations:
@@ -1755,16 +1755,16 @@ entries:
       metric: stars
       value: 117
       url: https://github.com/real-stanford/reflect
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
     - source: github
       metric: forks
       value: 11
       url: https://github.com/real-stanford/reflect
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
   rekep:
     updated_at: '2026-12-16'
     citations:
-      count: 665
+      count: 662
       source: semantic_scholar
       updated_at: '2026-12-16'
     heat:
@@ -1775,18 +1775,18 @@ entries:
   reporting-guidelines-llm-hri:
     updated_at: '2026-12-16'
     citations:
-      count: 6
-      source: crossref
+      count: 9
+      source: semantic_scholar
       updated_at: '2026-12-16'
     heat:
-      score: 1.7
+      score: 2.0
       level: cold
       updated_at: '2026-12-16'
     signals: []
   rho-robotics-harness:
     updated_at: '2026-12-16'
     citations:
-      count: 58
+      count: 57
       source: semantic_scholar
       updated_at: '2026-12-16'
     heat:
@@ -1798,12 +1798,12 @@ entries:
       metric: stars
       value: 40
       url: https://github.com/KE7/helix
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
     - source: github
       metric: forks
       value: 5
       url: https://github.com/KE7/helix
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
   robo-curve-block-placement-agent-policy:
     updated_at: '2026-12-16'
     citations:
@@ -1819,27 +1819,27 @@ entries:
       metric: likes
       value: 5720
       url: https://x.com/i/status/2096064315115839904
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
     - source: x
       metric: reposts
       value: 626
       url: https://x.com/i/status/2096064315115839904
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
     - source: x
       metric: replies
       value: 163
       url: https://x.com/i/status/2096064315115839904
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
     - source: x
       metric: bookmarks
       value: 1781
       url: https://x.com/i/status/2096064315115839904
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
     - source: x
       metric: views
-      value: 1983102
+      value: 1983106
       url: https://x.com/i/status/2096064315115839904
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
   robo-harm-gpt-6-astra:
     updated_at: '2026-12-16'
     citations:
@@ -1855,31 +1855,31 @@ entries:
       metric: likes
       value: 10943
       url: https://x.com/i/status/2101118049944543545
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
     - source: x
       metric: reposts
       value: 1155
       url: https://x.com/i/status/2101118049944543545
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
     - source: x
       metric: replies
       value: 857
       url: https://x.com/i/status/2101118049944543545
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
     - source: x
       metric: bookmarks
-      value: 4156
+      value: 4155
       url: https://x.com/i/status/2101118049944543545
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
     - source: x
       metric: views
-      value: 12155094
+      value: 12155097
       url: https://x.com/i/status/2101118049944543545
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
   robocasa:
     updated_at: '2026-12-16'
     citations:
-      count: 795
+      count: 793
       source: semantic_scholar
       updated_at: '2026-12-16'
     heat:
@@ -1891,16 +1891,16 @@ entries:
       metric: points
       value: 1
       url: https://news.ycombinator.com/item?id=40698359
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
     - source: hacker_news
       metric: comments
       value: 0
       url: https://news.ycombinator.com/item?id=40698359
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
   robocasa365:
     updated_at: '2026-12-16'
     citations:
-      count: 295
+      count: 294
       source: semantic_scholar
       updated_at: '2026-12-16'
     heat:
@@ -1923,12 +1923,12 @@ entries:
       metric: stars
       value: 80
       url: https://github.com/qiuboxiang/RoboCerebra
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
     - source: github
       metric: forks
       value: 6
       url: https://github.com/qiuboxiang/RoboCerebra
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
   robocodex:
     updated_at: '2026-12-16'
     citations:
@@ -1966,12 +1966,12 @@ entries:
       metric: stars
       value: 8
       url: https://github.com/Roboparty/skydive-RUA
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
     - source: github
       metric: forks
       value: 1
       url: https://github.com/Roboparty/skydive-RUA
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
   robot-harness:
     updated_at: '2026-12-16'
     citations:
@@ -1987,12 +1987,12 @@ entries:
       metric: stars
       value: 66
       url: https://github.com/xiao-yang25/robot-harness
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
     - source: github
       metric: forks
       value: 6
       url: https://github.com/xiao-yang25/robot-harness
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
   robota-rsi:
     updated_at: '2026-12-16'
     citations:
@@ -2007,11 +2007,11 @@ entries:
   robotgpt:
     updated_at: '2026-12-16'
     citations:
-      count: 112
-      source: crossref
+      count: 137
+      source: semantic_scholar
       updated_at: '2026-12-16'
     heat:
-      score: 4.1
+      score: 4.3
       level: cold
       updated_at: '2026-12-16'
     signals: []
@@ -2030,12 +2030,12 @@ entries:
       metric: stars
       value: 267
       url: https://github.com/MandiZhao/robot-collab
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
     - source: github
       metric: forks
       value: 44
       url: https://github.com/MandiZhao/robot-collab
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
   ruaboard:
     updated_at: '2026-12-16'
     citations:
@@ -2051,27 +2051,27 @@ entries:
       metric: stars
       value: 5
       url: https://github.com/Agentic-Intelligence-Lab/ruaboard
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
     - source: github
       metric: forks
       value: 0
       url: https://github.com/Agentic-Intelligence-Lab/ruaboard
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
   s-atlas-conformal-planning:
     updated_at: '2026-12-16'
     citations:
-      count: 15
-      source: crossref
+      count: 33
+      source: semantic_scholar
       updated_at: '2026-12-16'
     heat:
-      score: 2.4
+      score: 3.1
       level: cold
       updated_at: '2026-12-16'
     signals: []
   saycan:
     updated_at: '2026-12-16'
     citations:
-      count: 4566
+      count: 4563
       source: semantic_scholar
       updated_at: '2026-12-16'
     heat:
@@ -2083,12 +2083,12 @@ entries:
       metric: points
       value: 1
       url: https://news.ycombinator.com/item?id=32508736
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
     - source: hacker_news
       metric: comments
       value: 0
       url: https://news.ycombinator.com/item?id=32508736
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
   sayplan:
     updated_at: '2026-12-16'
     citations:
@@ -2103,11 +2103,11 @@ entries:
   scarecrows-in-oz:
     updated_at: '2026-12-16'
     citations:
-      count: 35
-      source: crossref
+      count: 45
+      source: semantic_scholar
       updated_at: '2026-12-16'
     heat:
-      score: 3.1
+      score: 3.3
       level: cold
       updated_at: '2026-12-16'
     signals: []
@@ -2148,12 +2148,12 @@ entries:
       metric: stars
       value: 6
       url: https://github.com/ai-nuts/self-shot-code
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
     - source: github
       metric: forks
       value: 0
       url: https://github.com/ai-nuts/self-shot-code
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
   show-harness:
     updated_at: '2026-12-16'
     citations:
@@ -2169,22 +2169,22 @@ entries:
       metric: stars
       value: 681
       url: https://github.com/showlab/Show-Harness
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
     - source: github
       metric: forks
       value: 42
       url: https://github.com/showlab/Show-Harness
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
     - source: huggingface
       metric: likes
       value: 6
       url: https://huggingface.co/datasets/showlab/Show-Harness-Data
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
     - source: huggingface
       metric: downloads
       value: 4881
       url: https://huggingface.co/datasets/showlab/Show-Harness-Data
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
   shuo-yang-physical-alignment-foundation-models:
     updated_at: '2026-12-16'
     citations:
@@ -2200,27 +2200,27 @@ entries:
       metric: likes
       value: 195
       url: https://x.com/i/status/2129968746865521130
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
     - source: x
       metric: reposts
       value: 28
       url: https://x.com/i/status/2129968746865521130
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
     - source: x
       metric: replies
       value: 6
       url: https://x.com/i/status/2129968746865521130
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
     - source: x
       metric: bookmarks
       value: 206
       url: https://x.com/i/status/2129968746865521130
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
     - source: x
       metric: views
-      value: 14965
+      value: 14968
       url: https://x.com/i/status/2129968746865521130
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
   smoke-before-fire-sequential-vla-failure-detection-for-timely-robot-use:
     updated_at: '2026-12-16'
     citations:
@@ -2247,22 +2247,22 @@ entries:
       metric: stars
       value: 198
       url: https://github.com/manyuan97/spar
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
     - source: github
       metric: forks
       value: 4
       url: https://github.com/manyuan97/spar
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
     - source: huggingface
       metric: likes
       value: 1
       url: https://huggingface.co/datasets/manyuan97/SPAR-CPT-RoboDesk
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
     - source: huggingface
       metric: downloads
       value: 5502
       url: https://huggingface.co/datasets/manyuan97/SPAR-CPT-RoboDesk
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
   spatialclaw:
     updated_at: '2026-12-16'
     citations:
@@ -2278,12 +2278,12 @@ entries:
       metric: stars
       value: 503
       url: https://github.com/NVlabs/SpatialClaw
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
     - source: github
       metric: forks
       value: 44
       url: https://github.com/NVlabs/SpatialClaw
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
   stanford-cs329z-engineering-ai-agents:
     updated_at: '2026-12-16'
     citations:
@@ -2310,27 +2310,27 @@ entries:
       metric: likes
       value: 994
       url: https://x.com/i/status/2098427488787730636
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
     - source: x
       metric: reposts
       value: 85
       url: https://x.com/i/status/2098427488787730636
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
     - source: x
       metric: replies
       value: 65
       url: https://x.com/i/status/2098427488787730636
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
     - source: x
       metric: bookmarks
       value: 438
       url: https://x.com/i/status/2098427488787730636
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
     - source: x
       metric: views
-      value: 217877
+      value: 217878
       url: https://x.com/i/status/2098427488787730636
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
   strands-robots:
     updated_at: '2026-12-16'
     citations:
@@ -2346,12 +2346,12 @@ entries:
       metric: stars
       value: 231
       url: https://github.com/strands-labs/robots
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
     - source: github
       metric: forks
       value: 43
       url: https://github.com/strands-labs/robots
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
   thinker-rsi:
     updated_at: '2026-12-16'
     citations:
@@ -2400,12 +2400,12 @@ entries:
       metric: stars
       value: 249
       url: https://github.com/chonghanqin/Awesome-Agentic-Robots
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
     - source: github
       metric: forks
       value: 9
       url: https://github.com/chonghanqin/Awesome-Agentic-Robots
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
   turborua:
     updated_at: '2026-12-16'
     citations:
@@ -2421,12 +2421,12 @@ entries:
       metric: stars
       value: 25
       url: https://github.com/Littleor/TurboRUA
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
     - source: github
       metric: forks
       value: 1
       url: https://github.com/Littleor/TurboRUA
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
   uni-mapx-metric-point-clouds:
     updated_at: '2026-12-16'
     citations:
@@ -2441,7 +2441,7 @@ entries:
   voxposer:
     updated_at: '2026-12-16'
     citations:
-      count: 1575
+      count: 1573
       source: semantic_scholar
       updated_at: '2026-12-16'
     heat:
@@ -2475,27 +2475,27 @@ entries:
       metric: likes
       value: 1489
       url: https://x.com/i/status/2097801944119349455
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
     - source: x
       metric: reposts
       value: 143
       url: https://x.com/i/status/2097801944119349455
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
     - source: x
       metric: replies
       value: 56
       url: https://x.com/i/status/2097801944119349455
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
     - source: x
       metric: bookmarks
       value: 567
       url: https://x.com/i/status/2097801944119349455
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
     - source: x
       metric: views
       value: 245177
       url: https://x.com/i/status/2097801944119349455
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
   world-as-test-suite:
     updated_at: '2026-12-16'
     citations:
@@ -2511,12 +2511,12 @@ entries:
       metric: stars
       value: 6
       url: https://github.com/PhysicalWorldAgent/Awesome-PhysicalWorldAgent
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
     - source: github
       metric: forks
       value: 1
       url: https://github.com/PhysicalWorldAgent/Awesome-PhysicalWorldAgent
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
   x-live:
     updated_at: '2026-12-16'
     citations:
@@ -2543,27 +2543,27 @@ entries:
       metric: likes
       value: 259
       url: https://x.com/i/status/2122389760903659532
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
     - source: x
       metric: reposts
       value: 21
       url: https://x.com/i/status/2122389760903659532
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
     - source: x
       metric: replies
       value: 8
       url: https://x.com/i/status/2122389760903659532
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
     - source: x
       metric: bookmarks
       value: 231
       url: https://x.com/i/status/2122389760903659532
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
     - source: x
       metric: views
       value: 18530
       url: https://x.com/i/status/2122389760903659532
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
   yifan-post-astra-robotics-x:
     updated_at: '2026-12-16'
     citations:
@@ -2579,27 +2579,27 @@ entries:
       metric: likes
       value: 259
       url: https://x.com/i/status/2122389760903659532
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
     - source: x
       metric: reposts
       value: 21
       url: https://x.com/i/status/2122389760903659532
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
     - source: x
       metric: replies
       value: 8
       url: https://x.com/i/status/2122389760903659532
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
     - source: x
       metric: bookmarks
       value: 231
       url: https://x.com/i/status/2122389760903659532
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
     - source: x
       metric: views
       value: 18530
       url: https://x.com/i/status/2122389760903659532
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
   yusen-xie-agentic-robot-evolution:
     updated_at: '2026-12-16'
     citations:
@@ -2615,27 +2615,27 @@ entries:
       metric: likes
       value: 395
       url: https://x.com/i/status/2131324410074480797
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
     - source: x
       metric: reposts
       value: 43
       url: https://x.com/i/status/2131324410074480797
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
     - source: x
       metric: replies
       value: 18
       url: https://x.com/i/status/2131324410074480797
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
     - source: x
       metric: bookmarks
       value: 529
       url: https://x.com/i/status/2131324410074480797
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
     - source: x
       metric: views
-      value: 43575
+      value: 43610
       url: https://x.com/i/status/2131324410074480797
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
   yusen-xie-agentic-robot-x:
     updated_at: '2026-12-16'
     citations:
@@ -2651,24 +2651,24 @@ entries:
       metric: likes
       value: 395
       url: https://x.com/i/status/2131324410074480797
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
     - source: x
       metric: reposts
       value: 43
       url: https://x.com/i/status/2131324410074480797
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
     - source: x
       metric: replies
       value: 18
       url: https://x.com/i/status/2131324410074480797
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
     - source: x
       metric: bookmarks
       value: 529
       url: https://x.com/i/status/2131324410074480797
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'
     - source: x
       metric: views
-      value: 43575
+      value: 43610
       url: https://x.com/i/status/2131324410074480797
-      collected_at: '2026-12-16T16:11:55Z'
+      collected_at: '2026-12-16T16:49:42Z'

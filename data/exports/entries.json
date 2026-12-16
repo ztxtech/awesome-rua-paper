@@ -82,14 +82,14 @@
         "metric": "stars",
         "value": 3,
         "url": "https://github.com/BWR-hhh/AtomHarness",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       },
       {
         "source": "github",
         "metric": "forks",
         "value": 0,
         "url": "https://github.com/BWR-hhh/AtomHarness",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       }
     ]
   },
@@ -139,14 +139,14 @@
         "metric": "stars",
         "value": 5,
         "url": "https://github.com/DataArcTech/Bayesian-RUA",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       },
       {
         "source": "github",
         "metric": "forks",
         "value": 0,
         "url": "https://github.com/DataArcTech/Bayesian-RUA",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       }
     ]
   },
@@ -207,14 +207,14 @@
         "metric": "stars",
         "value": 6,
         "url": "https://github.com/EMERGE-Policy/EMERGE-Harness",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       },
       {
         "source": "github",
         "metric": "forks",
         "value": 0,
         "url": "https://github.com/EMERGE-Policy/EMERGE-Harness",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       }
     ]
   },
@@ -271,14 +271,14 @@
         "metric": "stars",
         "value": 0,
         "url": "https://github.com/EMERGE-Policy/EMERGE-ICL",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       },
       {
         "source": "github",
         "metric": "forks",
         "value": 0,
         "url": "https://github.com/EMERGE-Policy/EMERGE-ICL",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       }
     ]
   },
@@ -325,14 +325,14 @@
         "metric": "stars",
         "value": 4,
         "url": "https://github.com/EchO-NN/PRIORA",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       },
       {
         "source": "github",
         "metric": "forks",
         "value": 0,
         "url": "https://github.com/EchO-NN/PRIORA",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       }
     ]
   },
@@ -385,28 +385,28 @@
         "metric": "stars",
         "value": 198,
         "url": "https://github.com/manyuan97/spar",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       },
       {
         "source": "github",
         "metric": "forks",
         "value": 4,
         "url": "https://github.com/manyuan97/spar",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       },
       {
         "source": "huggingface",
         "metric": "likes",
         "value": 1,
         "url": "https://huggingface.co/datasets/manyuan97/SPAR-CPT-RoboDesk",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       },
       {
         "source": "huggingface",
         "metric": "downloads",
         "value": 5502,
         "url": "https://huggingface.co/datasets/manyuan97/SPAR-CPT-RoboDesk",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       }
     ]
   },
@@ -462,14 +462,14 @@
         "metric": "stars",
         "value": 25,
         "url": "https://github.com/Littleor/TurboRUA",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       },
       {
         "source": "github",
         "metric": "forks",
         "value": 1,
         "url": "https://github.com/Littleor/TurboRUA",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       }
     ]
   },
@@ -562,14 +562,14 @@
         "metric": "stars",
         "value": 359,
         "url": "https://github.com/RLinf/APXinf-robo",
-        "collected_at": "2026-12-16T16:46:41Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       },
       {
         "source": "github",
         "metric": "forks",
         "value": 49,
         "url": "https://github.com/RLinf/APXinf-robo",
-        "collected_at": "2026-12-16T16:46:41Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       }
     ]
   },
@@ -615,14 +615,14 @@
         "metric": "stars",
         "value": 3,
         "url": "https://github.com/leilegelei1/nav-rua",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       },
       {
         "source": "github",
         "metric": "forks",
         "value": 0,
         "url": "https://github.com/leilegelei1/nav-rua",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       }
     ]
   },
@@ -721,14 +721,14 @@
         "metric": "stars",
         "value": 6,
         "url": "https://github.com/ai-nuts/self-shot-code",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       },
       {
         "source": "github",
         "metric": "forks",
         "value": 0,
         "url": "https://github.com/ai-nuts/self-shot-code",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       }
     ]
   },
@@ -807,14 +807,14 @@
         "metric": "stars",
         "value": 1947,
         "url": "https://github.com/RLinf/RPent",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       },
       {
         "source": "github",
         "metric": "forks",
         "value": 199,
         "url": "https://github.com/RLinf/RPent",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       }
     ]
   },
@@ -1268,14 +1268,14 @@
         "metric": "stars",
         "value": 0,
         "url": "https://github.com/VT-Collab/agentic-tutorial",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       },
       {
         "source": "github",
         "metric": "forks",
         "value": 1,
         "url": "https://github.com/VT-Collab/agentic-tutorial",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       }
     ]
   },
@@ -1338,14 +1338,14 @@
         "metric": "stars",
         "value": 787,
         "url": "https://github.com/roboterax/Fast-RUA",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       },
       {
         "source": "github",
         "metric": "forks",
-        "value": 48,
+        "value": 49,
         "url": "https://github.com/roboterax/Fast-RUA",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       }
     ]
   },
@@ -1392,14 +1392,14 @@
         "metric": "stars",
         "value": 18,
         "url": "https://github.com/Roban-AI/levels-of-embodied-intelligence",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       },
       {
         "source": "github",
         "metric": "forks",
         "value": 1,
         "url": "https://github.com/Roban-AI/levels-of-embodied-intelligence",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       }
     ]
   },
@@ -1532,14 +1532,14 @@
         "metric": "stars",
         "value": 128,
         "url": "https://github.com/InSync-robotics/InSync",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       },
       {
         "source": "github",
         "metric": "forks",
         "value": 4,
         "url": "https://github.com/InSync-robotics/InSync",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       }
     ]
   },
@@ -1685,14 +1685,14 @@
         "metric": "stars",
         "value": 6,
         "url": "https://github.com/PhysicalWorldAgent/Awesome-PhysicalWorldAgent",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       },
       {
         "source": "github",
         "metric": "forks",
         "value": 1,
         "url": "https://github.com/PhysicalWorldAgent/Awesome-PhysicalWorldAgent",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       }
     ]
   },
@@ -1787,7 +1787,7 @@
     "doi": null,
     "language": "en",
     "featured": true,
-    "citation_count": 26,
+    "citation_count": 25,
     "citation_source": "semantic_scholar",
     "citation_updated_at": "2026-12-16",
     "heat_score": 11.3,
@@ -1799,28 +1799,28 @@
         "metric": "stars",
         "value": 1400,
         "url": "https://github.com/mit-han-lab/pear",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       },
       {
         "source": "github",
         "metric": "forks",
         "value": 83,
         "url": "https://github.com/mit-han-lab/pear",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       },
       {
         "source": "hacker_news",
         "metric": "points",
         "value": 1,
         "url": "https://news.ycombinator.com/item?id=50585532",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       },
       {
         "source": "hacker_news",
         "metric": "comments",
         "value": 0,
         "url": "https://news.ycombinator.com/item?id=50585532",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       }
     ]
   },
@@ -1882,14 +1882,14 @@
         "metric": "stars",
         "value": 285,
         "url": "https://github.com/showlab/Awesome-Multimodal-Embodied-Agent",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       },
       {
         "source": "github",
         "metric": "forks",
         "value": 16,
         "url": "https://github.com/showlab/Awesome-Multimodal-Embodied-Agent",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       }
     ]
   },
@@ -1984,14 +1984,14 @@
         "metric": "stars",
         "value": 249,
         "url": "https://github.com/chonghanqin/Awesome-Agentic-Robots",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       },
       {
         "source": "github",
         "metric": "forks",
         "value": 9,
         "url": "https://github.com/chonghanqin/Awesome-Agentic-Robots",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       }
     ]
   },
@@ -2040,7 +2040,7 @@
     "doi": null,
     "language": "en",
     "featured": false,
-    "citation_count": 75,
+    "citation_count": 74,
     "citation_source": "semantic_scholar",
     "citation_updated_at": "2026-12-16",
     "heat_score": 10.4,
@@ -2052,14 +2052,14 @@
         "metric": "stars",
         "value": 511,
         "url": "https://github.com/DAGroup-PKU/PyRUA-Lean",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       },
       {
         "source": "github",
         "metric": "forks",
         "value": 22,
         "url": "https://github.com/DAGroup-PKU/PyRUA-Lean",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       }
     ]
   },
@@ -2099,10 +2099,10 @@
     "doi": null,
     "language": "en",
     "featured": true,
-    "citation_count": 52,
+    "citation_count": 50,
     "citation_source": "semantic_scholar",
     "citation_updated_at": "2026-12-16",
-    "heat_score": 8.6,
+    "heat_score": 8.5,
     "heat_level": "warm",
     "heat_updated_at": "2026-12-16",
     "signals": [
@@ -2111,14 +2111,14 @@
         "metric": "stars",
         "value": 144,
         "url": "https://github.com/terminalworld/OpenRUA",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       },
       {
         "source": "github",
         "metric": "forks",
         "value": 4,
         "url": "https://github.com/terminalworld/OpenRUA",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       }
     ]
   },
@@ -2158,7 +2158,7 @@
     "doi": null,
     "language": "en",
     "featured": false,
-    "citation_count": 66,
+    "citation_count": 65,
     "citation_source": "semantic_scholar",
     "citation_updated_at": "2026-12-16",
     "heat_score": 10.9,
@@ -2170,28 +2170,28 @@
         "metric": "stars",
         "value": 69,
         "url": "https://github.com/agent-as-policy-2026/agent-as-policy",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       },
       {
         "source": "github",
         "metric": "forks",
         "value": 4,
         "url": "https://github.com/agent-as-policy-2026/agent-as-policy",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       },
       {
         "source": "huggingface",
         "metric": "likes",
         "value": 4,
         "url": "https://huggingface.co/datasets/Agent-as-Policy/agent-as-policy",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       },
       {
         "source": "huggingface",
         "metric": "downloads",
         "value": 4269,
         "url": "https://huggingface.co/datasets/Agent-as-Policy/agent-as-policy",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       }
     ]
   },
@@ -2249,28 +2249,28 @@
         "metric": "stars",
         "value": 681,
         "url": "https://github.com/showlab/Show-Harness",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       },
       {
         "source": "github",
         "metric": "forks",
         "value": 42,
         "url": "https://github.com/showlab/Show-Harness",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       },
       {
         "source": "huggingface",
         "metric": "likes",
         "value": 6,
         "url": "https://huggingface.co/datasets/showlab/Show-Harness-Data",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       },
       {
         "source": "huggingface",
         "metric": "downloads",
         "value": 4881,
         "url": "https://huggingface.co/datasets/showlab/Show-Harness-Data",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       }
     ]
   },
@@ -2310,7 +2310,7 @@
     "doi": null,
     "language": "en",
     "featured": false,
-    "citation_count": 58,
+    "citation_count": 57,
     "citation_source": "semantic_scholar",
     "citation_updated_at": "2026-12-16",
     "heat_score": 7.5,
@@ -2322,14 +2322,14 @@
         "metric": "stars",
         "value": 40,
         "url": "https://github.com/KE7/helix",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       },
       {
         "source": "github",
         "metric": "forks",
         "value": 5,
         "url": "https://github.com/KE7/helix",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       }
     ]
   },
@@ -2364,10 +2364,10 @@
     "doi": "10.1145/3777552",
     "language": "en",
     "featured": false,
-    "citation_count": 6,
-    "citation_source": "crossref",
+    "citation_count": 9,
+    "citation_source": "semantic_scholar",
     "citation_updated_at": "2026-12-16",
-    "heat_score": 1.7,
+    "heat_score": 2.0,
     "heat_level": "cold",
     "heat_updated_at": "2026-12-16",
     "signals": []
@@ -2435,10 +2435,10 @@
     "doi": "10.1109/LRA.2025.3604702",
     "language": "en",
     "featured": false,
-    "citation_count": 11,
-    "citation_source": "crossref",
+    "citation_count": 10,
+    "citation_source": "semantic_scholar",
     "citation_updated_at": "2026-12-16",
-    "heat_score": 2.2,
+    "heat_score": 2.1,
     "heat_level": "cold",
     "heat_updated_at": "2026-12-16",
     "signals": []
@@ -2510,8 +2510,8 @@
     "doi": "10.1007/s11370-024-00570-1",
     "language": "en",
     "featured": false,
-    "citation_count": 31,
-    "citation_source": "crossref",
+    "citation_count": 30,
+    "citation_source": "semantic_scholar",
     "citation_updated_at": "2026-12-16",
     "heat_score": 3.0,
     "heat_level": "cold",
@@ -2546,10 +2546,10 @@
     "doi": "10.1109/LRA.2024.3504233",
     "language": "en",
     "featured": false,
-    "citation_count": 15,
-    "citation_source": "crossref",
+    "citation_count": 33,
+    "citation_source": "semantic_scholar",
     "citation_updated_at": "2026-12-16",
-    "heat_score": 2.4,
+    "heat_score": 3.1,
     "heat_level": "cold",
     "heat_updated_at": "2026-12-16",
     "signals": []
@@ -2581,10 +2581,10 @@
     "doi": "10.1145/3606261",
     "language": "en",
     "featured": false,
-    "citation_count": 35,
-    "citation_source": "crossref",
+    "citation_count": 45,
+    "citation_source": "semantic_scholar",
     "citation_updated_at": "2026-12-16",
-    "heat_score": 3.1,
+    "heat_score": 3.3,
     "heat_level": "cold",
     "heat_updated_at": "2026-12-16",
     "signals": []
@@ -2616,11 +2616,11 @@
     "doi": "10.1177/02783649241281508",
     "language": "en",
     "featured": false,
-    "citation_count": 272,
-    "citation_source": "crossref",
+    "citation_count": 511,
+    "citation_source": "semantic_scholar",
     "citation_updated_at": "2026-12-16",
-    "heat_score": 4.9,
-    "heat_level": "cold",
+    "heat_score": 5.4,
+    "heat_level": "warm",
     "heat_updated_at": "2026-12-16",
     "signals": []
   },
@@ -2657,10 +2657,10 @@
     "doi": "10.1109/LRA.2024.3357432",
     "language": "en",
     "featured": false,
-    "citation_count": 112,
-    "citation_source": "crossref",
+    "citation_count": 137,
+    "citation_source": "semantic_scholar",
     "citation_updated_at": "2026-12-16",
-    "heat_score": 4.1,
+    "heat_score": 4.3,
     "heat_level": "cold",
     "heat_updated_at": "2026-12-16",
     "signals": []
@@ -2702,10 +2702,10 @@
     "doi": "10.1109/LRA.2024.3360020",
     "language": "en",
     "featured": false,
-    "citation_count": 39,
-    "citation_source": "crossref",
+    "citation_count": 77,
+    "citation_source": "semantic_scholar",
     "citation_updated_at": "2026-12-16",
-    "heat_score": 6.7,
+    "heat_score": 7.2,
     "heat_level": "warm",
     "heat_updated_at": "2026-12-16",
     "signals": [
@@ -2714,14 +2714,14 @@
         "metric": "stars",
         "value": 26,
         "url": "https://github.com/ut-amrl/codebotler",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       },
       {
         "source": "github",
         "metric": "forks",
         "value": 3,
         "url": "https://github.com/ut-amrl/codebotler",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       }
     ]
   },
@@ -2754,11 +2754,11 @@
     "doi": "10.1016/j.birob.2023.100131",
     "language": "en",
     "featured": false,
-    "citation_count": 259,
-    "citation_source": "crossref",
+    "citation_count": 328,
+    "citation_source": "semantic_scholar",
     "citation_updated_at": "2026-12-16",
-    "heat_score": 4.8,
-    "heat_level": "cold",
+    "heat_score": 5.0,
+    "heat_level": "warm",
     "heat_updated_at": "2026-12-16",
     "signals": []
   },
@@ -2796,10 +2796,10 @@
     "doi": "10.1109/ACCESS.2024.3387941",
     "language": "en",
     "featured": false,
-    "citation_count": 419,
-    "citation_source": "crossref",
+    "citation_count": 806,
+    "citation_source": "semantic_scholar",
     "citation_updated_at": "2026-12-16",
-    "heat_score": 13.7,
+    "heat_score": 14.3,
     "heat_level": "hot",
     "heat_updated_at": "2026-12-16",
     "signals": [
@@ -2808,14 +2808,14 @@
         "metric": "stars",
         "value": 2126,
         "url": "https://github.com/microsoft/PromptCraft-Robotics",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       },
       {
         "source": "github",
         "metric": "forks",
         "value": 220,
         "url": "https://github.com/microsoft/PromptCraft-Robotics",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       }
     ]
   },
@@ -2860,14 +2860,14 @@
         "metric": "points",
         "value": 1,
         "url": "https://news.ycombinator.com/item?id=50399612",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       },
       {
         "source": "hacker_news",
         "metric": "comments",
         "value": 0,
         "url": "https://news.ycombinator.com/item?id=50399612",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       }
     ]
   },
@@ -2955,10 +2955,10 @@
     "doi": null,
     "language": "en",
     "featured": false,
-    "citation_count": 9,
+    "citation_count": 8,
     "citation_source": "semantic_scholar",
     "citation_updated_at": "2026-12-16",
-    "heat_score": 6.1,
+    "heat_score": 6.0,
     "heat_level": "warm",
     "heat_updated_at": "2026-12-16",
     "signals": [
@@ -2967,14 +2967,14 @@
         "metric": "stars",
         "value": 63,
         "url": "https://github.com/InternRobotics/REAL",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       },
       {
         "source": "github",
         "metric": "forks",
         "value": 1,
         "url": "https://github.com/InternRobotics/REAL",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       }
     ]
   },
@@ -3072,14 +3072,14 @@
         "metric": "stars",
         "value": 503,
         "url": "https://github.com/NVlabs/SpatialClaw",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       },
       {
         "source": "github",
         "metric": "forks",
         "value": 44,
         "url": "https://github.com/NVlabs/SpatialClaw",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       }
     ]
   },
@@ -3167,7 +3167,7 @@
     "doi": null,
     "language": "en",
     "featured": false,
-    "citation_count": 295,
+    "citation_count": 292,
     "citation_source": "semantic_scholar",
     "citation_updated_at": "2026-12-16",
     "heat_score": 12.6,
@@ -3179,14 +3179,14 @@
         "metric": "stars",
         "value": 980,
         "url": "https://github.com/capgym/cap-x",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       },
       {
         "source": "github",
         "metric": "forks",
         "value": 143,
         "url": "https://github.com/capgym/cap-x",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       }
     ]
   },
@@ -3219,7 +3219,7 @@
     "doi": null,
     "language": "en",
     "featured": false,
-    "citation_count": 295,
+    "citation_count": 294,
     "citation_source": "semantic_scholar",
     "citation_updated_at": "2026-12-16",
     "heat_score": 4.9,
@@ -3392,14 +3392,14 @@
         "metric": "stars",
         "value": 80,
         "url": "https://github.com/qiuboxiang/RoboCerebra",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       },
       {
         "source": "github",
         "metric": "forks",
         "value": 6,
         "url": "https://github.com/qiuboxiang/RoboCerebra",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       }
     ]
   },
@@ -3446,7 +3446,7 @@
     "doi": null,
     "language": "en",
     "featured": true,
-    "citation_count": 427,
+    "citation_count": 426,
     "citation_source": "semantic_scholar",
     "citation_updated_at": "2026-12-16",
     "heat_score": 5.3,
@@ -3508,14 +3508,14 @@
         "metric": "stars",
         "value": 370,
         "url": "https://github.com/EmbodiedBench/EmbodiedBench",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       },
       {
         "source": "github",
         "metric": "forks",
         "value": 43,
         "url": "https://github.com/EmbodiedBench/EmbodiedBench",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       }
     ]
   },
@@ -3627,28 +3627,28 @@
         "metric": "stars",
         "value": 419,
         "url": "https://github.com/facebookresearch/partnr-planner",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       },
       {
         "source": "github",
         "metric": "forks",
         "value": 57,
         "url": "https://github.com/facebookresearch/partnr-planner",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       },
       {
         "source": "hacker_news",
         "metric": "points",
         "value": 1,
         "url": "https://news.ycombinator.com/item?id=42979341",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       },
       {
         "source": "hacker_news",
         "metric": "comments",
         "value": 0,
         "url": "https://news.ycombinator.com/item?id=42979341",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       }
     ]
   },
@@ -3703,14 +3703,14 @@
         "metric": "stars",
         "value": 81,
         "url": "https://github.com/SgtVincent/EMOS",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       },
       {
         "source": "github",
         "metric": "forks",
         "value": 12,
         "url": "https://github.com/SgtVincent/EMOS",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       }
     ]
   },
@@ -3770,14 +3770,14 @@
         "metric": "stars",
         "value": 307,
         "url": "https://github.com/embodied-agent-interface/embodied-agent-interface",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       },
       {
         "source": "github",
         "metric": "forks",
         "value": 28,
         "url": "https://github.com/embodied-agent-interface/embodied-agent-interface",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       }
     ]
   },
@@ -3832,14 +3832,14 @@
         "metric": "stars",
         "value": 79,
         "url": "https://github.com/NVlabs/AHA",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       },
       {
         "source": "github",
         "metric": "forks",
         "value": 9,
         "url": "https://github.com/NVlabs/AHA",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       }
     ]
   },
@@ -3876,7 +3876,7 @@
     "doi": null,
     "language": "en",
     "featured": false,
-    "citation_count": 665,
+    "citation_count": 662,
     "citation_source": "semantic_scholar",
     "citation_updated_at": "2026-12-16",
     "heat_score": 5.6,
@@ -3917,7 +3917,7 @@
     "doi": null,
     "language": "en",
     "featured": false,
-    "citation_count": 795,
+    "citation_count": 793,
     "citation_source": "semantic_scholar",
     "citation_updated_at": "2026-12-16",
     "heat_score": 6.4,
@@ -3929,14 +3929,14 @@
         "metric": "points",
         "value": 1,
         "url": "https://news.ycombinator.com/item?id=40698359",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       },
       {
         "source": "hacker_news",
         "metric": "comments",
         "value": 0,
         "url": "https://news.ycombinator.com/item?id=40698359",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       }
     ]
   },
@@ -4079,14 +4079,14 @@
         "metric": "stars",
         "value": 622,
         "url": "https://github.com/ok-robot/ok-robot",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       },
       {
         "source": "github",
         "metric": "forks",
         "value": 44,
         "url": "https://github.com/ok-robot/ok-robot",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       }
     ]
   },
@@ -4165,7 +4165,7 @@
     "doi": null,
     "language": "en",
     "featured": false,
-    "citation_count": 1575,
+    "citation_count": 1573,
     "citation_source": "semantic_scholar",
     "citation_updated_at": "2026-12-16",
     "heat_score": 6.4,
@@ -4217,14 +4217,14 @@
         "metric": "stars",
         "value": 267,
         "url": "https://github.com/MandiZhao/robot-collab",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       },
       {
         "source": "github",
         "metric": "forks",
         "value": 44,
         "url": "https://github.com/MandiZhao/robot-collab",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       }
     ]
   },
@@ -4311,14 +4311,14 @@
         "metric": "stars",
         "value": 117,
         "url": "https://github.com/real-stanford/reflect",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       },
       {
         "source": "github",
         "metric": "forks",
         "value": 11,
         "url": "https://github.com/real-stanford/reflect",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       }
     ]
   },
@@ -4368,14 +4368,14 @@
         "metric": "points",
         "value": 108,
         "url": "https://news.ycombinator.com/item?id=35238937",
-        "collected_at": "2026-12-16T16:26:18Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       },
       {
         "source": "hacker_news",
         "metric": "comments",
         "value": 29,
         "url": "https://news.ycombinator.com/item?id=35238937",
-        "collected_at": "2026-12-16T16:26:18Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       }
     ]
   },
@@ -4458,7 +4458,7 @@
     "doi": null,
     "language": "en",
     "featured": true,
-    "citation_count": 2674,
+    "citation_count": 2671,
     "citation_source": "semantic_scholar",
     "citation_updated_at": "2026-12-16",
     "heat_score": 6.9,
@@ -4522,14 +4522,14 @@
         "metric": "points",
         "value": 2,
         "url": "https://news.ycombinator.com/item?id=32358477",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       },
       {
         "source": "hacker_news",
         "metric": "comments",
         "value": 1,
         "url": "https://news.ycombinator.com/item?id=32358477",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       }
     ]
   },
@@ -4606,7 +4606,7 @@
     "doi": null,
     "language": "en",
     "featured": true,
-    "citation_count": 4566,
+    "citation_count": 4563,
     "citation_source": "semantic_scholar",
     "citation_updated_at": "2026-12-16",
     "heat_score": 7.9,
@@ -4618,14 +4618,14 @@
         "metric": "points",
         "value": 1,
         "url": "https://news.ycombinator.com/item?id=32508736",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       },
       {
         "source": "hacker_news",
         "metric": "comments",
         "value": 0,
         "url": "https://news.ycombinator.com/item?id=32508736",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       }
     ]
   },
@@ -4676,14 +4676,14 @@
         "metric": "stars",
         "value": 934,
         "url": "https://github.com/alfworld/alfworld",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       },
       {
         "source": "github",
         "metric": "forks",
         "value": 108,
         "url": "https://github.com/alfworld/alfworld",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       }
     ]
   },
@@ -4762,14 +4762,14 @@
         "metric": "stars",
         "value": 8,
         "url": "https://github.com/Roboparty/skydive-RUA",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       },
       {
         "source": "github",
         "metric": "forks",
         "value": 1,
         "url": "https://github.com/Roboparty/skydive-RUA",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       }
     ]
   },
@@ -4879,16 +4879,16 @@
       {
         "source": "github",
         "metric": "stars",
-        "value": 126,
+        "value": 128,
         "url": "https://github.com/OpenDCAI/Robodive",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       },
       {
         "source": "github",
         "metric": "forks",
         "value": 8,
         "url": "https://github.com/OpenDCAI/Robodive",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       }
     ]
   },
@@ -4963,14 +4963,14 @@
         "metric": "stars",
         "value": 14,
         "url": "https://github.com/HexaFuture/SkyRUA",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       },
       {
         "source": "github",
         "metric": "forks",
         "value": 0,
         "url": "https://github.com/HexaFuture/SkyRUA",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       }
     ]
   },
@@ -5017,14 +5017,14 @@
         "metric": "stars",
         "value": 199,
         "url": "https://github.com/fishaudio/fish-realtime",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       },
       {
         "source": "github",
         "metric": "forks",
         "value": 17,
         "url": "https://github.com/fishaudio/fish-realtime",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       }
     ]
   },
@@ -5066,16 +5066,16 @@
       {
         "source": "hacker_news",
         "metric": "points",
-        "value": 1682,
+        "value": 1683,
         "url": "https://news.ycombinator.com/item?id=50895017",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       },
       {
         "source": "hacker_news",
         "metric": "comments",
         "value": 1464,
         "url": "https://news.ycombinator.com/item?id=50895017",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       }
     ]
   },
@@ -5120,35 +5120,35 @@
         "metric": "likes",
         "value": 395,
         "url": "https://x.com/i/status/2131324410074480797",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       },
       {
         "source": "x",
         "metric": "reposts",
         "value": 43,
         "url": "https://x.com/i/status/2131324410074480797",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       },
       {
         "source": "x",
         "metric": "replies",
         "value": 18,
         "url": "https://x.com/i/status/2131324410074480797",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       },
       {
         "source": "x",
         "metric": "bookmarks",
         "value": 529,
         "url": "https://x.com/i/status/2131324410074480797",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       },
       {
         "source": "x",
         "metric": "views",
-        "value": 43575,
+        "value": 43610,
         "url": "https://x.com/i/status/2131324410074480797",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       }
     ]
   },
@@ -5189,14 +5189,14 @@
         "metric": "stars",
         "value": 5,
         "url": "https://github.com/Agentic-Intelligence-Lab/ruaboard",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       },
       {
         "source": "github",
         "metric": "forks",
         "value": 0,
         "url": "https://github.com/Agentic-Intelligence-Lab/ruaboard",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       }
     ]
   },
@@ -5240,14 +5240,14 @@
         "metric": "points",
         "value": 2,
         "url": "https://news.ycombinator.com/item?id=50800636",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       },
       {
         "source": "hacker_news",
         "metric": "comments",
         "value": 0,
         "url": "https://news.ycombinator.com/item?id=50800636",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       }
     ]
   },
@@ -5324,14 +5324,14 @@
         "metric": "stars",
         "value": 198,
         "url": "https://github.com/ianhequn/agent-home-robot-hub",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       },
       {
         "source": "github",
         "metric": "forks",
         "value": 0,
         "url": "https://github.com/ianhequn/agent-home-robot-hub",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       }
     ]
   },
@@ -5374,14 +5374,14 @@
         "metric": "stars",
         "value": 40,
         "url": "https://github.com/fast-rua/making-rua-fast",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       },
       {
         "source": "github",
         "metric": "forks",
         "value": 2,
         "url": "https://github.com/fast-rua/making-rua-fast",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       }
     ]
   },
@@ -5456,14 +5456,14 @@
         "metric": "stars",
         "value": 98,
         "url": "https://github.com/Agentic-Intelligence-Lab/CleanRUA",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       },
       {
         "source": "github",
         "metric": "forks",
         "value": 3,
         "url": "https://github.com/Agentic-Intelligence-Lab/CleanRUA",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       }
     ]
   },
@@ -5503,16 +5503,16 @@
       {
         "source": "github",
         "metric": "stars",
-        "value": 163,
+        "value": 164,
         "url": "https://github.com/Hebbian-Robotics/rua",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       },
       {
         "source": "github",
         "metric": "forks",
         "value": 24,
         "url": "https://github.com/Hebbian-Robotics/rua",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       }
     ]
   },
@@ -5556,35 +5556,35 @@
         "metric": "likes",
         "value": 259,
         "url": "https://x.com/i/status/2122389760903659532",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       },
       {
         "source": "x",
         "metric": "reposts",
         "value": 21,
         "url": "https://x.com/i/status/2122389760903659532",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       },
       {
         "source": "x",
         "metric": "replies",
         "value": 8,
         "url": "https://x.com/i/status/2122389760903659532",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       },
       {
         "source": "x",
         "metric": "bookmarks",
         "value": 231,
         "url": "https://x.com/i/status/2122389760903659532",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       },
       {
         "source": "x",
         "metric": "views",
         "value": 18530,
         "url": "https://x.com/i/status/2122389760903659532",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       }
     ]
   },
@@ -5696,14 +5696,14 @@
         "metric": "stars",
         "value": 66,
         "url": "https://github.com/xiao-yang25/robot-harness",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       },
       {
         "source": "github",
         "metric": "forks",
         "value": 6,
         "url": "https://github.com/xiao-yang25/robot-harness",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       }
     ]
   },
@@ -5745,14 +5745,14 @@
         "metric": "points",
         "value": 2,
         "url": "https://news.ycombinator.com/item?id=50642904",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       },
       {
         "source": "hacker_news",
         "metric": "comments",
         "value": 0,
         "url": "https://news.ycombinator.com/item?id=50642904",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       }
     ]
   },
@@ -5795,14 +5795,14 @@
         "metric": "points",
         "value": 3,
         "url": "https://news.ycombinator.com/item?id=48980787",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       },
       {
         "source": "hacker_news",
         "metric": "comments",
         "value": 0,
         "url": "https://news.ycombinator.com/item?id=48980787",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       }
     ]
   },
@@ -5879,14 +5879,14 @@
         "metric": "stars",
         "value": 231,
         "url": "https://github.com/strands-labs/robots",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       },
       {
         "source": "github",
         "metric": "forks",
         "value": 43,
         "url": "https://github.com/strands-labs/robots",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       }
     ]
   },
@@ -5929,14 +5929,14 @@
         "metric": "points",
         "value": 3,
         "url": "https://news.ycombinator.com/item?id=46514069",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       },
       {
         "source": "hacker_news",
         "metric": "comments",
         "value": 0,
         "url": "https://news.ycombinator.com/item?id=46514069",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       }
     ]
   },
@@ -5975,37 +5975,37 @@
       {
         "source": "x",
         "metric": "likes",
-        "value": 1168,
+        "value": 1170,
         "url": "https://x.com/i/status/2132690652102037679",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       },
       {
         "source": "x",
         "metric": "reposts",
         "value": 110,
         "url": "https://x.com/i/status/2132690652102037679",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       },
       {
         "source": "x",
         "metric": "replies",
         "value": 47,
         "url": "https://x.com/i/status/2132690652102037679",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       },
       {
         "source": "x",
         "metric": "bookmarks",
-        "value": 538,
+        "value": 539,
         "url": "https://x.com/i/status/2132690652102037679",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       },
       {
         "source": "x",
         "metric": "views",
-        "value": 309539,
+        "value": 311489,
         "url": "https://x.com/i/status/2132690652102037679",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       }
     ]
   },
@@ -6078,16 +6078,16 @@
       {
         "source": "hacker_news",
         "metric": "points",
-        "value": 1682,
+        "value": 1683,
         "url": "https://news.ycombinator.com/item?id=50895017",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       },
       {
         "source": "hacker_news",
         "metric": "comments",
         "value": 418,
         "url": "https://news.ycombinator.com/item?id=50895017",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       }
     ]
   },
@@ -6131,35 +6131,35 @@
         "metric": "likes",
         "value": 395,
         "url": "https://x.com/i/status/2131324410074480797",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       },
       {
         "source": "x",
         "metric": "reposts",
         "value": 43,
         "url": "https://x.com/i/status/2131324410074480797",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       },
       {
         "source": "x",
         "metric": "replies",
         "value": 18,
         "url": "https://x.com/i/status/2131324410074480797",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       },
       {
         "source": "x",
         "metric": "bookmarks",
         "value": 529,
         "url": "https://x.com/i/status/2131324410074480797",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       },
       {
         "source": "x",
         "metric": "views",
-        "value": 43575,
+        "value": 43610,
         "url": "https://x.com/i/status/2131324410074480797",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       }
     ]
   },
@@ -6202,35 +6202,35 @@
         "metric": "likes",
         "value": 278,
         "url": "https://x.com/i/status/2130295900228784160",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       },
       {
         "source": "x",
         "metric": "reposts",
         "value": 31,
         "url": "https://x.com/i/status/2130295900228784160",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       },
       {
         "source": "x",
         "metric": "replies",
         "value": 11,
         "url": "https://x.com/i/status/2130295900228784160",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       },
       {
         "source": "x",
         "metric": "bookmarks",
         "value": 351,
         "url": "https://x.com/i/status/2130295900228784160",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       },
       {
         "source": "x",
         "metric": "views",
-        "value": 20995,
+        "value": 21000,
         "url": "https://x.com/i/status/2130295900228784160",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       }
     ]
   },
@@ -6272,35 +6272,35 @@
         "metric": "likes",
         "value": 559,
         "url": "https://x.com/i/status/2130329499149451609",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       },
       {
         "source": "x",
         "metric": "reposts",
         "value": 76,
         "url": "https://x.com/i/status/2130329499149451609",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       },
       {
         "source": "x",
         "metric": "replies",
         "value": 72,
         "url": "https://x.com/i/status/2130329499149451609",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       },
       {
         "source": "x",
         "metric": "bookmarks",
         "value": 821,
         "url": "https://x.com/i/status/2130329499149451609",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       },
       {
         "source": "x",
         "metric": "views",
-        "value": 109485,
+        "value": 109516,
         "url": "https://x.com/i/status/2130329499149451609",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       }
     ]
   },
@@ -6342,35 +6342,35 @@
         "metric": "likes",
         "value": 195,
         "url": "https://x.com/i/status/2129968746865521130",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       },
       {
         "source": "x",
         "metric": "reposts",
         "value": 28,
         "url": "https://x.com/i/status/2129968746865521130",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       },
       {
         "source": "x",
         "metric": "replies",
         "value": 6,
         "url": "https://x.com/i/status/2129968746865521130",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       },
       {
         "source": "x",
         "metric": "bookmarks",
         "value": 206,
         "url": "https://x.com/i/status/2129968746865521130",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       },
       {
         "source": "x",
         "metric": "views",
-        "value": 14965,
+        "value": 14968,
         "url": "https://x.com/i/status/2129968746865521130",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       }
     ]
   },
@@ -6412,35 +6412,35 @@
         "metric": "likes",
         "value": 268,
         "url": "https://x.com/i/status/2128919996499972173",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       },
       {
         "source": "x",
         "metric": "reposts",
         "value": 24,
         "url": "https://x.com/i/status/2128919996499972173",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       },
       {
         "source": "x",
         "metric": "replies",
         "value": 14,
         "url": "https://x.com/i/status/2128919996499972173",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       },
       {
         "source": "x",
         "metric": "bookmarks",
         "value": 180,
         "url": "https://x.com/i/status/2128919996499972173",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       },
       {
         "source": "x",
         "metric": "views",
-        "value": 536170,
+        "value": 536196,
         "url": "https://x.com/i/status/2128919996499972173",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       }
     ]
   },
@@ -6482,35 +6482,35 @@
         "metric": "likes",
         "value": 256,
         "url": "https://x.com/i/status/2128681942363304107",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       },
       {
         "source": "x",
         "metric": "reposts",
         "value": 23,
         "url": "https://x.com/i/status/2128681942363304107",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       },
       {
         "source": "x",
         "metric": "replies",
         "value": 6,
         "url": "https://x.com/i/status/2128681942363304107",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       },
       {
         "source": "x",
         "metric": "bookmarks",
         "value": 335,
         "url": "https://x.com/i/status/2128681942363304107",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       },
       {
         "source": "x",
         "metric": "views",
-        "value": 26541,
+        "value": 26552,
         "url": "https://x.com/i/status/2128681942363304107",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       }
     ]
   },
@@ -6553,35 +6553,35 @@
         "metric": "likes",
         "value": 259,
         "url": "https://x.com/i/status/2122389760903659532",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       },
       {
         "source": "x",
         "metric": "reposts",
         "value": 21,
         "url": "https://x.com/i/status/2122389760903659532",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       },
       {
         "source": "x",
         "metric": "replies",
         "value": 8,
         "url": "https://x.com/i/status/2122389760903659532",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       },
       {
         "source": "x",
         "metric": "bookmarks",
         "value": 231,
         "url": "https://x.com/i/status/2122389760903659532",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       },
       {
         "source": "x",
         "metric": "views",
         "value": 18530,
         "url": "https://x.com/i/status/2122389760903659532",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       }
     ]
   },
@@ -6622,35 +6622,35 @@
         "metric": "likes",
         "value": 10943,
         "url": "https://x.com/i/status/2101118049944543545",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       },
       {
         "source": "x",
         "metric": "reposts",
         "value": 1155,
         "url": "https://x.com/i/status/2101118049944543545",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       },
       {
         "source": "x",
         "metric": "replies",
         "value": 857,
         "url": "https://x.com/i/status/2101118049944543545",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       },
       {
         "source": "x",
         "metric": "bookmarks",
-        "value": 4156,
+        "value": 4155,
         "url": "https://x.com/i/status/2101118049944543545",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       },
       {
         "source": "x",
         "metric": "views",
-        "value": 12155094,
+        "value": 12155097,
         "url": "https://x.com/i/status/2101118049944543545",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       }
     ]
   },
@@ -6693,49 +6693,49 @@
         "metric": "points",
         "value": 3,
         "url": "https://news.ycombinator.com/item?id=49765295",
-        "collected_at": "2026-12-16T16:09:42Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       },
       {
         "source": "hacker_news",
         "metric": "comments",
         "value": 0,
         "url": "https://news.ycombinator.com/item?id=49765295",
-        "collected_at": "2026-12-16T16:09:42Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       },
       {
         "source": "x",
         "metric": "likes",
         "value": 893,
         "url": "https://x.com/i/status/2100986412762087909",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       },
       {
         "source": "x",
         "metric": "reposts",
         "value": 120,
         "url": "https://x.com/i/status/2100986412762087909",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       },
       {
         "source": "x",
         "metric": "replies",
         "value": 35,
         "url": "https://x.com/i/status/2100986412762087909",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       },
       {
         "source": "x",
         "metric": "bookmarks",
         "value": 1103,
         "url": "https://x.com/i/status/2100986412762087909",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       },
       {
         "source": "x",
         "metric": "views",
-        "value": 1103542,
+        "value": 1103550,
         "url": "https://x.com/i/status/2100986412762087909",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       }
     ]
   },
@@ -6776,35 +6776,35 @@
         "metric": "likes",
         "value": 994,
         "url": "https://x.com/i/status/2098427488787730636",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       },
       {
         "source": "x",
         "metric": "reposts",
         "value": 85,
         "url": "https://x.com/i/status/2098427488787730636",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       },
       {
         "source": "x",
         "metric": "replies",
         "value": 65,
         "url": "https://x.com/i/status/2098427488787730636",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       },
       {
         "source": "x",
         "metric": "bookmarks",
         "value": 438,
         "url": "https://x.com/i/status/2098427488787730636",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       },
       {
         "source": "x",
         "metric": "views",
-        "value": 217877,
+        "value": 217878,
         "url": "https://x.com/i/status/2098427488787730636",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       }
     ]
   },
@@ -6846,35 +6846,35 @@
         "metric": "likes",
         "value": 2124,
         "url": "https://x.com/i/status/2098103320208712049",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       },
       {
         "source": "x",
         "metric": "reposts",
         "value": 237,
         "url": "https://x.com/i/status/2098103320208712049",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       },
       {
         "source": "x",
         "metric": "replies",
         "value": 310,
         "url": "https://x.com/i/status/2098103320208712049",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       },
       {
         "source": "x",
         "metric": "bookmarks",
         "value": 854,
         "url": "https://x.com/i/status/2098103320208712049",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       },
       {
         "source": "x",
         "metric": "views",
-        "value": 1985038,
+        "value": 1985041,
         "url": "https://x.com/i/status/2098103320208712049",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       }
     ]
   },
@@ -6916,35 +6916,35 @@
         "metric": "likes",
         "value": 1489,
         "url": "https://x.com/i/status/2097801944119349455",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       },
       {
         "source": "x",
         "metric": "reposts",
         "value": 143,
         "url": "https://x.com/i/status/2097801944119349455",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       },
       {
         "source": "x",
         "metric": "replies",
         "value": 56,
         "url": "https://x.com/i/status/2097801944119349455",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       },
       {
         "source": "x",
         "metric": "bookmarks",
         "value": 567,
         "url": "https://x.com/i/status/2097801944119349455",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       },
       {
         "source": "x",
         "metric": "views",
         "value": 245177,
         "url": "https://x.com/i/status/2097801944119349455",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       }
     ]
   },
@@ -6985,35 +6985,35 @@
         "metric": "likes",
         "value": 5720,
         "url": "https://x.com/i/status/2096064315115839904",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       },
       {
         "source": "x",
         "metric": "reposts",
         "value": 626,
         "url": "https://x.com/i/status/2096064315115839904",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       },
       {
         "source": "x",
         "metric": "replies",
         "value": 163,
         "url": "https://x.com/i/status/2096064315115839904",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       },
       {
         "source": "x",
         "metric": "bookmarks",
         "value": 1781,
         "url": "https://x.com/i/status/2096064315115839904",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       },
       {
         "source": "x",
         "metric": "views",
-        "value": 1983102,
+        "value": 1983106,
         "url": "https://x.com/i/status/2096064315115839904",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       }
     ]
   },
@@ -7053,23 +7053,23 @@
       {
         "source": "bilibili",
         "metric": "views",
-        "value": 57719,
+        "value": 58216,
         "url": "https://www.bilibili.com/video/BV1iJUTzWEhP",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       },
       {
         "source": "bilibili",
         "metric": "likes",
-        "value": 1157,
+        "value": 1168,
         "url": "https://www.bilibili.com/video/BV1iJUTzWEhP",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       },
       {
         "source": "bilibili",
         "metric": "comments",
-        "value": 573,
+        "value": 577,
         "url": "https://www.bilibili.com/video/BV1iJUTzWEhP",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       }
     ]
   },
@@ -7111,9 +7111,9 @@
       {
         "source": "youtube",
         "metric": "views",
-        "value": 2895262,
+        "value": 2912884,
         "url": "https://www.youtube.com/watch?v=suIHOhNhgao",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       }
     ]
   },
@@ -7153,23 +7153,23 @@
       {
         "source": "bilibili",
         "metric": "views",
-        "value": 142924,
+        "value": 143870,
         "url": "https://www.bilibili.com/video/BV1NEUPz4EK9",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       },
       {
         "source": "bilibili",
         "metric": "likes",
-        "value": 2984,
+        "value": 2999,
         "url": "https://www.bilibili.com/video/BV1NEUPz4EK9",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       },
       {
         "source": "bilibili",
         "metric": "comments",
-        "value": 1087,
+        "value": 1093,
         "url": "https://www.bilibili.com/video/BV1NEUPz4EK9",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       }
     ]
   },
@@ -7209,9 +7209,9 @@
       {
         "source": "youtube",
         "metric": "views",
-        "value": 1631,
+        "value": 1629,
         "url": "https://www.youtube.com/watch?v=SuZwqlS-weA",
-        "collected_at": "2026-12-16T16:26:18Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       }
     ]
   },
@@ -7286,9 +7286,9 @@
       {
         "source": "youtube",
         "metric": "views",
-        "value": 2987,
+        "value": 2988,
         "url": "https://www.youtube.com/watch?v=Hco-tpjsEuc",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       }
     ]
   },
@@ -7363,7 +7363,7 @@
         "metric": "views",
         "value": 2062,
         "url": "https://www.youtube.com/watch?v=9YioJzz0tpk",
-        "collected_at": "2026-12-16T16:11:55Z"
+        "collected_at": "2026-12-16T16:49:42Z"
       }
     ]
   }
