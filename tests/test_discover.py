@@ -44,6 +44,14 @@ def _taxonomy_payload() -> dict[str, Any]:
             "voice-agents",
             "human-robot-interaction",
             "agent-harness",
+            "cloud-edge",
+            "safety-reliability",
+            "vla",
+            "manipulation",
+            "navigation",
+            "perception",
+            "multi-robot",
+            "memory",
         ],
         "interface": ["generated-code", "skill-orchestration"],
         "media": [
@@ -53,7 +61,7 @@ def _taxonomy_payload() -> dict[str, Any]:
             "turn-taking",
             "omni-model",
         ],
-        "system": ["scheduling", "asynchronous"],
+        "system": ["scheduling", "asynchronous", "routing"],
         "artifact": ["paper", "survey", "benchmark", "dataset", "open-source"],
         "platform": ["arxiv"],
     }
@@ -290,6 +298,31 @@ def test_tldr_cleanup_and_length() -> None:
     assert "&amp;" not in tldr
 
 
+def test_tldr_prefers_contribution_sentence() -> None:
+    """TLDR generation selects and rewrites the abstract's contribution sentence.
+
+    Returns:
+        None: Assertions cover the rewritten opening and preserved key term.
+
+    Examples:
+        ```python
+        test_tldr_prefers_contribution_sentence()
+        ```
+    """
+    abstract = (
+        "Early failure detection for robot policies remains a key challenge. "
+        "Existing monitors rely on monotonic thresholds that drift in new tasks. "
+        "Motivated by this, we propose ReSET, a lightweight monitor for robot-use agents."
+    )
+
+    tldr = make_tldr(abstract, title="Smoke Before Fire")
+
+    assert tldr.startswith("Proposes ReSET")
+    assert "we propose" not in tldr.casefold()
+    assert 30 <= len(tldr) <= 300
+    assert tldr.endswith(".")
+
+
 def test_tag_heuristics_hit_required_topics(tmp_path: Path) -> None:
     """Heuristics add material, system, interface, and topic tags within limits.
 
@@ -324,6 +357,33 @@ def test_tag_heuristics_hit_required_topics(tmp_path: Path) -> None:
         "interface/generated-code",
         "topic/agent-harness",
     }.issubset(tags)
+
+
+def test_tag_heuristics_add_cloud_edge_and_monitoring_topics(tmp_path: Path) -> None:
+    """Heuristics tag cloud-edge routing and failure-monitoring work.
+
+    Args:
+        tmp_path: Pytest temporary directory.
+
+    Returns:
+        None: Assertions cover the added topic and system tags.
+
+    Examples:
+        ```python
+        test_tag_heuristics_add_cloud_edge_and_monitoring_topics(tmp_path)
+        ```
+    """
+    paths = _write_taxonomy(tmp_path)
+    taxonomy = load_taxonomy(paths.taxonomy_path)
+    paper = {
+        "title": "Cloud-edge robot-use agent with routing",
+        "summary": "The system uses failure detection to monitor VLA policies at runtime.",
+    }
+
+    tags = heuristic_tags(paper, valid_tags=taxonomy.tag_ids)
+
+    assert 3 <= len(tags) <= 7
+    assert {"topic/cloud-edge", "system/routing", "topic/safety-reliability"}.issubset(tags)
 
 
 def test_discover_returns_errors_on_network_failure(

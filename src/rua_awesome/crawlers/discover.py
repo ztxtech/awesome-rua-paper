@@ -359,6 +359,108 @@ def _truncate_at_word(text: str, limit: int) -> str:
     return trimmed or text[: max(limit, 1)].rstrip()
 
 
+def _third_person(verb: str) -> str:
+    """Convert an English base verb to its third-person singular form.
+
+    Args:
+        verb: Base verb such as ``propose`` or ``study``.
+
+    Returns:
+        str: Third-person form such as ``proposes`` or ``studies``.
+
+    Examples:
+        ```python
+        _third_person("propose")
+        # 'proposes'
+        ```
+    """
+    lower = verb.lower()
+    if lower.endswith("y") and not lower.endswith(("ay", "ey", "oy", "uy")):
+        return lower[:-1] + "ies"
+    if lower.endswith(("s", "x", "z", "ch", "sh")):
+        return lower + "es"
+    return lower + "s"
+
+
+def _rewrite_contribution(sentence: str) -> str:
+    """Rewrite a first-person contribution sentence into a neutral TLDR opening.
+
+    Args:
+        sentence: Cleaned abstract sentence that may begin with ``We propose`` or
+            an introductory clause followed by ``we propose``.
+
+    Returns:
+        str: Sentence with the contribution verb transformed to third person.
+
+    Examples:
+        ```python
+        _rewrite_contribution("We propose a robot-use agent.")
+        # 'Proposes a robot-use agent.'
+        ```
+    """
+    pattern = re.compile(
+        r"^(?:[^.]{0,180}?,\s*)?we\s+"
+        r"(propose|introduce|present|develop|design|build|show|demonstrate|study|"
+        r"identify|formulate|release|train|evaluate|find|investigate|organize|"
+        r"combine|leverage|construct|enable)\b(.*)$",
+        re.IGNORECASE,
+    )
+    match = pattern.match(sentence.strip())
+    if not match:
+        return sentence
+    verb = _third_person(match.group(1))
+    verb = verb[0].upper() + verb[1:]
+    remainder = match.group(2)
+    if remainder and remainder[0].isupper():
+        remainder = remainder[0].lower() + remainder[1:]
+    return f"{verb}{remainder}"
+
+
+def _score_sentence(sentence: str) -> int:
+    """Score how likely an abstract sentence states the paper contribution.
+
+    Args:
+        sentence: Cleaned abstract sentence.
+
+    Returns:
+        int: Heuristic score; higher values indicate a contribution sentence.
+
+    Examples:
+        ```python
+        _score_sentence("We propose a robot-use agent.")
+        ```
+    """
+    lower = sentence.casefold()
+    score = 0
+    if re.search(
+        r"\bwe\s+(?:propose|introduce|present|develop|design|build|show|demonstrate|"
+        r"study|identify|formulate|release|train|evaluate|find|investigate|organize|"
+        r"combine|leverage|construct|enable)\b",
+        lower,
+    ):
+        score += 5
+    if re.search(
+        r"\b(?:this (?:paper|work|report)|our (?:approach|method|system|framework|work))\b",
+        lower,
+    ):
+        score += 3
+    if re.search(
+        r"\b(?:propose|introduce|present|develop|design|demonstrate|achieve|outperform|"
+        r"reduce|improve|release|open[-\s]?source|identify|formulate)\w*\b",
+        lower,
+    ):
+        score += 1
+    if re.search(
+        r"\b(?:however|remains? (?:a )?(?:key )?challenge|existing (?:methods|approaches|"
+        r"systems|monitors)|limitations?)\b",
+        lower,
+    ):
+        score -= 2
+    if len(sentence) > 360:
+        score -= 1
+    return score
+
+
 def make_tldr(abstract: str, *, title: str = "") -> str:
     """Create a concise, valid single-line TLDR from an arXiv abstract.
 
@@ -377,15 +479,51 @@ def make_tldr(abstract: str, *, title: str = "") -> str:
     cleaned = _clean_latex(abstract)
     sentences = _sentence_parts(cleaned)
     candidate = ""
-    for sentence in sentences[:2]:
-        trial = f"{candidate} {sentence}".strip()
-        if len(trial) <= MAX_TLDR_LENGTH:
-            candidate = trial
-        elif not candidate:
-            candidate = _truncate_at_word(sentence, MAX_TLDR_LENGTH - 1)
-            break
-        else:
-            break
+    scored = [
+        (_score_sentence(sentence), -index, index)
+        for index, sentence in enumerate(sentences[:10])
+    ]
+    best_index = max(scored)[2] if scored and max(scored)[0] > 0 else -1
+    if best_index >= 0:
+        candidate = _rewrite_contribution(sentences[best_index])
+        candidate = re.sub(r":\s*(?:\(\d+\)|\d+[.)])\s.*$", ".", candidate)
+        if (
+            best_index > 0
+            and re.match(
+                r"^(?:Studies|Identifies|Presents|Proposes|Introduces|Investigates|"
+                r"Formulates|Designs|Builds|Develops|Shows)\s+(?:it|this|these|them|that)\b",
+                candidate,
+            )
+        ):
+            for context_index in (best_index - 1, 0):
+                if context_index == best_index:
+                    continue
+                with_context = f"{sentences[context_index]} {candidate}".strip()
+                if len(with_context) <= MAX_TLDR_LENGTH:
+                    candidate = with_context
+                    break
+        if candidate.endswith(":"):
+            candidate = candidate[:-1].rstrip() + "."
+        if (
+            best_index + 1 < len(sentences)
+            and len(candidate) < 140
+            and not sentences[best_index + 1].startswith(("(", "1."))
+        ):
+            tail = _rewrite_contribution(sentences[best_index + 1])
+            trial = f"{candidate} {tail}".strip()
+            if len(trial) <= 320:
+                candidate = trial
+        candidate = _truncate_at_word(candidate, MAX_TLDR_LENGTH)
+    else:
+        for sentence in sentences[:2]:
+            trial = f"{candidate} {sentence}".strip()
+            if len(trial) <= MAX_TLDR_LENGTH:
+                candidate = trial
+            elif not candidate:
+                candidate = _truncate_at_word(sentence, MAX_TLDR_LENGTH - 1)
+                break
+            else:
+                break
     candidate = re.sub(r"[.!?\"']+$", "", candidate).rstrip()
     if not candidate:
         candidate = f"This paper studies {title or 'a robotics problem'}"
@@ -476,6 +614,24 @@ def heuristic_tags(
             re.search(r"\bopen[-\s]?source\b|\bcode released\b", text),
             "artifact/open-source",
         ),
+        (
+            re.search(r"\bcloud[-\s]?edge\b|\bedge[-\s]?cloud\b|\bedge deployment\b", text),
+            "topic/cloud-edge",
+        ),
+        (re.search(r"\brouter?\b|\brouting\b", text), "system/routing"),
+        (
+            re.search(
+                r"\bfailure detection\b|\breachab\w*\b|\bsafety\b|\brecovery\b|\bmonitor\w*\b",
+                text,
+            ),
+            "topic/safety-reliability",
+        ),
+        (re.search(r"\bvision[-\s]?language[-\s]?action\b|\bvla\b", text), "topic/vla"),
+        (re.search(r"\bmanipulat\w*\b", text), "topic/manipulation"),
+        (re.search(r"\bnavigation\b", text), "topic/navigation"),
+        (re.search(r"\bperception\b|\bpoint[-\s]?cloud\w*\b", text), "topic/perception"),
+        (re.search(r"\bmulti[-\s]?robot\w*\b", text), "topic/multi-robot"),
+        (re.search(r"\bmemory\b", text), "topic/memory"),
     )
     for matched, tag in rules:
         if matched and tag not in tags and len(tags) < 7:
