@@ -22,7 +22,6 @@ from .metrics import MetricsRecord
 from .models import SOURCE_SECTIONS, SOURCE_TYPES, Entry
 from .render import (
     LINK_LABELS,
-    escape_link_text,
     format_citations,
     sort_entries_for_display,
 )
@@ -108,24 +107,60 @@ def _html(value: Any) -> str:
 
 
 def _md_text(value: Any) -> str:
-    """Escape literal text embedded directly in Markdown.
+    r"""Escape literal text embedded directly in Markdown.
 
-    Quotes stay unchanged because Markdown body text does not use attribute
-    quoting, while angle brackets and ampersands must remain literal text.
+    The returned text remains literal after Python-Markdown parses links,
+    emphasis, code spans, attribute lists, and block prefixes. HTML-significant
+    characters use entities, while Markdown-significant punctuation uses
+    backslash escapes so the rendered page retains the original characters.
 
     Args:
         value: Value whose string form should be displayed literally.
 
     Returns:
-        str: Markdown-safe text with HTML-significant characters escaped.
+        str: Markdown-safe text with HTML and Markdown syntax escaped.
 
     Examples:
         ```python
-        _md_text("<b>A & B</b>")
-        # '&lt;b&gt;A &amp; B&lt;/b&gt;'
+        _md_text('<b>A & B</b> { .x } [link](https://example.com)')
+        # '&lt;b&gt;A &amp; B&lt;/b&gt; \\{ .x \\} \\[link\\](https://example.com)'
         ```
     """
-    return html.escape(str(value), quote=False)
+    return _escape_markdown_literal(html.escape(str(value), quote=False))
+
+
+def _escape_markdown_literal(escaped: str) -> str:
+    r"""Protect HTML-escaped text from Markdown syntax interpretation.
+
+    Args:
+        escaped: Text already escaped for HTML element content.
+
+    Returns:
+        str: Text whose inline syntax and block-leading markers are backslash
+        escaped for Markdown parsing.
+
+    Examples:
+        ```python
+        _escape_markdown_literal("[x] { onclick=bad }")
+        # '\\[x\\] \\{ onclick=bad \\}'
+        ```
+    """
+    protected = escaped.replace("\\", "\\\\")
+    for character in ("`", "*", "_", "{", "}", "[", "]"):
+        protected = protected.replace(character, f"\\{character}")
+    if protected.startswith(("#", "-", "+")):
+        protected = f"\\{protected}"
+    digit_end = 0
+    while digit_end < len(protected) and protected[digit_end].isdigit():
+        digit_end += 1
+    if (
+        digit_end
+        and digit_end + 1 < len(protected)
+        and protected[digit_end] in ".)"
+        and protected[digit_end + 1].isspace()
+    ):
+        protected = protected[:digit_end] + "\\" + protected[digit_end:]
+    return protected
 
 
 def _md_link(label: str, url: str) -> str:
@@ -145,7 +180,7 @@ def _md_link(label: str, url: str) -> str:
         ```
     """
     destination = f"<{url}>" if any(char in url for char in " ()<>") else url
-    return f"[{_md_text(escape_link_text(label))}]({destination})"
+    return f"[{_md_text(label)}]({destination})"
 
 
 def _page_href(current_uri: str, target_uri: str) -> str:
@@ -200,7 +235,7 @@ def _front_matter(
         ```
     """
     metadata: dict[str, Any] = {
-        "title": _md_text(title),
+        "title": _html(title),
         "description": _html(description),
     }
     if not graph:
@@ -314,7 +349,7 @@ def _tag_anchor(tag: Tag, current_uri: str) -> str:
     """
     target = f"tags/{tag_page_filename(tag.id)}"
     href = _page_href(current_uri, target)
-    return f'<a class="rua-tag" href="{_html(href)}">{_html(tag.name)}</a>'
+    return f'<a class="rua-tag" href="{_html(href)}">{_md_text(tag.name)}</a>'
 
 
 def _entry_card(
@@ -439,9 +474,9 @@ def _entry_lens_list(
                 f"-   ### {_md_link(entry.title, entry_href)}",
                 "",
                 f'    <span class="rua-lens__meta">{_html(entry.date)} · '
-                f"{_html(entry.venue)} · {_html(section['title'])}</span>",
+                f"{_md_text(entry.venue)} · {_html(section['title'])}</span>",
                 "",
-                f'    <span class="rua-lens__summary">{_html(entry.tldr)}</span>',
+                f'    <span class="rua-lens__summary">{_md_text(entry.tldr)}</span>',
                 "",
                 '    <span class="rua-lens__facts">'
                 f"<span>{format_citations(record.citations)} citations</span>"
@@ -1113,7 +1148,7 @@ def render_entry(
         f"# {_md_text(entry.title)}",
         "",
         '!!! abstract "In one sentence"',
-        f"    {_html(entry.tldr)}",
+        f"    {_md_text(entry.tldr)}",
         "",
         " ".join(buttons),
         "",
@@ -1447,9 +1482,10 @@ def _escape_nav_label(text: str) -> str:
     r"""Escape a literate-navigation link label.
 
     Literate-nav passes the label into Material's navigation markup, including
-    quoted attributes in the footer. HTML-significant characters therefore need
-    entity escaping in addition to the Markdown bracket escaping used for the
-    link label. Pipes remain literal because the label is not a table cell.
+    quoted attributes in the footer. HTML- and Markdown-significant punctuation
+    therefore uses entities; literate-nav can leak Markdown placeholder control
+    characters when a navigation label contains backslash escapes. Pipes remain
+    literal because the label is not a table cell.
 
     Args:
         text: Raw entry or tag label.
@@ -1462,11 +1498,30 @@ def _escape_nav_label(text: str) -> str:
         _escape_nav_label("Agent | Robot")
         # 'Agent | Robot'
         _escape_nav_label('Agent "A" <B> & [draft]')
-        # 'Agent &quot;A&quot; &lt;B&gt; &amp; \\[draft\\]'
+        # 'Agent &quot;A&quot; &lt;B&gt; &amp; &#91;draft&#93;'
         ```
     """
     collapsed = " ".join(str(text).split())
-    return _html(collapsed).replace("[", "\\[").replace("]", "\\]")
+    protected = _html(collapsed)
+    for character in ("\\", "`", "*", "_", "{", "}", "[", "]"):
+        protected = protected.replace(character, f"&#{ord(character)};")
+    if protected.startswith(("#", "-", "+")):
+        protected = f"&#{ord(protected[0])};{protected[1:]}"
+    digit_end = 0
+    while digit_end < len(protected) and protected[digit_end].isdigit():
+        digit_end += 1
+    if (
+        digit_end
+        and digit_end + 1 < len(protected)
+        and protected[digit_end] in ".)"
+        and protected[digit_end + 1].isspace()
+    ):
+        protected = (
+            protected[:digit_end]
+            + f"&#{ord(protected[digit_end])};"
+            + protected[digit_end + 1 :]
+        )
+    return protected
 
 
 def render_summary(entries: list[Entry], taxonomy: Taxonomy) -> str:
@@ -1511,7 +1566,7 @@ def render_summary(entries: list[Entry], taxonomy: Taxonomy) -> str:
         ]
         if not tags:
             continue
-        lines.append(f"    * {_html(metadata['name'])}")
+        lines.append(f"    * {_escape_nav_label(metadata['name'])}")
         for tag in tags:
             label = _escape_nav_label(tag.name)
             lines.append(

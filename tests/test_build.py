@@ -15,7 +15,7 @@ from rua_awesome.build import build_all, load_repository
 from rua_awesome.config import WEBSITE_URL
 from rua_awesome.heat import compute_heat
 from rua_awesome.models import ValidationError
-from rua_awesome.site import GENERATED_MARKER
+from rua_awesome.site import GENERATED_MARKER, _escape_nav_label, _md_text
 from rua_awesome.store import query_database
 from rua_awesome.validate import validate_repository
 
@@ -468,45 +468,149 @@ def test_summary_nav_preserves_literal_pipes(tmp_path: Path) -> None:
     entry_path = root / "data" / "entries" / "journal" / "journal-entry.yml"
     payload = yaml.safe_load(entry_path.read_text(encoding="utf-8"))
     payload["title"] = (
-        'Sample | <script>alert(1)</script> "quoted" & [Draft] Entry'
+        'Sample | <script>alert(1)</script> "quoted" & [Draft] '
+        '[click](javascript:alert(3)) { onclick="alert(4)" } Entry'
     )
     payload["tldr"] = (
-        'A "quoted" <safe> summary about a sample robot-use agent.'
+        'A "quoted" <safe> [summary](javascript:alert(5)) '
+        '{ onclick="alert(6)" } about a sample robot-use agent.'
+    )
+    payload["venue"] = (
+        'Venue [page](javascript:alert(14)) { onclick="alert(15)" }'
     )
     write_yaml(entry_path, payload)
     taxonomy_path = root / "data" / "taxonomy.yml"
     taxonomy_payload = yaml.safe_load(taxonomy_path.read_text(encoding="utf-8"))
     taxonomy_payload["dimensions"]["topic"]["name"] = (
-        'People "quoted" <img src=x onerror=alert(2)> & groups'
+        'People "quoted" <img src=x onerror=alert(2)> & '
+        '[group](javascript:alert(7)) { onclick="alert(8)" }'
+    )
+    tag_payload = taxonomy_payload["dimensions"]["topic"]["tags"]["robot-use-agents"]
+    tag_payload["name"] = (
+        'Tag "quoted" <img src=x onerror=alert(9)> & '
+        "[open](javascript:alert(10)) { onclick=\"alert(11)\" }"
+    )
+    tag_payload["description"] = (
+        "Tag [description](javascript:alert(12)) "
+        '{ onclick="alert(13)" } about a sample.'
     )
     write_yaml(taxonomy_path, taxonomy_payload)
     build_all(root, generated_at="2026-12-16T12:00:00Z", today=TODAY)
     summary = (root / "docs" / "SUMMARY.md").read_text(encoding="utf-8")
     assert (
         "[Sample | &lt;script&gt;alert(1)&lt;/script&gt; &quot;quoted&quot; "
-        "&amp; \\[Draft\\] Entry]"
+        "&amp; &#91;Draft&#93; &#91;click&#93;(javascript:alert(3)) "
+        "&#123; onclick=&quot;alert(4)&quot; &#125; Entry]"
         "(entries/journal-entry.md)"
     ) in summary
     assert (
-        '* People &quot;quoted&quot; &lt;img src=x onerror=alert(2)&gt; &amp; groups'
+        '* People &quot;quoted&quot; &lt;img src=x onerror=alert(2)&gt; '
+        "&amp; &#91;group&#93;(javascript:alert(7)) "
+        "&#123; onclick=&quot;alert(8)&quot; &#125;"
+    ) in summary
+    assert (
+        "[Tag &quot;quoted&quot; &lt;img src=x onerror=alert(9)&gt; &amp; "
+        "&#91;open&#93;(javascript:alert(10)) "
+        "&#123; onclick=&quot;alert(11)&quot; &#125;]"
+        "(tags/topic--robot-use-agents.md)"
     ) in summary
     assert "\\|" not in summary
     entry_page = (root / "docs" / "entries" / "journal-entry.md").read_text(
         encoding="utf-8"
     )
     assert (
-        '# Sample | &lt;script&gt;alert(1)&lt;/script&gt; "quoted" '
-        "&amp; [Draft] Entry"
+        '# Sample | &lt;script&gt;alert(1)&lt;/script&gt; "quoted" &amp; '
+        "\\[Draft\\] \\[click\\](javascript:alert(3)) "
+        '\\{ onclick="alert(4)" \\} Entry'
+    ) in entry_page
+    assert (
+        '    A "quoted" &lt;safe&gt; '
+        "\\[summary\\](javascript:alert(5)) "
+        '\\{ onclick="alert(6)" \\} about a sample robot-use agent.'
     ) in entry_page
     front_matter = yaml.safe_load(entry_page.split("---", 2)[1])
     assert (
         front_matter["title"]
-        == 'Sample | &lt;script&gt;alert(1)&lt;/script&gt; "quoted" '
-        "&amp; [Draft] Entry"
+        == "Sample | &lt;script&gt;alert(1)&lt;/script&gt; &quot;quoted&quot; "
+        "&amp; [Draft] [click](javascript:alert(3)) "
+        "{ onclick=&quot;alert(4)&quot; } Entry"
     )
     assert (
         front_matter["description"]
-        == "A &quot;quoted&quot; &lt;safe&gt; summary about a sample robot-use agent."
+        == "A &quot;quoted&quot; &lt;safe&gt; "
+        "[summary](javascript:alert(5)) "
+        "{ onclick=&quot;alert(6)&quot; } about a sample robot-use agent."
+    )
+    topics_page = (root / "docs" / "topics.md").read_text(encoding="utf-8")
+    assert (
+        '## People "quoted" &lt;img src=x onerror=alert(2)&gt; &amp; '
+        "\\[group\\](javascript:alert(7)) "
+        '\\{ onclick="alert(8)" \\}'
+    ) in topics_page
+    assert (
+        '    Tag \\[description\\](javascript:alert(12)) '
+        '\\{ onclick="alert(13)" \\} about a sample.'
+    ) in topics_page
+    explore_page = (root / "docs" / "explore.md").read_text(encoding="utf-8")
+    assert (
+        "Venue \\[page\\](javascript:alert(14)) "
+        '\\{ onclick="alert(15)" \\} · Journal'
+    ) in explore_page
+    assert (
+        "\\[summary\\](javascript:alert(5)) "
+        '\\{ onclick="alert(6)" \\} about a sample robot-use agent.'
+    ) in explore_page
+    source_page = (root / "docs" / "sources" / "journal.md").read_text(
+        encoding="utf-8"
+    )
+    assert (
+        '>Tag "quoted" &lt;img src=x onerror=alert(9)&gt; &amp; '
+        "\\[open\\](javascript:alert(10)) "
+        '\\{ onclick="alert(11)" \\}</a>'
+    ) in source_page
+    tag_page = (
+        root / "docs" / "tags" / "topic--robot-use-agents.md"
+    ).read_text(encoding="utf-8")
+    assert (
+        '# Tag "quoted" &lt;img src=x onerror=alert(9)&gt; &amp; '
+        "\\[open\\](javascript:alert(10)) "
+        '\\{ onclick="alert(11)" \\}'
+    ) in tag_page
+    assert (
+        "Tag \\[description\\](javascript:alert(12)) "
+        '\\{ onclick="alert(13)" \\} about a sample.'
+    ) in tag_page
+
+
+def test_markdown_literal_text_neutralises_parser_syntax() -> None:
+    """Data-derived text cannot create links, attributes, or block markers.
+
+    Returns:
+        None: Asserts inline and block-leading Markdown syntax is escaped.
+
+    Examples:
+        ```python
+        test_markdown_literal_text_neutralises_parser_syntax()
+        ```
+    """
+    raw = (
+        "\\ `code` *em* _under_ [link](javascript:alert(1)) "
+        '{ onclick="alert(2)" }'
+    )
+    assert (
+        _md_text(raw)
+        == "\\\\ \\`code\\` \\*em\\* \\_under\\_ "
+        "\\[link\\](javascript:alert(1)) \\{ onclick=\"alert(2)\" \\}"
+    )
+    assert _md_text("# heading") == "\\# heading"
+    assert _md_text("- list") == "\\- list"
+    assert _md_text("+ list") == "\\+ list"
+    assert _md_text("1. ordered") == "1\\. ordered"
+    assert _md_text("1) ordered") == "1\\) ordered"
+    assert (
+        _escape_nav_label('Agent "A" <B> & [Draft] { .x } | RUA')
+        == "Agent &quot;A&quot; &lt;B&gt; &amp; "
+        "&#91;Draft&#93; &#123; .x &#125; | RUA"
     )
 
 
