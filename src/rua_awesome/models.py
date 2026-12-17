@@ -294,8 +294,13 @@ def is_valid_http_url(value: str) -> bool:
     """
     if not isinstance(value, str) or not value.strip():
         return False
+    if any(
+        char.isspace() or ord(char) < 32 or char in '<>"'
+        for char in value
+    ):
+        return False
     parsed = urlparse(value.strip())
-    return parsed.scheme in {"http", "https"} and bool(parsed.netloc) and " " not in value
+    return parsed.scheme in {"http", "https"} and bool(parsed.netloc)
 
 
 def validate_entry(

@@ -8,6 +8,7 @@ from typing import Any
 from rua_awesome.models import (
     Entry,
     find_duplicate_errors,
+    is_valid_http_url,
     normalize_url,
     parse_entry,
     slugify,
@@ -202,6 +203,31 @@ def test_validate_entry_rejects_bad_links_and_id_mismatch() -> None:
     joined = "\n".join(errors)
     assert "filename stem" in joined
     assert "Unknown link key" in joined
+
+
+def test_validate_entry_rejects_unsafe_url_characters() -> None:
+    """URLs cannot smuggle whitespace or angle brackets into Markdown.
+
+    Returns:
+        None: Asserts unsafe URLs fail validation.
+
+    Examples:
+        ```python
+        test_validate_entry_rejects_unsafe_url_characters()
+        ```
+    """
+    for url in (
+        "https://example.com/a\n<script>alert(1)</script>",
+        "https://example.com/a<b>",
+        'https://example.com/a"onmouseover="x',
+    ):
+        assert is_valid_http_url(url) is False
+        errors = validate_entry(
+            make_entry(url=url),
+            tag_ids=TAG_IDS,
+            today=date(2026, 12, 16),
+        )
+        assert "Field 'url' must be an absolute http(s) URL." in errors
 
 
 def test_find_duplicate_errors() -> None:

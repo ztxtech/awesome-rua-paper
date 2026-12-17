@@ -451,7 +451,7 @@ def test_build_creates_linked_and_graph_ready_site_pages(tmp_path: Path) -> None
 
 
 def test_summary_nav_preserves_literal_pipes(tmp_path: Path) -> None:
-    """Navigation labels keep pipes literal while escaping brackets.
+    """Navigation labels keep pipes literal while escaping Markdown syntax.
 
     Args:
         tmp_path: Pytest temporary directory.
@@ -467,12 +467,19 @@ def test_summary_nav_preserves_literal_pipes(tmp_path: Path) -> None:
     root = make_repo(tmp_path)
     entry_path = root / "data" / "entries" / "journal" / "journal-entry.yml"
     payload = yaml.safe_load(entry_path.read_text(encoding="utf-8"))
-    payload["title"] = "Sample | [Draft] Entry"
+    payload["title"] = "Sample | <script>alert(1)</script> & [Draft] Entry"
     write_yaml(entry_path, payload)
     build_all(root, generated_at="2026-12-16T12:00:00Z", today=TODAY)
     summary = (root / "docs" / "SUMMARY.md").read_text(encoding="utf-8")
-    assert "[Sample | \\[Draft\\] Entry](entries/journal-entry.md)" in summary
+    assert (
+        "[Sample | &lt;script&gt;alert(1)&lt;/script&gt; &amp; \\[Draft\\] Entry]"
+        "(entries/journal-entry.md)"
+    ) in summary
     assert "\\|" not in summary
+    entry_page = (root / "docs" / "entries" / "journal-entry.md").read_text(
+        encoding="utf-8"
+    )
+    assert "# Sample | &lt;script&gt;alert(1)&lt;/script&gt; &amp; [Draft] Entry" in entry_page
 
 
 def test_site_sync_removes_only_stale_generated_pages(tmp_path: Path) -> None:

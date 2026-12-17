@@ -107,6 +107,27 @@ def _html(value: Any) -> str:
     return html.escape(str(value), quote=True)
 
 
+def _md_text(value: Any) -> str:
+    """Escape literal text embedded directly in Markdown.
+
+    Quotes stay unchanged because Markdown body text does not use attribute
+    quoting, while angle brackets and ampersands must remain literal text.
+
+    Args:
+        value: Value whose string form should be displayed literally.
+
+    Returns:
+        str: Markdown-safe text with HTML-significant characters escaped.
+
+    Examples:
+        ```python
+        _md_text("<b>A & B</b>")
+        # '&lt;b&gt;A &amp; B&lt;/b&gt;'
+        ```
+    """
+    return html.escape(str(value), quote=False)
+
+
 def _md_link(label: str, url: str) -> str:
     """Create a safe Markdown link.
 
@@ -124,7 +145,7 @@ def _md_link(label: str, url: str) -> str:
         ```
     """
     destination = f"<{url}>" if any(char in url for char in " ()<>") else url
-    return f"[{escape_link_text(label)}]({destination})"
+    return f"[{_md_text(escape_link_text(label))}]({destination})"
 
 
 def _page_href(current_uri: str, target_uri: str) -> str:
@@ -917,14 +938,14 @@ def render_topics(
             continue
         tag_items = "\n\n".join(
             f"-   {_tag_link(tag, current_uri)} **{counts[tag.id]}**  \n"
-            f"    {tag.description}"
+            f"    {_md_text(tag.description)}"
             for tag in active
         )
         lines.extend(
             [
-                f"## {metadata['name']}",
+                f"## {_md_text(metadata['name'])}",
                 "",
-                metadata["description"],
+                _md_text(metadata["description"]),
                 "",
                 '<div class="grid cards rua-tag-grid" markdown>',
                 "",
@@ -1086,7 +1107,7 @@ def render_entry(
         f'<span class="rua-pill">{_html(entry.date)}</span>'
         "</p>",
         "",
-        f"# {entry.title}",
+        f"# {_md_text(entry.title)}",
         "",
         '!!! abstract "In one sentence"',
         f"    {_html(entry.tldr)}",
@@ -1253,14 +1274,14 @@ def render_tag(
         "",
         '<p class="rua-kicker">Tag collection</p>',
         "",
-        f"# {tag.name}",
+        f"# {_md_text(tag.name)}",
         "",
         '<p class="rua-entry-meta">'
         f'<span class="rua-pill">{_html(dimension["name"])}</span>'
         f'<span class="rua-pill">{len(subset)} entries</span>'
         "</p>",
         "",
-        tag.description,
+        _md_text(tag.description),
         "",
         f"[All topics]({_page_href(current_uri, 'topics.md')}){{ .md-button }} "
         f"[Explore entries]({_page_href(current_uri, 'explore.md')}){{ .md-button }}",
@@ -1437,7 +1458,7 @@ def _escape_nav_label(text: str) -> str:
         ```
     """
     collapsed = " ".join(str(text).split())
-    return collapsed.replace("[", "\\[").replace("]", "\\]")
+    return _md_text(collapsed).replace("[", "\\[").replace("]", "\\]")
 
 
 def render_summary(entries: list[Entry], taxonomy: Taxonomy) -> str:
