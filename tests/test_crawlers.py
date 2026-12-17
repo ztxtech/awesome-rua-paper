@@ -237,6 +237,46 @@ def _fake_manual_citation_fetch(
     )
 
 
+def _fake_priority_citation_fetch(
+    entries: list[Entry],
+    *,
+    session: Any = None,
+    updated_at: str | None = None,
+) -> tuple[dict[str, dict[str, Any]], list[str]]:
+    """Return lower-priority and higher-priority citation replacements.
+
+    Args:
+        entries: Entries being queried.
+        session: Unused injected HTTP session.
+        updated_at: Unused injected result date.
+
+    Returns:
+        tuple[dict[str, dict[str, Any]], list[str]]: Citation results keyed by id.
+
+    Examples:
+        ```python
+        results, errors = _fake_priority_citation_fetch(entries)
+        ```
+    """
+    return (
+        {
+            "demo": {
+                "count": 42,
+                "source": "crossref",
+                "updated_at": today_utc(),
+                "url": "https://api.crossref.org/",
+            },
+            "second": {
+                "count": 52,
+                "source": "semantic_scholar",
+                "updated_at": today_utc(),
+                "url": "https://www.semanticscholar.org/",
+            },
+        },
+        [],
+    )
+
+
 def _fake_citation_request(
     url: str,
     *,
@@ -427,6 +467,67 @@ def test_manual_citations_and_non_targets_are_preserved(
     assert summary["updated"] == 1
     assert summary["failed"] == 0
     assert any("missing" in error for error in summary["errors"])
+
+
+def test_citation_refresh_upgrades_but_never_downgrades_source(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """A weaker fallback keeps stored high-quality citation values.
+
+    Args:
+        tmp_path: Pytest temporary directory.
+        monkeypatch: Pytest monkeypatch fixture.
+
+    Returns:
+        None: Assertions cover both downgrade prevention and source upgrades.
+
+    Examples:
+        ```python
+        test_citation_refresh_upgrades_but_never_downgrades_source(
+            tmp_path, monkeypatch
+        )
+        ```
+    """
+    paths = _write_repo(tmp_path)
+    semantic = MetricsRecord(
+        citations=80,
+        citation_source="semantic_scholar",
+        citation_updated_at="2026-01-01",
+        updated_at="2026-01-01",
+        heat_updated_at="2026-01-01",
+    )
+    crossref = MetricsRecord(
+        citations=20,
+        citation_source="crossref",
+        citation_updated_at="2026-01-01",
+        updated_at="2026-01-01",
+        heat_updated_at="2026-01-01",
+    )
+    semantic.heat_score = compute_heat(80, [])["score"]
+    crossref.heat_score = compute_heat(20, [])["score"]
+    save_metrics(
+        paths.metrics_path,
+        MetricsFile(
+            schema_version=1,
+            generated_at="2026-01-01T00:00:00Z",
+            entries={"demo": semantic, "second": crossref},
+        ),
+    )
+    monkeypatch.setattr(
+        citations,
+        "fetch_citations",
+        _fake_priority_citation_fetch,
+    )
+
+    refresh_metrics(tmp_path, offline=False)
+
+    loaded = load_metrics(paths.metrics_path, strict_heat=True)
+    assert loaded.entries["demo"].citations == 80
+    assert loaded.entries["demo"].citation_source == "semantic_scholar"
+    assert loaded.entries["demo"].citation_updated_at == "2026-01-01"
+    assert loaded.entries["second"].citations == 52
+    assert loaded.entries["second"].citation_source == "semantic_scholar"
+    assert loaded.entries["second"].citation_updated_at == today_utc()
 
 
 def test_github_url_extraction() -> None:

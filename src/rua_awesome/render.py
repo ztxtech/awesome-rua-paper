@@ -5,7 +5,7 @@ from __future__ import annotations
 import re
 from typing import Any
 
-from .config import REPO_URL
+from .config import REPO_URL, WEBSITE_URL
 from .heat import HEAT_DESCRIPTIONS, HEAT_THRESHOLDS
 from .metrics import MetricsRecord
 from .models import SOURCE_SECTIONS, SOURCE_TYPES, Entry
@@ -272,6 +272,7 @@ def render_readme(
         "[![Code: MIT](https://img.shields.io/badge/code-MIT-blue.svg)](LICENSE) "
         "[![Data: CC0-1.0](https://img.shields.io/badge/data-CC0--1.0-lightgrey.svg)](LICENSES/CC0-1.0.txt) "
         "[![SQLite](https://img.shields.io/badge/storage-SQLite-003B57.svg?logo=sqlite&logoColor=white)](data/rua.sqlite) "
+        f"[![Website](https://img.shields.io/badge/website-live-4f46e5.svg)]({WEBSITE_URL}) "
         "[![Auto-updated](https://img.shields.io/badge/metrics-auto--updated-brightgreen.svg)](docs/AUTOMATION.md) "
         "[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)",
         "",
@@ -285,8 +286,12 @@ def render_readme(
         "citation count, social-heat score, detailed tags, and a one-line TLDR, and the whole "
         "dataset is stored in SQLite.",
         "",
+        f"[Browse the interactive website]({WEBSITE_URL}) for search, topic navigation, "
+        "entry pages, citation-ready BibTeX, and the knowledge graph.",
+        "",
         f"**{stats['total_entries']} entries** · **Last built {generated_date}** · "
-        f"[SQLite database](data/rua.sqlite) · [JSON](data/exports/entries.json) · "
+        f"[Website]({WEBSITE_URL}) · [SQLite database](data/rua.sqlite) · "
+        f"[JSON](data/exports/entries.json) · "
         f"[CSV](data/exports/entries.csv) · [Tags](docs/TAGS.md) · "
         f"[Contributing](CONTRIBUTING.md) · [Automation](docs/AUTOMATION.md)",
         "",

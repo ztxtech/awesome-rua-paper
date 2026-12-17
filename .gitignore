@@ -70,6 +70,17 @@ tmp/
 *.orig
 *.rej
 
+# Generated documentation pages and local MkDocs output
+/docs/entries/
+/docs/sources/
+/docs/tags/
+/docs/index.md
+/docs/explore.md
+/docs/topics.md
+/docs/data.md
+/docs/SUMMARY.md
+/site/
+
 # Logs and dumps
 *.log
 logs/

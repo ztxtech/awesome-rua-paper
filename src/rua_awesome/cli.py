@@ -89,7 +89,10 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--version", action="version", version="rua-awesome 0.1.0")
     subparsers = parser.add_subparsers(dest="command", required=True)
 
-    subparsers.add_parser("build", help="Validate data and rebuild SQLite, exports, README, and tags.")
+    subparsers.add_parser(
+        "build",
+        help="Validate data and rebuild SQLite, exports, README, tags, and website pages.",
+    )
 
     validate_parser = subparsers.add_parser(
         "validate", help="Validate entries and metrics; optionally emit a PR report."

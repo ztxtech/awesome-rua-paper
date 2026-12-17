@@ -1,0 +1,23 @@
+{% extends "main.html" %}
+
+{% block content %}
+  <section class="rua-page-intro rua-not-found">
+    <p class="rua-kicker">404 · Off the map</p>
+    <h1>That page is not in the atlas</h1>
+    <p>
+      The link may be outdated, or an entry may have been renamed. Search the
+      catalogue from the header, or use one of the stable entry points below.
+    </p>
+    <p>
+      <a class="md-button md-button--primary" href="{{ config.site_url }}explore/">
+        Explore the library
+      </a>
+      <a class="md-button" href="{{ config.site_url }}data/">
+        Open the database page
+      </a>
+      <a class="md-button" href="{{ config.repo_url }}">
+        Go to GitHub
+      </a>
+    </p>
+  </section>
+{% endblock %}

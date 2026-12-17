@@ -12,6 +12,7 @@ import requests
 from .. import build, metrics
 from ..config import RepoPaths
 from ..heat import WEIGHT_BY_SIGNAL, compute_heat
+from ..metrics import CITATION_SOURCE_PRIORITY
 from ..models import Entry, ValidationError
 from ..taxonomy import load_taxonomy
 from . import bilibili, citations, github, hackernews, huggingface, reddit, x, youtube
@@ -36,6 +37,31 @@ SOCIAL_FETCHER_NAMES = {
     "huggingface": "fetch_huggingface",
 }
 SIGNAL_ORDER = {pair: index for index, pair in enumerate(WEIGHT_BY_SIGNAL)}
+
+
+def _should_replace_citation(current_source: str, fetched_source: str) -> bool:
+    """Return whether a fetched citation can replace the stored citation.
+
+    Manual corrections are immutable. Automated sources may replace the current
+    value only with an equal or higher-priority source.
+
+    Args:
+        current_source: Citation source currently stored for the entry.
+        fetched_source: Citation source returned by the latest refresh.
+
+    Returns:
+        bool: ``True`` when the fetched citation should replace the stored value.
+
+    Examples:
+        ```python
+        _should_replace_citation("semantic_scholar", "crossref")  # False
+        ```
+    """
+    if current_source == "manual":
+        return False
+    current_priority = CITATION_SOURCE_PRIORITY.get(current_source, 0)
+    fetched_priority = CITATION_SOURCE_PRIORITY.get(fetched_source, -1)
+    return fetched_priority >= current_priority
 
 
 def _signal_sort_key(pair: tuple[str, str]) -> tuple[int, tuple[str, str]]:
@@ -216,6 +242,7 @@ def _apply_heat(
     *,
     today: str,
     refresh_dates: bool,
+    refresh_citation_date: bool,
 ) -> None:
     """Recompute heat and optionally stamp the processed record dates.
 
@@ -224,22 +251,30 @@ def _apply_heat(
         today: UTC date used for processed record timestamps.
         refresh_dates: ``True`` stamps today's date on the processed record; ``False``
             preserves existing timestamps while still correcting stale heat.
+        refresh_citation_date: ``True`` stamps a successful citation refresh date;
+            ``False`` preserves the date of the previously stored citation result.
 
     Returns:
         None: Updates the record in place.
 
     Examples:
         ```python
-        _apply_heat(record, today="2026-12-16", refresh_dates=True)
+        _apply_heat(
+            record,
+            today="2026-12-16",
+            refresh_dates=True,
+            refresh_citation_date=True,
+        )
         ```
     """
     heat = compute_heat(record.citations, record.signals)
     record.heat_score = heat["score"]
     record.heat_level = heat["level"]
     if refresh_dates:
-        record.citation_updated_at = today
         record.heat_updated_at = today
         record.updated_at = today
+    if refresh_citation_date:
+        record.citation_updated_at = today
 
 
 def refresh_metrics(
@@ -292,6 +327,7 @@ def refresh_metrics(
             records[entry.id] = metrics.default_record(today)
 
     failed = 0
+    citation_refreshed: set[str] = set()
     if not offline:
         session = build_session()
         try:
@@ -320,9 +356,11 @@ def refresh_metrics(
                     and not isinstance(count, bool)
                     and count >= 0
                     and isinstance(source, str)
+                    and _should_replace_citation(record.citation_source, source)
                 ):
                     record.citations = count
                     record.citation_source = source
+                    citation_refreshed.add(entry.id)
 
             collected_at = metrics.now_utc()
             worker_count = max(int(max_workers), 1)
@@ -359,6 +397,7 @@ def refresh_metrics(
             record,
             today=today,
             refresh_dates=entry_id in target_ids,
+            refresh_citation_date=entry_id in citation_refreshed,
         )
 
     _validate_records(records)

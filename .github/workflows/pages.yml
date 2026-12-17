@@ -1,0 +1,76 @@
+name: Deploy website
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "data/entries/**"
+      - "data/taxonomy.yml"
+      - "data/metrics.yml"
+      - "src/rua_awesome/**"
+      - "scripts/**"
+      - "templates/**"
+      - "docs/**"
+      - "assets/**"
+      - "mkdocs.yml"
+      - "pyproject.toml"
+      - ".github/workflows/pages.yml"
+  schedule:
+    - cron: "10 8 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build static site
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: pyproject.toml
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+
+      - name: Install documentation dependencies
+        run: python -m pip install -e '.[docs]'
+
+      - name: Validate dataset
+        run: python -m rua_awesome validate
+
+      - name: Generate database and website sources
+        run: python -m rua_awesome build
+
+      - name: Build site
+        run: mkdocs build --strict
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    name: Deploy to GitHub Pages
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4

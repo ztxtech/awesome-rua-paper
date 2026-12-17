@@ -69,7 +69,7 @@ jobs:
             echo "Metrics are already current."
             exit 0
           fi
-          git commit -m "chore(metrics): refresh citations and social heat [skip ci]"
+          git commit -m "chore(metrics): refresh citations and social heat"
           git pull --rebase origin main
           git push origin main
 

@@ -15,6 +15,12 @@ from .heat import WEIGHT_BY_SIGNAL, compute_heat, validate_signal
 from .models import ValidationError
 
 CITATION_SOURCES = ("semantic_scholar", "openalex", "crossref", "manual", "none")
+CITATION_SOURCE_PRIORITY = {
+    "none": 0,
+    "crossref": 1,
+    "openalex": 2,
+    "semantic_scholar": 3,
+}
 DATE_OR_DATETIME_PATTERN = re.compile(
     r"^\d{4}-\d{2}-\d{2}(?:[T ]\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})?)?$"
 )

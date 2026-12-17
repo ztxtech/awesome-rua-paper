@@ -1,0 +1,112 @@
+site_name: Awesome RUA Papers
+site_url: https://ztxtech.github.io/awesome-rua-paper/
+site_description: >-
+  A living, open index of Robot-Use Agents and the models, interfaces, harnesses,
+  and real-time systems around them.
+repo_url: https://github.com/ztxtech/awesome-rua-paper
+repo_name: ztxtech/awesome-rua-paper
+edit_uri: edit/main/docs/
+docs_dir: docs
+site_dir: site
+use_directory_urls: true
+
+theme:
+  name: material
+  custom_dir: docs/templates/site
+  language: en
+  logo: assets/logo.png
+  favicon: assets/favicon.png
+  font: false
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/brightness-4
+        name: Switch to system mode
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.top
+    - navigation.footer
+    - navigation.tracking
+    - toc.follow
+    - search.suggest
+    - search.highlight
+    - search.share
+    - content.code.copy
+    - content.code.select
+    - content.tabs.link
+
+plugins:
+  - search:
+      lang: en
+      separator: '[\s\-_]+'
+  - obsidian-interactive-graph:
+      assets: true
+      global: false
+      depth: 1
+      jquery_url: javascripts/vendor/jquery-3.7.1.min.js
+      echarts_url: javascripts/vendor/echarts-6.1.0.min.js
+  - literate-nav:
+      nav_file: SUMMARY.md
+
+markdown_extensions:
+  - attr_list
+  - admonition
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+      toc_depth: 2-3
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+
+extra_css:
+  - stylesheets/site.css
+
+hooks:
+  - scripts/mkdocs_graph.py
+
+extra:
+  generator: false
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/ztxtech/awesome-rua-paper
+      name: Awesome RUA Papers on GitHub
+
+exclude_docs: |
+  AUTOMATION.md
+  BOT.md
+  CURATION.md
+  DATA_MODEL.md
+  MAINTAINING.md
+  TAGS.md
+  templates/
+
+not_in_nav: |
+  THIRD_PARTY.md
+
+validation:
+  nav:
+    omitted_files: warn
+    not_found: warn
+    absolute_links: warn
+  links:
+    not_found: warn
+    anchors: warn
+    absolute_links: warn
+    unrecognized_links: ignore

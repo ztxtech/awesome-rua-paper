@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import json
+import posixpath
+import re
 from datetime import date
 from pathlib import Path
 
@@ -10,8 +12,10 @@ import pytest
 import yaml
 
 from rua_awesome.build import build_all, load_repository
+from rua_awesome.config import WEBSITE_URL
 from rua_awesome.heat import compute_heat
 from rua_awesome.models import ValidationError
+from rua_awesome.site import GENERATED_MARKER
 from rua_awesome.store import query_database
 from rua_awesome.validate import validate_repository
 
@@ -198,6 +202,7 @@ def test_build_all_creates_sqlite_exports_readme_and_tags(tmp_path: Path) -> Non
     assert (root / "docs" / "TAGS.md").exists()
     assert (root / "data" / "exports" / "entries.json").exists()
     assert (root / "data" / "exports" / "entries.csv").exists()
+    assert b"\r\n" not in (root / "data" / "exports" / "entries.csv").read_bytes()
 
     rows = query_database(
         root / "data" / "rua.sqlite",
@@ -230,6 +235,8 @@ def test_build_all_creates_sqlite_exports_readme_and_tags(tmp_path: Path) -> Non
     assert "## Social Media" in readme
     assert "## Video Platform" in readme
     assert "Sample Journal Entry Entry" in readme
+    assert WEBSITE_URL in readme
+    assert "Browse the interactive website" in readme
 
     tags_doc = (root / "docs" / "TAGS.md").read_text(encoding="utf-8")
     assert "`media/full-duplex`" in tags_doc
@@ -345,3 +352,184 @@ def test_load_repository_ignores_non_yaml_files(tmp_path: Path) -> None:
     state = load_repository(root, today=TODAY)
     assert state.errors == []
     assert any("Ignoring non-YAML file" in warning for warning in state.warnings)
+
+
+def test_build_creates_linked_and_graph_ready_site_pages(tmp_path: Path) -> None:
+    """The generated site links resolve and avoid Markdown suffixes for the graph.
+
+    Args:
+        tmp_path: Pytest temporary directory.
+
+    Returns:
+        None: Asserts page content, graph-compatible links, and target existence.
+
+    Examples:
+        ```python
+        test_build_creates_linked_and_graph_ready_site_pages(tmp_path)
+        ```
+    """
+    root = make_repo(tmp_path)
+    docs = root / "docs"
+    docs.mkdir(exist_ok=True)
+    (docs / "graph.md").write_text("# Knowledge graph\n", encoding="utf-8")
+    (docs / "contributing.md").write_text("# Contribute\n", encoding="utf-8")
+    blog_path = root / "data" / "entries" / "blog" / "blog-entry.yml"
+    blog = yaml.safe_load(blog_path.read_text(encoding="utf-8"))
+    blog["tags"].append("topic/robot-use-agents")
+    write_yaml(blog_path, blog)
+
+    build_all(root, generated_at="2026-12-16T12:00:00Z", today=TODAY)
+
+    generated_pages = [
+        docs / "index.md",
+        docs / "explore.md",
+        docs / "topics.md",
+        docs / "data.md",
+        docs / "entries" / "journal-entry.md",
+        docs / "entries" / "blog-entry.md",
+        docs / "sources" / "journal.md",
+        docs / "sources" / "blog.md",
+        docs / "tags" / "topic--robot-use-agents.md",
+        docs / "tags" / "media--full-duplex.md",
+    ]
+    for page in generated_pages:
+        assert page.exists(), page
+        content = page.read_text(encoding="utf-8")
+        assert content.startswith("---\n"), page
+        assert GENERATED_MARKER in content[:16384], page
+        assert content.count("\n---\n") == 1, page
+
+    index = (docs / "index.md").read_text(encoding="utf-8")
+    assert 'src="assets/logo.png"' in index
+    assert "Robot-use research, mapped." in index
+    assert "](explore)" in index
+    assert '<div class="rua-card-grid" markdown>' in index
+
+    explore = (docs / "explore.md").read_text(encoding="utf-8")
+    assert '=== "Newest"' in explore
+    assert '=== "Most cited"' in explore
+    assert '=== "Highest heat"' in explore
+    assert "## Change the lens { .rua-lens-heading }" in explore
+    assert '<span class="rua-lens__meta">' in explore
+    assert '<div class="rua-card-grid" markdown>' not in explore
+
+    entry = (docs / "entries" / "journal-entry.md").read_text(encoding="utf-8")
+    assert "## Related work" in entry
+    assert "@article{rua_journal_entry," in entry
+    assert "../../tags/topic--robot-use-agents" in entry
+    assert "### [Sample Blog Entry Entry](../blog-entry)" in entry
+    assert '<div class="rua-card-grid" markdown>' in entry
+    assert '<p class="rua-tldr">' not in entry
+
+    topics = (docs / "topics.md").read_text(encoding="utf-8")
+    assert "Robot-use agents" in topics
+    assert "../tags/topic--robot-use-agents" in topics
+
+    summary = (docs / "SUMMARY.md").read_text(encoding="utf-8")
+    assert "[Sample Journal Entry Entry](entries/journal-entry.md)" in summary
+    assert "[Sample Blog Entry Entry](entries/blog-entry.md)" in summary
+    assert "[Robot-use agents](tags/topic--robot-use-agents.md)" in summary
+
+    link_pattern = re.compile(r"(?<!!)\[[^\]]+\]\(([^)]+)\)")
+    html_link_pattern = re.compile(r'<a[^>]+href="([^"]+)"')
+    for page in generated_pages:
+        virtual_dir = (
+            ""
+            if page.name == "index.md"
+            else page.relative_to(docs).with_suffix("").as_posix()
+        )
+        text = page.read_text(encoding="utf-8")
+        targets = link_pattern.findall(text) + html_link_pattern.findall(text)
+        for raw_target in targets:
+            target = raw_target.strip("<>")
+            if target.startswith(("http://", "https://", "mailto:", "#")):
+                continue
+            assert not target.endswith(".md"), (page, target)
+            link_path = target.split("#", 1)[0]
+            resolved = posixpath.normpath(posixpath.join(virtual_dir, link_path))
+            assert (docs / f"{resolved}.md").exists(), (page, target, resolved)
+
+
+def test_summary_nav_preserves_literal_pipes(tmp_path: Path) -> None:
+    """Navigation labels keep pipes literal while escaping brackets.
+
+    Args:
+        tmp_path: Pytest temporary directory.
+
+    Returns:
+        None: Asserts the generated literate-navigation label.
+
+    Examples:
+        ```python
+        test_summary_nav_preserves_literal_pipes(Path("/tmp/example"))
+        ```
+    """
+    root = make_repo(tmp_path)
+    entry_path = root / "data" / "entries" / "journal" / "journal-entry.yml"
+    payload = yaml.safe_load(entry_path.read_text(encoding="utf-8"))
+    payload["title"] = "Sample | [Draft] Entry"
+    write_yaml(entry_path, payload)
+    build_all(root, generated_at="2026-12-16T12:00:00Z", today=TODAY)
+    summary = (root / "docs" / "SUMMARY.md").read_text(encoding="utf-8")
+    assert "[Sample | \\[Draft\\] Entry](entries/journal-entry.md)" in summary
+    assert "\\|" not in summary
+
+
+def test_site_sync_removes_only_stale_generated_pages(tmp_path: Path) -> None:
+    """Site generation deletes obsolete marked pages and keeps manual notes.
+
+    Args:
+        tmp_path: Pytest temporary directory.
+
+    Returns:
+        None: Asserts the generated-directory cleanup contract.
+
+    Examples:
+        ```python
+        test_site_sync_removes_only_stale_generated_pages(tmp_path)
+        ```
+    """
+    root = make_repo(tmp_path)
+    entries_dir = root / "docs" / "entries"
+    entries_dir.mkdir(parents=True)
+    stale = entries_dir / "removed-paper.md"
+    stale.write_text(
+        f"---\ntitle: Removed\n---\n\n{GENERATED_MARKER}\n",
+        encoding="utf-8",
+    )
+    manual = entries_dir / "manual-note.md"
+    manual.write_text("# Keep me\n", encoding="utf-8")
+
+    build_all(root, generated_at="2026-12-16T12:00:00Z", today=TODAY)
+
+    assert not stale.exists()
+    assert manual.read_text(encoding="utf-8") == "# Keep me\n"
+    assert (entries_dir / "journal-entry.md").exists()
+    assert (entries_dir / "blog-entry.md").exists()
+
+
+def test_material_404_uses_a_project_template_override() -> None:
+    """GitHub Pages serves the branded 404 template, not a page at ``/404/``.
+
+    Args:
+        None.
+
+    Returns:
+        None: Asserts the theme override and the stable recovery links.
+
+    Examples:
+        ```python
+        test_material_404_uses_a_project_template_override()
+        ```
+    """
+    root = Path(__file__).resolve().parents[1]
+    config = (root / "mkdocs.yml").read_text(encoding="utf-8")
+    template = (
+        root / "docs" / "templates" / "site" / "404.html"
+    ).read_text(encoding="utf-8")
+
+    assert "  custom_dir: docs/templates/site\n" in config
+    assert "  templates/\n" in config
+    assert "That page is not in the atlas" in template
+    assert "{{ config.site_url }}explore/" in template
+    assert not (root / "docs" / "404.md").exists()

@@ -27,6 +27,7 @@ from .models import (
     parse_entry,
 )
 from .render import render_readme, render_tags_doc
+from .site import write_site
 from .store import write_database
 from .taxonomy import Taxonomy, load_taxonomy
 
@@ -422,7 +423,12 @@ def write_exports(
     csv_path = paths.exports_dir / "entries.csv"
     tmp_csv = csv_path.with_name(csv_path.name + ".tmp")
     with tmp_csv.open("w", encoding="utf-8", newline="") as handle:
-        writer = csv.DictWriter(handle, fieldnames=CSV_COLUMNS, extrasaction="ignore")
+        writer = csv.DictWriter(
+            handle,
+            fieldnames=CSV_COLUMNS,
+            extrasaction="ignore",
+            lineterminator="\n",
+        )
         writer.writeheader()
         for row in rows:
             writer.writerow(
@@ -450,7 +456,7 @@ def build_all(
     today: date | None = None,
     strict_heat: bool = True,
 ) -> BuildResult:
-    """Validate repository data and regenerate SQLite, exports, README, and tag docs.
+    """Validate data and regenerate database, exports, docs, and website sources.
 
     Args:
         root: Repository root directory.
@@ -504,6 +510,14 @@ def build_all(
     write_text_atomic(
         state.paths.tags_doc_path,
         render_tags_doc(state.taxonomy, state.entries, generated_at=stamp),
+    )
+    write_site(
+        state.paths,
+        state.entries,
+        state.records,
+        state.taxonomy,
+        stats,
+        generated_at=stamp,
     )
     return BuildResult(
         generated_at=stamp,

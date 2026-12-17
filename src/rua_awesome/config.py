@@ -13,6 +13,7 @@ DEFAULT_ROOT = Path(__file__).resolve().parents[2]
 SCHEMA_VERSION = 1
 USER_AGENT = "awesome-rua-paper/0.1 (+https://github.com/ztxtech/awesome-rua-paper)"
 REPO_URL = "https://github.com/ztxtech/awesome-rua-paper"
+WEBSITE_URL = "https://ztxtech.github.io/awesome-rua-paper/"
 
 
 @dataclass(frozen=True)

@@ -153,6 +153,7 @@ Record rules:
 
 - `updated_at` is an ISO date (`YYYY-MM-DD`) or datetime string.
 - `citations` is a mapping with `count` (non-negative integer), `source` (`semantic_scholar`, `openalex`, `crossref`, `manual`, or `none`), optional `updated_at`, and optional `http(s)` `url`.
+- Automated citation source priority is `semantic_scholar > openalex > crossref > none`; fallback responses cannot replace a previously stored higher-priority count, `manual` is immutable, and its snapshot date advances only when a fetched result is accepted.
 - `heat` is a mapping with `score` (non-negative number), `level` (`cold`, `warm`, `hot`, or `blazing`), and optional `updated_at`.
 - `signals` is a list of unique `(source, metric)` pairs. Every signal requires a supported pair and a non-negative numeric `value`; optional `url` and `collected_at` fields are strings when present.
 - Under strict validation, the stored heat score must be within `0.06` of the recomputed score and the level must match. Run `python -m rua_awesome refresh` rather than editing heat by hand.

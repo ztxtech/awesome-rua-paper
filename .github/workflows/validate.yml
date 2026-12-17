@@ -5,11 +5,14 @@ on:
     paths:
       - "data/entries/**"
       - "data/taxonomy.yml"
+      - "data/metrics.yml"
       - "src/**"
+      - "scripts/**"
       - "tests/**"
       - "docs/**"
       - "templates/**"
       - "pyproject.toml"
+      - "mkdocs.yml"
       - ".github/workflows/**"
 
 permissions:
@@ -37,10 +40,10 @@ jobs:
           cache-dependency-path: pyproject.toml
 
       - name: Install package
-        run: python -m pip install -e '.[dev]'
+        run: python -m pip install -e '.[dev,docs]'
 
       - name: Lint
-        run: ruff check src tests
+        run: ruff check src tests scripts
 
       - name: Test
         run: pytest -q
@@ -66,6 +69,10 @@ jobs:
       - name: Build dataset
         if: success() && steps.validation.outputs.exit_code == '0'
         run: python -m rua_awesome build
+
+      - name: Build website
+        if: success() && steps.validation.outputs.exit_code == '0'
+        run: python -m mkdocs build --strict
 
       - name: Ensure validation report exists
         if: always()

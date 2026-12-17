@@ -9,10 +9,12 @@ Use Python 3.11 or newer. The workflows use Python 3.12.
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
-python -m pip install -e '.[dev]'
+python -m pip install -e '.[dev,docs]'
 python -m rua_awesome validate
 pytest -q
-ruff check src tests
+ruff check src tests scripts
+python -m rua_awesome build
+mkdocs build --strict
 ```
 
 The package is installed in editable mode, so changes under `src/rua_awesome/` take effect immediately. `Makefile` provides the same common tasks:
@@ -21,6 +23,7 @@ The package is installed in editable mode, so changes under `src/rua_awesome/` t
 make install
 make validate
 make build
+make site
 make test
 make lint
 make refresh
@@ -37,6 +40,7 @@ Daily:
 
 - Check the latest **Refresh metrics** run and its commit for unexpected failures or large metric drops.
 - Check the latest **Discover papers** run and review the `bot/discover` pull request if one was opened.
+- Check the latest **Deploy website** run and confirm the public landing page and one entry page load.
 - Triage new submission and correction issues. Verify the primary source before converting an issue to a PR.
 
 Weekly:
@@ -44,7 +48,7 @@ Weekly:
 - Review open PR validation reports and apply editorial fixes for TLDR, date, venue, and tag quality.
 - Review open `automation-failure` issues and re-run the affected workflow after resolving the cause.
 - Skim taxonomy usage in `docs/TAGS.md`; merge near-duplicates and remove unused or misleading tags when there is a clear reason.
-- Review dependency updates opened by Dependabot for `pip` and GitHub Actions.
+- Review dependency updates opened by Dependabot for `pip` and GitHub Actions, including the pinned website stack.
 
 ## Adding, Removing, and Renaming Entries
 
@@ -105,19 +109,34 @@ It validates the repository, then writes:
 - `data/exports/stats.json`
 - `README.md`
 - `docs/TAGS.md`
+- `docs/index.md`, `docs/explore.md`, `docs/topics.md`, `docs/data.md`, and `docs/SUMMARY.md`
+- `docs/entries/`, `docs/sources/`, and `docs/tags/`
 
 `build` does not write `data/metrics.yml`. If a newly added entry has no metrics record, the build uses zeroed defaults and warns. Metrics are updated by `python -m rua_awesome refresh --max-workers 4` (or `--offline` for heat-only recomputation without network calls). The **Refresh metrics** workflow runs the full refresh daily, and **Publish dataset** rebuilds artifacts after merges. Never hand-edit generated files in a normal data PR; the generator overwrites them.
+
+### Website Preview
+
+The website is generated from the same validated YAML data. Run:
+
+```bash
+make site
+```
+
+The target rebuilds the dataset and then runs `mkdocs build --strict`, writing the production site to `site/`. The generated Markdown pages under `docs/entries/`, `docs/sources/`, and `docs/tags/`, together with `docs/index.md`, `docs/explore.md`, `docs/topics.md`, `docs/data.md`, and `docs/SUMMARY.md`, are not committed. Keep maintained pages such as `docs/graph.md`, `docs/contributing.md`, and `docs/THIRD_PARTY.md` in Git. The branded 404 page is a Material template under `docs/templates/site/404.html`; the template directory is excluded from published documentation pages.
+
+The **Deploy website** workflow builds and publishes the same output to GitHub Pages after dataset, guide, configuration, or theme changes. Repository Settings > Pages must use **GitHub Actions** as the source. The graph is produced by `scripts/mkdocs_graph.py` from links in the generated pages; do not add custom browser JavaScript to adjust it.
 
 ## Troubleshooting Failed Workflows
 
 | Symptom | Likely cause | Action |
 | --- | --- | --- |
 | `Validate PR` fails on schema, date, tags, or duplicates | Entry does not satisfy the validator | Read `.validation/report.md`, fix the YAML, push a new commit. Use `python -m rua_awesome validate --changed <path>` locally to iterate. |
-| `Validate PR` fails on lint or tests | Code or workflow change broke the project checks | Run `ruff check src tests` and `pytest -q` locally, fix the failure, and rerun. |
+| `Validate PR` fails on lint, tests, or the strict site build | Code, workflow, or documentation changed and broke the project checks | Run `ruff check src tests scripts`, `pytest -q`, and `make site` locally, fix the failure, and rerun. |
 | `validation-report` artifact missing | An earlier step failed before validation wrote a file | Open the run logs. The workflow's fallback step should still upload a minimal report; if not, check Actions storage and permissions. |
 | `PR Bot` did not comment | Artifact unavailable, no associated open PR, or bot token permissions changed | Open **PR Bot** runs, inspect the workflow-run event and logs, and verify `pull-requests: write`, `issues: write`, and `actions: read`. |
 | `Refresh metrics` fails | Upstream API outage, rate limit, invalid `only` id, validation failure after refresh, or push conflict | Open the `automation-failure` issue and run logs. Fix the cause, then use **Re-run jobs** or run the workflow manually. Existing metrics are preserved on individual source failures. |
 | `Publish dataset` fails | Validation failure, test failure, or generated changes conflict with a concurrent commit | Inspect the run, reproduce locally with `validate` and `build`, and rerun after the conflicting change lands. Do not force-push `main`. |
+| `Deploy website` fails | Strict MkDocs validation failed, a page link is missing, or Pages is not configured for GitHub Actions | Run `make site` locally, fix the reported page or link, and confirm Settings > Pages > Source is GitHub Actions. |
 | `Discover papers` created no PR | No new relevant papers were returned | Confirm the run succeeded and check its log summary. An empty result is a successful no-op. |
 | `Discover papers` cannot create a PR | `GITHUB_TOKEN` is not allowed to create pull requests, or the branch cannot be pushed | Enable "Allow GitHub Actions to create and approve pull requests" in repository settings and verify `contents: write` and `pull-requests: write`. |
 | `Discover papers` PR is open but no `Validate PR` check appears | PRs opened with `GITHUB_TOKEN` do not trigger `pull_request` workflows | Review the discovery run log and the PR's included validation/build output. Manually copy the branch and open a normal PR only if a separate validation run is required. |
@@ -133,6 +152,7 @@ Configure the GitHub repository with:
 - Actions > General > Workflow permissions: allow read and write permissions so job-level `permissions:` blocks can grant writes; keep the default token permission as restrictive as the workflows allow.
 - Enable "Allow GitHub Actions to create and approve pull requests" if the automated discovery PR should be created by `GITHUB_TOKEN`.
 - Enable auto-merge for the repository if maintainers want eligible discovery PRs to merge after checks pass.
+- Configure Pages with **GitHub Actions** as the source; the **Deploy website** workflow supplies the artifact.
 - Enable Issues and issue forms; `blank_issues_enabled: false` in `.github/ISSUE_TEMPLATE/config.yml` directs users to the two templates.
 - License display: keep the MIT `LICENSE` for code and the CC0-1.0 `LICENSES/CC0-1.0.txt` for curated data visible in the repository license metadata.
 - Suggested repository topics: `awesome-list`, `awesome`, `robot-use-agents`, `full-duplex`, `sqlite`, `embodied-ai`.
@@ -159,7 +179,9 @@ data/taxonomy.yml         Canonical tag vocabulary
 data/metrics.yml          Automated citation and engagement snapshot
 data/rua.sqlite           Generated SQLite database
 data/exports/             Generated JSON, CSV, and statistics exports
-docs/                     Generated tag reference and maintained guides
+docs/                     Generated pages and tag reference, maintained guides, and static website assets
+mkdocs.yml                Website navigation, theme, plugins, and strict validation settings
+scripts/                  MkDocs graph build hook
 src/rua_awesome/          Package source, CLI, validation, rendering, crawlers
 templates/                Copyable entry examples for each source type
 tests/                    Offline unit and regression tests

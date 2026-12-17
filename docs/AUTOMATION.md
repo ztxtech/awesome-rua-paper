@@ -1,6 +1,6 @@
 # Automation
 
-Repository automation keeps the dataset validated, rebuilds generated artifacts, refreshes public metrics, and proposes newly discovered arXiv papers for review. Every workflow uses a least-privilege `GITHUB_TOKEN` permission block and stores its durable output in the repository or a pull request.
+Repository automation keeps the dataset validated, rebuilds generated artifacts, refreshes public metrics, deploys the website, and proposes newly discovered arXiv papers for review. Every workflow uses a least-privilege `GITHUB_TOKEN` permission block and stores its durable output in the repository, a pull request, or the Pages deployment artifact.
 
 ## Workflow Map
 
@@ -11,6 +11,8 @@ flowchart LR
     B -->|comment and labels| PR
     MAIN[Push to main] --> P[Publish dataset]
     P -->|generated artifacts| MAIN
+    MAIN --> W[Deploy website]
+    SCHED3[Daily 08:10 UTC] --> W
     SCHED1[Daily 06:17 UTC] --> R[Refresh metrics]
     R -->|metrics and generated artifacts| MAIN
     R -->|failure| FAIL[automation-failure issue]
@@ -24,6 +26,7 @@ flowchart LR
 | `Validate PR` (`validate.yml`) | `pull_request` when relevant paths change | `contents: read` | Uploads `validation-report` artifact for 7 days; no repository write |
 | `PR Bot` (`pr-bot.yml`) | `workflow_run` completion of `Validate PR` | `pull-requests: write`, `issues: write`, `actions: read` | Creates or updates one validation comment and applies labels |
 | `Publish dataset` (`publish.yml`) | Push to `main` on dataset, source, template, project, or docs paths | `contents: write` | Commits generated artifacts to `main` |
+| `Deploy website` (`pages.yml`) | Push to `main` on dataset, site, or guide paths; daily schedule; `workflow_dispatch` | `contents: read`, `pages: write`, `id-token: write` | Uploads and deploys the generated site artifact to GitHub Pages |
 | `Refresh metrics` (`refresh-metrics.yml`) | Daily schedule and `workflow_dispatch` | `contents: write`, `issues: write` | Commits metrics and generated artifacts; opens or updates a failure issue |
 | `Discover papers` (`discover.yml`) | Daily schedule and `workflow_dispatch` | `contents: write`, `pull-requests: write`, `issues: write` | Force-pushes `bot/discover`, creates or updates one PR, optionally squash-merges it |
 
@@ -31,13 +34,13 @@ All schedules use UTC. GitHub may delay scheduled jobs during periods of high lo
 
 ## Validate PR
 
-The validation workflow runs for changes under `data/entries/**`, `data/taxonomy.yml`, `src/**`, `tests/**`, `docs/**`, `templates/**`, `pyproject.toml`, and `.github/workflows/**`. It:
+The validation workflow runs for changes under `data/entries/**`, `data/taxonomy.yml`, `src/**`, `tests/**`, `docs/**`, `templates/**`, `pyproject.toml`, `mkdocs.yml`, and `.github/workflows/**`. It:
 
 1. Checks out full history so the validator can compare against the pull request's base commit.
-2. Installs the package with development dependencies.
-3. Runs `ruff check src tests` and `pytest -q`.
+2. Installs the package with development and documentation dependencies.
+3. Runs `ruff check src tests scripts` and `pytest -q`.
 4. Runs `python -m rua_awesome validate --base-ref <base-sha> --report .validation/report.md --labels .validation/labels.json` even if an earlier step failed, capturing the exit code without losing the report.
-5. Appends the report to the job summary, runs `python -m rua_awesome build` when validation passed, and uploads `.validation/` as `validation-report`.
+5. Appends the report to the job summary. When validation passed, rebuilds the dataset and runs `python -m mkdocs build --strict` to catch broken website links before merge.
 6. Fails the job when validation returned nonzero or another step failed.
 
 A final `if: always()` step creates a minimal fallback report if an earlier failure prevented validation from writing one, so the artifact is available to PR Bot.
@@ -63,6 +66,19 @@ A push to `main` that changes entries, taxonomy, Python source, entry templates,
 
 Only when all steps pass does it commit changes to `data/rua.sqlite`, `data/exports/`, `README.md`, and `docs/TAGS.md`. The commit message is `chore(data): rebuild dataset artifacts [skip ci]`, which prevents the generated commit from retriggering the push workflow. If `main` has advanced, the job rebases before pushing. If there are no generated changes, it exits successfully without committing.
 
+## Deploy Website
+
+**Deploy website** publishes the public interactive catalogue at <https://ztxtech.github.io/awesome-rua-paper/>. It runs on relevant pushes to `main`, every day at **08:10 UTC**, and through `workflow_dispatch`. Pages must use **GitHub Actions** as its source.
+
+The workflow:
+
+1. Installs the package with the pinned `.[docs]` dependency set.
+2. Validates the curated data and runs `python -m rua_awesome build` to generate SQLite, exports, README, tag reference, and website Markdown.
+3. Runs `mkdocs build --strict`. Missing pages, navigation errors, and broken internal links fail the build.
+4. Uploads `site/` as the Pages artifact and deploys it with the `github-pages` environment.
+
+Generated pages remain ignored in Git. Every deployment is rebuilt from canonical YAML, maintained guides, and `mkdocs.yml`, so the website cannot drift from the database snapshot. The graph build hook merges duplicate links and normalizes node sizes before the upstream browser plugin renders the network.
+
 ## Refresh Metrics
 
 The daily refresh runs at **06:17 UTC** and can be started manually with an optional `only` entry id. From the Actions tab, choose **Refresh metrics** > **Run workflow** and enter `only` when one record should be refreshed.
@@ -75,7 +91,7 @@ python -m rua_awesome refresh --max-workers 4
 python -m rua_awesome refresh --max-workers 4 --only example-entry-id
 ```
 
-The job then validates, runs tests, and commits only `data/metrics.yml`, `data/rua.sqlite`, `data/exports/`, `README.md`, and `docs/TAGS.md` with `chore(metrics): refresh citations and social heat [skip ci]`. It rebases and pushes `main`; if nothing changed, it exits successfully.
+The job then validates, runs tests, and commits only `data/metrics.yml`, `data/rua.sqlite`, `data/exports/`, `README.md`, and `docs/TAGS.md` with `chore(metrics): refresh citations and social heat`. The commit deliberately has no `[skip ci]` marker because `Deploy website` listens to `data/metrics.yml`; pushing the refreshed snapshot immediately rebuilds the public site instead of waiting for the next daily deployment. It rebases and pushes `main`; if nothing changed, it exits successfully.
 
 If the workflow fails, a final `if: failure()` step ensures the `automation-failure` label exists and opens or updates one open issue carrying `<!-- rua-awesome-automation-failure -->`. The issue includes the run URL, trigger, and commit. A later failure updates that issue instead of creating duplicates.
 
@@ -95,6 +111,12 @@ The refresh pipeline combines citation data with public engagement signals:
 | Model artifacts | Hugging Face API | Likes and downloads for model or dataset URLs |
 
 Semantic Scholar requests are batched in groups of at most 500 identifiers, and OpenAlex fallback requests are grouped in batches of up to 50 DOI queries. Crossref handles remaining DOI-bearing entries that still lack a citation result. Social fetchers run concurrently across entries, with the concurrency capped by `--max-workers`.
+
+Citation results follow the fixed priority `semantic_scholar > openalex > crossref > none`.
+A refresh may replace a stored count only with an equal- or higher-priority source, so a
+temporary fallback to Crossref cannot downgrade an existing Semantic Scholar count.
+Maintainer corrections with source `manual` are never replaced by an automated refresh.
+The citation snapshot date advances only when a fetched result is accepted.
 
 ### Heat Formula
 
