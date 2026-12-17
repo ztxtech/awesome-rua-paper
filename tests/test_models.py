@@ -258,6 +258,22 @@ def test_validate_entry_rejects_multiline_fields_and_bad_dois() -> None:
     assert "Field 'doi' must be a valid DOI" in joined
     assert "Field 'tldr' must end with a period." not in joined
 
+    trailing_errors = validate_entry(
+        make_entry(
+            id="sample-entry\n",
+            arxiv="2612.00001\n",
+            doi="10.1234/example\n",
+            language="en\n",
+        ),
+        tag_ids=TAG_IDS,
+        today=date(2026, 12, 16),
+    )
+    trailing_joined = "\n".join(trailing_errors)
+    assert "Field 'id' must be a lowercase slug" in trailing_joined
+    assert "Field 'arxiv' must be an arXiv identifier" in trailing_joined
+    assert "Field 'doi' must be a valid DOI" in trailing_joined
+    assert "Field 'language' must be a language code" in trailing_joined
+
 
 def test_find_duplicate_errors() -> None:
     """Duplicate ids, URLs, and arXiv identifiers are detected.

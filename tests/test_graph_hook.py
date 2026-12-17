@@ -50,7 +50,7 @@ def test_normalise_graph_deduplicates_reciprocal_edges_and_caps_sizes() -> None:
     graph = {
         "nodes": [
             {"id": "1", "name": "Hub"},
-            {"id": "2", "name": "Bridge"},
+            {"id": "2", "name": "A &amp; B"},
             {"id": "3", "name": "Leaf"},
             {"id": "4", "name": "Isolated"},
         ],
@@ -72,6 +72,7 @@ def test_normalise_graph_deduplicates_reciprocal_edges_and_caps_sizes() -> None:
     assert sizes["4"] == 7.0
     assert sizes["2"] > sizes["1"] == sizes["3"]
     assert max(sizes.values()) <= 27.0
+    assert next(node["name"] for node in clean["nodes"] if node["id"] == "2") == "A & B"
     assert hook._normalise_graph(clean) == clean
 
 

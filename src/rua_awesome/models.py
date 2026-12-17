@@ -362,7 +362,7 @@ def validate_entry(
         return errors
 
     entry_id = data["id"]
-    if not isinstance(entry_id, str) or not ID_PATTERN.match(entry_id):
+    if not isinstance(entry_id, str) or not ID_PATTERN.fullmatch(entry_id):
         errors.append("Field 'id' must be a lowercase slug matching ^[a-z0-9]+(?:-[a-z0-9]+)*$.")
     elif len(entry_id) > 80:
         errors.append("Field 'id' must be at most 80 characters.")
@@ -484,13 +484,15 @@ def validate_entry(
                 errors.append(f"Link '{key}' must be an absolute http(s) URL.")
 
     arxiv = data.get("arxiv")
-    if arxiv is not None and (not isinstance(arxiv, str) or not ARXIV_PATTERN.match(arxiv)):
+    if arxiv is not None and (
+        not isinstance(arxiv, str) or not ARXIV_PATTERN.fullmatch(arxiv)
+    ):
         errors.append("Field 'arxiv' must be an arXiv identifier such as 2610.02459.")
     doi = data.get("doi")
-    if doi is not None and (not isinstance(doi, str) or not DOI_PATTERN.match(doi)):
+    if doi is not None and (not isinstance(doi, str) or not DOI_PATTERN.fullmatch(doi)):
         errors.append("Field 'doi' must be a valid DOI such as 10.1234/example.")
     language = data.get("language", "en")
-    if not isinstance(language, str) or not LANGUAGE_PATTERN.match(language):
+    if not isinstance(language, str) or not LANGUAGE_PATTERN.fullmatch(language):
         errors.append("Field 'language' must be a language code such as 'en' or 'zh'.")
     featured = data.get("featured", False)
     if not isinstance(featured, bool):

@@ -200,7 +200,7 @@ def _front_matter(
         ```
     """
     metadata: dict[str, Any] = {
-        "title": _html(title),
+        "title": _md_text(title),
         "description": _html(description),
     }
     if not graph:
@@ -1444,10 +1444,12 @@ def render_data(
 
 
 def _escape_nav_label(text: str) -> str:
-    """Escape a literate-navigation link label.
+    r"""Escape a literate-navigation link label.
 
-    Navigation labels are read by literate-nav rather than rendered as Markdown
-    table cells, so pipes must stay literal and only brackets need escaping.
+    Literate-nav passes the label into Material's navigation markup, including
+    quoted attributes in the footer. HTML-significant characters therefore need
+    entity escaping in addition to the Markdown bracket escaping used for the
+    link label. Pipes remain literal because the label is not a table cell.
 
     Args:
         text: Raw entry or tag label.
@@ -1459,10 +1461,12 @@ def _escape_nav_label(text: str) -> str:
         ```python
         _escape_nav_label("Agent | Robot")
         # 'Agent | Robot'
+        _escape_nav_label('Agent "A" <B> & [draft]')
+        # 'Agent &quot;A&quot; &lt;B&gt; &amp; \\[draft\\]'
         ```
     """
     collapsed = " ".join(str(text).split())
-    return _md_text(collapsed).replace("[", "\\[").replace("]", "\\]")
+    return _html(collapsed).replace("[", "\\[").replace("]", "\\]")
 
 
 def render_summary(entries: list[Entry], taxonomy: Taxonomy) -> str:
@@ -1507,7 +1511,7 @@ def render_summary(entries: list[Entry], taxonomy: Taxonomy) -> str:
         ]
         if not tags:
             continue
-        lines.append(f"    * {metadata['name']}")
+        lines.append(f"    * {_html(metadata['name'])}")
         for tag in tags:
             label = _escape_nav_label(tag.name)
             lines.append(

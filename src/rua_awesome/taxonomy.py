@@ -133,7 +133,7 @@ def load_taxonomy(path: Path | str) -> Taxonomy:
     dimensions: dict[str, dict[str, str]] = {}
     tags: dict[str, Tag] = {}
     for dimension, meta in dimensions_raw.items():
-        if not isinstance(dimension, str) or not ID_PATTERN.match(dimension):
+        if not isinstance(dimension, str) or not ID_PATTERN.fullmatch(dimension):
             errors.append(f"Invalid dimension key '{dimension}'.")
             continue
         if not isinstance(meta, dict):
@@ -154,7 +154,7 @@ def load_taxonomy(path: Path | str) -> Taxonomy:
             "description": str(description).strip(),
         }
         for slug, tag_meta in tag_map.items():
-            if not isinstance(slug, str) or not ID_PATTERN.match(slug):
+            if not isinstance(slug, str) or not ID_PATTERN.fullmatch(slug):
                 errors.append(f"Invalid tag slug '{slug}' in dimension '{dimension}'.")
                 continue
             if not isinstance(tag_meta, dict):

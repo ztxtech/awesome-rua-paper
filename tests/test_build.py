@@ -451,7 +451,7 @@ def test_build_creates_linked_and_graph_ready_site_pages(tmp_path: Path) -> None
 
 
 def test_summary_nav_preserves_literal_pipes(tmp_path: Path) -> None:
-    """Navigation labels keep pipes literal while escaping Markdown syntax.
+    """Navigation labels escape markup while preserving literal pipes.
 
     Args:
         tmp_path: Pytest temporary directory.
@@ -467,23 +467,46 @@ def test_summary_nav_preserves_literal_pipes(tmp_path: Path) -> None:
     root = make_repo(tmp_path)
     entry_path = root / "data" / "entries" / "journal" / "journal-entry.yml"
     payload = yaml.safe_load(entry_path.read_text(encoding="utf-8"))
-    payload["title"] = "Sample | <script>alert(1)</script> & [Draft] Entry"
+    payload["title"] = (
+        'Sample | <script>alert(1)</script> "quoted" & [Draft] Entry'
+    )
+    payload["tldr"] = (
+        'A "quoted" <safe> summary about a sample robot-use agent.'
+    )
     write_yaml(entry_path, payload)
+    taxonomy_path = root / "data" / "taxonomy.yml"
+    taxonomy_payload = yaml.safe_load(taxonomy_path.read_text(encoding="utf-8"))
+    taxonomy_payload["dimensions"]["topic"]["name"] = (
+        'People "quoted" <img src=x onerror=alert(2)> & groups'
+    )
+    write_yaml(taxonomy_path, taxonomy_payload)
     build_all(root, generated_at="2026-12-16T12:00:00Z", today=TODAY)
     summary = (root / "docs" / "SUMMARY.md").read_text(encoding="utf-8")
     assert (
-        "[Sample | &lt;script&gt;alert(1)&lt;/script&gt; &amp; \\[Draft\\] Entry]"
+        "[Sample | &lt;script&gt;alert(1)&lt;/script&gt; &quot;quoted&quot; "
+        "&amp; \\[Draft\\] Entry]"
         "(entries/journal-entry.md)"
+    ) in summary
+    assert (
+        '* People &quot;quoted&quot; &lt;img src=x onerror=alert(2)&gt; &amp; groups'
     ) in summary
     assert "\\|" not in summary
     entry_page = (root / "docs" / "entries" / "journal-entry.md").read_text(
         encoding="utf-8"
     )
-    assert "# Sample | &lt;script&gt;alert(1)&lt;/script&gt; &amp; [Draft] Entry" in entry_page
+    assert (
+        '# Sample | &lt;script&gt;alert(1)&lt;/script&gt; "quoted" '
+        "&amp; [Draft] Entry"
+    ) in entry_page
     front_matter = yaml.safe_load(entry_page.split("---", 2)[1])
     assert (
         front_matter["title"]
-        == "Sample | &lt;script&gt;alert(1)&lt;/script&gt; &amp; [Draft] Entry"
+        == 'Sample | &lt;script&gt;alert(1)&lt;/script&gt; "quoted" '
+        "&amp; [Draft] Entry"
+    )
+    assert (
+        front_matter["description"]
+        == "A &quot;quoted&quot; &lt;safe&gt; summary about a sample robot-use agent."
     )
 
 

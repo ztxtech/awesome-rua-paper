@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import html
 import json
 from collections import Counter
 from pathlib import Path
@@ -74,6 +75,8 @@ def _normalise_graph(graph: dict[str, Any]) -> dict[str, Any]:
     for node in nodes:
         degree = degrees[str(node["id"])]
         node["symbolSize"] = round(7.0 + min(20.0, (degree**0.58) * 1.7), 1)
+        if isinstance(node.get("name"), str):
+            node["name"] = html.unescape(node["name"])
     return {"nodes": nodes, "links": links}
 
 
