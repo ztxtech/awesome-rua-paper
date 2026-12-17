@@ -29,16 +29,16 @@ Every entry lives at `data/entries/<source_type>/<id>.yml` (or `.yaml`). The fil
 | `source_type` | Yes | One of `journal`, `conference`, `blog`, `social`, `video`. It must match the parent directory. |
 | `kind` | Yes | One of `paper`, `blog`, `report`, `project`, `model`, `news`, `post`, `video`, subject to the compatibility table below. |
 | `title` | Yes | Single-line string, 4–220 characters after trimming. |
-| `authors` | Yes | YAML list of 1–50 non-empty author or organization names. |
+| `authors` | Yes | YAML list of 1–50 single-line non-empty author or organization names. |
 | `date` | Yes | First public release date. Must be a quoted `YYYY-MM-DD` string, on or after 2000-01-01, and no later than tomorrow in the validator's reference timezone. Unquoted YAML dates are rejected. |
-| `venue` | Yes | Journal, conference, blog, channel, platform, or publisher name; 1–120 characters. |
+| `venue` | Yes | Single-line journal, conference, blog, channel, platform, or publisher name; 1–120 characters. |
 | `venue_type` | Yes | One of the venue types allowed for the entry's `source_type`; see the compatibility table. |
 | `url` | Yes | Canonical primary URL using `http` or `https`, with a host and no spaces. |
 | `tldr` | Yes | Single line, 30–450 characters, ending with `.` or `。`. It must not contain a placeholder such as `TODO` or `TBD` and may not use more than three sentence-ending marks. The editorial style is one neutral sentence. |
 | `tags` | Yes | Ordered list of 1–10 unique known tag IDs in `dimension/slug` form. At least one `topic/*` tag is required; `social` and `video` entries also require at least one `platform/*` tag. |
 | `links` | No | Mapping of allowed extra-link keys to absolute `http(s)` URLs. Omit or use `{}` when there are no extra links. |
 | `arxiv` | No | arXiv identifier matching the validator's arXiv pattern, for example `2610.02459`. If a journal entry uses an `arxiv.org/abs/` URL and omits this field, `parse_entry` derives it. |
-| `doi` | No | DOI string beginning with `10.`. |
+| `doi` | No | Valid DOI string beginning with `10.` using standard DOI characters, such as `10.1234/example`. |
 | `language` | No | Primary language code such as `en` or `zh`; defaults to `en`. It must match the validator's ISO-style language pattern. |
 | `featured` | No | Boolean; defaults to `false`. Featured entries appear in a separate section of the generated README. |
 

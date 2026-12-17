@@ -22,6 +22,11 @@ not depend on a third-party CDN at runtime.
 | [Apache ECharts](https://echarts.apache.org/) | 6.1.0 | Apache-2.0 | Force-directed graph rendering |
 | [jQuery](https://jquery.com/) | 3.7.1 | MIT | Compatibility dependency used by the graph plugin |
 
+The footer partial at `docs/templates/site/partials/footer.html` is adapted
+from Material for MkDocs 9.8.2 (MIT) so prev/next aria-labels do not escape
+data-derived titles twice; all other templates are overridden only for the
+project's own branded 404 page.
+
 The shared **ztxtech logo** and favicon are project-owner brand assets supplied
 for use on this site.
 

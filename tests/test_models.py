@@ -230,6 +230,35 @@ def test_validate_entry_rejects_unsafe_url_characters() -> None:
         assert "Field 'url' must be an absolute http(s) URL." in errors
 
 
+def test_validate_entry_rejects_multiline_fields_and_bad_dois() -> None:
+    """Free-form metadata is single-line and DOIs use a strict pattern.
+
+    Returns:
+        None: Asserts multiline authors, venues, TLDRs, and malformed DOIs fail.
+
+    Examples:
+        ```python
+        test_validate_entry_rejects_multiline_fields_and_bad_dois()
+        ```
+    """
+    errors = validate_entry(
+        make_entry(
+            authors=["Ada\n```\n<img src=x onerror=alert(1)>"],
+            venue="arXiv\n```",
+            tldr="Describes a sample robot-use agent.\rWith an injected line.",
+            doi="10.1234/bad\n```",
+        ),
+        tag_ids=TAG_IDS,
+        today=date(2026, 12, 16),
+    )
+    joined = "\n".join(errors)
+    assert "Every author must be a single-line non-empty string." in joined
+    assert "Field 'venue' must be a single line." in joined
+    assert "Field 'tldr' must be a single line." in joined
+    assert "Field 'doi' must be a valid DOI" in joined
+    assert "Field 'tldr' must end with a period." not in joined
+
+
 def test_find_duplicate_errors() -> None:
     """Duplicate ids, URLs, and arXiv identifiers are detected.
 

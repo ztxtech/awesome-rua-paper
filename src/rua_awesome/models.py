@@ -109,6 +109,7 @@ ID_PATTERN = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 ARXIV_PATTERN = re.compile(
     r"^(?:\d{4}\.\d{4,5}|[a-z-]+(?:\.[A-Z]{2})?/\d{7})(?:v\d+)?$"
 )
+DOI_PATTERN = re.compile(r"^10\.\d{4,9}/[-._;()/:A-Za-z0-9]+$")
 LANGUAGE_PATTERN = re.compile(r"^[a-z]{2,3}(?:-[A-Z]{2})?$")
 PLACEHOLDER_TLDRS = {
     "tldr",
@@ -118,6 +119,25 @@ PLACEHOLDER_TLDRS = {
     "summary here",
     "one-line summary",
 }
+LINE_BREAKS = frozenset("\n\r\v\f\x1c\x1d\x1e\x85\u2028\u2029")
+
+
+def _has_line_break(value: str) -> bool:
+    r"""Return whether text contains a line break of any common form.
+
+    Args:
+        value: Text to inspect.
+
+    Returns:
+        bool: ``True`` when the text contains a newline or Unicode line break.
+
+    Examples:
+        ```python
+        _has_line_break("one line")  # False
+        _has_line_break("two\\nlines")  # True
+        ```
+    """
+    return any(char in LINE_BREAKS for char in value)
 
 
 class ValidationError(ValueError):
@@ -373,14 +393,19 @@ def validate_entry(
     title = data["title"]
     if not isinstance(title, str) or not (4 <= len(title.strip()) <= 220):
         errors.append("Field 'title' must be a string of 4 to 220 characters.")
-    elif "\n" in title:
+    elif _has_line_break(title):
         errors.append("Field 'title' must be a single line.")
 
     authors = data["authors"]
     if not isinstance(authors, list) or not (1 <= len(authors) <= 50):
         errors.append("Field 'authors' must be a list of 1 to 50 names.")
-    elif any(not isinstance(author, str) or not author.strip() for author in authors):
-        errors.append("Every author must be a non-empty string.")
+    elif any(
+        not isinstance(author, str)
+        or not author.strip()
+        or _has_line_break(author)
+        for author in authors
+    ):
+        errors.append("Every author must be a single-line non-empty string.")
 
     raw_date = data["date"]
     parsed_date: date | None = None
@@ -405,6 +430,8 @@ def validate_entry(
     venue = data["venue"]
     if not isinstance(venue, str) or not (1 <= len(venue.strip()) <= 120):
         errors.append("Field 'venue' must be a non-empty string of at most 120 characters.")
+    elif _has_line_break(venue):
+        errors.append("Field 'venue' must be a single line.")
 
     url = data["url"]
     if not is_valid_http_url(url):
@@ -417,7 +444,7 @@ def validate_entry(
         stripped = tldr.strip()
         if stripped.lower() in PLACEHOLDER_TLDRS or re.search(r"\b(todo|tbd)\b", stripped, re.I):
             errors.append("Field 'tldr' still contains a placeholder.")
-        if "\n" in stripped:
+        if _has_line_break(stripped):
             errors.append("Field 'tldr' must be a single line.")
         if not (30 <= len(stripped) <= 450):
             errors.append("Field 'tldr' must be 30 to 450 characters.")
@@ -460,8 +487,8 @@ def validate_entry(
     if arxiv is not None and (not isinstance(arxiv, str) or not ARXIV_PATTERN.match(arxiv)):
         errors.append("Field 'arxiv' must be an arXiv identifier such as 2610.02459.")
     doi = data.get("doi")
-    if doi is not None and (not isinstance(doi, str) or not doi.startswith("10.")):
-        errors.append("Field 'doi' must start with '10.'.")
+    if doi is not None and (not isinstance(doi, str) or not DOI_PATTERN.match(doi)):
+        errors.append("Field 'doi' must be a valid DOI such as 10.1234/example.")
     language = data.get("language", "en")
     if not isinstance(language, str) or not LANGUAGE_PATTERN.match(language):
         errors.append("Field 'language' must be a language code such as 'en' or 'zh'.")

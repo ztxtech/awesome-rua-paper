@@ -480,6 +480,11 @@ def test_summary_nav_preserves_literal_pipes(tmp_path: Path) -> None:
         encoding="utf-8"
     )
     assert "# Sample | &lt;script&gt;alert(1)&lt;/script&gt; &amp; [Draft] Entry" in entry_page
+    front_matter = yaml.safe_load(entry_page.split("---", 2)[1])
+    assert (
+        front_matter["title"]
+        == "Sample | &lt;script&gt;alert(1)&lt;/script&gt; &amp; [Draft] Entry"
+    )
 
 
 def test_site_sync_removes_only_stale_generated_pages(tmp_path: Path) -> None:

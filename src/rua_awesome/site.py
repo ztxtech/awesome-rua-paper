@@ -199,7 +199,10 @@ def _front_matter(
         _front_matter(title="Home", description="Research atlas", hide_toc=True)
         ```
     """
-    metadata: dict[str, Any] = {"title": title, "description": description}
+    metadata: dict[str, Any] = {
+        "title": _html(title),
+        "description": _html(description),
+    }
     if not graph:
         metadata["graph"] = False
     if hide_toc:
@@ -1185,7 +1188,8 @@ def _bibtex_text(value: str) -> str:
         # 'R\\&D \\{notes\\}'
         ```
     """
-    return "".join(BIBTEX_ESCAPES.get(char, char) for char in value)
+    flat = " ".join(value.splitlines())
+    return "".join(BIBTEX_ESCAPES.get(char, char) for char in flat)
 
 
 def _bibtex_entry(entry: Entry) -> str:
