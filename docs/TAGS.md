@@ -4,7 +4,7 @@
 
 Tags use the form `dimension/slug`. Every entry must carry at least one `topic/*` tag; social and video entries must also carry a `platform/*` tag. Tags are assigned in priority order because the README shows the first four.
 
-Last built: 2026-12-17T13:13:42Z
+Last built: 2026-12-18T12:53:31Z
 
 ## Technical topic (`topic/*`)
 
