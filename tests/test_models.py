@@ -12,6 +12,7 @@ from rua_awesome.models import (
     normalize_url,
     parse_entry,
     slugify,
+    split_sentences,
     validate_entry,
 )
 
@@ -319,3 +320,78 @@ def test_find_duplicate_errors() -> None:
     assert "Duplicate entry id" in joined
     assert "Duplicate URL" in joined
     assert "Duplicate arXiv id" in joined
+
+
+def test_validate_entry_accepts_decimal_results_in_two_sentences() -> None:
+    """Decimal points inside percentages do not count as sentence endings.
+
+    Returns:
+        None: Asserts that a two-sentence TLDR with four periods is accepted.
+
+    Examples:
+        ```python
+        test_validate_entry_accepts_decimal_results_in_two_sentences()
+        ```
+    """
+    tldr = (
+        "Proposes Action-aware Context Dropping to keep the context short. "
+        "On LIBERO, the method improves success rates from 73.4% to 76.5%."
+    )
+
+    assert len(split_sentences(tldr)) == 2
+    errors = validate_entry(
+        make_entry(tldr=tldr),
+        tag_ids=TAG_IDS,
+        today=date(2026, 12, 16),
+    )
+    assert errors == []
+
+
+def test_validate_entry_accepts_numbered_abbreviations_and_decimals() -> None:
+    """Numbered references and abbreviations stay inside one sentence.
+
+    Returns:
+        None: Asserts that ``No.``, ``Fig.``, ``Eq.``, and decimals are not split.
+
+    Examples:
+        ```python
+        test_validate_entry_accepts_numbered_abbreviations_and_decimals()
+        ```
+    """
+    tldr = (
+        "Reports No. 1 and No. 2 in Fig. 2 and Eq. 3, e.g. at 73.6% accuracy "
+        "and 85.3% recall on the benchmark."
+    )
+
+    assert split_sentences(tldr) == [tldr]
+    errors = validate_entry(
+        make_entry(tldr=tldr),
+        tag_ids=TAG_IDS,
+        today=date(2026, 12, 16),
+    )
+    assert errors == []
+
+
+def test_validate_entry_rejects_four_real_sentences() -> None:
+    """Real sentence boundaries still fail while abbreviations remain internal.
+
+    Returns:
+        None: Asserts that four sentences are rejected even with abbreviations.
+
+    Examples:
+        ```python
+        test_validate_entry_rejects_four_real_sentences()
+        ```
+    """
+    tldr = (
+        "First sentence compares Fig. 2. Second sentence cites Eq. 3. "
+        "Prior work follows Smith et al. Fourth sentence uses e.g. baselines."
+    )
+
+    assert len(split_sentences(tldr)) == 4
+    errors = validate_entry(
+        make_entry(tldr=tldr),
+        tag_ids=TAG_IDS,
+        today=date(2026, 12, 16),
+    )
+    assert "Field 'tldr' should be a concise summary (at most three sentences)." in errors

@@ -16,7 +16,7 @@ import yaml
 
 from .. import build, metrics
 from ..config import RepoPaths
-from ..models import Entry, normalize_url, slugify
+from ..models import Entry, normalize_url, slugify, split_sentences
 from ..taxonomy import Taxonomy, load_taxonomy
 from .http import CrawlerError, build_session, request_text
 
@@ -335,7 +335,7 @@ def _sentence_parts(text: str) -> list[str]:
         parts = _sentence_parts("First. Second.")
         ```
     """
-    return [part.strip() for part in re.split(r"(?<=[.!?])\s+", text) if part.strip()]
+    return split_sentences(text)
 
 
 def _truncate_at_word(text: str, limit: int) -> str:

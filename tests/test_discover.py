@@ -22,7 +22,7 @@ from rua_awesome.crawlers.discover import (
 )
 from rua_awesome.crawlers.http import CrawlerError
 from rua_awesome.metrics import load_metrics
-from rua_awesome.models import Entry
+from rua_awesome.models import Entry, validate_entry
 from rua_awesome.taxonomy import load_taxonomy
 
 
@@ -321,6 +321,44 @@ def test_tldr_prefers_contribution_sentence() -> None:
     assert "we propose" not in tldr.casefold()
     assert 30 <= len(tldr) <= 300
     assert tldr.endswith(".")
+
+
+def test_make_tldr_decimal_summary_passes_validation() -> None:
+    """Generated TLDRs with decimal results pass sentence validation.
+
+    Returns:
+        None: Asserts that ``make_tldr`` output is accepted by the entry validator.
+
+    Examples:
+        ```python
+        test_make_tldr_decimal_summary_passes_validation()
+        ```
+    """
+    abstract = (
+        "We trace the cost of binary success rewards to two limitations. "
+        "To address both limitations, we propose PEAR-Go, an efficient post-training method. "
+        "At inference, we propose Action-aware Context Dropping to keep the context short. "
+        "On LIBERO, PEAR-Go reduces training costs by over 80%, while improving "
+        "success rates from 73.4% to 76.5%."
+    )
+
+    tldr = make_tldr(abstract, title="PEAR-Go: Learning to Use Robots Efficiently")
+    entry = Entry(
+        id="pear-go-learning-to-use-robots-efficiently",
+        source_type="journal",
+        kind="paper",
+        title="PEAR-Go: Learning to Use Robots Efficiently",
+        authors=("Ada Lovelace",),
+        date=_recent_date().isoformat(),
+        venue="arXiv",
+        venue_type="preprint",
+        url="https://arxiv.org/abs/2612.29072",
+        tldr=tldr,
+        tags=("topic/robot-use-agents", "artifact/paper", "platform/arxiv"),
+    )
+
+    assert len(tldr) <= 450
+    assert validate_entry(entry.to_dict(), today=_recent_date() + timedelta(days=1)) == []
 
 
 def test_tag_heuristics_hit_required_topics(tmp_path: Path) -> None:

@@ -120,6 +120,35 @@ PLACEHOLDER_TLDRS = {
     "one-line summary",
 }
 LINE_BREAKS = frozenset("\n\r\v\f\x1c\x1d\x1e\x85\u2028\u2029")
+SENTENCE_ENDINGS = frozenset(".!?。！？")
+CLOSING_PUNCTUATION = frozenset("\"')]}’”»）")
+SENTENCE_ABBREVIATIONS = frozenset(
+    {
+        "e.g",
+        "i.e",
+        "fig",
+        "eq",
+        "etc",
+        "vs",
+        "cf",
+        "approx",
+        "dr",
+        "mr",
+        "mrs",
+        "ms",
+        "prof",
+        "sec",
+        "tab",
+        "ref",
+        "vol",
+        "pp",
+        "no",
+    }
+)
+DOTTED_INITIALISM_PATTERN = re.compile(r"(?:[A-Za-z]\.)+[A-Za-z]")
+TERMINAL_WORD_PATTERN = re.compile(
+    r"(?<![A-Za-z0-9])([A-Za-z]+(?:\.[A-Za-z]+)*)$"
+)
 
 
 def _has_line_break(value: str) -> bool:
@@ -138,6 +167,93 @@ def _has_line_break(value: str) -> bool:
         ```
     """
     return any(char in LINE_BREAKS for char in value)
+
+
+def split_sentences(text: str) -> list[str]:
+    """Split text at sentence boundaries while preserving internal punctuation.
+
+    Internal decimal, version, and abbreviation points such as ``e.g.``,
+    ``i.e.``, ``et al.``, ``Fig.``, ``Eq.``, and ``No.`` do not end a sentence.
+    A dotted initialism such as ``U.S.`` ends a sentence when it is followed by
+    a new sentence. English and Chinese terminal punctuation are both recognized.
+
+    Args:
+        text: Text to split into sentences.
+
+    Returns:
+        list[str]: Non-empty sentence spans in source order, including their closing
+            punctuation.
+
+    Examples:
+        ```python
+        split_sentences("Scores rise from 73.6% to 85.3%. Next, we compare Fig. 2.")
+        # ['Scores rise from 73.6% to 85.3%.', 'Next, we compare Fig. 2.']
+        ```
+    """
+    normalized = text.strip()
+    if not normalized:
+        return []
+
+    sentences: list[str] = []
+    start = 0
+    index = 0
+    length = len(normalized)
+    while index < length:
+        char = normalized[index]
+        boundary = char in SENTENCE_ENDINGS and char != "."
+        if char == ".":
+            cursor = index + 1
+            while cursor < length and normalized[cursor] in CLOSING_PUNCTUATION:
+                cursor += 1
+            if cursor == length:
+                boundary = True
+            elif normalized[cursor].isspace():
+                prefix = normalized[:index]
+                word_match = TERMINAL_WORD_PATTERN.search(prefix)
+                word = word_match.group(1).casefold() if word_match else ""
+                is_et_al = (
+                    word == "al"
+                    and re.search(r"\bet\s+al$", prefix, re.IGNORECASE) is not None
+                )
+                is_known_abbreviation = word in SENTENCE_ABBREVIATIONS or is_et_al
+                is_dotted_initialism = bool(
+                    DOTTED_INITIALISM_PATTERN.fullmatch(word)
+                )
+                is_abbreviation = is_known_abbreviation or is_dotted_initialism
+                if not is_abbreviation:
+                    boundary = True
+                elif (
+                    is_et_al
+                    or word in {"etc", "no"}
+                    or (is_dotted_initialism and not is_known_abbreviation)
+                ):
+                    following = normalized[cursor:].lstrip()
+                    boundary = bool(following) and (
+                        following[0].isupper()
+                        or (following[0].isalpha() and not following[0].islower())
+                    )
+
+        if not boundary:
+            index += 1
+            continue
+
+        end = index + 1
+        while end < length and normalized[end] in SENTENCE_ENDINGS:
+            end += 1
+        while end < length and normalized[end] in CLOSING_PUNCTUATION:
+            end += 1
+        sentence = normalized[start:end].strip()
+        if sentence:
+            sentences.append(sentence)
+        while end < length and normalized[end].isspace():
+            end += 1
+        start = end
+        index = end
+
+    trailing = normalized[start:].strip()
+    if trailing:
+        sentences.append(trailing)
+    return sentences
 
 
 class ValidationError(ValueError):
@@ -450,7 +566,7 @@ def validate_entry(
             errors.append("Field 'tldr' must be 30 to 450 characters.")
         if not re.search(r"[.。]$", stripped):
             errors.append("Field 'tldr' must end with a period.")
-        if len(re.findall(r"[.!?。！？]", stripped)) > 3:
+        if len(split_sentences(stripped)) > 3:
             errors.append("Field 'tldr' should be a concise summary (at most three sentences).")
 
     tags = data["tags"]
