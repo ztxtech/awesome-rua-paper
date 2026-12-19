@@ -404,6 +404,14 @@ def test_build_creates_linked_and_graph_ready_site_pages(tmp_path: Path) -> None
     assert "Robot-use research, mapped." in index
     assert "](explore)" in index
     assert '<div class="rua-card-grid" markdown>' in index
+    assert 'class="rua-map"' in index and "](graph)" in index
+    assert '<strong>2</strong><span>Entries</span>' in index
+    assert '<strong>12</strong><span>Citations</span>' in index
+    picks, remainder = index.split("## Recent additions")
+    recent, cited = remainder.split("## Most cited")
+    assert "entries/journal-entry" in picks and "entries/blog-entry" not in picks
+    assert "entries/blog-entry" in recent and "entries/journal-entry" not in recent
+    assert cited.index("entries/journal-entry") < cited.index("entries/blog-entry")
 
     explore = (docs / "explore.md").read_text(encoding="utf-8")
     assert '=== "Newest"' in explore

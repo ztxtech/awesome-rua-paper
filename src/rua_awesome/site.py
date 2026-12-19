@@ -698,116 +698,119 @@ def render_home(
     latest = sort_entries_for_display(entries)
     featured = sort_entries_for_display([entry for entry in entries if entry.featured])
     active_tags = {tag_id for entry in entries for tag_id in entry.tags}
-    stats_cards = [
-        ("Curated entries", f"{len(entries)}", "papers, posts, videos, and projects"),
-        ("Source families", str(len(SOURCE_TYPES)), "from journals to live demos"),
-        ("Live tags", str(len(active_tags)), "across six taxonomy dimensions"),
-        (
-            "Citations tracked",
-            f"{int(stats.get('total_citations', 0)):,}",
-            "from public scholarly signals",
-        ),
+    totals = [
+        ("Entries", str(len(entries)), "explore"),
+        ("Sources", str(len(SOURCE_TYPES)), "#sources"),
+        ("Tags", str(len(active_tags)), "topics"),
+        ("Citations", f"{int(stats.get('total_citations', 0)):,}", "data"),
     ]
     stats_html = "\n".join(
-        f'<div class="rua-stat"><strong>{_html(value)}</strong>'
-        f"<span>{_html(label)}</span><small>{_html(detail)}</small></div>"
-        for label, value, detail in stats_cards
+        f'<a href="{href}"><strong>{value}</strong><span>{label}</span></a>'
+        for label, value, href in totals
     )
-    source_cards: list[str] = []
-    source_counts = stats["by_source_type"]
+    source_links = []
     for source in SOURCE_TYPES:
         section = SOURCE_SECTIONS[source]
-        source_href = _page_href(current_uri, f"sources/{source}.md")
-        source_cards.extend(
-            [
-                f"-   :material-{_source_icon(source)}: **{section['title']} · "
-                f"{source_counts.get(source, 0)}**\n\n",
-                "    ---\n\n",
-                f"    {section['subtitle']}\n\n",
-                f"    [Browse {section['title'].lower()}]({source_href})\n",
-            ]
+        count = stats["by_source_type"].get(source, 0)
+        source_links.append(
+            f"[:material-{_source_icon(source)}: {section['title']} "
+            f'<span>{count}</span>](sources/{source}){{ title="{section["subtitle"]}" }}'
         )
-    featured_cards = featured[:4]
-    latest_cards = [entry for entry in latest if entry not in featured_cards][:4]
+    picks = featured[:4]
+    recent = [entry for entry in latest if entry not in picks][:4]
+    cited = sorted(latest, key=lambda entry: -records[entry.id].citations)[:4]
     lines = [
         '<section class="rua-hero" markdown>',
         "",
-        '<div class="rua-hero__brand">',
-        '  <img src="assets/logo.png" alt="" class="rua-hero__logo" width="72" height="72">',
-        '  <span class="rua-hero__wordmark">Awesome RUA Papers</span>',
-        "</div>",
+        '<div class="rua-intro" markdown>',
         "",
-        '<p class="rua-kicker">Open research atlas · continuously curated</p>',
+        '<p class="rua-kicker">Open research atlas</p>',
         "",
         "# Robot-use research, mapped.",
         "",
-        "A precise, living index of **Robot-Use Agents** and the models, harnesses, "
-        "interfaces, and real-time systems that make them work. Search the collection, "
-        "follow relationships in the graph, cite any entry, or query the entire dataset.",
+        "A curated index of **Robot-Use Agents** and the models, harnesses, "
+        "interfaces, and real-time systems that make them work.",
         "",
-        f"[Explore the atlas]({_page_href(current_uri, 'explore.md')})"
-        "{ .md-button .md-button--primary .rua-button } "
-        f"[Open the graph]({_page_href(current_uri, 'graph.md')})"
-        "{ .md-button .rua-button } "
-        f"[View on GitHub]({REPO_URL}){{ .md-button .rua-button }}",
+        '<button class="rua-search" type="button" aria-label="Search papers, authors and topics">'
+        ":octicons-search-24: Search papers, authors, topics… <kbd>/</kbd></button>",
         "",
-        f'<div class="rua-stat-grid" aria-label="Dataset statistics">\n{stats_html}\n</div>',
+        f'<nav class="rua-totals" aria-label="Dataset statistics">\n{stats_html}\n</nav>',
+        "",
+        "</div>",
+        "",
+        '<figure class="rua-network" markdown>',
+        "",
+        '<div class="rua-map" role="img" aria-label="Network of entries, sources and topics"></div>',
+        "",
+        '<figcaption markdown="span">[Explore graph :octicons-arrow-up-right-16:](graph)</figcaption>',
+        "",
+        "</figure>",
         "",
         "</section>",
         "",
-        "## Start with a question",
+        '<div class="rua-desk" markdown>',
         "",
-        '<div class="grid cards rua-path-grid" markdown>',
-        "",
-        "-   :material-file-search-outline: **Which work should I read first?**\n\n"
-        "    ---\n\n"
-        "    Search titles, authors, venues, summaries, and tags, then scan the newest, "
-        "most-cited, and highest-signal entries.\n\n"
-        f"    [Explore the library]({_page_href(current_uri, 'explore.md')})\n",
-        "-   :material-graph-outline: **How do ideas connect?**\n\n"
-        "    ---\n\n"
-        "    Open the full knowledge graph, filter nodes by title, hover to isolate a "
-        "neighbourhood, and click through to any paper or topic.\n\n"
-        f"    [Open the graph]({_page_href(current_uri, 'graph.md')})\n",
-        "-   :material-database-outline: **How do I use the data?**\n\n"
-        "    ---\n\n"
-        "    Download the SQLite database, JSON, CSV, and statistics, or run the same "
-        "validated build locally.\n\n"
-        f"    [Get the dataset]({_page_href(current_uri, 'data.md')})\n",
-        "",
-        "</div>",
-        "",
-        "## Browse the five source families",
-        "",
-        '<div class="grid cards rua-source-grid" markdown>',
-        "",
-        *source_cards,
-        "</div>",
-        "",
-        "## Editor's starting points",
-        "",
-        "A small set of entries selected to span the field's vocabulary, interfaces, "
-        "and milestones.",
-        "",
-        _entry_cards(featured_cards, records, taxonomy, current_uri),
-        "",
-        "## Recent additions",
-        "",
-        "The newest work in the atlas, newest first.",
-        "",
-        _entry_cards(latest_cards, records, taxonomy, current_uri),
-        "",
-        "## A dataset that stays in sync",
-        "",
-        "The database, exports, README, pages, and graph share one validated YAML "
-        "source. Daily automation refreshes public metrics and proposes new arXiv work "
-        "for review; the website is rebuilt from the same canonical data.",
-        "",
-        f"[Topic atlas]({_page_href(current_uri, 'topics.md')}) · "
-        f"[Data and downloads]({_page_href(current_uri, 'data.md')}) · "
-        f"[Contribution guide]({_page_href(current_uri, 'contributing.md')})",
+        '<section class="rua-reading" markdown>',
         "",
     ]
+    for title, group in [
+        ("Editor’s picks", picks),
+        ("Recent additions", recent),
+        ("Most cited", cited),
+    ]:
+        lines.extend(
+            [
+                f"## {title}",
+                "",
+                _entry_cards(group, records, taxonomy, current_uri),
+                "",
+            ]
+        )
+    lines.extend(
+        [
+            "[Explore the library :octicons-arrow-right-16:](explore)",
+            "",
+            "</section>",
+            "",
+            '<aside class="rua-directory" markdown>',
+            "",
+            "## Browse by source { #sources }",
+            "",
+            "\n\n".join(source_links),
+            "",
+            "## Start with a question",
+            "",
+            "[Which work should I read first?](explore) Search by author, venue, or topic, "
+            "or compare recent work, citations, and activity.",
+            "",
+            "[How do ideas connect?](graph) Follow links between entries and topics "
+            "in the knowledge graph.",
+            "",
+            "[How do I use the data?](data) Download SQLite, JSON, CSV, and statistics "
+            "or run the validated build locally.",
+            "",
+            "</aside>",
+            "",
+            "</div>",
+            "",
+            '<section class="rua-provenance" markdown>',
+            "",
+            '<img src="assets/logo.png" alt="ztxtech" width="44" height="44">',
+            "",
+            "## A dataset that stays in sync",
+            "",
+            "The database, exports, README, pages, and graph share one validated YAML "
+            "source. Daily automation refreshes public metrics and proposes new arXiv work "
+            "for review; the website is rebuilt from the same canonical data.",
+            "",
+            f"[Topic atlas]({_page_href(current_uri, 'topics.md')}) · "
+            f"[Data and downloads]({_page_href(current_uri, 'data.md')}) · "
+            f"[Contribution guide]({_page_href(current_uri, 'contributing.md')})",
+            "",
+            "</section>",
+            "",
+        ]
+    )
     return "\n".join(lines)
 
 

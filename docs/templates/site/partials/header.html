@@ -1,0 +1,29 @@
+{# 基于 Material for MkDocs 9.8.2 (MIT)，保留搜索、菜单和配色组件。 #}
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Main">
+    <label class="md-header__button md-icon" for="__drawer" aria-label="Open navigation">
+      {% include ".icons/octicons/three-bars-24.svg" %}
+    </label>
+    <a class="rua-brand" href="{{ nav.homepage.url | url }}" data-md-component="logo">
+      {% include "partials/logo.html" %}
+      {{ config.site_name }}
+    </a>
+    <div class="rua-nav">
+      {% for label, path in [('Overview', ''), ('Library', 'explore/'), ('Graph', 'graph/'), ('Topics', 'topics/'), ('Dataset', 'data/'), ('Contribute', 'contributing/')] %}
+        {% set active = page and (page.url == path or (path == 'explore/' and page.url.startswith(('entries/', 'sources/'))) or (path == 'topics/' and page.url.startswith('tags/'))) %}
+        <a href="{{ (path or '.') | url }}"{% if active %} aria-current="{{ 'page' if page.url == path else 'true' }}"{% endif %}>{{ label }}</a>
+      {% endfor %}
+    </div>
+    <label class="md-header__button md-icon" for="__search" title="Search (/)">
+      {% include ".icons/octicons/search-24.svg" %}
+    </label>
+    {% include "partials/search.html" %}
+    {% include "partials/palette.html" %}
+    {% include "partials/javascripts/palette.html" %}
+    <a class="rua-github md-icon" href="{{ config.repo_url }}" aria-label="GitHub repository">
+      {% include ".icons/octicons/mark-github-24.svg" %}
+      <span>GitHub</span>
+      {% include ".icons/octicons/arrow-up-right-16.svg" %}
+    </a>
+  </nav>
+</header>

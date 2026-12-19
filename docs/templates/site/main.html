@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block tabs %}{% endblock %}
+{% block scripts %}
+  {{ super() }}
+  {% if page and page.url in ["", "graph/"] %}
+    <template id="rua-map-controls">
+      <div class="rua-map-tools" role="group" aria-label="Graph controls">
+        {% for action, title, icon in [('in', 'Zoom in', 'plus'), ('out', 'Zoom out', 'dash'), ('reset', 'Reset view', 'crosshairs')] %}
+          <button type="button" class="md-icon" data-view="{{ action }}" title="{{ title }}" aria-label="{{ title }}">
+            {% include ".icons/octicons/" ~ icon ~ "-16.svg" %}
+          </button>
+        {% endfor %}
+      </div>
+    </template>
+  {% endif %}
+  <script defer src="{{ 'javascripts/atlas.js' | url }}"></script>
+{% endblock %}

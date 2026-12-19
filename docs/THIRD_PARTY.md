@@ -8,9 +8,9 @@ hide:
 
 # Third-party components
 
-The website uses mature open-source software rather than project-specific
-JavaScript. Browser dependencies are pinned and served locally, so the graph does
-not depend on a third-party CDN at runtime.
+The website serves its dependencies locally. The site script in
+`docs/javascripts/atlas.js` connects the reading lists, search shortcut and inline
+ECharts views to the generated pages and graph data.
 
 | Component | Version | License | Role |
 | --- | ---: | --- | --- |
@@ -19,13 +19,17 @@ not depend on a third-party CDN at runtime.
 | [mkdocs-literate-nav](https://github.com/oprypin/mkdocs-literate-nav) | 0.6.3 | MIT | Reads the generated `SUMMARY.md` navigation |
 | [PyMdown Extensions](https://facelessuser.github.io/pymdown-extensions/) | 14.0 | MIT | Markdown tabs, icons, and code fences |
 | [Obsidian Interactive Graph plugin](https://github.com/daxcore/mkdocs-obsidian-interactive-graph-plugin) | 0.5.0 | MIT | Builds the page graph, injects graph assets, and supplies modal search and navigation |
-| [Apache ECharts](https://echarts.apache.org/) | 6.1.0 | Apache-2.0 | Force-directed graph rendering |
+| [Apache ECharts](https://echarts.apache.org/) | 6.1.0 | Apache-2.0 | Inline and force-directed graph rendering |
+| [Source Serif 4](https://github.com/adobe-fonts/source-serif) | Fontsource 5.3.2 | SIL OFL 1.1 | Latin variable fonts for headings and numbers |
 | [jQuery](https://jquery.com/) | 3.7.1 | MIT | Compatibility dependency used by the graph plugin |
 
 The footer partial at `docs/templates/site/partials/footer.html` is adapted
 from Material for MkDocs 9.8.2 (MIT) so prev/next aria-labels do not escape
-data-derived titles twice; all other templates are overridden only for the
-project's own branded 404 page.
+data-derived titles twice. The header adapts the same theme's navigation,
+palette and search partials. Graph controls use Octicons bundled with Material.
+The Latin normal and italic files from
+[`@fontsource-variable/source-serif-4`](https://www.npmjs.com/package/@fontsource-variable/source-serif-4/v/5.3.2)
+are stored with their license under `docs/assets/fonts/`.
 
 The shared **ztxtech logo** and favicon are project-owner brand assets supplied
 for use on this site.
