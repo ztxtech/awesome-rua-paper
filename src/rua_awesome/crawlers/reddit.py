@@ -36,7 +36,7 @@ def _entry_urls(entry: Entry) -> list[str]:
         urls = _entry_urls(entry)
         ```
     """
-    return list(dict.fromkeys([entry.url, *entry.links.values()]))
+    return list(dict.fromkeys([entry.url, *entry.attributable_links.values()]))
 
 
 def extract_reddit_thread_id(entry: Entry) -> str | None:

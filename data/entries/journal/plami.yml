@@ -25,4 +25,5 @@ arxiv: '2612.19034'
 language: en
 featured: false
 links:
+  code: https://github.com/sarapieri/plami
   project: https://www.di.ens.fr/willow/research/plami/

@@ -22,4 +22,5 @@ arxiv: '2606.04226'
 language: en
 featured: false
 links:
+  code: https://github.com/Velythyl/PerceptTwin
   project: https://percept-twin.github.io/

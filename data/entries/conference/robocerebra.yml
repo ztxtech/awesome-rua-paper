@@ -27,5 +27,6 @@ arxiv: '2506.06677'
 language: en
 featured: false
 links:
+  dataset: https://huggingface.co/datasets/qiukingballball/RoboCerebra
   project: https://robocerebra.github.io/
   code: https://github.com/qiuboxiang/RoboCerebra

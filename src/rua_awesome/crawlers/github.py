@@ -87,7 +87,7 @@ def _candidate_urls(entry: Entry) -> list[str]:
         if value:
             ordered.append(value)
     ordered.append(entry.url)
-    for key, value in entry.links.items():
+    for key, value in entry.attributable_links.items():
         if key not in {"code", "project"} and value:
             ordered.append(value)
     return list(dict.fromkeys(ordered))

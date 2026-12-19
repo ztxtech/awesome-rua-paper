@@ -24,4 +24,5 @@ arxiv: '2402.08178'
 language: en
 featured: false
 links:
+  code: https://github.com/lbaa2022/LLMTaskPlanning
   project: https://choi-jaewoo.github.io/LoTa-Bench/

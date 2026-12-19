@@ -40,7 +40,7 @@ def _candidate_urls(entry: Entry) -> list[str]:
         if value:
             values.append(value)
     values.append(entry.url)
-    for key, value in entry.links.items():
+    for key, value in entry.attributable_links.items():
         if key not in {"weights", "dataset", "model"} and value:
             values.append(value)
     return list(dict.fromkeys(values))

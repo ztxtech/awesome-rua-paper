@@ -26,4 +26,5 @@ arxiv: '2210.03629'
 language: en
 featured: false
 links:
+  code: https://github.com/ysymyth/ReAct
   project: https://react-lm.github.io/

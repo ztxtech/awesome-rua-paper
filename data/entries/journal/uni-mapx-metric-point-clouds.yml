@@ -26,3 +26,5 @@ tags:
 arxiv: '2612.22483'
 language: en
 featured: false
+links:
+  leaderboard: https://robodojo-benchmark.com/leaderboard

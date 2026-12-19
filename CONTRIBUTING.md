@@ -89,6 +89,13 @@ Use the [correction form](https://github.com/ztxtech/awesome-rua-paper/issues/ne
 
 Allowed keys under `links`: `paper`, `code`, `project`, `video`, `demo`, `dataset`, `weights`, `social`, `blog`, `model`, `leaderboard`, `news`, `talk`, and `slides`.
 
+Use `project` for the official website and `code` for the official repository.
+Use `dataset`, `model`, `weights`, `demo`, and `leaderboard` for project resources.
+For each external benchmark used in an evaluation, add a named link such as
+`benchmark/LIBERO` under `links`. Use the benchmark maintainer's URL and verify
+its use in the paper. These references appear in Resources and are excluded
+from engagement metrics and duplicate matching.
+
 Unknown fields are rejected. In particular, do not add citation, heat, signal, or generated-ID fields to an entry.
 
 ## Source Type Decision Matrix

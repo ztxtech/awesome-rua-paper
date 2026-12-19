@@ -21,7 +21,12 @@
       "topic/safety-reliability",
       "topic/vla"
     ],
-    "links": {},
+    "links": {
+      "benchmark/LIBERO": "https://huggingface.co/datasets/yifengzhu-hf/LIBERO-datasets",
+      "benchmark/LIBERO-Plus": "https://huggingface.co/datasets/Sylvest/LIBERO-plus",
+      "benchmark/RoboTwin 2.0": "https://huggingface.co/datasets/TianxingChen/RoboTwin2.0",
+      "benchmark/VLABench": "https://huggingface.co/VLABench"
+    },
     "arxiv": "2612.24820",
     "doi": null,
     "language": "en",
@@ -501,7 +506,9 @@
       "artifact/paper",
       "platform/arxiv"
     ],
-    "links": {},
+    "links": {
+      "leaderboard": "https://robodojo-benchmark.com/leaderboard"
+    },
     "arxiv": "2612.22483",
     "doi": null,
     "language": "en",
@@ -877,6 +884,7 @@
       "platform/arxiv"
     ],
     "links": {
+      "code": "https://github.com/sarapieri/plami",
       "project": "https://www.di.ens.fr/willow/research/plami/"
     },
     "arxiv": "2612.19034",
@@ -2899,6 +2907,7 @@
       "platform/project-page"
     ],
     "links": {
+      "code": "https://github.com/Red-Fairy/SceneRig",
       "project": "https://red-fairy.github.io/SceneRig/"
     },
     "arxiv": "2610.28585",
@@ -3107,6 +3116,7 @@
       "platform/project-page"
     ],
     "links": {
+      "code": "https://github.com/Velythyl/PerceptTwin",
       "project": "https://percept-twin.github.io/"
     },
     "arxiv": "2606.04226",
@@ -3214,7 +3224,12 @@
       "artifact/benchmark",
       "platform/arxiv"
     ],
-    "links": {},
+    "links": {
+      "project": "https://robocasa.ai/",
+      "code": "https://github.com/robocasa/robocasa",
+      "dataset": "https://robocasa.ai/docs/build/html/datasets/datasets_overview.html",
+      "leaderboard": "https://robocasa.ai/leaderboard.html"
+    },
     "arxiv": "2603.04356",
     "doi": null,
     "language": "en",
@@ -3253,6 +3268,7 @@
       "platform/project-page"
     ],
     "links": {
+      "code": "https://github.com/ShinasShaji/llm-robot-cognition",
       "project": "https://shinasshaji.github.io/icra-llm-robot-cognition/"
     },
     "arxiv": "2603.03148",
@@ -3373,6 +3389,7 @@
       "platform/github"
     ],
     "links": {
+      "dataset": "https://huggingface.co/datasets/qiukingballball/RoboCerebra",
       "project": "https://robocerebra.github.io/",
       "code": "https://github.com/qiuboxiang/RoboCerebra"
     },
@@ -3489,6 +3506,7 @@
       "platform/github"
     ],
     "links": {
+      "dataset": "https://huggingface.co/EmbodiedBench",
       "project": "https://embodiedbench.github.io/",
       "code": "https://github.com/EmbodiedBench/EmbodiedBench"
     },
@@ -3552,6 +3570,7 @@
       "platform/project-page"
     ],
     "links": {
+      "code": "https://github.com/liyi14/HAMSTER_beta",
       "project": "https://hamster-robot.github.io/"
     },
     "arxiv": "2502.05485",
@@ -3751,6 +3770,7 @@
       "platform/github"
     ],
     "links": {
+      "dataset": "https://huggingface.co/datasets/Inevitablevalor/EmbodiedAgentInterface",
       "project": "https://embodied-agent-interface.github.io/",
       "code": "https://github.com/embodied-agent-interface/embodied-agent-interface"
     },
@@ -3870,6 +3890,7 @@
       "platform/project-page"
     ],
     "links": {
+      "code": "https://github.com/huangwl18/ReKep",
       "project": "https://rekep-robot.github.io/"
     },
     "arxiv": "2409.01652",
@@ -3912,7 +3933,10 @@
       "artifact/benchmark",
       "platform/arxiv"
     ],
-    "links": {},
+    "links": {
+      "project": "https://robocasa.ai/",
+      "code": "https://github.com/robocasa/robocasa"
+    },
     "arxiv": "2406.02523",
     "doi": null,
     "language": "en",
@@ -4017,6 +4041,7 @@
       "platform/project-page"
     ],
     "links": {
+      "code": "https://github.com/lbaa2022/LLMTaskPlanning",
       "project": "https://choi-jaewoo.github.io/LoTa-Bench/"
     },
     "arxiv": "2402.08178",
@@ -4159,6 +4184,7 @@
       "platform/project-page"
     ],
     "links": {
+      "code": "https://github.com/huangwl18/VoxPoser",
       "project": "https://voxposer.github.io/"
     },
     "arxiv": "2307.05973",
@@ -4350,6 +4376,7 @@
       "platform/project-page"
     ],
     "links": {
+      "code": "https://github.com/ysymyth/ReAct",
       "project": "https://react-lm.github.io/"
     },
     "arxiv": "2210.03629",
@@ -4409,6 +4436,7 @@
       "platform/project-page"
     ],
     "links": {
+      "code": "https://github.com/NVlabs/progprompt-vh",
       "project": "https://progprompt.github.io/"
     },
     "arxiv": "2209.11302",
@@ -4452,6 +4480,8 @@
       "platform/project-page"
     ],
     "links": {
+      "code": "https://github.com/google-research/google-research/tree/master/code_as_policies",
+      "demo": "https://huggingface.co/spaces/jackyliang42/code-as-policies",
       "project": "https://code-as-policies.github.io/"
     },
     "arxiv": "2209.07753",
@@ -4600,6 +4630,8 @@
       "platform/project-page"
     ],
     "links": {
+      "code": "https://github.com/google-research/google-research/tree/master/saycan",
+      "dataset": "https://github.com/say-can/say-can.github.io/tree/main/data",
       "project": "https://say-can.github.io/"
     },
     "arxiv": "2204.01691",

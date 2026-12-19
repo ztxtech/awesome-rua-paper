@@ -26,4 +26,5 @@ arxiv: '2610.28585'
 language: en
 featured: false
 links:
+  code: https://github.com/Red-Fairy/SceneRig
   project: https://red-fairy.github.io/SceneRig/

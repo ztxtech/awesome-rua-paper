@@ -12,7 +12,11 @@ venue_type: preprint
 url: https://arxiv.org/abs/2612.24820
 tldr: Smoke Before Fire proposes ReSET, a lightweight causal monitor that detects failing VLA policy
   rollouts from binary episode labels and triggers timely robot-use agent intervention and recovery.
-links: {}
+links:
+  benchmark/LIBERO: https://huggingface.co/datasets/yifengzhu-hf/LIBERO-datasets
+  benchmark/LIBERO-Plus: https://huggingface.co/datasets/Sylvest/LIBERO-plus
+  benchmark/RoboTwin 2.0: https://huggingface.co/datasets/TianxingChen/RoboTwin2.0
+  benchmark/VLABench: https://huggingface.co/VLABench
 tags:
 - artifact/paper
 - platform/arxiv

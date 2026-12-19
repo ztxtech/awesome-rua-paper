@@ -680,3 +680,85 @@ def test_material_404_uses_a_project_template_override() -> None:
     assert "That page is not in the atlas" in template
     assert "{{ config.site_url }}explore/" in template
     assert not (root / "docs" / "404.md").exists()
+
+
+def test_resource_columns_and_benchmark_attribution(tmp_path: Path) -> None:
+    """核对官网、代码、模型与评测数据在 README 和站点的呈现及归属。
+
+    Args:
+        tmp_path: pytest 为此测试创建的临时仓库目录。
+
+    Returns:
+        None: 断言列顺序、资源分组、站内直达链接和热度归属。
+
+    Examples:
+        ```python
+        test_resource_columns_and_benchmark_attribution(Path("/tmp/example"))
+        ```
+    """
+    from rua_awesome.crawlers.github import extract_github_repositories
+    from rua_awesome.crawlers.huggingface import extract_huggingface_repositories
+
+    root = make_repo(tmp_path)
+    path = root / "data/entries/journal/journal-entry.yml"
+    paper = yaml.safe_load(path.read_text(encoding="utf-8"))
+    paper["links"] = {
+        "project": "https://example.org/project",
+        "code": "https://github.com/example-lab/policy",
+        "dataset": "https://huggingface.co/datasets/team/training",
+        "weights": "https://huggingface.co/team/weights",
+        "model": "https://huggingface.co/team/weights/",
+        "benchmark/LIBERO": "https://huggingface.co/datasets/other/evaluation",
+        "benchmark/External": "https://github.com/other/benchmark",
+    }
+    write_yaml(path, paper)
+    build_all(root, generated_at="2026-12-16T12:00:00Z", today=TODAY)
+    readme = (root / "README.md").read_text(encoding="utf-8")
+    assert "| Date | Title | Official Website | Official Repo | Resources | Venue |" in readme
+    row = next(line for line in readme.splitlines() if "[Sample Journal Entry Entry]" in line)
+    cells = row.strip("| ").split(" | ")
+    assert len(cells) == 10
+    assert cells[2:4] == [
+        "[Website](https://example.org/project)",
+        "[Repo](https://github.com/example-lab/policy)",
+    ]
+    assert "HF Dataset" in cells[4] and "HF Model" in cells[4]
+    assert cells[4].count("team/weights") == 1
+    assert "LIBERO" in cells[4] and "External" in cells[4]
+    for name in ("index", "explore", "sources/journal", "entries/journal-entry"):
+        page = (root / f"docs/{name}.md").read_text(encoding="utf-8")
+        assert "Official Website" in page and "Official Repo" in page
+        assert "https://huggingface.co/datasets/other/evaluation" in page
+    entry = next(
+        item for item in load_repository(root, today=TODAY).entries if item.id == "journal-entry"
+    )
+    assert extract_github_repositories(entry) == [("example-lab", "policy")]
+    assert [repo for _, repo, _ in extract_huggingface_repositories(entry)] == ["team/training"]
+
+
+def test_project_primary_resource_and_benchmark_validation() -> None:
+    """检查项目主链接的分类，避免把普通论文网址或非法基准名当作资源。
+
+    Returns:
+        None: 验证官网与仓库的分类和基准名约束。
+
+    Examples:
+        ```python
+        test_project_primary_resource_and_benchmark_validation()
+        ```
+    """
+    from rua_awesome.models import parse_entry
+    from rua_awesome.render import resource_groups
+
+    data = base_entry("sample", "blog", "project", "project", "https://github.com/example-lab/project")
+    data["links"] = {}
+    entry, errors = parse_entry(data, today=TODAY)
+    assert entry and not errors
+    assert resource_groups(entry) == ([], [("Repo", entry.url)], [])
+    data["url"] = "https://team.github.io/project/"
+    entry, errors = parse_entry(data, today=TODAY)
+    assert entry and not errors
+    assert resource_groups(entry) == ([("Website", entry.url)], [], [])
+    data["links"] = {"benchmark/bad|label": "https://example.com/bad"}
+    entry, errors = parse_entry(data, today=TODAY)
+    assert entry is None and any("Unknown link key" in error for error in errors)

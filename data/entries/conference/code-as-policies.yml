@@ -27,4 +27,6 @@ arxiv: '2209.07753'
 language: en
 featured: true
 links:
+  code: https://github.com/google-research/google-research/tree/master/code_as_policies
+  demo: https://huggingface.co/spaces/jackyliang42/code-as-policies
   project: https://code-as-policies.github.io/

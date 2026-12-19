@@ -714,7 +714,7 @@ def _existing_keys(
     for entry in entries:
         if entry.arxiv:
             arxiv_ids.add(strip_arxiv_version(entry.arxiv))
-        candidate_urls = [entry.url, *entry.links.values()]
+        candidate_urls = [entry.url, *entry.attributable_links.values()]
         for url in candidate_urls:
             urls.add(normalize_url(url))
             arxiv_id = arxiv_id_from_url(url)

@@ -25,4 +25,5 @@ arxiv: '2409.01652'
 language: en
 featured: false
 links:
+  code: https://github.com/huangwl18/ReKep
   project: https://rekep-robot.github.io/

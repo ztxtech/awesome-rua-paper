@@ -53,6 +53,8 @@ KIND_SOURCE_TYPES: dict[str, tuple[str, ...]] = {
     "video": ("video",),
 }
 
+BENCHMARK_KEY = re.compile(r"benchmark/[A-Za-z0-9][A-Za-z0-9 ._+-]{0,63}")
+
 LINK_KEYS = (
     "paper",
     "code",
@@ -302,7 +304,7 @@ class Entry:
         url: Canonical primary URL.
         tldr: One-sentence neutral summary ending with a period.
         tags: Ordered namespaced taxonomy tags such as ``topic/manipulation``.
-        links: Optional extra links keyed by LINK_KEYS.
+        links: Optional extra links keyed by LINK_KEYS or benchmark/<name>.
         arxiv: Optional arXiv identifier.
         doi: Optional DOI.
         language: Primary language code, default ``en``.
@@ -325,6 +327,20 @@ class Entry:
     doi: str | None = None
     language: str = "en"
     featured: bool = False
+
+    @property
+    def attributable_links(self) -> dict[str, str]:
+        """排除外部评测基准，供热度统计和条目去重使用。
+
+        Returns:
+            dict[str, str]: 当前条目的链接副本，不含引用的外部基准。
+
+        Examples:
+            ```python
+            entry.attributable_links.get("code")
+            ```
+        """
+        return {key: url for key, url in self.links.items() if not key.startswith("benchmark/")}
 
     def to_dict(self) -> dict[str, Any]:
         """Convert the entry to a JSON-serializable dictionary.
@@ -594,8 +610,12 @@ def validate_entry(
         errors.append("Field 'links' must be a mapping when present.")
     else:
         for key, value in links.items():
-            if key not in LINK_KEYS:
-                errors.append(f"Unknown link key '{key}'; allowed: {', '.join(LINK_KEYS)}.")
+            if key not in LINK_KEYS and not (
+                isinstance(key, str) and BENCHMARK_KEY.fullmatch(key)
+            ):
+                errors.append(
+                    f"Unknown link key '{key}'; allowed: {', '.join(LINK_KEYS)}, benchmark/<name>."
+                )
             elif not is_valid_http_url(value):
                 errors.append(f"Link '{key}' must be an absolute http(s) URL.")
 

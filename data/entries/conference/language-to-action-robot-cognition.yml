@@ -24,4 +24,5 @@ arxiv: '2603.03148'
 language: en
 featured: false
 links:
+  code: https://github.com/ShinasShaji/llm-robot-cognition
   project: https://shinasshaji.github.io/icra-llm-robot-cognition/

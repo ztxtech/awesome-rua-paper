@@ -31,4 +31,5 @@ arxiv: '2502.05485'
 language: en
 featured: false
 links:
+  code: https://github.com/liyi14/HAMSTER_beta
   project: https://hamster-robot.github.io/

@@ -22,7 +22,9 @@ from .metrics import MetricsRecord
 from .models import SOURCE_SECTIONS, SOURCE_TYPES, Entry
 from .render import (
     LINK_LABELS,
+    RESOURCE_COLUMNS,
     format_citations,
+    resource_groups,
     sort_entries_for_display,
 )
 from .taxonomy import Tag, Taxonomy
@@ -37,22 +39,7 @@ TAG_DIMENSION_WEIGHT = {
     "artifact": 1.0,
     "platform": 1.0,
 }
-PAPER_LINK_KEYS = (
-    "paper",
-    "code",
-    "project",
-    "video",
-    "demo",
-    "dataset",
-    "weights",
-    "model",
-    "leaderboard",
-    "news",
-    "talk",
-    "slides",
-    "social",
-    "blog",
-)
+PAPER_LINK_KEYS = ("paper", "video", "news", "talk", "slides", "social", "blog")
 BIBTEX_ESCAPES = {
     "\\": r"\textbackslash{}",
     "{": r"\{",
@@ -352,6 +339,47 @@ def _tag_anchor(tag: Tag, current_uri: str) -> str:
     return f'<a class="rua-tag" href="{_html(href)}">{_md_text(tag.name)}</a>'
 
 
+def _site_resources(entry: Entry) -> list[tuple[str, str]]:
+    """为网页生成带完整标签的入口，顺序与 README 资源列一致。
+
+    Args:
+        entry: 已验证的论文或媒体条目。
+
+    Returns:
+        list[tuple[str, str]]: 资源名称与原始 URL 对。
+
+    Examples:
+        ```python
+        _site_resources(entry)
+        ```
+    """
+    return [
+        (label if column == "Resources" else column, url)
+        for column, group in zip(RESOURCE_COLUMNS, resource_groups(entry), strict=True)
+        for label, url in group
+    ]
+
+
+def _resource_links(entry: Entry) -> str:
+    """在条目摘要下显示已收录的官网、仓库和资源，缺失时省略对应入口。
+
+    Args:
+        entry: 已验证的论文或媒体条目。
+
+    Returns:
+        str: 可嵌入列表或卡片的 HTML 链接行，没有链接时返回空字符串。
+
+    Examples:
+        ```python
+        _resource_links(entry)
+        ```
+    """
+    links = [
+        f'<a href="{_html(url)}">{_html(label)}</a>' for label, url in _site_resources(entry)
+    ]
+    return '<span class="rua-resources">' + " · ".join(links) + "</span>" if links else ""
+
+
 def _entry_card(
     entry: Entry,
     record: MetricsRecord,
@@ -402,6 +430,8 @@ def _entry_card(
             "</div>",
             "",
             " ".join(tag_links),
+            "",
+            _resource_links(entry),
             "",
             f'<a href="{_html(entry_href)}" class="rua-card__link">Open entry</a>',
             "",
@@ -484,7 +514,7 @@ def _entry_lens_list(
                 f"{record.heat_score:.1f} heat · {_html(record.heat_level)}</span>"
                 "</span>",
                 "",
-                f"    [Open entry]({entry_href})",
+                f"    {_resource_links(entry)} [Open entry]({entry_href})",
                 "",
             ]
         )
@@ -1094,6 +1124,11 @@ def render_entry(
     record = records[entry.id]
     section = SOURCE_SECTIONS[entry.source_type]
     links: list[tuple[str, str]] = [("Primary source", entry.url)]
+    for label, url in _site_resources(entry):
+        if url.rstrip("/") == entry.url.rstrip("/"):
+            links[0] = (label, entry.url)
+        else:
+            links.append((label, url))
     for key in PAPER_LINK_KEYS:
         url = entry.links.get(key)
         if url and url.rstrip("/") != entry.url.rstrip("/"):

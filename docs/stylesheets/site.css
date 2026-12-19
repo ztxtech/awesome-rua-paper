@@ -360,6 +360,15 @@ button { cursor: pointer; }
   font-variant-numeric: tabular-nums;
 }
 
+.rua-resources {
+  display: block;
+  color: var(--rua-subtle);
+  font-size: .69rem;
+  line-height: 1.9;
+}
+.rua-resources a { font-weight: 550; white-space: normal; }
+.rua-resources a:hover { text-decoration: underline; }
+
 .rua-card__link {
   align-self: flex-start;
   color: var(--rua-violet-strong)!important;

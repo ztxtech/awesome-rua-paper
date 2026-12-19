@@ -35,5 +35,6 @@ arxiv: '2410.07166'
 language: en
 featured: false
 links:
+  dataset: https://huggingface.co/datasets/Inevitablevalor/EmbodiedAgentInterface
   project: https://embodied-agent-interface.github.io/
   code: https://github.com/embodied-agent-interface/embodied-agent-interface

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import re
 from typing import Any
+from urllib.parse import urlsplit
 
 from .config import REPO_URL, WEBSITE_URL
 from .heat import HEAT_DESCRIPTIONS, HEAT_THRESHOLDS
@@ -13,11 +14,11 @@ from .taxonomy import Taxonomy, tag_slug
 
 LINK_LABELS: dict[str, str] = {
     "paper": "Paper",
-    "code": "Code",
-    "project": "Project",
+    "code": "Official Repo",
+    "project": "Official Website",
     "video": "Video",
     "demo": "Demo",
-    "dataset": "Data",
+    "dataset": "Dataset",
     "weights": "Weights",
     "social": "Post",
     "blog": "Blog",
@@ -27,8 +28,11 @@ LINK_LABELS: dict[str, str] = {
     "talk": "Talk",
     "slides": "Slides",
 }
-TITLE_LINK_ORDER = ("code", "project", "video", "weights", "dataset", "demo", "leaderboard", "slides")
+RESOURCE_COLUMNS = ("Official Website", "Official Repo", "Resources")
+RESOURCE_KEYS = ("dataset", "model", "weights", "demo", "leaderboard")
+TITLE_LINK_ORDER = ("video", "slides")
 VISIBLE_TAGS = 4
+LINK_TARGET_SPECIAL_CHARS = frozenset("()[]\\|`'\"")
 
 
 def escape_cell(text: str) -> str:
@@ -65,6 +69,40 @@ def escape_link_text(text: str) -> str:
         ```
     """
     return escape_cell(text).replace("[", "\\[").replace("]", "\\]")
+
+
+def escape_link_target(url: str) -> str:
+    r"""Escape a URL for use as a Markdown link destination inside a table cell.
+
+    Args:
+        url: Validated absolute HTTP(S) URL that may include Markdown-significant
+            or table-delimiting characters such as parentheses, brackets, quotes,
+            pipes, backticks, or backslashes.
+
+    Returns:
+        str: Original URL when it needs no escaping, otherwise a pointy-bracketed
+        destination whose parsed ``href`` equals the original URL.
+
+    Examples:
+        ```python
+        escape_link_target("https://example.com/paper")
+        # 'https://example.com/paper'
+        escape_link_target("https://example.com/a)b")
+        # '<https://example.com/a)b>'
+        escape_link_target("https://example.com/a|b")
+        # '<https://example.com/a\\|b>'
+        ```
+    """
+    if not any(char in LINK_TARGET_SPECIAL_CHARS for char in url):
+        return url
+    escaped = (
+        url.replace("\\", "\\\\")
+        .replace("|", "\\|")
+        .replace("`", "\\`")
+        .replace("[", "\\[")
+        .replace("]", "\\]")
+    )
+    return f"<{escaped}>"
 
 
 def format_authors(authors: tuple[str, ...], limit: int = 3) -> str:
@@ -114,6 +152,77 @@ def format_title_cell(entry: Entry) -> str:
     if extra:
         parts.append(" · ".join(extra))
     return " ".join(parts)
+
+
+def resource_groups(entry: Entry) -> tuple[list[tuple[str, str]], ...]:
+    """将官网、仓库和资源按表格列顺序分组，供 README 和网站共用。
+
+    Args:
+        entry: 已验证的条目，链接由作者或维护者提供。
+
+    Returns:
+        tuple[list[tuple[str, str]], ...]: 三列的链接，每个链接包含标签和原始 URL。
+            项目主链接指向 GitHub 仓库或 GitHub Pages 时也在相应列显示。
+
+    Examples:
+        ```python
+        website, repo, resources = resource_groups(entry)
+        ```
+    """
+    website = entry.links.get("project")
+    repo = entry.links.get("code")
+    if entry.kind == "project":
+        primary = urlsplit(entry.url)
+        if primary.hostname == "github.com" and re.fullmatch(r"/[^/]+/[^/]+/?", primary.path):
+            repo = repo or entry.url
+        elif (primary.hostname or "").endswith(".github.io"):
+            website = website or entry.url
+
+    resources = []
+    seen = set()
+    for key in RESOURCE_KEYS:
+        url = entry.links.get(key)
+        if not url or url.rstrip("/") in seen:
+            continue
+        seen.add(url.rstrip("/"))
+        label = LINK_LABELS[key]
+        parsed = urlsplit(url)
+        if parsed.hostname == "huggingface.co":
+            if parsed.path.startswith("/collections/"):
+                label = "Collection"
+            elif parsed.path.startswith("/spaces/"):
+                label = "Space"
+            elif "/" not in parsed.path.strip("/") and key == "weights":
+                label = "Models"
+            label = f"HF {label}"
+        resources.append((label, url))
+    for key, url in entry.links.items():
+        if key.startswith("benchmark/"):
+            resources.append((key.removeprefix("benchmark/") + " benchmark", url))
+    return (
+        [("Website", website)] if website else [],
+        [("Repo", repo)] if repo else [],
+        resources,
+    )
+
+
+def format_resource_cell(links: list[tuple[str, str]]) -> str:
+    """将一组资源链接写入同一个 Markdown 单元格。
+
+    Args:
+        links: 标签和 URL 对，顺序与资源列一致。
+
+    Returns:
+        str: 用间隔号分隔的链接，空单元格显示长破折号。
+
+    Examples:
+        ```python
+        format_resource_cell([("Repo", "https://github.com/example/project")])
+        ```
+    """
+    return " · ".join(
+        f"[{escape_link_text(label)}]({escape_link_target(url)})" for label, url in links
+    ) or "—"
 
 
 def format_tags_cell(entry: Entry, visible: int = VISIBLE_TAGS) -> str:
@@ -190,8 +299,8 @@ def entry_table(entries: list[Entry], records: dict[str, MetricsRecord]) -> list
     if not entries:
         return ["_No entries yet._"]
     lines = [
-        "| Date | Title | Venue | Citations | Heat | TLDR | Tags |",
-        "| --- | --- | --- | ---: | ---: | --- | --- |",
+        "| Date | Title | " + " | ".join(RESOURCE_COLUMNS) + " | Venue | Citations | Heat | TLDR | Tags |",
+        "| --- | --- | --- | --- | --- | --- | ---: | ---: | --- | --- |",
     ]
     for entry in entries:
         record = records[entry.id]
@@ -201,6 +310,7 @@ def entry_table(entries: list[Entry], records: dict[str, MetricsRecord]) -> list
                 [
                     entry.date,
                     format_title_cell(entry),
+                    *(format_resource_cell(group) for group in resource_groups(entry)),
                     escape_cell(entry.venue),
                     format_citations(record.citations),
                     format_heat(record),
@@ -312,21 +422,31 @@ def render_readme(
             "",
             "## Overview",
             "",
-            "| Source | Entries | What it covers |",
-            "| --- | ---: | --- |",
+            "| Source | Entries | " + " | ".join(RESOURCE_COLUMNS) + " | What it covers |",
+            "| --- | ---: | ---: | ---: | ---: | --- |",
         ]
     )
     for source in SOURCE_TYPES:
         section = SOURCE_SECTIONS[source]
+        counts = [0] * len(RESOURCE_COLUMNS)
+        for entry in by_source[source]:
+            for index, group in enumerate(resource_groups(entry)):
+                counts[index] += bool(group)
         lines.append(
             f"| [{section['title']}](#{source}) | {len(by_source[source])} | "
-            f"{escape_cell(section['subtitle'])} |"
+            + " | ".join(map(str, counts))
+            + f" | {escape_cell(section['subtitle'])} |"
         )
     lines.extend(
         [
             "",
             "**Columns.** `Date` is the first public release date (YYYY-MM-DD). `Venue` is the "
-            "journal, conference, blog, channel, or platform. `Citations` is the latest citation "
+            "journal, conference, blog, channel, or platform. `Official Website` and "
+            "`Official Repo` link to the project page and code repository. `Resources` includes "
+            "datasets, models, weights, demos, leaderboards and benchmarks used in the work. "
+            "The overview counts entries with at least one link in each column. "
+            "HF stands for Hugging Face. A dash means no link is recorded. "
+            "`Citations` is the latest citation "
             "count from Semantic Scholar, OpenAlex, or Crossref (or a manual correction). `Heat` is a "
             "non-negative weighted log score over public engagement signals such as GitHub "
             "stars, Hacker News points, X likes, YouTube views, and Bilibili plays "

@@ -26,3 +26,6 @@ tags:
 arxiv: '2406.02523'
 language: en
 featured: false
+links:
+  project: https://robocasa.ai/
+  code: https://github.com/robocasa/robocasa

@@ -33,5 +33,6 @@ arxiv: '2502.09560'
 language: en
 featured: false
 links:
+  dataset: https://huggingface.co/EmbodiedBench
   project: https://embodiedbench.github.io/
   code: https://github.com/EmbodiedBench/EmbodiedBench

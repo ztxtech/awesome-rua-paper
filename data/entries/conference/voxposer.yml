@@ -26,4 +26,5 @@ arxiv: '2307.05973'
 language: en
 featured: false
 links:
+  code: https://github.com/huangwl18/VoxPoser
   project: https://voxposer.github.io/

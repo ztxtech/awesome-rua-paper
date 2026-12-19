@@ -46,6 +46,13 @@ Allowed `links` keys:
 
 `paper`, `code`, `project`, `video`, `demo`, `dataset`, `weights`, `social`, `blog`, `model`, `leaderboard`, `news`, `talk`, `slides`.
 
+Use `project` for the official website and `code` for the official repository.
+Use `dataset`, `model`, `weights`, `demo`, and `leaderboard` for project resources.
+For each external benchmark used in an evaluation, add a named link such as
+`benchmark/LIBERO` under `links`. Use the benchmark maintainer's URL and verify
+its use in the paper. These references appear in Resources and are excluded
+from engagement metrics and duplicate matching.
+
 ### Source Type, Kind, and Venue Type Compatibility
 
 | `source_type` | Allowed `kind` values | Allowed `venue_type` values | Directory |

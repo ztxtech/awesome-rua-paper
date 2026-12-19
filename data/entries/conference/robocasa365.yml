@@ -22,3 +22,8 @@ tags:
 arxiv: '2603.04356'
 language: en
 featured: false
+links:
+  project: https://robocasa.ai/
+  code: https://github.com/robocasa/robocasa
+  dataset: https://robocasa.ai/docs/build/html/datasets/datasets_overview.html
+  leaderboard: https://robocasa.ai/leaderboard.html

@@ -65,4 +65,6 @@ arxiv: '2204.01691'
 language: en
 featured: true
 links:
+  code: https://github.com/google-research/google-research/tree/master/saycan
+  dataset: https://github.com/say-can/say-can.github.io/tree/main/data
   project: https://say-can.github.io/
