@@ -17,6 +17,10 @@
     <label class="md-header__button md-icon" for="__search" title="Search (/)">
       {% include ".icons/octicons/search-24.svg" %}
     </label>
+    <a id="graph_button" class="md-header__button md-icon" href="{{ 'graph/' | url }}"
+       aria-label="Knowledge graph" title="Knowledge graph">
+      {% include ".icons/material/graph-outline.svg" %}
+    </a>
     {% include "partials/search.html" %}
     {% include "partials/palette.html" %}
     {% include "partials/javascripts/palette.html" %}

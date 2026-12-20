@@ -18,10 +18,10 @@ ECharts views to the generated pages and graph data.
 | [Material for MkDocs](https://squidfunk.github.io/mkdocs-material/) | 9.8.2 | MIT | Theme, navigation, search, light/dark mode, content tabs, code blocks |
 | [mkdocs-literate-nav](https://github.com/oprypin/mkdocs-literate-nav) | 0.6.3 | MIT | Reads the generated `SUMMARY.md` navigation |
 | [PyMdown Extensions](https://facelessuser.github.io/pymdown-extensions/) | 14.0 | MIT | Markdown tabs, icons, and code fences |
-| [Obsidian Interactive Graph plugin](https://github.com/daxcore/mkdocs-obsidian-interactive-graph-plugin) | 0.5.0 | MIT | Builds the page graph, injects graph assets, and supplies modal search and navigation |
-| [Apache ECharts](https://echarts.apache.org/) | 6.1.0 | Apache-2.0 | Inline and force-directed graph rendering |
+| [Obsidian Interactive Graph plugin](https://github.com/daxcore/mkdocs-obsidian-interactive-graph-plugin) | 0.5.0 | MIT | Generates graph.json from internal page links at build time |
+| [Apache ECharts](https://echarts.apache.org/) | 6.1.0 | Apache-2.0 | Overview, focused neighbourhoods and sidebar maps |
 | [Source Serif 4](https://github.com/adobe-fonts/source-serif) | Fontsource 5.3.2 | SIL OFL 1.1 | Latin variable fonts for headings and numbers |
-| [jQuery](https://jquery.com/) | 3.7.1 | MIT | Compatibility dependency used by the graph plugin |
+| [jQuery](https://jquery.com/) | 3.7.1 | MIT | Archived vendor file, no longer loaded by the site |
 
 The footer partial at `docs/templates/site/partials/footer.html` is adapted
 from Material for MkDocs 9.8.2 (MIT) so prev/next aria-labels do not escape

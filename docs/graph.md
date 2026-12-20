@@ -6,41 +6,39 @@ hide:
   - toc
 ---
 
-<section class="rua-page-intro" markdown>
-
-<p class="rua-kicker">Interactive map</p>
-
 # Knowledge graph
 
-Explore the connections between papers, source families, and technical topics.
-Drag to pan, zoom with the controls, or select a node to open its page.
-
-</section>
-
-<figure class="rua-network rua-network--full">
-  <div class="rua-filter">
-    <input id="rua-filter" type="search" aria-label="Filter graph by title" placeholder="Filter graph by title…">
-    <output id="rua-match" for="rua-filter" aria-live="polite"></output>
+<div class="rua-explorer">
+  <div class="rua-plot">
+    <div class="rua-plot-bar">
+      <span id="rua-stats">Loading graph…</span>
+    </div>
+    <div class="rua-map" role="img" aria-label="Research network. Select a node or use the list to explore its connections."></div>
+    <div class="rua-plot-caption">Select a node to see connections. Drag to pan.</div>
   </div>
-  <div class="rua-map" role="img" aria-label="Network of entries, sources and topics"></div>
-</figure>
+  <div class="rua-browser" role="region" aria-label="Explore graph nodes">
+    <div class="rua-selection" hidden>
+      <button type="button" id="rua-back">← All nodes</button>
+      <strong id="rua-title"></strong>
+      <a id="rua-open"></a>
+    </div>
+    <input id="rua-filter" type="search" aria-label="Search graph nodes" placeholder="Find a paper, topic or source" autocomplete="off">
+    <div id="rua-match" role="status"></div>
+    <div id="rua-results"></div>
+  </div>
+</div>
 
-[Explore the library](explore.md){ .md-button .md-button--primary }
-[Browse the topic atlas](topics.md){ .md-button }
+[Explore the library](explore.md){ .md-button } [Browse the topic atlas](topics.md){ .md-button }
 
-## Open the graph
+## Explore the network
 
-The inline map groups entries around five technical topics. Each line represents
-a link between pages. Hover over a node to highlight its immediate neighbours.
-Use the field above the map to show only matching titles.
+Search for a title or browse the list beside the map. The numbers show how
+many direct connections each item has. Choose a result to focus on its
+neighbours, then follow a connection or use the **Open** link to read the page.
 
-- The compact graph in the right sidebar follows links one hop from the current
-  paper or topic. It is the fastest way to see immediate neighbours.
-- The graph icon near search opens the full atlas in a modal. Scroll to zoom, drag the
-  canvas to pan, hover a node to isolate connected edges, and click a node to open
-  its page.
-- Use the search field at the top of the modal to filter by page title. Clear the
-  field to restore the whole network. Press Escape or click outside the graph to close it.
+**All nodes** restores the full map. Press **Escape** to clear a search or
+leave a selection. The crosshair resets zoom and position. The compact graph
+on a paper or topic page shows its immediate neighbours.
 
 !!! tip "What is connected"
     Each paper connects to its source family, technical-topic tags, and nearest
@@ -80,16 +78,15 @@ Use the field above the map to show only matching titles.
 ## Accessibility and fallbacks
 
 The graph canvas is a visual exploration tool, not the only route to the data.
-Every node opens a normal page, every relationship is represented by an ordinary
-link, and the header search covers the full text of the site. Keyboard users can
-use navigation and search without entering the canvas.
+Use Tab to move through the list and Enter to select an item. Every node has a
+page with ordinary links. The header search covers the full text of the site.
 
 ## Open-source components
 
 The page uses [Material for MkDocs](https://squidfunk.github.io/mkdocs-material/)
 for the theme and search, the
 [Obsidian Interactive Graph plugin](https://github.com/daxcore/mkdocs-obsidian-interactive-graph-plugin)
-for graph discovery and rendering, and locally served
-[Apache ECharts](https://echarts.apache.org/) and [jQuery](https://jquery.com/).
+for graph discovery, and locally served
+[Apache ECharts](https://echarts.apache.org/) for rendering.
 Exact versions, licenses, and integrity hashes are listed in
 [Third-party components](THIRD_PARTY.md).

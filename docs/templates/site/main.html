@@ -2,6 +2,9 @@
 {% block tabs %}{% endblock %}
 {% block scripts %}
   {{ super() }}
+  {% if page and (page.meta.graph is not sameas false or page.url in ["", "graph/"]) %}
+    <script defer src="{{ 'javascripts/vendor/echarts-6.1.0.min.js' | url }}"></script>
+  {% endif %}
   {% if page and page.url in ["", "graph/"] %}
     <template id="rua-map-controls">
       <div class="rua-map-tools" role="group" aria-label="Graph controls">

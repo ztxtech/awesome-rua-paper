@@ -140,7 +140,7 @@ button { cursor: pointer; }
 .rua-page-intro p:not(.rua-kicker) { max-width: 70ch; color: var(--rua-muted); }
 
 @media (min-width: 76.25em) {
-  .md-main:has(.rua-network) .md-sidebar--primary { display: none; }
+  .md-main:has(.rua-network, .rua-explorer) .md-sidebar--primary { display: none; }
 }
 .md-main:has(.rua-hero) .md-main__inner { margin-top: 0; }
 .md-main:has(.rua-hero) .md-content__inner { padding-top: 0; }
@@ -166,7 +166,7 @@ button { cursor: pointer; }
 .rua-intro h1::first-line { color: var(--rua-ink); font-style: normal; font-weight: 500; }
 .rua-intro > p:not(.rua-kicker) { color: var(--rua-muted); font-size: .88rem; max-width: 27rem; margin: 1.15rem 0; }
 .rua-intro strong { color: var(--rua-ink); font-weight: 600; }
-.no-js :is(.rua-search, .rua-map, .rua-map-tools, .rua-filter) { display: none; }
+.no-js :is(.rua-search, .rua-map, .rua-map-tools) { display: none; }
 .no-js .rua-network figcaption { position: static; }
 .rua-search {
   min-height: 2.65rem;
@@ -234,11 +234,102 @@ button { cursor: pointer; }
 .rua-map-tools button:hover { color: var(--rua-violet); background: var(--rua-surface-soft); }
 .rua-map-tools button + button { border-left: 1px solid var(--rua-line); }
 .rua-map-tools svg { width: .9rem; height: .9rem; }
-.rua-network--full { border: 1px solid var(--rua-line); border-radius: .4rem; padding: .8rem; }
-.rua-network--full .rua-map { height: clamp(20rem, 58vh, 36rem); }
-.rua-network--full .rua-map-tools { right: .7rem; bottom: .7rem; }
-.rua-filter { display: flex; align-items: center; gap: .6rem; color: var(--rua-muted); font-size: .7rem; }
-.rua-filter input { width: min(65%, 20rem); background: var(--rua-surface); color: var(--rua-ink); padding: .55rem; border: 1px solid var(--rua-line-strong); border-radius: .25rem; }
+/* 画布和查找列表各自占用独立空间，窄屏按阅读顺序排列。 */
+.md-main:has(.rua-explorer) .md-main__inner { margin-top: .6rem; }
+.md-main:has(.rua-explorer) h1 { margin: .45rem 0 1rem; font-size: 2.1rem; }
+.rua-explorer {
+  scroll-margin-top: 3.8rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(15rem, 27vw, 19rem);
+  height: clamp(23rem, 69vh, 44rem);
+  overflow: hidden;
+  border: 1px solid var(--rua-line);
+  border-radius: .45rem;
+  background: var(--rua-surface);
+  font-size: .75rem;
+}
+.rua-plot {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  min-width: 0;
+  min-height: 0;
+}
+.rua-plot-bar, .rua-plot-caption {
+  padding: .6rem .85rem;
+  color: var(--rua-muted);
+  font-size: .68rem;
+}
+.rua-plot-bar { display: flex; align-items: center; justify-content: space-between; gap: .25rem; }
+.rua-plot-bar .rua-map-tools { position: static; }
+.rua-plot-bar button { padding: .55rem; }
+.rua-plot-caption { text-align: center; }
+.rua-plot .rua-map { height: 100%; min-height: 0; }
+.rua-browser {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+  border-left: 1px solid var(--rua-line);
+  padding: .85rem 0 0;
+}
+.rua-selection, #rua-match { padding: 0 .85rem; }
+.rua-selection { margin-bottom: .85rem; }
+.rua-selection strong { display: block; font: 520 1rem/1.25 var(--rua-serif); margin: .45rem 0; overflow-wrap: anywhere; }
+#rua-back { color: var(--rua-muted); font-size: .72rem; }
+#rua-back:hover { color: var(--rua-violet); }
+#rua-open { display: inline-block; font-weight: 600; font-size: .72rem; }
+#rua-filter {
+  flex: none;
+  min-width: 0;
+  margin-inline: .85rem;
+  background: var(--rua-surface-soft);
+  border: 1px solid var(--rua-line);
+  padding: .56rem .65rem;
+  color: var(--rua-ink);
+  font-size: .75rem;
+  border-radius: .32rem;
+}
+#rua-filter::placeholder { color: var(--rua-subtle); }
+#rua-match { padding-block: .7rem .45rem; font-size: .66rem; color: var(--rua-muted); }
+#rua-results { overflow: auto; border-top: 1px solid var(--rua-line); }
+#rua-results button {
+  display: grid;
+  grid-template-columns: .42rem minmax(0,1fr) auto;
+  gap: .6rem;
+  align-items: center;
+  width: 100%;
+  padding: .65rem .85rem;
+  text-align: left;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+  font-size: .74rem;
+  border-bottom: 1px solid var(--rua-line);
+}
+#rua-results button::before {
+  content: "";
+  width: .42rem;
+  height: .42rem;
+  border-radius: 50%;
+  background: var(--node-color);
+}
+#rua-results button:hover, #rua-results button:focus-visible { background: var(--rua-surface-soft); outline-offset: -3px; }
+#rua-results button span:last-child { color: var(--rua-subtle); font-size: .68rem; font-variant-numeric: tabular-nums; }
+.rua-nearby { width: 100%; height: 10rem; margin-top: .9rem; border-top: 1px solid var(--rua-line); overflow: hidden; }
+.rua-nearby-link { color: var(--rua-violet); font-size: .68rem; }
+.no-js .rua-explorer { display: none; }
+
+@media (max-width: 760px) {
+  .md-main:has(.rua-explorer) h1 { font-size: 1.65rem; margin-bottom: .6rem; }
+  .rua-explorer { grid-template-columns: minmax(0, 1fr); height: auto; }
+  .rua-plot { grid-template-rows: auto clamp(12rem, 35svh, 18rem) auto; }
+  .rua-plot-bar, .rua-plot-caption { padding: .35rem .55rem; font-size: .62rem; }
+  .rua-plot-bar button { padding: .55rem; }
+  .rua-browser { border-left: 0; border-top: 1px solid var(--rua-line); }
+  #rua-results { max-height: 17rem; }
+  #rua-filter { font-size: 16px; }
+  #rua-results button { min-height: 44px; }
+}
+
 .rua-desk { display: grid; grid-template-columns: minmax(0, 2.2fr) minmax(0, 1fr); gap: 6%; margin-top: 2rem; }
 .rua-switch { display: flex; gap: 1.6rem; border-bottom: 1px solid var(--rua-line); }
 .rua-switch button {
@@ -563,78 +654,6 @@ button { cursor: pointer; }
   border-color: var(--rua-line);
 }
 
-.md-sidebar--secondary #graph {
-  height: 19rem;
-  margin: 0.9rem 0 0;
-  border: 1px solid var(--rua-line);
-  border-radius: .28rem;
-  background:
-    radial-gradient(circle at 50% 50%, rgba(93, 52, 232, 0.06), transparent 68%),
-    var(--rua-surface-soft);
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.18);
-}
-
-body #modal_background {
-  z-index: 1000;
-  align-items: center;
-  justify-content: center;
-  padding: 0;
-  background: rgba(14, 11, 29, 0.78);
-  backdrop-filter: blur(14px) saturate(1.2);
-}
-
-body #modal_background::after {
-  position: fixed;
-  z-index: 1001;
-  bottom: 1rem;
-  left: 50%;
-  max-width: 92vw;
-  padding: 0.38rem 0.75rem;
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  border-radius: .28rem;
-  background: rgba(19, 15, 37, 0.72);
-  color: rgba(255, 255, 255, 0.84);
-  content: "Search by title · Scroll to zoom · Drag to pan · Click outside to close";
-  font-size: 0.61rem;
-  transform: translateX(-50%);
-  pointer-events: none;
-}
-
-body #modal_background .modal_graph {
-  position: fixed;
-  z-index: 1000;
-  inset: 5vh 4vw;
-  width: auto;
-  height: auto;
-  border: 1px solid var(--rua-line-strong);
-  border-radius: .28rem;
-  background: var(--md-default-bg-color);
-  box-shadow: 0 32px 90px rgba(0, 0, 0, 0.45);
-}
-
-#modal_background > #graph_search {
-  position: fixed;
-  z-index: 1002;
-  top: calc(5vh + 0.9rem);
-  left: 50%;
-  width: min(34rem, 68vw);
-  max-width: none;
-  height: 2.45rem;
-  padding: 0.55rem 0.9rem;
-  border: 1px solid var(--rua-line-strong);
-  border-radius: .28rem;
-  background: color-mix(in srgb, var(--md-default-bg-color) 94%, transparent);
-  color: var(--md-default-fg-color);
-  box-shadow: 0 12px 34px rgba(19, 12, 49, 0.2);
-  font-size: 0.76rem;
-  transform: translateX(-50%);
-  backdrop-filter: blur(12px);
-}
-
-#modal_background > #graph_search::placeholder {
-  color: var(--rua-subtle);
-}
-
 .md-footer {
   border-top: 1px solid var(--rua-line);
   background: var(--rua-surface-soft);
@@ -687,13 +706,12 @@ body #modal_background .modal_graph {
   .rua-brand { font-size: 1rem; gap: .15rem; }
   .rua-brand img { width: 2rem; height: 2rem; }
   .md-header__button.md-icon { padding: .35rem; }
-  #modal_background > #graph_search { width: calc(100vw - 3rem); }
-  body #modal_background::after { display: none; }
 }
 @media (max-width: 480px) {
   .rua-fact-grid { grid-template-columns: 1fr; }
   .rua-fact:last-child { grid-column: auto; }
-  .rua-github, .md-header__option:has(#graph_button) { display: none; }
+  .rua-github { display: none; }
+  .md-header__button.md-icon { padding: .3rem; }
   .rua-switch button { min-height: 2.3rem; }
   .rua-totals a { padding-inline: 3vw; }
   .rua-totals span { font-size: .63rem; }

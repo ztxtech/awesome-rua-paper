@@ -51,11 +51,8 @@ plugins:
       lang: en
       separator: '[\s\-_]+'
   - obsidian-interactive-graph:
-      assets: true
-      global: false
-      depth: 1
-      jquery_url: javascripts/vendor/jquery-3.7.1.min.js
-      echarts_url: javascripts/vendor/echarts-6.1.0.min.js
+      # 保留 graph.json 生成，所有图谱共用站点的 ECharts 渲染器。
+      assets: false
   - literate-nav:
       nav_file: SUMMARY.md
 
