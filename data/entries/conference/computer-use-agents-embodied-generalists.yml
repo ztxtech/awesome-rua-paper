@@ -21,4 +21,5 @@ arxiv: '2611.09847'
 language: en
 featured: false
 links:
+  code: https://github.com/Pranjal2041/cua-embodied
   project: https://pranjal2041.github.io/cua-embodied

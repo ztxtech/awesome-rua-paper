@@ -15,8 +15,9 @@ import requests
 import yaml
 
 from .. import build, metrics
+from ..atomic import repository_lock
 from ..config import RepoPaths
-from ..models import Entry, normalize_url, slugify, split_sentences
+from ..models import Entry, ValidationError, normalize_url, slugify, split_sentences
 from ..taxonomy import Taxonomy, load_taxonomy
 from .http import CrawlerError, build_session, request_text
 
@@ -924,6 +925,10 @@ def discover(
         dict[str, Any]: Summary with ``created`` ids, ``skipped`` count, and
             human-readable ``errors``.
 
+    Raises:
+        ValidationError: If selected entries conflict with concurrent repository
+            changes or metrics cannot be merged safely.
+
     Examples:
         ```python
         summary = discover(".", days=14, limit=25, dry_run=True)
@@ -932,6 +937,15 @@ def discover(
     paths = RepoPaths.from_root(root)
     taxonomy = load_taxonomy(paths.taxonomy_path)
     entries, _, _ = build.load_entries(paths, taxonomy)
+    baseline_metrics: metrics.MetricsFile | None = None
+    baseline_error: Exception | None = None
+    if not dry_run:
+        try:
+            baseline_metrics = metrics.load_metrics(
+                paths.metrics_path, strict_heat=False
+            )
+        except Exception as exc:
+            baseline_error = exc
     errors: list[str] = []
     papers: list[dict[str, Any]] = []
     session = build_session()
@@ -961,23 +975,86 @@ def discover(
     if dry_run or not selected:
         return {"created": created_ids, "skipped": skipped, "errors": errors}
 
-    try:
-        loaded_metrics = metrics.load_metrics(paths.metrics_path, strict_heat=False)
-    except Exception as exc:
-        errors.append(f"data/metrics.yml could not be loaded: {exc}")
+    if baseline_error is not None:
+        errors.append(f"data/metrics.yml could not be loaded: {baseline_error}")
         return {"created": [], "skipped": skipped, "errors": errors}
-    for entry in selected:
-        destination = paths.entries_dir / "journal" / f"{entry['id']}.yml"
-        text = yaml.safe_dump(
-            entry,
-            sort_keys=False,
-            allow_unicode=True,
-            width=100,
-        )
-        build.write_text_atomic(destination, text)
-        loaded_metrics.entries[entry["id"]] = metrics.default_record(
-            metrics.today_utc()
-        )
-    loaded_metrics.generated_at = metrics.now_utc()
-    metrics.save_metrics(paths.metrics_path, loaded_metrics)
+    assert baseline_metrics is not None
+
+    with repository_lock(paths.root):
+        try:
+            latest_metrics = metrics.load_metrics(
+                paths.metrics_path, strict_heat=False
+            )
+        except Exception as exc:
+            raise ValidationError(
+                [
+                    "Discover conflict: data/metrics.yml changed while discovery "
+                    "was running and could not be loaded.",
+                    f"data/metrics.yml could not be loaded: {exc}",
+                ]
+            ) from exc
+
+        conflicts: list[str] = []
+        reserved_ids = _reserved_file_ids(paths)
+        for entry in selected:
+            entry_id = str(entry["id"])
+            if entry_id in reserved_ids:
+                conflicts.append(
+                    f"{entry_id}: entry YAML already exists after discovery selected it."
+                )
+            baseline_record = baseline_metrics.entries.get(entry_id)
+            current_record = latest_metrics.entries.get(entry_id)
+            baseline_state = (
+                None if baseline_record is None else baseline_record.to_dict()
+            )
+            current_state = (
+                None if current_record is None else current_record.to_dict()
+            )
+            if current_state != baseline_state:
+                conflicts.append(
+                    f"{entry_id}: metrics changed after discovery loaded its snapshot."
+                )
+        if conflicts:
+            raise ValidationError(
+                [
+                    "Discover conflict: discovery targets changed while discovery was "
+                    "running; refusing to overwrite them."
+                ]
+                + conflicts
+            )
+
+        prepared: list[tuple[Path, str]] = []
+        for entry in selected:
+            destination = paths.entries_dir / "journal" / f"{entry['id']}.yml"
+            text = yaml.safe_dump(
+                entry,
+                sort_keys=False,
+                allow_unicode=True,
+                width=100,
+            )
+            prepared.append((destination, text))
+            latest_metrics.entries[str(entry["id"])] = metrics.default_record(
+                metrics.today_utc()
+            )
+        latest_metrics.generated_at = metrics.now_utc()
+
+        written: list[Path] = []
+        try:
+            for destination, text in prepared:
+                written.append(destination)
+                build.write_text_atomic(destination, text)
+            metrics.save_metrics(paths.metrics_path, latest_metrics)
+        except BaseException as exc:
+            rollback_errors: list[str] = []
+            for destination in reversed(written):
+                try:
+                    destination.unlink(missing_ok=True)
+                except OSError as rollback_exc:
+                    rollback_errors.append(f"{destination}: {rollback_exc}")
+            if rollback_errors:
+                raise RuntimeError(
+                    "Discover rollback failed after commit error: "
+                    + "; ".join(rollback_errors)
+                ) from exc
+            raise
     return {"created": created_ids, "skipped": skipped, "errors": errors}

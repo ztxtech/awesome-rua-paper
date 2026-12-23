@@ -124,7 +124,11 @@ def load_taxonomy(path: Path | str) -> Taxonomy:
 
     errors: list[str] = []
     schema_version = raw.get("schema_version")
-    if schema_version != 1:
+    if (
+        isinstance(schema_version, bool)
+        or not isinstance(schema_version, int)
+        or schema_version != 1
+    ):
         errors.append("Taxonomy 'schema_version' must be 1.")
     dimensions_raw = raw.get("dimensions")
     if not isinstance(dimensions_raw, dict) or not dimensions_raw:

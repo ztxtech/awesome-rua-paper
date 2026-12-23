@@ -5,9 +5,9 @@ from __future__ import annotations
 import re
 import unicodedata
 from dataclasses import dataclass, field
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta
 from typing import Any
-from urllib.parse import parse_qsl, urlencode, urlparse, urlunparse
+from urllib.parse import parse_qsl, unquote, urlencode, urlparse, urlunparse
 
 SOURCE_TYPES = ("journal", "conference", "blog", "social", "video")
 
@@ -111,6 +111,7 @@ ID_PATTERN = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 ARXIV_PATTERN = re.compile(
     r"^(?:\d{4}\.\d{4,5}|[a-z-]+(?:\.[A-Z]{2})?/\d{7})(?:v\d+)?$"
 )
+ARXIV_URL_PATH_PATTERN = re.compile(r"^/(?:abs|pdf)/([^?#]+)", re.IGNORECASE)
 DOI_PATTERN = re.compile(r"^10\.\d{4,9}/[-._;()/:A-Za-z0-9]+$")
 LANGUAGE_PATTERN = re.compile(r"^[a-z]{2,3}(?:-[A-Z]{2})?$")
 PLACEHOLDER_TLDRS = {
@@ -429,6 +430,43 @@ def normalize_url(url: str) -> str:
     return urlunparse((scheme, host, path, "", urlencode(sorted(query)), ""))
 
 
+def arxiv_id_from_url(url: str) -> str | None:
+    """Derive a validated arXiv identifier from an abs or PDF URL.
+
+    Strips query strings, fragments, trailing slashes, and a ``.pdf`` suffix,
+    then requires the result to match the same ``ARXIV_PATTERN`` contract as
+    explicit ``arxiv`` fields.
+
+    Args:
+        url: Candidate arXiv URL.
+
+    Returns:
+        str | None: Normalized identifier when derivable, otherwise ``None``.
+
+    Examples:
+        ```python
+        arxiv_id_from_url("https://arxiv.org/abs/2610.12345v1/#abstract")
+        # '2610.12345v1'
+        ```
+    """
+    try:
+        parsed = urlparse(url.strip())
+        host = (parsed.hostname or "").lower()
+    except ValueError:
+        return None
+    if host != "arxiv.org" and not host.endswith(".arxiv.org"):
+        return None
+    match = ARXIV_URL_PATH_PATTERN.match(parsed.path)
+    if not match:
+        return None
+    candidate = unquote(match.group(1)).rstrip("/")
+    if candidate.lower().endswith(".pdf"):
+        candidate = candidate[:-4]
+    if not ARXIV_PATTERN.fullmatch(candidate):
+        return None
+    return candidate
+
+
 def is_valid_http_url(value: str) -> bool:
     """Check that a string is an absolute HTTP(S) URL with a host.
 
@@ -451,7 +489,10 @@ def is_valid_http_url(value: str) -> bool:
         for char in value
     ):
         return False
-    parsed = urlparse(value.strip())
+    try:
+        parsed = urlparse(value.strip())
+    except ValueError:
+        return False
     return parsed.scheme in {"http", "https"} and bool(parsed.netloc)
 
 
@@ -484,9 +525,9 @@ def validate_entry(
     if not isinstance(data, dict):
         return ["Entry file must contain a YAML mapping."]
 
-    unknown = sorted(set(data) - set(ENTRY_KEYS))
+    unknown = sorted(set(data) - set(ENTRY_KEYS), key=str)
     if unknown:
-        errors.append(f"Unknown field(s): {', '.join(unknown)}.")
+        errors.append(f"Unknown field(s): {', '.join(str(key) for key in unknown)}.")
     for key in REQUIRED_ENTRY_KEYS:
         if key not in data or data[key] is None:
             errors.append(f"Missing required field '{key}'.")
@@ -506,15 +547,19 @@ def validate_entry(
     source_type = data["source_type"]
     kind = data["kind"]
     venue_type = data["venue_type"]
-    if source_type not in SOURCE_TYPES:
+    if not isinstance(source_type, str) or source_type not in SOURCE_TYPES:
         errors.append(f"Field 'source_type' must be one of {', '.join(SOURCE_TYPES)}.")
     if expected_source_type is not None and source_type != expected_source_type:
         errors.append(f"Field 'source_type' must match directory '{expected_source_type}'.")
-    if kind not in KIND_SOURCE_TYPES:
+    if not isinstance(kind, str) or kind not in KIND_SOURCE_TYPES:
         errors.append(f"Field 'kind' must be one of {', '.join(KIND_SOURCE_TYPES)}.")
-    elif source_type in SOURCE_TYPES and source_type not in KIND_SOURCE_TYPES[kind]:
+    elif (
+        isinstance(source_type, str)
+        and source_type in SOURCE_TYPES
+        and source_type not in KIND_SOURCE_TYPES[kind]
+    ):
         errors.append(f"Field 'kind: {kind}' is not compatible with source_type '{source_type}'.")
-    if source_type in SOURCE_SECTIONS:
+    if isinstance(source_type, str) and source_type in SOURCE_SECTIONS:
         allowed_venues = SOURCE_SECTIONS[source_type]["venue_types"]
         if venue_type not in allowed_venues:
             errors.append(
@@ -541,7 +586,9 @@ def validate_entry(
 
     raw_date = data["date"]
     parsed_date: date | None = None
-    if isinstance(raw_date, date):
+    if isinstance(raw_date, datetime):
+        errors.append("Field 'date' must use YYYY-MM-DD format.")
+    elif isinstance(raw_date, date):
         parsed_date = raw_date
     elif isinstance(raw_date, str) and re.match(r"^\d{4}-\d{2}-\d{2}$", raw_date):
         try:
@@ -556,7 +603,7 @@ def validate_entry(
             errors.append("Field 'date' must be on or after 2000-01-01.")
         if parsed_date > reference + timedelta(days=1):
             errors.append(f"Field 'date' cannot be in the future: {raw_date}.")
-        if isinstance(raw_date, date):
+        if isinstance(raw_date, date) and not isinstance(raw_date, datetime):
             errors.append("Field 'date' must be written as a YYYY-MM-DD string.")
 
     venue = data["venue"]
@@ -589,17 +636,25 @@ def validate_entry(
     if not isinstance(tags, list) or not (1 <= len(tags) <= 10):
         errors.append("Field 'tags' must be a list of 1 to 10 tag IDs.")
     else:
-        if len(set(tags)) != len(tags):
+        if any(
+            tag == other_tag
+            for index, tag in enumerate(tags)
+            for other_tag in tags[index + 1 :]
+        ):
             errors.append("Field 'tags' contains duplicate tag IDs.")
         for tag in tags:
-            if not isinstance(tag, str) or "/" not in tag:
+            if not isinstance(tag, str):
+                errors.append(f"Field 'tags' entries must be strings; got {tag!r}.")
+            elif "/" not in tag:
                 errors.append(f"Tag '{tag}' must use the form dimension/slug.")
             elif tag_ids is not None and tag not in tag_ids:
                 errors.append(f"Unknown tag '{tag}'; add it to data/taxonomy.yml first.")
         if not any(isinstance(tag, str) and tag.startswith("topic/") for tag in tags):
             errors.append("Field 'tags' must include at least one topic/* tag.")
-        if source_type in {"social", "video"} and not any(
-            isinstance(tag, str) and tag.startswith("platform/") for tag in tags
+        if (
+            isinstance(source_type, str)
+            and source_type in {"social", "video"}
+            and not any(isinstance(tag, str) and tag.startswith("platform/") for tag in tags)
         ):
             errors.append("Social and video entries must include at least one platform/* tag.")
 
@@ -692,8 +747,9 @@ def parse_entry(
         featured=bool(data.get("featured", False)),
     )
     if data["source_type"] == "journal" and entry.arxiv is None:
-        if "arxiv.org/abs/" in entry.url:
-            entry = Entry(**{**entry.__dict__, "arxiv": entry.url.split("/abs/")[-1].split("?")[0]})
+        derived_arxiv = arxiv_id_from_url(entry.url)
+        if derived_arxiv is not None:
+            entry = Entry(**{**entry.__dict__, "arxiv": derived_arxiv})
     return entry, []
 
 

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import sqlite3
 import sys
 from datetime import date
@@ -14,9 +15,10 @@ import yaml
 
 from .build import build_all, load_repository
 from .config import DEFAULT_ROOT, RepoPaths
-from .models import SOURCE_TYPES, ValidationError, slugify
+from .models import ID_PATTERN, SOURCE_TYPES, ValidationError, slugify
 from .render import (
     escape_cell,
+    escape_link_target,
     format_citations,
     render_validation_report,
 )
@@ -44,6 +46,7 @@ DEFAULT_VENUE = {
     "social": "Social media",
     "video": "Video platform",
 }
+_HYPHENATED_TERM = re.compile(r'(?<![\w"-])\w+(?:-\w+)+(?![\w"-])')
 
 
 def resolve_root(value: str | None) -> Path:
@@ -290,12 +293,18 @@ def query_rows(
         venue_type: Venue type filter; ``None`` skips filtering.
         featured: Whether to return only featured entries; ``True`` filters, ``False``
             leaves all entries eligible.
-        search: FTS5 query string; ``None`` skips full-text search.
+        search: FTS5 query string; bare hyphenated words are treated as quoted
+            phrases, while quoted phrases and operators are preserved. ``None``
+            skips full-text search.
         sort: One of ``date``, ``citations``, ``heat``, or ``title``.
         limit: Maximum number of rows to return; values below 1 become 1.
 
     Returns:
         list[dict[str, Any]]: Matching rows with parsed JSON fields.
+
+    Raises:
+        sqlite3.OperationalError: If the FTS5 search expression is invalid or the
+            database cannot be queried.
 
     Examples:
         ```python
@@ -330,7 +339,7 @@ def query_rows(
         if search:
             clause = "e.id IN (SELECT id FROM entries_fts WHERE entries_fts MATCH ?)"
             clauses.append(clause)
-            params.append(search)
+            params.append(_prepare_fts_query(search))
         where = f" WHERE {' AND '.join(clauses)}" if clauses else ""
         order = {
             "date": "e.date DESC, e.title ASC",
@@ -357,6 +366,56 @@ def query_rows(
     return result
 
 
+def _prepare_fts_query(search: str) -> str:
+    """Quote bare hyphenated terms while preserving FTS5 syntax elsewhere.
+
+    Args:
+        search: Raw FTS5 query string supplied through ``query --search``.
+
+    Returns:
+        str: Query with unquoted hyphenated words wrapped in double quotes.
+            Existing quoted phrases and malformed expressions are left unchanged
+            for SQLite FTS5 to parse and report errors on.
+
+    Examples:
+        ```python
+        _prepare_fts_query("full-duplex OR robot-use")
+        # '"full-duplex" OR "robot-use"'
+        _prepare_fts_query('"full-duplex" title:robot-use')
+        # '"full-duplex" title:"robot-use"'
+        ```
+    """
+    parts: list[str] = []
+    index = 0
+    while index < len(search):
+        if search[index] == '"':
+            quote_start = index
+            index += 1
+            while index < len(search):
+                if search[index] == '"':
+                    if index + 1 < len(search) and search[index + 1] == '"':
+                        index += 2
+                        continue
+                    index += 1
+                    break
+                index += 1
+            parts.append(search[quote_start:index])
+            continue
+        plain_start = index
+        while index < len(search) and search[index] != '"':
+            index += 1
+        left = '"' if plain_start > 0 and search[plain_start - 1] == '"' else ""
+        right = '"' if index < len(search) and search[index] == '"' else ""
+        plain = left + search[plain_start:index] + right
+        transformed = _HYPHENATED_TERM.sub(r'"\g<0>"', plain)
+        if left:
+            transformed = transformed[1:]
+        if right:
+            transformed = transformed[:-1]
+        parts.append(transformed)
+    return "".join(parts)
+
+
 def command_query(root: Path, args: argparse.Namespace) -> int:
     """Run the query command against the SQLite database.
 
@@ -365,7 +424,7 @@ def command_query(root: Path, args: argparse.Namespace) -> int:
         args: Parsed argparse namespace with query filters.
 
     Returns:
-        int: Process exit code (0 success, 1 missing database).
+        int: Process exit code (0 success, 1 missing database or failed search).
 
     Examples:
         ```python
@@ -376,16 +435,23 @@ def command_query(root: Path, args: argparse.Namespace) -> int:
     if not paths.db_path.exists():
         print("error: data/rua.sqlite not found; run `rua-awesome build` first.", file=sys.stderr)
         return 1
-    rows = query_rows(
-        paths.db_path,
-        source=args.source,
-        tag=args.tag,
-        venue_type=args.venue_type,
-        featured=bool(args.featured),
-        search=args.search,
-        sort=args.sort,
-        limit=args.limit,
-    )
+    try:
+        rows = query_rows(
+            paths.db_path,
+            source=args.source,
+            tag=args.tag,
+            venue_type=args.venue_type,
+            featured=bool(args.featured),
+            search=args.search,
+            sort=args.sort,
+            limit=args.limit,
+        )
+    except sqlite3.OperationalError as exc:
+        if args.search:
+            print(f"error: invalid search query: {exc}", file=sys.stderr)
+        else:
+            print(f"error: query failed: {exc}", file=sys.stderr)
+        return 1
     if args.json:
         print(json.dumps(rows, ensure_ascii=False, indent=2))
         return 0
@@ -397,7 +463,7 @@ def command_query(root: Path, args: argparse.Namespace) -> int:
     for row in rows:
         tags = " ".join(f"`{tag.split('/', 1)[-1]}`" for tag in row["tags"][:5])
         print(
-            f"| {row['date']} | [{escape_cell(row['title'])}]({row['url']}) | "
+            f"| {row['date']} | [{escape_cell(row['title'])}]({escape_link_target(row['url'])}) | "
             f"{row['source_type']} | {escape_cell(row['venue'])} | "
             f"{format_citations(row['citation_count'])} | {row['heat_score']:.1f} | {tags} |"
         )
@@ -412,25 +478,45 @@ def command_new(root: Path, args: argparse.Namespace) -> int:
         args: Parsed argparse namespace with entry fields.
 
     Returns:
-        int: Process exit code (0 success, 1 duplicate or path error).
+        int: Process exit code (0 success, 1 validation, duplicate, or path error).
 
     Examples:
         ```python
         command_new(Path("."), args)
         ```
     """
+    if args.entry_id is not None:
+        entry_id = args.entry_id
+        if not (3 <= len(entry_id) <= 80 and ID_PATTERN.fullmatch(entry_id)):
+            print(
+                "error: --id must be 3-80 characters matching "
+                "^[a-z0-9]+(?:-[a-z0-9]+)*$ (lowercase letters, digits, and single hyphens).",
+                file=sys.stderr,
+            )
+            return 1
+    else:
+        entry_id = slugify(args.title)
+        if not entry_id:
+            print("error: could not derive an id; pass --id.", file=sys.stderr)
+            return 1
     paths = RepoPaths.from_root(root)
-    entry_id = args.entry_id or slugify(args.title)
-    if not entry_id:
-        print("error: could not derive an id; pass --id.", file=sys.stderr)
-        return 1
-    destination = (
+    candidate = (
         Path(args.output)
         if args.output
         else paths.entries_dir / args.source_type / f"{entry_id}.yml"
     )
-    if not destination.is_absolute():
-        destination = paths.root / destination
+    if not candidate.is_absolute():
+        candidate = paths.root / candidate
+    try:
+        destination = candidate.resolve()
+        relative_destination = destination.relative_to(paths.root)
+    except (OSError, RuntimeError, ValueError):
+        print(
+            f"error: --output must resolve inside the repository root {paths.root}: "
+            f"{args.output or candidate}",
+            file=sys.stderr,
+        )
+        return 1
     if destination.exists():
         print(f"error: entry file already exists: {destination}", file=sys.stderr)
         return 1
@@ -464,7 +550,7 @@ def command_new(root: Path, args: argparse.Namespace) -> int:
         yaml.safe_dump(entry, sort_keys=False, allow_unicode=True, width=100),
         encoding="utf-8",
     )
-    print(f"Created {destination.relative_to(paths.root)}")
+    print(f"Created {relative_destination}")
     print(
         "Next: edit the file (tldr, tags, authors, venue, links), then run "
         "`python -m rua_awesome validate` and `python -m rua_awesome build`."
@@ -489,12 +575,17 @@ def command_refresh(root: Path, args: argparse.Namespace) -> int:
     """
     from .crawlers.metrics import refresh_metrics
 
-    summary = refresh_metrics(
-        root,
-        only=list(args.only) if args.only else None,
-        offline=bool(args.offline),
-        max_workers=int(args.max_workers),
-    )
+    try:
+        summary = refresh_metrics(
+            root,
+            only=list(args.only) if args.only else None,
+            offline=bool(args.offline),
+            max_workers=int(args.max_workers),
+        )
+    except ValidationError as exc:
+        for message in exc.errors:
+            print(f"error: {message}", file=sys.stderr)
+        return 1
     if args.offline:
         print("Offline mode: skipped network fetches.")
     else:

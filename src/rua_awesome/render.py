@@ -33,42 +33,55 @@ RESOURCE_KEYS = ("dataset", "model", "weights", "demo", "leaderboard")
 TITLE_LINK_ORDER = ("video", "slides")
 VISIBLE_TAGS = 4
 LINK_TARGET_SPECIAL_CHARS = frozenset("()[]\\|`'\"")
+MARKDOWN_LITERAL_CHARACTERS = ("`", "*", "_", "{", "}", "[", "]")
+HTML_ENTITY_START = re.compile(r"&(?=(?:#[0-9]+|#x[0-9a-fA-F]+|[A-Za-z][A-Za-z0-9]+);)")
 
 
 def escape_cell(text: str) -> str:
-    r"""Escape text for use inside a Markdown table cell.
+    r"""Escape literal text for use inside a Markdown table cell.
+
+    Markdown links, images, emphasis, code spans, attribute lists, and raw HTML
+    are neutralized so the rendered cell shows the original text. Table pipes
+    are escaped for cell geometry, while ordinary punctuation such as ``&``
+    and ``!`` stays untouched.
 
     Args:
-        text: Raw text that may contain pipes or newlines.
+        text: Raw text that may contain Markdown, HTML, pipe, or newline syntax.
 
     Returns:
-        str: Single-line text safe inside a pipe table cell.
+        str: Single-line literal text safe inside a Markdown table cell.
 
     Examples:
         ```python
-        escape_cell("a|b")
-        # 'a\\|b'
+        escape_cell(r"[demo](https://example.com) A\|B")
+        # '\\[demo\\](https://example.com) A\\\\\\|B'
         ```
     """
     collapsed = re.sub(r"\s+", " ", str(text)).strip()
-    return collapsed.replace("|", "\\|")
+    protected = HTML_ENTITY_START.sub("&amp;", collapsed)
+    protected = protected.replace("\\", "\\\\").replace("|", "\\|")
+    protected = protected.replace("<", "&lt;").replace(">", "&gt;")
+    for character in MARKDOWN_LITERAL_CHARACTERS:
+        protected = protected.replace(character, f"\\{character}")
+    return protected
 
 
 def escape_link_text(text: str) -> str:
-    """Escape Markdown link labels inside table cells.
+    r"""Escape literal Markdown link labels inside table cells.
 
     Args:
-        text: Raw title or label text.
+        text: Raw title or label text that may contain backslashes, pipes, or brackets.
 
     Returns:
-        str: Text with brackets escaped and pipes neutralized.
+        str: Single-line text with original backslashes, pipes, and brackets escaped.
 
     Examples:
         ```python
         escape_link_text("[Draft] RUA")
+        # '\\[Draft\\] RUA'
         ```
     """
-    return escape_cell(text).replace("[", "\\[").replace("]", "\\]")
+    return escape_cell(text)
 
 
 def escape_link_target(url: str) -> str:
@@ -127,7 +140,7 @@ def format_authors(authors: tuple[str, ...], limit: int = 3) -> str:
 
 
 def format_title_cell(entry: Entry) -> str:
-    """Render the title cell with the primary link and up to three extra links.
+    """Render the title cell with the primary link and secondary media links.
 
     Args:
         entry: Entry being rendered.
@@ -141,12 +154,12 @@ def format_title_cell(entry: Entry) -> str:
         ```
     """
     title = escape_link_text(entry.title)
-    parts = [f"[{title}]({entry.url})"]
+    parts = [f"[{title}]({escape_link_target(entry.url)})"]
     extra: list[str] = []
     for key in TITLE_LINK_ORDER:
         url = entry.links.get(key)
         if url and url.rstrip("/") != entry.url.rstrip("/"):
-            extra.append(f"[{LINK_LABELS[key]}]({url})")
+            extra.append(f"[{LINK_LABELS[key]}]({escape_link_target(url)})")
         if len(extra) == 3:
             break
     if extra:

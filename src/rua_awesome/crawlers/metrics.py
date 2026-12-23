@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import copy
 from concurrent.futures import ThreadPoolExecutor
 from functools import partial
 from pathlib import Path
@@ -10,6 +11,7 @@ from typing import Any
 import requests
 
 from .. import build, metrics
+from ..atomic import repository_lock
 from ..config import RepoPaths
 from ..heat import WEIGHT_BY_SIGNAL, compute_heat
 from ..metrics import CITATION_SOURCE_PRIORITY
@@ -300,7 +302,8 @@ def refresh_metrics(
 
     Raises:
         ValidationError: If ``data/metrics.yml`` is malformed or refreshed output cannot
-            pass strict heat validation.
+            pass strict heat validation, or if a refresh target changed after its
+            initial snapshot was loaded.
 
     Examples:
         ```python
@@ -321,10 +324,16 @@ def refresh_metrics(
     target_ids = {entry.id for entry in targets}
     today = metrics.today_utc()
     generated_at = metrics.now_utc()
-    records = dict(loaded.entries)
+    target_records: dict[str, metrics.MetricsRecord] = {}
+    baseline_records: dict[str, dict[str, Any] | None] = {}
     for entry in targets:
-        if entry.id not in records:
-            records[entry.id] = metrics.default_record(today)
+        current = loaded.entries.get(entry.id)
+        baseline_records[entry.id] = (
+            copy.deepcopy(current.to_dict()) if current is not None else None
+        )
+        target_records[entry.id] = (
+            copy.deepcopy(current) if current is not None else metrics.default_record(today)
+        )
 
     failed = 0
     citation_refreshed: set[str] = set()
@@ -334,7 +343,7 @@ def refresh_metrics(
             citation_entries = [
                 entry
                 for entry in targets
-                if records[entry.id].citation_source != "manual"
+                if target_records[entry.id].citation_source != "manual"
                 and (entry.arxiv or entry.doi)
             ]
             citation_results, citation_errors = citations.fetch_citations(
@@ -345,7 +354,7 @@ def refresh_metrics(
             errors.extend(citation_errors)
             failed += len(citation_errors)
             for entry in targets:
-                record = records[entry.id]
+                record = target_records[entry.id]
                 result = citation_results.get(entry.id)
                 if result is None or record.citation_source == "manual":
                     continue
@@ -382,7 +391,7 @@ def refresh_metrics(
             for entry, (fetched, social_errors) in zip(
                 targets, fetched_values, strict=True
             ):
-                record = records[entry.id]
+                record = target_records[entry.id]
                 for source, signals in fetched.items():
                     record.signals = _merge_source_signals(
                         record.signals, signals, source
@@ -392,26 +401,56 @@ def refresh_metrics(
         finally:
             session.close()
 
-    for entry_id, record in records.items():
-        _apply_heat(
-            record,
-            today=today,
-            refresh_dates=entry_id in target_ids,
-            refresh_citation_date=entry_id in citation_refreshed,
-        )
+    with repository_lock(paths.root):
+        try:
+            latest = metrics.load_metrics(paths.metrics_path, strict_heat=False)
+        except ValidationError as exc:
+            raise ValidationError(
+                [
+                    "Metrics refresh conflict: data/metrics.yml changed while the "
+                    "refresh was running."
+                ]
+                + exc.errors
+            ) from exc
 
-    _validate_records(records)
-    metrics.save_metrics(
-        paths.metrics_path,
-        metrics.MetricsFile(
-            schema_version=1,
-            generated_at=generated_at,
-            entries=records,
-        ),
-    )
+        conflicts: list[str] = []
+        for entry_id, baseline in baseline_records.items():
+            current = latest.entries.get(entry_id)
+            current_state = None if current is None else current.to_dict()
+            if current_state != baseline:
+                conflicts.append(f"{entry_id}: metrics changed after refresh loaded its snapshot.")
+        if conflicts:
+            raise ValidationError(
+                [
+                    "Metrics refresh conflict: target entries changed while the refresh "
+                    "was running; refusing to overwrite them."
+                ]
+                + conflicts
+            )
+
+        merged_records = dict(latest.entries)
+        merged_records.update(target_records)
+        for entry_id, record in merged_records.items():
+            _apply_heat(
+                record,
+                today=today,
+                refresh_dates=entry_id in target_ids,
+                refresh_citation_date=entry_id in citation_refreshed,
+            )
+
+        _validate_records(merged_records)
+        metrics.save_metrics(
+            paths.metrics_path,
+            metrics.MetricsFile(
+                schema_version=1,
+                generated_at=generated_at,
+                entries=merged_records,
+                source_digest=latest.source_digest,
+            ),
+        )
     return {
         "updated": len(targets),
         "failed": failed,
-        "signals": sum(len(record.signals) for record in records.values()),
+        "signals": sum(len(record.signals) for record in merged_records.values()),
         "errors": errors,
     }
