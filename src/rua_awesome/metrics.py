@@ -2,17 +2,25 @@
 
 from __future__ import annotations
 
+import hashlib
+import math
 import re
 from dataclasses import dataclass, field
 from datetime import UTC, date, datetime
 from pathlib import Path
 from typing import Any
-from urllib.parse import urlparse
 
 import yaml
 
-from .heat import WEIGHT_BY_SIGNAL, compute_heat, validate_signal
-from .models import ValidationError
+from .atomic import repository_lock, write_text_atomic
+from .heat import (
+    MAX_CITATION_COUNT,
+    MAX_HEAT_SCORE,
+    WEIGHT_BY_SIGNAL,
+    compute_heat,
+    validate_signal,
+)
+from .models import ValidationError, is_valid_http_url
 
 CITATION_SOURCES = ("semantic_scholar", "openalex", "crossref", "manual", "none")
 CITATION_SOURCE_PRIORITY = {
@@ -24,6 +32,45 @@ CITATION_SOURCE_PRIORITY = {
 DATE_OR_DATETIME_PATTERN = re.compile(
     r"^\d{4}-\d{2}-\d{2}(?:[T ]\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})?)?$"
 )
+_MISSING_METRICS_DIGEST = "missing"
+
+
+def _metrics_text_digest(text: str) -> str:
+    """Return a content digest for serialized metrics text.
+
+    Args:
+        text: Complete UTF-8 metrics document.
+
+    Returns:
+        str: Prefixed SHA-256 digest used for optimistic concurrency checks.
+
+    Examples:
+        ```python
+        _metrics_text_digest("schema_version: 1")
+        ```
+    """
+    return "sha256:" + hashlib.sha256(text.encode("utf-8")).hexdigest()
+
+
+def _metrics_file_digest(path: Path) -> str:
+    """Read the current metrics content digest without validating its contents.
+
+    Args:
+        path: Metrics YAML path.
+
+    Returns:
+        str: Content digest, or ``"missing"`` when the file does not exist.
+
+    Examples:
+        ```python
+        digest = _metrics_file_digest(Path("data/metrics.yml"))
+        ```
+    """
+    try:
+        text = path.read_text(encoding="utf-8")
+    except FileNotFoundError:
+        return _MISSING_METRICS_DIGEST
+    return _metrics_text_digest(text)
 
 
 @dataclass
@@ -39,6 +86,7 @@ class MetricsRecord:
         heat_level: Stored heat level.
         heat_updated_at: Date or timestamp of the heat snapshot.
         updated_at: Date or timestamp of this record.
+        citation_url: Optional citation page URL.
     """
 
     citations: int = 0
@@ -49,6 +97,7 @@ class MetricsRecord:
     heat_level: str = "cold"
     heat_updated_at: str = ""
     updated_at: str = ""
+    citation_url: str | None = None
 
     def to_dict(self) -> dict[str, Any]:
         """Convert the record to the YAML/JSON representation.
@@ -67,6 +116,7 @@ class MetricsRecord:
                 "count": self.citations,
                 "source": self.citation_source,
                 "updated_at": self.citation_updated_at,
+                **({"url": self.citation_url} if self.citation_url is not None else {}),
             },
             "heat": {
                 "score": self.heat_score,
@@ -85,11 +135,15 @@ class MetricsFile:
         schema_version: Metrics schema version.
         generated_at: ISO timestamp when the file was generated.
         entries: Metrics records keyed by entry id.
+        source_digest: Content digest captured by :func:`load_metrics` for
+            optimistic concurrency checks; ``None`` disables that check for
+            programmatically constructed files. Not part of the YAML payload.
     """
 
     schema_version: int
     generated_at: str
     entries: dict[str, MetricsRecord]
+    source_digest: str | None = field(default=None, repr=False, compare=False)
 
 
 def today_utc() -> str:
@@ -201,9 +255,11 @@ def validate_metrics_record(
     if not isinstance(raw, dict):
         return None, [f"{entry_id}: metrics record must be a mapping."]
     allowed_top = {"updated_at", "citations", "heat", "signals"}
-    unknown = sorted(set(raw) - allowed_top)
+    unknown = sorted(set(raw) - allowed_top, key=str)
     if unknown:
-        errors.append(f"{entry_id}: unknown metrics field(s) {', '.join(unknown)}.")
+        errors.append(
+            f"{entry_id}: unknown metrics field(s) {', '.join(str(key) for key in unknown)}."
+        )
     errors.extend(
         f"{entry_id}: " + message
         for message in validate_date_string(raw.get("updated_at"), label="updated_at")
@@ -213,19 +269,31 @@ def validate_metrics_record(
     citation_count = 0
     citation_source = "none"
     citation_updated_at = str(raw.get("updated_at", ""))
+    citation_url: str | None = None
     if not isinstance(citations, dict):
         errors.append(f"{entry_id}: 'citations' must be a mapping.")
     else:
-        unknown_cit = sorted(set(citations) - {"count", "source", "updated_at", "url"})
+        unknown_cit = sorted(
+            set(citations) - {"count", "source", "updated_at", "url"},
+            key=str,
+        )
         if unknown_cit:
-            errors.append(f"{entry_id}: unknown citations field(s) {', '.join(unknown_cit)}.")
+            errors.append(
+                f"{entry_id}: unknown citations field(s) "
+                f"{', '.join(str(key) for key in unknown_cit)}."
+            )
         count = citations.get("count")
         if isinstance(count, bool) or not isinstance(count, int) or count < 0:
             errors.append(f"{entry_id}: citations.count must be a non-negative integer.")
+        elif count > MAX_CITATION_COUNT:
+            errors.append(
+                f"{entry_id}: citations.count must be a non-negative integer no greater than "
+                f"{MAX_CITATION_COUNT}."
+            )
         else:
             citation_count = count
         source = citations.get("source")
-        if source not in CITATION_SOURCES:
+        if not isinstance(source, str) or source not in CITATION_SOURCES:
             errors.append(
                 f"{entry_id}: citations.source must be one of {', '.join(CITATION_SOURCES)}."
             )
@@ -237,12 +305,11 @@ def validate_metrics_record(
         if isinstance(stamp, str):
             citation_updated_at = stamp
         url = citations.get("url")
-        if url is not None and (
-            not isinstance(url, str)
-            or urlparse(url).scheme not in {"http", "https"}
-            or not urlparse(url).netloc
-        ):
+        # 复用条目校验的安全 URL 解析，避免畸形 IPv6 括号抛出 ValueError。
+        if url is not None and not is_valid_http_url(url):
             errors.append(f"{entry_id}: citations.url must be an http(s) URL when present.")
+        elif isinstance(url, str):
+            citation_url = url
 
     signals_raw = raw.get("signals", [])
     signals: list[dict[str, Any]] = []
@@ -253,7 +320,8 @@ def validate_metrics_record(
     else:
         seen_pairs: set[tuple[str, str]] = set()
         for index, signal in enumerate(signals_raw):
-            for message in validate_signal(signal):
+            signal_errors = validate_signal(signal)
+            for message in signal_errors:
                 errors.append(f"{entry_id}: signals[{index}]: {message}")
             if isinstance(signal, dict):
                 pair = (str(signal.get("source", "")), str(signal.get("metric", "")))
@@ -263,7 +331,7 @@ def validate_metrics_record(
                     )
                 seen_pairs.add(pair)
                 if (pair[0], pair[1]) in WEIGHT_BY_SIGNAL and not any(
-                    "value must be" in message for message in validate_signal(signal)
+                    "value must be" in message for message in signal_errors
                 ):
                     signals.append(
                         {
@@ -290,16 +358,31 @@ def validate_metrics_record(
     if not isinstance(heat, dict):
         errors.append(f"{entry_id}: 'heat' must be a mapping.")
     else:
-        unknown_heat = sorted(set(heat) - {"score", "level", "updated_at"})
+        unknown_heat = sorted(
+            set(heat) - {"score", "level", "updated_at"},
+            key=str,
+        )
         if unknown_heat:
-            errors.append(f"{entry_id}: unknown heat field(s) {', '.join(unknown_heat)}.")
+            errors.append(
+                f"{entry_id}: unknown heat field(s) "
+                f"{', '.join(str(key) for key in unknown_heat)}."
+            )
         score = heat.get("score")
-        if isinstance(score, bool) or not isinstance(score, (int, float)) or score < 0:
+        if isinstance(score, bool) or not isinstance(score, (int, float)):
             errors.append(f"{entry_id}: heat.score must be a non-negative number.")
+        elif isinstance(score, float) and not math.isfinite(score):
+            errors.append(f"{entry_id}: heat.score must be a finite non-negative number.")
+        elif score < 0:
+            errors.append(f"{entry_id}: heat.score must be a non-negative number.")
+        elif score > MAX_HEAT_SCORE:
+            errors.append(
+                f"{entry_id}: heat.score must be a finite non-negative number no greater than "
+                f"{MAX_HEAT_SCORE:.17g}."
+            )
         else:
             heat_score = float(score)
         level = heat.get("level")
-        if level not in {"cold", "warm", "hot", "blazing"}:
+        if not isinstance(level, str) or level not in {"cold", "warm", "hot", "blazing"}:
             errors.append(f"{entry_id}: heat.level must be cold, warm, hot, or blazing.")
         else:
             heat_level = level
@@ -330,6 +413,7 @@ def validate_metrics_record(
             heat_level=heat_level,
             heat_updated_at=heat_updated_at,
             updated_at=str(raw.get("updated_at", "")),
+            citation_url=citation_url,
         ),
         [],
     )
@@ -357,17 +441,34 @@ def load_metrics(path: Path | str, *, strict_heat: bool = True) -> MetricsFile:
     """
     file_path = Path(path)
     if not file_path.exists():
-        return MetricsFile(schema_version=1, generated_at=now_utc(), entries={})
+        return MetricsFile(
+            schema_version=1,
+            generated_at=now_utc(),
+            entries={},
+            source_digest=_MISSING_METRICS_DIGEST,
+        )
+    text = file_path.read_text(encoding="utf-8")
+    digest = _metrics_text_digest(text)
     try:
-        raw: Any = yaml.safe_load(file_path.read_text(encoding="utf-8"))
+        raw: Any = yaml.safe_load(text)
     except yaml.YAMLError as exc:
         raise ValidationError([f"Metrics YAML is invalid: {exc}"]) from exc
     if raw is None:
-        return MetricsFile(schema_version=1, generated_at=now_utc(), entries={})
+        return MetricsFile(
+            schema_version=1,
+            generated_at=now_utc(),
+            entries={},
+            source_digest=digest,
+        )
     if not isinstance(raw, dict):
         raise ValidationError(["Metrics file must contain a mapping."])
     errors: list[str] = []
-    if raw.get("schema_version") != 1:
+    schema_version = raw.get("schema_version")
+    if (
+        isinstance(schema_version, bool)
+        or not isinstance(schema_version, int)
+        or schema_version != 1
+    ):
         errors.append("Metrics 'schema_version' must be 1.")
     generated_at = raw.get("generated_at", "")
     if not isinstance(generated_at, str) or not generated_at:
@@ -385,7 +486,12 @@ def load_metrics(path: Path | str, *, strict_heat: bool = True) -> MetricsFile:
             records[str(entry_id)] = record
     if errors:
         raise ValidationError(errors)
-    return MetricsFile(schema_version=1, generated_at=str(generated_at), entries=records)
+    return MetricsFile(
+        schema_version=1,
+        generated_at=str(generated_at),
+        entries=records,
+        source_digest=digest,
+    )
 
 
 def save_metrics(path: Path | str, metrics: MetricsFile) -> None:
@@ -393,10 +499,16 @@ def save_metrics(path: Path | str, metrics: MetricsFile) -> None:
 
     Args:
         path: Destination YAML path.
-        metrics: Metrics file to serialize.
+        metrics: Metrics file to serialize. When :attr:`MetricsFile.source_digest`
+            is present, the save fails if the on-disk content changed since it was
+            loaded.
 
     Returns:
         None: Writes the file in place.
+
+    Raises:
+        ValidationError: If the on-disk metrics changed after ``metrics`` was
+            loaded, preventing a stale whole-file overwrite.
 
     Examples:
         ```python
@@ -404,18 +516,38 @@ def save_metrics(path: Path | str, metrics: MetricsFile) -> None:
         ```
     """
     file_path = Path(path)
-    file_path.parent.mkdir(parents=True, exist_ok=True)
-    payload = {
-        "schema_version": 1,
-        "generated_at": metrics.generated_at,
-        "entries": {entry_id: metrics.entries[entry_id].to_dict() for entry_id in sorted(metrics.entries)},
-    }
-    tmp_path = file_path.with_suffix(".yml.tmp")
-    tmp_path.write_text(
-        yaml.safe_dump(payload, sort_keys=False, allow_unicode=True, width=100),
-        encoding="utf-8",
+    lock_root = (
+        file_path.parent.parent if file_path.parent.name == "data" else file_path.parent
     )
-    tmp_path.replace(file_path)
+    with repository_lock(lock_root):
+        current_digest = _metrics_file_digest(file_path)
+        if (
+            metrics.source_digest is not None
+            and current_digest != metrics.source_digest
+        ):
+            raise ValidationError(
+                [
+                    "Metrics conflict: data/metrics.yml changed after it was loaded; "
+                    "refusing to overwrite external changes."
+                ]
+            )
+        file_path.parent.mkdir(parents=True, exist_ok=True)
+        payload = {
+            "schema_version": 1,
+            "generated_at": metrics.generated_at,
+            "entries": {
+                entry_id: metrics.entries[entry_id].to_dict()
+                for entry_id in sorted(metrics.entries)
+            },
+        }
+        text = yaml.safe_dump(
+            payload,
+            sort_keys=False,
+            allow_unicode=True,
+            width=100,
+        )
+        write_text_atomic(file_path, text)
+        metrics.source_digest = _metrics_text_digest(text)
 
 
 def merge_default_records(

@@ -5,6 +5,7 @@ from __future__ import annotations
 from datetime import date
 from typing import Any
 
+from rua_awesome.metrics import validate_metrics_record
 from rua_awesome.models import (
     Entry,
     find_duplicate_errors,
@@ -117,6 +118,89 @@ def test_parse_entry_accepts_valid_mapping() -> None:
     assert entry.source_type == "journal"
 
 
+def test_parse_entry_derives_arxiv_from_normalized_urls() -> None:
+    """Derived arxiv ids strip URL noise and match the ARXIV_PATTERN contract.
+
+    Returns:
+        None: Asserts ordinary, versioned, query, fragment, trailing-slash, and PDF URLs.
+
+    Examples:
+        ```python
+        test_parse_entry_derives_arxiv_from_normalized_urls()
+        ```
+    """
+    cases = [
+        ("https://arxiv.org/abs/2610.12345", "2610.12345"),
+        ("https://arxiv.org/abs/2610.12345v1/#abstract", "2610.12345v1"),
+        ("https://arxiv.org/abs/2610.12345?utm_source=feed#section", "2610.12345"),
+        ("https://arxiv.org/abs/2610.12345/", "2610.12345"),
+        ("https://arxiv.org/abs/2610.12345v2.pdf", "2610.12345v2"),
+        ("https://arxiv.org/pdf/2610.12345v3.pdf?download=1#page=2", "2610.12345v3"),
+        ("https://arxiv.org/abs/cs/0601001v2/", "cs/0601001v2"),
+        ("https://arxiv.org/abs/cs%2F0601001v2", "cs/0601001v2"),
+    ]
+    for url, expected in cases:
+        payload = make_entry(url=url)
+        payload.pop("arxiv")
+        entry, errors = parse_entry(payload, tag_ids=TAG_IDS, today=date(2026, 12, 16))
+        assert errors == [], (url, errors)
+        assert entry is not None
+        assert entry.arxiv == expected, (url, entry.arxiv)
+
+def test_parse_entry_drops_invalid_derived_arxiv_without_errors() -> None:
+    """Invalid derived identifiers stay None instead of writing malformed values.
+
+    Returns:
+        None: Asserts non-arXiv and malformed URL paths derive no arxiv id.
+
+    Examples:
+        ```python
+        test_parse_entry_drops_invalid_derived_arxiv_without_errors()
+        ```
+    """
+    urls = [
+        "https://example.com/abs/2610.12345",
+        "https://notarxiv.org/abs/2610.12345",
+        "https://arxiv.org/abs/not-an-arxiv-id",
+        "https://arxiv.org/abs/2610.12345/extra",
+        "https://arxiv.org/abs/2610.12345v1x",
+        "https://arxiv.org/abs/",
+    ]
+    for url in urls:
+        payload = make_entry(url=url)
+        payload.pop("arxiv")
+        entry, errors = parse_entry(payload, tag_ids=TAG_IDS, today=date(2026, 12, 16))
+        assert errors == [], (url, errors)
+        assert entry is not None
+        assert entry.arxiv is None, (url, entry.arxiv)
+
+def test_explicit_arxiv_keeps_contract_and_value() -> None:
+    """Explicit arxiv ids share ARXIV_PATTERN and are preserved unchanged.
+
+    Returns:
+        None: Asserts malformed explicit ids fail while valid versioned ids pass through.
+
+    Examples:
+        ```python
+        test_explicit_arxiv_keeps_contract_and_value()
+        ```
+    """
+    errors = validate_entry(
+        make_entry(arxiv="2610.12345v1/#abstract"),
+        tag_ids=TAG_IDS,
+        today=date(2026, 12, 16),
+    )
+    assert "Field 'arxiv' must be an arXiv identifier" in "\n".join(errors)
+
+    entry, parse_errors = parse_entry(
+        make_entry(url="https://arxiv.org/abs/2610.12345v1/#abstract", arxiv="2612.00001v2"),
+        tag_ids=TAG_IDS,
+        today=date(2026, 12, 16),
+    )
+    assert parse_errors == []
+    assert entry is not None
+    assert entry.arxiv == "2612.00001v2"
+
 def test_validate_entry_rejects_unknown_tag_and_bad_tldr() -> None:
     """Unknown tags, placeholders, and missing periods are reported.
 
@@ -137,6 +221,149 @@ def test_validate_entry_rejects_unknown_tag_and_bad_tldr() -> None:
     assert "Unknown tag 'topic/unknown'" in joined
     assert "placeholder" in joined
     assert "end with a period" in joined
+
+
+def test_validate_entry_accepts_single_sentence_with_decimal_points() -> None:
+    """Decimal points do not count as sentence endings.
+
+    Returns:
+        None: Asserts that a single sentence with four decimal points is accepted.
+
+    Examples:
+        ```python
+        test_validate_entry_accepts_single_sentence_with_decimal_points()
+        ```
+    """
+    tldr = (
+        "Proposes RoboX, which improves success from 73.6% to 85.3% "
+        "and from 78.9% to 96.7%."
+    )
+
+    assert split_sentences(tldr) == [tldr]
+    errors = validate_entry(
+        make_entry(tldr=tldr),
+        tag_ids=TAG_IDS,
+        today=date(2026, 12, 16),
+    )
+
+    assert errors == []
+
+
+def test_validate_entry_accepts_version_numbers_in_one_sentence() -> None:
+    """Version separators and decimal points do not split a TLDR into sentences.
+
+    Returns:
+        None: Asserts that several version numbers remain within one sentence.
+
+    Examples:
+        ```python
+        test_validate_entry_accepts_version_numbers_in_one_sentence()
+        ```
+    """
+    tldr = (
+        "Evaluates v1.2.3, v2.3.4, and v10.20.30 while retaining 97.6% "
+        "accuracy on the benchmark."
+    )
+
+    assert split_sentences(tldr) == [tldr]
+    errors = validate_entry(
+        make_entry(tldr=tldr),
+        tag_ids=TAG_IDS,
+        today=date(2026, 12, 16),
+    )
+
+    assert errors == []
+
+
+def test_validate_entry_accepts_common_abbreviations_in_one_sentence() -> None:
+    """Common abbreviations do not count as sentence endings.
+
+    Returns:
+        None: Asserts that ``e.g.``, ``i.e.``, ``et al.``, ``Fig.``, and ``Eq.``
+            remain inside one sentence.
+
+    Examples:
+        ```python
+        test_validate_entry_accepts_common_abbreviations_in_one_sentence()
+        ```
+    """
+    tldr = (
+        "Compares Fig. 2 and Eq. (3) with U.S. baselines, e.g. GPS results, "
+        "i.e. prior work, and results from Smith et al."
+    )
+
+    assert split_sentences(tldr) == [tldr]
+    errors = validate_entry(
+        make_entry(tldr=tldr),
+        tag_ids=TAG_IDS,
+        today=date(2026, 12, 16),
+    )
+
+    assert errors == []
+
+
+def test_validate_entry_accepts_numbered_abbreviations_and_decimals() -> None:
+    """Numbered ``No.`` abbreviations and decimal points stay in one sentence.
+
+    Returns:
+        None: Asserts that one sentence with numbered references and decimals is
+            neither split nor rejected.
+
+    Examples:
+        ```python
+        test_validate_entry_accepts_numbered_abbreviations_and_decimals()
+        ```
+    """
+    tldr = (
+        "Reports No. 1, No. 2, No. 3, and No. 4 with 73.6% accuracy and 85.3% "
+        "recall in one benchmark evaluation."
+    )
+
+    assert split_sentences(tldr) == [tldr]
+    errors = validate_entry(
+        make_entry(tldr=tldr),
+        tag_ids=TAG_IDS,
+        today=date(2026, 12, 16),
+    )
+    assert errors == []
+
+
+def test_validate_entry_rejects_four_real_sentences() -> None:
+    """Real sentence boundaries still fail while abbreviations remain internal.
+
+    Returns:
+        None: Asserts that four English, mixed-punctuation, or Chinese sentences
+            are rejected.
+
+    Examples:
+        ```python
+        test_validate_entry_rejects_four_real_sentences()
+        ```
+    """
+    four_sentence_tldrs = (
+        (
+            "First sentence compares Fig. 2. Second sentence cites Eq. 3. "
+            "Prior work follows Smith et al. Fourth sentence uses e.g. baselines."
+        ),
+        (
+            "Does the agent check feedback? Yes! It retries failed actions. "
+            "Does it finish with success."
+        ),
+        "该方法能完成任务。它还能处理新环境。系统会记录执行过程。结果支持这一结论。",
+        (
+            "We study deployment in the U.S. The system completes new tasks. "
+            "Results stay stable across settings. The method is ready for release."
+        ),
+    )
+
+    for tldr in four_sentence_tldrs:
+        assert len(split_sentences(tldr)) == 4
+        errors = validate_entry(
+            make_entry(tldr=tldr),
+            tag_ids=TAG_IDS,
+            today=date(2026, 12, 16),
+        )
+        assert "Field 'tldr' should be a concise summary (at most three sentences)." in errors
 
 
 def test_validate_entry_rejects_future_date_and_bad_source_venue_pair() -> None:
@@ -231,6 +458,130 @@ def test_validate_entry_rejects_unsafe_url_characters() -> None:
         assert "Field 'url' must be an absolute http(s) URL." in errors
 
 
+def test_is_valid_http_url_rejects_malformed_ipv6_brackets() -> None:
+    """Malformed IPv6 bracket URLs return False instead of raising ValueError.
+
+    Returns:
+        None: Asserts direct URL checks and entry validation reject bad URLs.
+
+    Examples:
+        ```python
+        test_is_valid_http_url_rejects_malformed_ipv6_brackets()
+        ```
+    """
+    bad_urls = (
+        "http://[",
+        "http://]",
+        "http://[::1",
+        "https://[2001:db8::1",
+    )
+    for url in bad_urls:
+        assert is_valid_http_url(url) is False
+        assert validate_entry(
+            make_entry(url=url),
+            tag_ids=TAG_IDS,
+            today=date(2026, 12, 16),
+        ) == ["Field 'url' must be an absolute http(s) URL."]
+        assert validate_entry(
+            make_entry(links={"code": url}),
+            tag_ids=TAG_IDS,
+            today=date(2026, 12, 16),
+        ) == ["Link 'code' must be an absolute http(s) URL."]
+
+
+def test_is_valid_http_url_accepts_http_and_ipv6_urls() -> None:
+    """Valid HTTP(S) and IPv6 literal URLs remain acceptable.
+
+    Returns:
+        None: Asserts direct URL checks and entry validation accept valid URLs.
+
+    Examples:
+        ```python
+        test_is_valid_http_url_accepts_http_and_ipv6_urls()
+        ```
+    """
+    good_urls = (
+        "http://example.com",
+        "https://example.com/path?query=1#section",
+        "http://[::1]/status",
+        "https://[2001:db8::1]/path",
+    )
+    for url in good_urls:
+        assert is_valid_http_url(url) is True
+        assert validate_entry(
+            make_entry(url=url),
+            tag_ids=TAG_IDS,
+            today=date(2026, 12, 16),
+        ) == []
+
+
+def test_validate_metrics_record_rejects_malformed_ipv6_citation_urls() -> None:
+    """Malformed IPv6 bracket citation URLs fail metrics validation without raising.
+
+    Returns:
+        None: Asserts bad URLs produce a field error instead of ValueError.
+
+    Examples:
+        ```python
+        test_validate_metrics_record_rejects_malformed_ipv6_citation_urls()
+        ```
+    """
+    bad_urls = (
+        "http://[",
+        "http://]",
+        "http://[::1",
+        "https://[2001:db8::1",
+    )
+    for url in bad_urls:
+        raw = {
+            "updated_at": "2026-12-16",
+            "citations": {
+                "count": 0,
+                "source": "none",
+                "updated_at": "2026-12-16",
+                "url": url,
+            },
+            "heat": {"score": 0, "level": "cold", "updated_at": "2026-12-16"},
+            "signals": [],
+        }
+        record, errors = validate_metrics_record("sample-entry", raw)
+        assert record is None
+        assert errors == ["sample-entry: citations.url must be an http(s) URL when present."]
+
+def test_validate_metrics_record_accepts_http_and_ipv6_citation_urls() -> None:
+    """Valid HTTP(S) and IPv6 literal citation URLs remain acceptable.
+
+    Returns:
+        None: Asserts valid citation URLs are preserved with no errors.
+
+    Examples:
+        ```python
+        test_validate_metrics_record_accepts_http_and_ipv6_citation_urls()
+        ```
+    """
+    good_urls = (
+        "http://example.com",
+        "https://example.com/path?query=1#section",
+        "http://[::1]/status",
+        "https://[2001:db8::1]/path",
+    )
+    for url in good_urls:
+        raw = {
+            "updated_at": "2026-12-16",
+            "citations": {
+                "count": 0,
+                "source": "none",
+                "updated_at": "2026-12-16",
+                "url": url,
+            },
+            "heat": {"score": 0, "level": "cold", "updated_at": "2026-12-16"},
+            "signals": [],
+        }
+        record, errors = validate_metrics_record("sample-entry", raw)
+        assert errors == []
+        assert record is not None
+        assert record.citation_url == url
+
 def test_validate_entry_rejects_multiline_fields_and_bad_dois() -> None:
     """Free-form metadata is single-line and DOIs use a strict pattern.
 
@@ -322,76 +673,44 @@ def test_find_duplicate_errors() -> None:
     assert "Duplicate arXiv id" in joined
 
 
-def test_validate_entry_accepts_decimal_results_in_two_sentences() -> None:
-    """Decimal points inside percentages do not count as sentence endings.
+def test_validate_entry_rejects_unhashable_enum_and_tag_values() -> None:
+    """Wrong mapping and list types return field errors instead of raising.
 
     Returns:
-        None: Asserts that a two-sentence TLDR with four periods is accepted.
+        None: Asserts enum, venue, and tag diagnostics identify their fields.
 
     Examples:
         ```python
-        test_validate_entry_accepts_decimal_results_in_two_sentences()
+        test_validate_entry_rejects_unhashable_enum_and_tag_values()
         ```
     """
-    tldr = (
-        "Proposes Action-aware Context Dropping to keep the context short. "
-        "On LIBERO, the method improves success rates from 73.4% to 76.5%."
-    )
+    for field, value in (
+        ("source_type", []),
+        ("source_type", {}),
+        ("kind", []),
+        ("kind", {}),
+        ("venue_type", []),
+    ):
+        errors = validate_entry(
+            make_entry(**{field: value}),
+            tag_ids=TAG_IDS,
+            today=date(2026, 12, 16),
+        )
+        assert any(message.startswith(f"Field '{field}'") for message in errors), (
+            field,
+            value,
+            errors,
+        )
 
-    assert len(split_sentences(tldr)) == 2
-    errors = validate_entry(
-        make_entry(tldr=tldr),
-        tag_ids=TAG_IDS,
-        today=date(2026, 12, 16),
-    )
-    assert errors == []
-
-
-def test_validate_entry_accepts_numbered_abbreviations_and_decimals() -> None:
-    """Numbered references and abbreviations stay inside one sentence.
-
-    Returns:
-        None: Asserts that ``No.``, ``Fig.``, ``Eq.``, and decimals are not split.
-
-    Examples:
-        ```python
-        test_validate_entry_accepts_numbered_abbreviations_and_decimals()
-        ```
-    """
-    tldr = (
-        "Reports No. 1 and No. 2 in Fig. 2 and Eq. 3, e.g. at 73.6% accuracy "
-        "and 85.3% recall on the benchmark."
-    )
-
-    assert split_sentences(tldr) == [tldr]
-    errors = validate_entry(
-        make_entry(tldr=tldr),
-        tag_ids=TAG_IDS,
-        today=date(2026, 12, 16),
-    )
-    assert errors == []
-
-
-def test_validate_entry_rejects_four_real_sentences() -> None:
-    """Real sentence boundaries still fail while abbreviations remain internal.
-
-    Returns:
-        None: Asserts that four sentences are rejected even with abbreviations.
-
-    Examples:
-        ```python
-        test_validate_entry_rejects_four_real_sentences()
-        ```
-    """
-    tldr = (
-        "First sentence compares Fig. 2. Second sentence cites Eq. 3. "
-        "Prior work follows Smith et al. Fourth sentence uses e.g. baselines."
-    )
-
-    assert len(split_sentences(tldr)) == 4
-    errors = validate_entry(
-        make_entry(tldr=tldr),
-        tag_ids=TAG_IDS,
-        today=date(2026, 12, 16),
-    )
-    assert "Field 'tldr' should be a concise summary (at most three sentences)." in errors
+    for tags in (
+        {"topic/robot-use-agents"},
+        [[]],
+        [{}],
+        ["topic/robot-use-agents", []],
+    ):
+        errors = validate_entry(
+            make_entry(tags=tags),
+            tag_ids=TAG_IDS,
+            today=date(2026, 12, 16),
+        )
+        assert any(message.startswith("Field 'tags'") for message in errors), (tags, errors)

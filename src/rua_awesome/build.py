@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import csv
+import io
 import json
 from dataclasses import dataclass
 from datetime import date
@@ -11,6 +12,8 @@ from typing import Any
 
 import yaml
 
+from .atomic import repository_lock
+from .atomic import write_text_atomic as _write_text_atomic
 from .config import SCHEMA_VERSION, RepoPaths
 from .metrics import (
     MetricsFile,
@@ -116,11 +119,7 @@ def write_text_atomic(path: Path | str, text: str) -> None:
         write_text_atomic("README.md", "# Title")
         ```
     """
-    target = Path(path)
-    target.parent.mkdir(parents=True, exist_ok=True)
-    tmp_path = target.with_name(target.name + ".tmp")
-    tmp_path.write_text(text, encoding="utf-8", newline="\n")
-    tmp_path.replace(target)
+    _write_text_atomic(path, text)
 
 
 def sort_entries(entries: list[Entry]) -> list[Entry]:
@@ -203,6 +202,12 @@ def load_entries(
             relative = file_path.relative_to(paths.root).as_posix()
             try:
                 raw = yaml.safe_load(file_path.read_text(encoding="utf-8"))
+            except UnicodeDecodeError as exc:
+                errors.append(
+                    f"{relative}: file is not valid UTF-8 ({exc}). "
+                    "Re-save the file with UTF-8 encoding."
+                )
+                continue
             except yaml.YAMLError as exc:
                 errors.append(f"{relative}: invalid YAML: {exc}")
                 continue
@@ -421,28 +426,27 @@ def write_exports(
         json.dumps(rows, ensure_ascii=False, indent=2) + "\n",
     )
     csv_path = paths.exports_dir / "entries.csv"
-    tmp_csv = csv_path.with_name(csv_path.name + ".tmp")
-    with tmp_csv.open("w", encoding="utf-8", newline="") as handle:
-        writer = csv.DictWriter(
-            handle,
-            fieldnames=CSV_COLUMNS,
-            extrasaction="ignore",
-            lineterminator="\n",
+    buffer = io.StringIO(newline="")
+    writer = csv.DictWriter(
+        buffer,
+        fieldnames=CSV_COLUMNS,
+        extrasaction="ignore",
+        lineterminator="\n",
+    )
+    writer.writeheader()
+    for row in rows:
+        writer.writerow(
+            {
+                **row,
+                "authors": "; ".join(row["authors"]),
+                "tags": ";".join(row["tags"]),
+                "links": json.dumps(row["links"], ensure_ascii=False, sort_keys=True),
+                "arxiv": row.get("arxiv") or "",
+                "doi": row.get("doi") or "",
+                "featured": "true" if row.get("featured") else "false",
+            }
         )
-        writer.writeheader()
-        for row in rows:
-            writer.writerow(
-                {
-                    **row,
-                    "authors": "; ".join(row["authors"]),
-                    "tags": ";".join(row["tags"]),
-                    "links": json.dumps(row["links"], ensure_ascii=False, sort_keys=True),
-                    "arxiv": row.get("arxiv") or "",
-                    "doi": row.get("doi") or "",
-                    "featured": "true" if row.get("featured") else "false",
-                }
-            )
-    tmp_csv.replace(csv_path)
+    write_text_atomic(csv_path, buffer.getvalue())
     write_text_atomic(
         paths.exports_dir / "stats.json",
         json.dumps(stats, ensure_ascii=False, indent=2) + "\n",
@@ -478,47 +482,48 @@ def build_all(
         ```
     """
     stamp = generated_at or now_utc()
-    state = load_repository(root, today=today, strict_heat=strict_heat)
-    if state.errors:
-        raise ValidationError(state.errors)
+    with repository_lock(root):
+        state = load_repository(root, today=today, strict_heat=strict_heat)
+        if state.errors:
+            raise ValidationError(state.errors)
 
-    stats = build_stats(
-        state.entries,
-        state.records,
-        state.taxonomy,
-        generated_at=stamp,
-        missing_metrics=state.missing_metrics,
-    )
-    write_database(
-        state.paths.db_path,
-        state.entries,
-        state.records,
-        state.taxonomy,
-        generated_at=stamp,
-    )
-    write_exports(state.paths, state.entries, state.records, stats)
-    write_text_atomic(
-        state.paths.readme_path,
-        render_readme(
+        stats = build_stats(
             state.entries,
             state.records,
             state.taxonomy,
-            stats=stats,
             generated_at=stamp,
-        ),
-    )
-    write_text_atomic(
-        state.paths.tags_doc_path,
-        render_tags_doc(state.taxonomy, state.entries, generated_at=stamp),
-    )
-    write_site(
-        state.paths,
-        state.entries,
-        state.records,
-        state.taxonomy,
-        stats,
-        generated_at=stamp,
-    )
+            missing_metrics=state.missing_metrics,
+        )
+        write_database(
+            state.paths.db_path,
+            state.entries,
+            state.records,
+            state.taxonomy,
+            generated_at=stamp,
+        )
+        write_exports(state.paths, state.entries, state.records, stats)
+        write_text_atomic(
+            state.paths.readme_path,
+            render_readme(
+                state.entries,
+                state.records,
+                state.taxonomy,
+                stats=stats,
+                generated_at=stamp,
+            ),
+        )
+        write_text_atomic(
+            state.paths.tags_doc_path,
+            render_tags_doc(state.taxonomy, state.entries, generated_at=stamp),
+        )
+        write_site(
+            state.paths,
+            state.entries,
+            state.records,
+            state.taxonomy,
+            stats,
+            generated_at=stamp,
+        )
     return BuildResult(
         generated_at=stamp,
         stats=stats,

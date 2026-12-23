@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import threading
+from concurrent.futures import ThreadPoolExecutor
 from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 from typing import Any
@@ -21,8 +23,9 @@ from rua_awesome.crawlers.discover import (
     select_discoveries,
 )
 from rua_awesome.crawlers.http import CrawlerError
-from rua_awesome.metrics import load_metrics
-from rua_awesome.models import Entry, validate_entry
+from rua_awesome.heat import compute_heat
+from rua_awesome.metrics import MetricsFile, MetricsRecord, load_metrics, save_metrics
+from rua_awesome.models import Entry, ValidationError, slugify, validate_entry
 from rua_awesome.taxonomy import load_taxonomy
 
 
@@ -138,6 +141,80 @@ def _atom_xml(published: str) -> str:
     <category term="cs.AI"/>
   </entry>
 </feed>"""
+
+
+def _atom_feed(*entries: str) -> str:
+    """Wrap one or more Atom entry elements in an arXiv feed.
+
+    Args:
+        *entries: Complete ``<entry>`` XML fragments.
+
+    Returns:
+        str: Atom XML response containing the supplied entries.
+
+    Examples:
+        ```python
+        xml_text = _atom_feed("<entry>...</entry>")
+        ```
+    """
+    return f"""<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+{"".join(entries)}
+</feed>"""
+
+
+def _discovery_entry_xml(title: str, arxiv_id: str) -> str:
+    """Build one recent, relevant arXiv entry with a unique title and id.
+
+    Args:
+        title: Paper title used to derive the curated entry id.
+        arxiv_id: Base arXiv identifier without a version suffix.
+
+    Returns:
+        str: Atom ``<entry>`` fragment accepted by the discovery parser.
+
+    Examples:
+        ```python
+        entry_xml = _discovery_entry_xml("Robot-Use Agents", "2612.51001")
+        ```
+    """
+    published = f"{_recent_date().isoformat()}T10:00:00Z"
+    return f"""
+  <entry>
+    <id>http://arxiv.org/abs/{arxiv_id}v1</id>
+    <title>{title}</title>
+    <summary>We present a robot-use agent harness with full-duplex scheduling and generated code that coordinates streaming interaction.</summary>
+    <published>{published}</published>
+    <updated>{published}</updated>
+    <author><name>Test Author</name></author>
+    <category term="cs.RO"/>
+  </entry>"""
+
+
+def _metrics_record(citations: int = 0) -> MetricsRecord:
+    """Build a strictly valid metrics record for a known citation count.
+
+    Args:
+        citations: Stored citation count. Defaults to ``0``.
+
+    Returns:
+        MetricsRecord: Record with matching heat and non-empty snapshot dates.
+
+    Examples:
+        ```python
+        record = _metrics_record(12)
+        ```
+    """
+    heat = compute_heat(citations, [])
+    return MetricsRecord(
+        citations=citations,
+        citation_source="manual" if citations else "none",
+        citation_updated_at="2026-01-01",
+        heat_score=heat["score"],
+        heat_level=heat["level"],
+        heat_updated_at="2026-01-01",
+        updated_at="2026-01-01",
+    )
 
 
 def _recent_date() -> date:
@@ -323,42 +400,44 @@ def test_tldr_prefers_contribution_sentence() -> None:
     assert tldr.endswith(".")
 
 
-def test_make_tldr_decimal_summary_passes_validation() -> None:
-    """Generated TLDRs with decimal results pass sentence validation.
+def test_make_tldr_numbered_decimal_summary_passes_validation() -> None:
+    """Generated TLDRs retain numbered references and decimals as one sentence.
 
     Returns:
-        None: Asserts that ``make_tldr`` output is accepted by the entry validator.
+        None: Asserts that ``make_tldr`` output passes the shared entry validator.
 
     Examples:
         ```python
-        test_make_tldr_decimal_summary_passes_validation()
+        test_make_tldr_numbered_decimal_summary_passes_validation()
         ```
     """
     abstract = (
-        "We trace the cost of binary success rewards to two limitations. "
-        "To address both limitations, we propose PEAR-Go, an efficient post-training method. "
-        "At inference, we propose Action-aware Context Dropping to keep the context short. "
-        "On LIBERO, PEAR-Go reduces training costs by over 80%, while improving "
-        "success rates from 73.4% to 76.5%."
+        "We propose RoboX, which reports No. 1, No. 2, No. 3, and No. 4 with "
+        "73.6% accuracy and 85.3% recall in one benchmark evaluation."
     )
 
-    tldr = make_tldr(abstract, title="PEAR-Go: Learning to Use Robots Efficiently")
+    tldr = make_tldr(abstract, title="RoboX")
     entry = Entry(
-        id="pear-go-learning-to-use-robots-efficiently",
+        id="robox-numbered-results",
         source_type="journal",
         kind="paper",
-        title="PEAR-Go: Learning to Use Robots Efficiently",
+        title="RoboX for Robot-Use Agents",
         authors=("Ada Lovelace",),
         date=_recent_date().isoformat(),
         venue="arXiv",
         venue_type="preprint",
-        url="https://arxiv.org/abs/2612.29072",
+        url="https://arxiv.org/abs/2612.54321",
         tldr=tldr,
         tags=("topic/robot-use-agents", "artifact/paper", "platform/arxiv"),
     )
 
-    assert len(tldr) <= 450
-    assert validate_entry(entry.to_dict(), today=_recent_date() + timedelta(days=1)) == []
+    assert tldr.startswith("Proposes RoboX")
+    assert "No. 1, No. 2, No. 3, and No. 4" in tldr
+    assert "73.6%" in tldr and "85.3%" in tldr
+    assert validate_entry(
+        entry.to_dict(),
+        today=_recent_date() + timedelta(days=1),
+    ) == []
 
 
 def test_tag_heuristics_hit_required_topics(tmp_path: Path) -> None:
@@ -493,3 +572,429 @@ def test_discover_dry_run_and_metrics_defaults(
     assert record.citation_source == "none"
     assert record.signals == []
     assert record.heat_level == "cold"
+
+
+def test_discover_writes_numbered_decimal_tldr_that_passes_validation(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """A discovered entry with numbered results is valid after being written.
+
+    Args:
+        tmp_path: Pytest temporary directory.
+        monkeypatch: Pytest monkeypatch fixture.
+
+    Returns:
+        None: Asserts that ``make_tldr`` output survives discovery persistence and
+            the final entry validator.
+
+    Examples:
+        ```python
+        test_discover_writes_numbered_decimal_tldr_that_passes_validation(
+            tmp_path, monkeypatch
+        )
+        ```
+    """
+    paths = _write_taxonomy(tmp_path)
+    taxonomy = load_taxonomy(paths.taxonomy_path)
+    published = f"{_recent_date().isoformat()}T10:00:00Z"
+    xml_text = f"""<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <entry>
+    <id>http://arxiv.org/abs/2612.54321v1</id>
+    <title>RoboX for Robot-Use Agents</title>
+    <summary>We propose RoboX, which reports No. 1, No. 2, No. 3, and No. 4 with 73.6% to 85.3% accuracy and 78.9% to 96.7% recall.</summary>
+    <published>{published}</published>
+    <updated>{published}</updated>
+    <author><name>Ada Lovelace</name></author>
+    <category term="cs.RO"/>
+  </entry>
+</feed>"""
+    monkeypatch.setattr(
+        discover_module,
+        "fetch_arxiv_query",
+        lambda query, **kwargs: xml_text,
+    )
+
+    result = discover(tmp_path, days=14, limit=5, dry_run=False)
+
+    assert len(result["created"]) == 1
+    entry_path = paths.entries_dir / "journal" / f"{result['created'][0]}.yml"
+    raw = yaml.safe_load(entry_path.read_text(encoding="utf-8"))
+    assert raw["tldr"] == (
+        "Proposes RoboX, which reports No. 1, No. 2, No. 3, and No. 4 with "
+        "73.6% to 85.3% accuracy and 78.9% to 96.7% recall."
+    )
+    assert (
+        validate_entry(
+            raw,
+            tag_ids=taxonomy.tag_ids,
+            today=_recent_date() + timedelta(days=1),
+        )
+        == []
+    )
+
+
+def test_concurrent_discovers_preserve_both_entries_and_metrics(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Discoveries that share one metrics snapshot both retain their records.
+
+    Args:
+        tmp_path: Pytest temporary directory.
+        monkeypatch: Pytest monkeypatch fixture.
+
+    Returns:
+        None: Asserts both entry files and newly created metric records survive.
+
+    Examples:
+        ```python
+        test_concurrent_discovers_preserve_both_entries_and_metrics(tmp_path, monkeypatch)
+        ```
+    """
+    paths = _write_taxonomy(tmp_path)
+    alpha_title = "Robot-Use Agents Alpha Scheduler"
+    beta_title = "Robot-Use Agents Beta Scheduler"
+    responses = threading.local()
+    load_calls = threading.local()
+    snapshot_barrier = threading.Barrier(2)
+    real_load = discover_module.metrics.load_metrics
+
+    def synchronized_load(
+        path: Path | str, *, strict_heat: bool = True
+    ) -> MetricsFile:
+        """Pause both discoveries after they capture the same initial snapshot.
+
+        Args:
+            path: Metrics path passed by discovery.
+            strict_heat: ``True`` validates stored heat against recomputation;
+                ``False`` accepts the stored snapshot. Defaults to ``True``.
+
+        Returns:
+            MetricsFile: The normally loaded metrics snapshot.
+
+        Examples:
+            ```python
+            snapshot = synchronized_load(paths.metrics_path, strict_heat=False)
+            ```
+        """
+        loaded = real_load(path, strict_heat=strict_heat)
+        calls = getattr(load_calls, "count", 0)
+        load_calls.count = calls + 1
+        if calls == 0:
+            snapshot_barrier.wait(timeout=10)
+        return loaded
+
+    def fetch(query: str, *, session: Any = None) -> str:
+        """Return the feed assigned to the current worker thread.
+
+        Args:
+            query: arXiv query string; unused by the deterministic stub.
+            session: Unused injected HTTP session.
+
+        Returns:
+            str: Atom feed containing this worker's unique paper.
+
+        Examples:
+            ```python
+            xml_text = fetch("all:robot", session=None)
+            ```
+        """
+        return str(responses.xml)
+
+    def run_discovery(xml_text: str) -> dict[str, Any]:
+        """Run discovery with one worker-specific arXiv response.
+
+        Args:
+            xml_text: Atom feed returned to this worker.
+
+        Returns:
+            dict[str, Any]: Discovery summary.
+
+        Examples:
+            ```python
+            result = run_discovery(feed_xml)
+            ```
+        """
+        responses.xml = xml_text
+        return discover(tmp_path, days=14, limit=1, dry_run=False)
+
+    monkeypatch.setattr(discover_module.metrics, "load_metrics", synchronized_load)
+    monkeypatch.setattr(discover_module, "fetch_arxiv_query", fetch)
+
+    feeds = [
+        _atom_feed(_discovery_entry_xml(alpha_title, "2612.51001")),
+        _atom_feed(_discovery_entry_xml(beta_title, "2612.51002")),
+    ]
+    with ThreadPoolExecutor(max_workers=2) as executor:
+        futures = [executor.submit(run_discovery, feed) for feed in feeds]
+        summaries = [future.result(timeout=15) for future in futures]
+
+    expected_ids = {slugify(alpha_title), slugify(beta_title)}
+    assert {summary["created"][0] for summary in summaries} == expected_ids
+    for entry_id in expected_ids:
+        assert (paths.entries_dir / "journal" / f"{entry_id}.yml").exists()
+    loaded = load_metrics(paths.metrics_path, strict_heat=True)
+    assert expected_ids.issubset(loaded.entries)
+    for entry_id in expected_ids:
+        record = loaded.entries[entry_id]
+        assert record.citations == 0
+        assert record.signals == []
+        assert record.heat_level == "cold"
+
+
+def test_discover_preserves_non_target_metrics_change_after_snapshot(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """A non-target whole-file edit made after discovery loaded survives its commit.
+
+    Args:
+        tmp_path: Pytest temporary directory.
+        monkeypatch: Pytest monkeypatch fixture.
+
+    Returns:
+        None: Asserts the external record and discovered default both remain.
+
+    Examples:
+        ```python
+        test_discover_preserves_non_target_metrics_change_after_snapshot(
+            tmp_path, monkeypatch
+        )
+        ```
+    """
+    paths = _write_taxonomy(tmp_path)
+    title = "Robot-Use Agents External Edit"
+    baseline_loaded = threading.Event()
+    continue_commit = threading.Event()
+    call_state = {"count": 0}
+    real_load = discover_module.metrics.load_metrics
+
+    def paused_load(path: Path | str, *, strict_heat: bool = True) -> MetricsFile:
+        """Pause discovery after its first load so another writer can commit.
+
+        Args:
+            path: Metrics path passed by discovery.
+            strict_heat: ``True`` validates stored heat against recomputation;
+                ``False`` accepts the stored snapshot. Defaults to ``True``.
+
+        Returns:
+            MetricsFile: Snapshot captured before the external write.
+
+        Examples:
+            ```python
+            snapshot = paused_load(paths.metrics_path, strict_heat=False)
+            ```
+        """
+        loaded = real_load(path, strict_heat=strict_heat)
+        call_state["count"] += 1
+        if call_state["count"] == 1:
+            baseline_loaded.set()
+            assert continue_commit.wait(timeout=10)
+        return loaded
+
+    def fetch(query: str, *, session: Any = None) -> str:
+        """Return one relevant paper without network access.
+
+        Args:
+            query: arXiv query string; unused by the stub.
+            session: Unused injected HTTP session.
+
+        Returns:
+            str: One-entry Atom feed.
+
+        Examples:
+            ```python
+            xml_text = fetch("all:robot", session=None)
+            ```
+        """
+        return _atom_feed(_discovery_entry_xml(title, "2612.51003"))
+
+    monkeypatch.setattr(discover_module.metrics, "load_metrics", paused_load)
+    monkeypatch.setattr(discover_module, "fetch_arxiv_query", fetch)
+
+    with ThreadPoolExecutor(max_workers=1) as executor:
+        future = executor.submit(discover, tmp_path, days=14, limit=1)
+        try:
+            assert baseline_loaded.wait(timeout=10)
+            current = real_load(paths.metrics_path, strict_heat=False)
+            current.entries["external-record"] = _metrics_record(303)
+            current.generated_at = "2026-02-01T00:00:00Z"
+            save_metrics(paths.metrics_path, current)
+        finally:
+            continue_commit.set()
+        summary = future.result(timeout=15)
+
+    entry_id = summary["created"][0]
+    loaded = load_metrics(paths.metrics_path, strict_heat=True)
+    assert loaded.entries["external-record"].citations == 303
+    assert loaded.entries[entry_id].citations == 0
+
+
+def test_discover_conflicts_when_target_metrics_change_after_snapshot(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """A concurrent target record rejects discovery without writing its entry.
+
+    Args:
+        tmp_path: Pytest temporary directory.
+        monkeypatch: Pytest monkeypatch fixture.
+
+    Returns:
+        None: Asserts the conflict error and preservation of external metrics.
+
+    Examples:
+        ```python
+        test_discover_conflicts_when_target_metrics_change_after_snapshot(
+            tmp_path, monkeypatch
+        )
+        ```
+    """
+    paths = _write_taxonomy(tmp_path)
+    title = "Robot-Use Agents Target Conflict"
+    target_id = slugify(title)
+    baseline_loaded = threading.Event()
+    continue_commit = threading.Event()
+    call_state = {"count": 0}
+    real_load = discover_module.metrics.load_metrics
+
+    def paused_load(path: Path | str, *, strict_heat: bool = True) -> MetricsFile:
+        """Pause discovery after its first snapshot is captured.
+
+        Args:
+            path: Metrics path passed by discovery.
+            strict_heat: ``True`` validates stored heat against recomputation;
+                ``False`` accepts the stored snapshot. Defaults to ``True``.
+
+        Returns:
+            MetricsFile: Snapshot captured before the conflicting update.
+
+        Examples:
+            ```python
+            snapshot = paused_load(paths.metrics_path, strict_heat=False)
+            ```
+        """
+        loaded = real_load(path, strict_heat=strict_heat)
+        call_state["count"] += 1
+        if call_state["count"] == 1:
+            baseline_loaded.set()
+            assert continue_commit.wait(timeout=10)
+        return loaded
+
+    def fetch(query: str, *, session: Any = None) -> str:
+        """Return the paper whose metrics another writer will update.
+
+        Args:
+            query: arXiv query string; unused by the stub.
+            session: Unused injected HTTP session.
+
+        Returns:
+            str: One-entry Atom feed.
+
+        Examples:
+            ```python
+            xml_text = fetch("all:robot", session=None)
+            ```
+        """
+        return _atom_feed(_discovery_entry_xml(title, "2612.51004"))
+
+    monkeypatch.setattr(discover_module.metrics, "load_metrics", paused_load)
+    monkeypatch.setattr(discover_module, "fetch_arxiv_query", fetch)
+
+    with ThreadPoolExecutor(max_workers=1) as executor:
+        future = executor.submit(discover, tmp_path, days=14, limit=1)
+        try:
+            assert baseline_loaded.wait(timeout=10)
+            current = real_load(paths.metrics_path, strict_heat=False)
+            current.entries[target_id] = _metrics_record(404)
+            save_metrics(paths.metrics_path, current)
+        finally:
+            continue_commit.set()
+        with pytest.raises(ValidationError) as exc_info:
+            future.result(timeout=15)
+
+    message = str(exc_info.value)
+    assert "Discover conflict" in message
+    assert target_id in message
+    assert not (paths.entries_dir / "journal" / f"{target_id}.yml").exists()
+    loaded = load_metrics(paths.metrics_path, strict_heat=True)
+    assert loaded.entries[target_id].citations == 404
+
+
+def test_discover_rolls_back_entries_when_metrics_save_fails(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """A late commit failure removes every new entry and leaves metrics untouched.
+
+    Args:
+        tmp_path: Pytest temporary directory.
+        monkeypatch: Pytest monkeypatch fixture.
+
+    Returns:
+        None: Asserts no partial YAML or metrics snapshot remains.
+
+    Examples:
+        ```python
+        test_discover_rolls_back_entries_when_metrics_save_fails(tmp_path, monkeypatch)
+        ```
+    """
+    paths = _write_taxonomy(tmp_path)
+    original_metrics = MetricsFile(
+        schema_version=1,
+        generated_at="2026-01-01T00:00:00Z",
+        entries={"existing-record": _metrics_record(17)},
+    )
+    save_metrics(paths.metrics_path, original_metrics)
+    original_bytes = paths.metrics_path.read_bytes()
+    feed = _atom_feed(
+        _discovery_entry_xml("Robot-Use Agents Rollback Alpha", "2612.51005"),
+        _discovery_entry_xml("Robot-Use Agents Rollback Beta", "2612.51006"),
+    )
+
+    def fetch(query: str, *, session: Any = None) -> str:
+        """Return two relevant papers without network access.
+
+        Args:
+            query: arXiv query string; unused by the stub.
+            session: Unused injected HTTP session.
+
+        Returns:
+            str: Two-entry Atom feed.
+
+        Examples:
+            ```python
+            xml_text = fetch("all:robot", session=None)
+            ```
+        """
+        return feed
+
+    failure = {"called": False}
+
+    def fail_save(path: Path | str, loaded: MetricsFile) -> None:
+        """Fail only after discovery has written all entry YAML files.
+
+        Args:
+            path: Metrics path that would be replaced.
+            loaded: Merged metrics snapshot that would be serialized.
+
+        Returns:
+            None: Always raises before modifying metrics.
+
+        Examples:
+            ```python
+            fail_save(paths.metrics_path, loaded)
+            ```
+        """
+        failure["called"] = True
+        raise OSError("simulated metrics save failure")
+
+    monkeypatch.setattr(discover_module, "fetch_arxiv_query", fetch)
+    preview = discover(tmp_path, days=14, limit=2, dry_run=True)
+    assert len(preview["created"]) == 2
+    monkeypatch.setattr(discover_module.metrics, "save_metrics", fail_save)
+
+    with pytest.raises(OSError, match="simulated metrics save failure"):
+        discover(tmp_path, days=14, limit=2, dry_run=False)
+
+    assert failure["called"]
+    assert list((paths.entries_dir / "journal").glob("*.yml")) == []
+    assert paths.metrics_path.read_bytes() == original_bytes
+    assert list(paths.root.rglob("*.tmp")) == []

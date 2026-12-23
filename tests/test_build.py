@@ -2,9 +2,12 @@
 
 from __future__ import annotations
 
+import io
 import json
+import math
 import posixpath
 import re
+from contextlib import redirect_stderr, redirect_stdout
 from datetime import date
 from pathlib import Path
 
@@ -12,11 +15,18 @@ import pytest
 import yaml
 
 from rua_awesome.build import build_all, load_repository
+from rua_awesome.cli import main
 from rua_awesome.config import WEBSITE_URL
-from rua_awesome.heat import compute_heat
+from rua_awesome.heat import (
+    MAX_CITATION_COUNT,
+    MAX_HEAT_SCORE,
+    MAX_SIGNAL_VALUE,
+    compute_heat,
+    heat_level_for,
+)
 from rua_awesome.models import ValidationError
 from rua_awesome.site import GENERATED_MARKER, _escape_nav_label, _md_text
-from rua_awesome.store import query_database
+from rua_awesome.store import query_database, write_database
 from rua_awesome.validate import validate_repository
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
@@ -40,6 +50,26 @@ def write_yaml(path: Path, payload: object) -> None:
     """
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(yaml.safe_dump(payload, sort_keys=False, allow_unicode=True), encoding="utf-8")
+
+
+def reject_json_constant(constant: str) -> None:
+    """Reject non-standard JSON numeric constants such as ``NaN``.
+
+    Args:
+        constant: Matched constant token passed by ``json.loads``.
+
+    Returns:
+        None: Never returns; raises ``ValueError``.
+
+    Raises:
+        ValueError: Always raised to mark the text as non-standard JSON.
+
+    Examples:
+        ```python
+        reject_json_constant("Infinity")
+        ```
+    """
+    raise ValueError(f"Non-standard JSON constant: {constant}")
 
 
 def base_entry(entry_id: str, source_type: str, kind: str, venue_type: str, url: str) -> dict[str, object]:
@@ -292,6 +322,241 @@ def test_build_rejects_stale_heat_snapshot(tmp_path: Path) -> None:
     assert any("heat snapshot mismatch" in message for message in excinfo.value.errors)
 
 
+def test_build_rejects_non_finite_metrics_before_exporting(tmp_path: Path) -> None:
+    """Non-finite signal or heat values block builds before JSON exports exist.
+
+    The test writes YAML ``.nan``, ``.inf``, and ``-.inf`` scalars so the parsed
+    Python values are non-finite floats.
+
+    Args:
+        tmp_path: Pytest temporary directory.
+
+    Returns:
+        None: Asserts validation errors and no generated artifacts.
+
+    Examples:
+        ```python
+        test_build_rejects_non_finite_metrics_before_exporting(tmp_path)
+        ```
+    """
+    for label, value, token in (
+        ("nan", float("nan"), ".nan"),
+        ("pos-inf", float("inf"), ".inf"),
+        ("neg-inf", float("-inf"), "-.inf"),
+    ):
+        root = make_repo(tmp_path / label)
+        metrics_path = root / "data" / "metrics.yml"
+        data = yaml.safe_load(metrics_path.read_text(encoding="utf-8"))
+        entry = data["entries"]["journal-entry"]
+        entry["signals"][0]["value"] = value
+        entry["heat"]["score"] = value
+        write_yaml(metrics_path, data)
+        assert token in metrics_path.read_text(encoding="utf-8")
+
+        with pytest.raises(ValidationError) as excinfo:
+            build_all(root, generated_at="2026-12-16T12:00:00Z", today=TODAY)
+        errors = "\n".join(excinfo.value.errors)
+        assert (
+            "journal-entry: signals[0]: Signal 'github/stars' "
+            "value must be a finite non-negative number."
+        ) in errors
+        assert "journal-entry: heat.score must be a finite non-negative number." in errors
+        assert not (root / "data" / "exports").exists()
+        assert not (root / "data" / "rua.sqlite").exists()
+
+
+def test_build_export_is_strict_json(tmp_path: Path) -> None:
+    """A valid build writes JSON exports that reject non-standard constants.
+
+    Args:
+        tmp_path: Pytest temporary directory.
+
+    Returns:
+        None: Asserts exports parse when ``NaN`` and infinity tokens are rejected.
+
+    Examples:
+        ```python
+        test_build_export_is_strict_json(tmp_path)
+        ```
+    """
+    root = make_repo(tmp_path)
+    build_all(root, generated_at="2026-12-16T12:00:00Z", today=TODAY)
+    entries_text = (root / "data" / "exports" / "entries.json").read_text(encoding="utf-8")
+    stats_text = (root / "data" / "exports" / "stats.json").read_text(encoding="utf-8")
+    assert len(json.loads(entries_text, parse_constant=reject_json_constant)) == 2
+    assert json.loads(stats_text, parse_constant=reject_json_constant)["total_entries"] == 2
+
+
+def test_cli_validate_json_and_build_reject_unrepresentable_metrics(tmp_path: Path) -> None:
+    """Oversized numeric values return JSON errors and block every build artifact.
+
+    Args:
+        tmp_path: Pytest temporary directory.
+
+    Returns:
+        None: Asserts stable exit codes, parseable JSON, and no traceback or outputs.
+
+    Examples:
+        ```python
+        test_cli_validate_json_and_build_reject_unrepresentable_metrics(tmp_path)
+        ```
+    """
+    cases = (
+        (
+            "float-range",
+            "journal-entry: signals[0]: Signal 'github/stars' value must be a finite "
+            f"non-negative number no greater than {MAX_SIGNAL_VALUE:.17g}.",
+            "journal-entry: heat.score must be a finite non-negative number "
+            f"no greater than {MAX_HEAT_SCORE:.17g}.",
+        ),
+        (
+            "sqlite-integer",
+            "journal-entry: citations.count",
+            f"no greater than {MAX_CITATION_COUNT}",
+        ),
+    )
+    for label, first_expected, second_expected in cases:
+        root = make_repo(tmp_path / label)
+        metrics_path = root / "data" / "metrics.yml"
+        payload = yaml.safe_load(metrics_path.read_text(encoding="utf-8"))
+        entry = payload["entries"]["journal-entry"]
+        if label == "float-range":
+            entry["signals"][0]["value"] = 10**400
+            entry["heat"]["score"] = 10**400
+        else:
+            citation_count = MAX_CITATION_COUNT + 1
+            score = round(2.0 * math.log10(1 + citation_count), 1)
+            entry["signals"] = []
+            entry["citations"]["count"] = citation_count
+            entry["heat"]["score"] = score
+            entry["heat"]["level"] = heat_level_for(score)
+        write_yaml(metrics_path, payload)
+
+        stdout = io.StringIO()
+        stderr = io.StringIO()
+        with redirect_stdout(stdout), redirect_stderr(stderr):
+            validate_code = main(["--root", str(root), "validate", "--json"])
+        assert validate_code == 1, label
+        assert stderr.getvalue() == "", (label, stderr.getvalue())
+        report = json.loads(stdout.getvalue())
+        assert report["ok"] is False, label
+        assert any(first_expected in message for message in report["errors"]), (
+            label,
+            report["errors"],
+        )
+        assert any(second_expected in message for message in report["errors"]), (
+            label,
+            report["errors"],
+        )
+
+        stdout = io.StringIO()
+        stderr = io.StringIO()
+        with redirect_stdout(stdout), redirect_stderr(stderr):
+            build_code = main(["--root", str(root), "build"])
+        assert build_code == 1, label
+        assert first_expected in stderr.getvalue(), (label, stderr.getvalue())
+        assert second_expected in stderr.getvalue(), (label, stderr.getvalue())
+        assert "Traceback (most recent call last)" not in stderr.getvalue(), label
+        assert not (root / "data" / "rua.sqlite").exists(), label
+        assert not (root / "data" / "exports").exists(), label
+        assert not (root / "README.md").exists(), label
+        assert not (root / "docs").exists(), label
+
+
+def test_cli_validate_json_handles_numbered_decimal_and_four_sentence_tldrs(
+    tmp_path: Path,
+) -> None:
+    """The validate command accepts numbered decimal results but rejects four sentences.
+
+    Args:
+        tmp_path: Pytest temporary directory.
+
+    Returns:
+        None: Asserts JSON report success and failure paths use the shared sentence
+            boundary logic.
+
+    Examples:
+        ```python
+        test_cli_validate_json_handles_numbered_decimal_and_four_sentence_tldrs(tmp_path)
+        ```
+    """
+    root = make_repo(tmp_path)
+    entry_path = root / "data" / "entries" / "journal" / "journal-entry.yml"
+    payload = yaml.safe_load(entry_path.read_text(encoding="utf-8"))
+    payload["tldr"] = (
+        "Proposes RoboX, which reports No. 1, No. 2, No. 3, and No. 4 with "
+        "73.6% to 85.3% accuracy and 78.9% to 96.7% recall."
+    )
+    write_yaml(entry_path, payload)
+
+    stdout = io.StringIO()
+    stderr = io.StringIO()
+    with redirect_stdout(stdout), redirect_stderr(stderr):
+        validate_code = main(["--root", str(root), "validate", "--json"])
+    assert validate_code == 0
+    assert stderr.getvalue() == ""
+    assert json.loads(stdout.getvalue())["ok"] is True
+
+    payload["tldr"] = (
+        "First sentence has enough detail. Second sentence has enough detail. "
+        "Third sentence has enough detail. Fourth sentence has enough detail."
+    )
+    write_yaml(entry_path, payload)
+
+    stdout = io.StringIO()
+    stderr = io.StringIO()
+    with redirect_stdout(stdout), redirect_stderr(stderr):
+        validate_code = main(["--root", str(root), "validate", "--json"])
+    assert validate_code == 1
+    assert stderr.getvalue() == ""
+    report = json.loads(stdout.getvalue())
+    assert report["ok"] is False
+    assert any("at most three sentences" in error for error in report["errors"])
+
+
+def test_write_database_rejects_unrepresentable_metrics_before_creation(
+    tmp_path: Path,
+) -> None:
+    """Direct store calls reject unsafe metrics before creating a temporary DB.
+
+    Args:
+        tmp_path: Pytest temporary directory.
+
+    Returns:
+        None: Asserts ``ValueError`` and no database or temporary sibling remains.
+
+    Examples:
+        ```python
+        test_write_database_rejects_unrepresentable_metrics_before_creation(tmp_path)
+        ```
+    """
+    for label in ("citation-count", "heat-score", "signal-value"):
+        root = make_repo(tmp_path / label)
+        state = load_repository(root, today=TODAY)
+        record = state.records["journal-entry"]
+        if label == "citation-count":
+            record.citations = MAX_CITATION_COUNT + 1
+            expected = "journal-entry: citations.count"
+        elif label == "heat-score":
+            record.heat_score = 10**400
+            expected = "journal-entry: heat.score"
+        else:
+            record.signals[0]["value"] = 10**400
+            expected = "journal-entry: signals[0]: Signal 'github/stars' value"
+
+        db_path = state.paths.db_path
+        with pytest.raises(ValueError, match=re.escape(expected)):
+            write_database(
+                db_path,
+                state.entries,
+                state.records,
+                state.taxonomy,
+                generated_at="2026-12-16T12:00:00Z",
+            )
+        assert not db_path.exists(), label
+        assert list(db_path.parent.glob(".rua.sqlite.*.tmp")) == [], label
+
+
 def test_validate_repository_reports_changed_labels_and_errors(tmp_path: Path) -> None:
     """Validation returns changed summaries, labels, and blocking errors.
 
@@ -331,6 +596,116 @@ def test_validate_repository_reports_changed_labels_and_errors(tmp_path: Path) -
     )
     assert any("bad.yml" in message for message in bad_report.errors)
     assert any(item["status"] == "❌ invalid" for item in bad_report.changed)
+
+
+def test_cli_validation_json_and_build_reject_wrong_types(tmp_path: Path) -> None:
+    """Wrong YAML types produce JSON errors and block all build artifacts.
+
+    Args:
+        tmp_path: Pytest temporary directory.
+
+    Returns:
+        None: Asserts stable exit codes, field diagnostics, and no build outputs.
+
+    Examples:
+        ```python
+        test_cli_validation_json_and_build_reject_wrong_types(tmp_path)
+        ```
+    """
+    cases = (
+        (
+            "entry-source-list",
+            "entry",
+            ("source_type",),
+            [],
+            "Field 'source_type'",
+        ),
+        (
+            "entry-kind-map",
+            "entry",
+            ("kind",),
+            {},
+            "Field 'kind'",
+        ),
+        (
+            "entry-tags-list",
+            "entry",
+            ("tags",),
+            [[]],
+            "Field 'tags'",
+        ),
+        (
+            "metrics-level-list",
+            "metrics",
+            ("entries", "journal-entry", "heat", "level"),
+            [],
+            "heat.level",
+        ),
+        (
+            "metrics-signal-source-map",
+            "metrics",
+            ("entries", "journal-entry", "signals", 0, "source"),
+            {},
+            "Signal 'source'",
+        ),
+        (
+            "metrics-schema-scalar",
+            "metrics",
+            ("schema_version",),
+            True,
+            "Metrics 'schema_version'",
+        ),
+        (
+            "taxonomy-tags-list",
+            "taxonomy",
+            ("dimensions", "topic", "tags"),
+            [],
+            "Dimension 'topic' needs a non-empty 'tags' mapping.",
+        ),
+        (
+            "taxonomy-schema-scalar",
+            "taxonomy",
+            ("schema_version",),
+            True,
+            "Taxonomy 'schema_version'",
+        ),
+    )
+    for label, target, path, value, expected in cases:
+        root = make_repo(tmp_path / label)
+        if target == "entry":
+            payload_path = root / "data" / "entries" / "journal" / "journal-entry.yml"
+        elif target == "metrics":
+            payload_path = root / "data" / "metrics.yml"
+        else:
+            payload_path = root / "data" / "taxonomy.yml"
+        payload = yaml.safe_load(payload_path.read_text(encoding="utf-8"))
+        parent = payload
+        for key in path[:-1]:
+            parent = parent[key]
+        parent[path[-1]] = value
+        write_yaml(payload_path, payload)
+
+        stdout = io.StringIO()
+        with redirect_stdout(stdout):
+            validate_code = main(["--root", str(root), "validate", "--json"])
+        assert validate_code == 1, label
+        report = json.loads(stdout.getvalue())
+        assert report["ok"] is False, label
+        assert any(expected in message for message in report["errors"]), (
+            label,
+            expected,
+            report["errors"],
+        )
+
+        stderr = io.StringIO()
+        with redirect_stdout(io.StringIO()), redirect_stderr(stderr):
+            build_code = main(["--root", str(root), "build"])
+        assert build_code == 1, label
+        assert expected in stderr.getvalue(), (label, expected, stderr.getvalue())
+        assert not (root / "data" / "rua.sqlite").exists(), label
+        assert not (root / "data" / "exports").exists(), label
+        assert not (root / "README.md").exists(), label
+        assert not (root / "docs").exists(), label
 
 
 def test_load_repository_ignores_non_yaml_files(tmp_path: Path) -> None:

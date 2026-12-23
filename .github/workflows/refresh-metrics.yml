@@ -12,6 +12,7 @@ on:
 
 permissions:
   contents: write
+  pull-requests: write
   issues: write
 
 concurrency:
@@ -59,19 +60,53 @@ jobs:
       - name: Test
         run: pytest -q
 
-      - name: Commit and push refreshed metrics
+      - name: Detect refreshed changes
+        id: changes
+        shell: bash
+        run: |
+          git add data/metrics.yml data/rua.sqlite data/exports README.md docs/TAGS.md
+          if git diff --cached --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "Metrics are already current."
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Commit refresh branch
+        if: steps.changes.outputs.changed == 'true'
         shell: bash
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/metrics.yml data/rua.sqlite data/exports README.md docs/TAGS.md
-          if git diff --cached --quiet; then
-            echo "Metrics are already current."
-            exit 0
-          fi
+          git switch -C bot/refresh-metrics
           git commit -m "chore(metrics): refresh citations and social heat"
-          git pull --rebase origin main
-          git push origin main
+          git push --force origin bot/refresh-metrics
+
+      - name: Create or update pull request
+        if: steps.changes.outputs.changed == 'true'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          TITLE="chore(metrics): refresh citations and social heat ($(date -u +%F))"
+          BODY_FILE="$(mktemp)"
+          cat > "$BODY_FILE" <<EOF
+          ## Automated metrics refresh
+
+          - Workflow run: ${RUN_URL}
+
+          Validation and tests passed in this workflow. This pull request contains refreshed metrics and regenerated artifacts from the Refresh metrics workflow and requires human approval to merge under branch protection.
+
+          This pull request is updated in place on each run that produces changes. Pushing with GITHUB_TOKEN does not trigger pull_request workflows, so review this workflow run's validation and test steps.
+          EOF
+          PR_NUMBER="$(gh pr list --head bot/refresh-metrics --base main --state open --json number --jq '.[0].number // empty')"
+          if [ -n "$PR_NUMBER" ]; then
+            gh pr edit "$PR_NUMBER" --title "$TITLE" --body-file "$BODY_FILE"
+          else
+            gh pr create --base main --head bot/refresh-metrics --title "$TITLE" --body-file "$BODY_FILE"
+          fi
+          rm -f "$BODY_FILE"
 
       - name: Report automation failure
         if: failure()

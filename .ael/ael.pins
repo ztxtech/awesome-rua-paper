@@ -1,0 +1,968 @@
+{
+  "entities": {
+    "invariant.atomic_artifact_replace": {
+      "verifier_symbols": {
+        "tests::test_concurrency::test_atomic_text_write_preserves_permissions_and_respects_umask": {
+          "file": "tests/test_concurrency.py",
+          "signature_hash": "8864f9279b59a161a68a5d27bd89431c5fe1c808265482b89c653960591c3670",
+          "body_hash": "4eae7c87c25afc1a7a7f726d56b70a1757bb54265c84dd6db6f16756c2a2de3d"
+        },
+        "tests::test_concurrency::test_build_preserves_existing_artifact_permissions": {
+          "file": "tests/test_concurrency.py",
+          "signature_hash": "6d96d5eeca62bbd0338d5e77ae1b5f3a18f7c149c20f0041385bb7b2005ea673",
+          "body_hash": "5f7b90c6c30abdeb482deebb3ed30959870617199e660d9bdde14dd92e033e05"
+        },
+        "tests::test_concurrency::test_concurrent_writes_use_unique_temp_files": {
+          "file": "tests/test_concurrency.py",
+          "signature_hash": "bd2558f60eef35401ddb69a20b0f752c193613b1d6c8a1c2523229dd0ba951ad",
+          "body_hash": "c3e5d668d2522fbc8a6115aaf915ced7be5682051ff81ed132c3d2c0c36586fa"
+        },
+        "tests::test_metrics_refresh::test_refresh_atomic_write_failure_leaves_original_file": {
+          "file": "tests/test_metrics_refresh.py",
+          "signature_hash": "d3e7f84c20d1f5af024415f69fd9736df7279639bf9da1b85eb6c8ff33e110ff",
+          "body_hash": "e69ac735a848dfe1f9844de0c0f61ef276a5afa939a3749409dd671e6d752e81"
+        }
+      }
+    },
+    "invariant.build_validation_gate": {
+      "verifier_symbols": {
+        "tests::test_build::test_build_rejects_non_finite_metrics_before_exporting": {
+          "file": "tests/test_build.py",
+          "signature_hash": "898b688f6f21631b04c2d313c3fe71e29d2ed02a07536dc6025751c2c6bfeab6",
+          "body_hash": "72d794a8d812c690a121d4162fe1ae397c463a9dc5791799f45ab0cc98d0c6e4"
+        },
+        "tests::test_build::test_build_rejects_stale_heat_snapshot": {
+          "file": "tests/test_build.py",
+          "signature_hash": "0ed1aeb316b8b8953523dd03bf15968b71391298ed0ca8d1a1a4d4847f36000e",
+          "body_hash": "430f86e20fc38e9ccff7adc78a532fae14d9bf60fb83a54f081f4ea2f65cdcf0"
+        },
+        "tests::test_build::test_write_database_rejects_unrepresentable_metrics_before_creation": {
+          "file": "tests/test_build.py",
+          "signature_hash": "8ee0c273b959395433a4cc54580c7069ab3a139f65a6b1af8f06affa33b930e1",
+          "body_hash": "38f48f477034463b403f133c868664e7eaf250afb91c0d2d3981f31a54cc579d"
+        }
+      }
+    },
+    "invariant.default_metrics_for_missing": {
+      "verifier_symbols": {
+        "tests::test_build::test_build_synthesizes_zero_metrics_with_warning": {
+          "file": "tests/test_build.py",
+          "signature_hash": "1482ce1d349292ae9cdf94376d8427dc83fbf56ac9597a3b569b8f5873d25fbf",
+          "body_hash": "5add8db8564154934f01371b3b5d57ec60f0b8f6c15c27d4ba9b678c628fced7"
+        },
+        "tests::test_crawlers::test_heat_integration_and_offline_refresh": {
+          "file": "tests/test_crawlers.py",
+          "signature_hash": "4bfc5cce60b354fa5eebb17a0a0263f7806f4c2539abef1e61e5a7c83e250e5c",
+          "body_hash": "126a1e6d604dc5e09e285807b9994b2a7728a3ea331d2932c51c6459881f7432"
+        },
+        "tests::test_discover::test_discover_dry_run_and_metrics_defaults": {
+          "file": "tests/test_discover.py",
+          "signature_hash": "71c9fbcf03699a8acca053f33a1f3cea386e4f64b76e63fca91026d8f43a2719",
+          "body_hash": "2b0ef0bd7c4be299256129425a7fd3be15fe62a31c72421a57a920a90e048bdd"
+        }
+      }
+    },
+    "invariant.discovery_dry_run_no_writes": {
+      "verifier_symbols": {
+        "tests::test_discover::test_discover_dry_run_and_metrics_defaults": {
+          "file": "tests/test_discover.py",
+          "signature_hash": "71c9fbcf03699a8acca053f33a1f3cea386e4f64b76e63fca91026d8f43a2719",
+          "body_hash": "2b0ef0bd7c4be299256129425a7fd3be15fe62a31c72421a57a920a90e048bdd"
+        }
+      }
+    },
+    "invariant.discovery_filter_dedupe": {
+      "verifier_symbols": {
+        "tests::test_discover::test_dedupe_across_existing_and_candidates": {
+          "file": "tests/test_discover.py",
+          "signature_hash": "935fdd229c729f4f72c1da4f85d273e2af13fc0f360e84863a813290ed638982",
+          "body_hash": "813abfd976452b14e16eaa2920497def44dea1b33c7ca40b79f2647aae187e11"
+        }
+      }
+    },
+    "invariant.discovery_rollback": {
+      "verifier_symbols": {
+        "tests::test_discover::test_discover_rolls_back_entries_when_metrics_save_fails": {
+          "file": "tests/test_discover.py",
+          "signature_hash": "eb2b72488ca47a00d35bac1e1cbca41e0285d9b950329ab1c6e7c285b75e5b27",
+          "body_hash": "e4553774b9193a785504718e04d9b84379a27d0abe9fccfe2bc2377deacbb49b"
+        }
+      }
+    },
+    "invariant.generated_site_sync": {
+      "verifier_symbols": {
+        "tests::test_build::test_site_sync_removes_only_stale_generated_pages": {
+          "file": "tests/test_build.py",
+          "signature_hash": "9ba78617ffdc0b6d218d690a2d5ceb6f0d9a49035cb2352d3f9455806823df3f",
+          "body_hash": "1813ef7fbda69b97a45c7e8fb23aee035fa539f6a90889162ab977a4092271ee"
+        }
+      }
+    },
+    "invariant.graph_normalization": {
+      "verifier_symbols": {
+        "tests::test_graph_hook::test_normalise_graph_deduplicates_reciprocal_edges_and_caps_sizes": {
+          "file": "tests/test_graph_hook.py",
+          "signature_hash": "fa86ae663ad2f74db7d058093cf5a6ad9a290a063a2bf444068d6158e994ed4d",
+          "body_hash": "9324c166b40ec5088e8a7b1d3ce78b589901f9dd41c6be8ccdab5c581fe4dceb"
+        },
+        "tests::test_graph_hook::test_on_files_removes_only_generated_summary_after_literate_nav": {
+          "file": "tests/test_graph_hook.py",
+          "signature_hash": "d568c5303c514b803aabaf1e3120c115a42239cce78e518511626c38e299d3b5",
+          "body_hash": "c61c60917b4f4f882f9ecf9d2e804823dbde1edd9983dd9e375270c4c57d3aba"
+        },
+        "tests::test_graph_hook::test_post_build_rewrites_existing_graph_file": {
+          "file": "tests/test_graph_hook.py",
+          "signature_hash": "df38c08acf365fea050d4eaa8864c9c856cdde66b8ed95418a39dcde3b4a1ccc",
+          "body_hash": "09fdd7cf3d9b9e33d340c78b6832dc33a2eac6eb6c2da11c73f40b918e4b69dc"
+        }
+      }
+    },
+    "invariant.heat_matches_signals": {
+      "verifier_symbols": {
+        "tests::test_build::test_build_rejects_stale_heat_snapshot": {
+          "file": "tests/test_build.py",
+          "signature_hash": "0ed1aeb316b8b8953523dd03bf15968b71391298ed0ca8d1a1a4d4847f36000e",
+          "body_hash": "430f86e20fc38e9ccff7adc78a532fae14d9bf60fb83a54f081f4ea2f65cdcf0"
+        },
+        "tests::test_crawlers::test_heat_integration_and_offline_refresh": {
+          "file": "tests/test_crawlers.py",
+          "signature_hash": "4bfc5cce60b354fa5eebb17a0a0263f7806f4c2539abef1e61e5a7c83e250e5c",
+          "body_hash": "126a1e6d604dc5e09e285807b9994b2a7728a3ea331d2932c51c6459881f7432"
+        },
+        "tests::test_heat::test_compute_heat_example": {
+          "file": "tests/test_heat.py",
+          "signature_hash": "b6f35747161b6db520e82bcc3dc9b4cf59faff20d805defe057f8cef71f6f30d",
+          "body_hash": "86f233c073e488ddf9f0d8211d5c22c0ea0c4599d86cd07e22242f44c2befe41"
+        },
+        "tests::test_heat::test_heat_level_thresholds": {
+          "file": "tests/test_heat.py",
+          "signature_hash": "011bf3412d614d7dcd3dc31611aa4c165f5c72e8f8aeeeb3c82becc153bed5a7",
+          "body_hash": "17d0968110329ecae074a62f3f3cb501779edb963fe719e4032a4f2bf667ee31"
+        }
+      }
+    },
+    "invariant.manual_citation_priority": {
+      "verifier_symbols": {
+        "tests::test_crawlers::test_citation_refresh_upgrades_but_never_downgrades_source": {
+          "file": "tests/test_crawlers.py",
+          "signature_hash": "d59a015b0f464143a30796db37e5feccfc738b6e9919e8efe8b89d284370854c",
+          "body_hash": "ca619133e181f2d4182ceffe6f25853a05be5f4478a1ea3fd10bab946e89a7db"
+        },
+        "tests::test_crawlers::test_manual_citations_and_non_targets_are_preserved": {
+          "file": "tests/test_crawlers.py",
+          "signature_hash": "6161c6e80b8eec18be9548d04d2e520527242789c468bf6d35748de554313204",
+          "body_hash": "cd15f2d3960b926bf72fac56151c5499ca8a37893fc82385f4af9a7481de79cc"
+        }
+      }
+    },
+    "invariant.markdown_escaping": {
+      "verifier_symbols": {
+        "tests::test_build::test_markdown_literal_text_neutralises_parser_syntax": {
+          "file": "tests/test_build.py",
+          "signature_hash": "578a2e7bf58f9f0721c0feb431a5f5611c10e959bbf851a735b08b55c5e41871",
+          "body_hash": "563a370ab29cb908ff9e22f95d0a95b8f2d8243e6d566570b8c6c8f2585d8b6d"
+        },
+        "tests::test_render::test_entry_table_keeps_escaped_venue_text_in_one_cell": {
+          "file": "tests/test_render.py",
+          "signature_hash": "c08fdc2b0abc90a501f5407650392a4a1a0d82269ec4f82285b0bb4c7d469ebc",
+          "body_hash": "5aa5da33544af960c86cc6be274999fb27b6daa2af32c5f57c2e361aa507b382"
+        },
+        "tests::test_render::test_entry_table_preserves_trusted_links_with_hostile_free_text": {
+          "file": "tests/test_render.py",
+          "signature_hash": "435e98355f62dfbf6d47848f434b4d185a5c4e677c74f7d1bf19da0c149a3b7d",
+          "body_hash": "14ba658e47a830cc4c8049b3c4d4315b6b3ea75873491b25d6567ec5c023ca9f"
+        },
+        "tests::test_render::test_entry_table_renders_free_text_literally": {
+          "file": "tests/test_render.py",
+          "signature_hash": "5ffdcaf3e711bb25c8216dba2639ad718b4da43247081fa896f3508477329eee",
+          "body_hash": "57daabbc108fb0f874a4bb1c54157b43b00d96b728ffe53518cb5b72ed0dcde4"
+        }
+      }
+    },
+    "invariant.numeric_storage_bounds": {
+      "verifier_symbols": {
+        "tests::test_build::test_build_rejects_non_finite_metrics_before_exporting": {
+          "file": "tests/test_build.py",
+          "signature_hash": "898b688f6f21631b04c2d313c3fe71e29d2ed02a07536dc6025751c2c6bfeab6",
+          "body_hash": "72d794a8d812c690a121d4162fe1ae397c463a9dc5791799f45ab0cc98d0c6e4"
+        },
+        "tests::test_build::test_write_database_rejects_unrepresentable_metrics_before_creation": {
+          "file": "tests/test_build.py",
+          "signature_hash": "8ee0c273b959395433a4cc54580c7069ab3a139f65a6b1af8f06affa33b930e1",
+          "body_hash": "38f48f477034463b403f133c868664e7eaf250afb91c0d2d3981f31a54cc579d"
+        },
+        "tests::test_heat::test_validate_metrics_record_rejects_citation_count_above_sqlite_integer": {
+          "file": "tests/test_heat.py",
+          "signature_hash": "fc6db86261be9e62375220ab94d4e5e444c2ebf6e47a369ae54f4a3f7527d766",
+          "body_hash": "1172e1d57aa4626746a2a977ab7df87e11c1116a486cdaffa88fb898e3fa5f22"
+        },
+        "tests::test_heat::test_validate_signal_rejects_non_finite_values": {
+          "file": "tests/test_heat.py",
+          "signature_hash": "4c2eff7adb5148b613e96b7cbda0301cbf3261cad7404d039d2eaee84b245a81",
+          "body_hash": "d5fa1266c998627815dc54f24b1b6144050f6336c2e5a677fe7d05587c3b6212"
+        },
+        "tests::test_heat::test_validate_signal_rejects_values_above_sqlite_real_range": {
+          "file": "tests/test_heat.py",
+          "signature_hash": "c0acceb6cb35e735d5beb145c13c06bfb97fc55ea7e551baa31df40783e0a24b",
+          "body_hash": "230dc25f8682e7ae1edd1b855c289d739fec7529878e0f1159445d6b792488e8"
+        }
+      }
+    },
+    "invariant.offline_refresh_no_network": {
+      "verifier_symbols": {
+        "tests::test_crawlers::test_heat_integration_and_offline_refresh": {
+          "file": "tests/test_crawlers.py",
+          "signature_hash": "4bfc5cce60b354fa5eebb17a0a0263f7806f4c2539abef1e61e5a7c83e250e5c",
+          "body_hash": "126a1e6d604dc5e09e285807b9994b2a7728a3ea331d2932c51c6459881f7432"
+        }
+      }
+    },
+    "invariant.optimistic_metrics_merge": {
+      "verifier_symbols": {
+        "tests::test_discover::test_discover_conflicts_when_target_metrics_change_after_snapshot": {
+          "file": "tests/test_discover.py",
+          "signature_hash": "7fbf2964d49ff4ccb658eb78fa7e5c0646340e5c8478a72192db48e4ff7ac305",
+          "body_hash": "6654aa2ec07277c6e296d09eb201d7ed3c955b9fe0c1a757d754f82bb7d8dbc6"
+        },
+        "tests::test_discover::test_discover_preserves_non_target_metrics_change_after_snapshot": {
+          "file": "tests/test_discover.py",
+          "signature_hash": "0d9fc564824f6f1eb55b67cc98003e5a40c92a7eec973484afdef93ff9a95778",
+          "body_hash": "b4f6dc1e019c2edf579166fc06504876c4c246c172f4769422bb14815b4c95b0"
+        },
+        "tests::test_metrics_refresh::test_refresh_conflicts_when_target_changes_during_fetch": {
+          "file": "tests/test_metrics_refresh.py",
+          "signature_hash": "060caaaab36a2f754226be2104791e75ef84268d822fe2175923a7082b24ae5a",
+          "body_hash": "207dbf3b553935a42642c34916c3fdc4b5e559024889c77a7d817965b6067e5e"
+        },
+        "tests::test_metrics_refresh::test_refresh_preserves_non_target_edit_made_during_fetch": {
+          "file": "tests/test_metrics_refresh.py",
+          "signature_hash": "86d8d075a37e86e41cd04a99e27d9757dfd6c44755f994c9b7dc8327559e88ca",
+          "body_hash": "91e7f11aa687548db10623363be0f91a031cbbd0eb5e31ba96ee89f30f67dbf8"
+        },
+        "tests::test_metrics_refresh::test_save_metrics_rejects_stale_whole_file_snapshot": {
+          "file": "tests/test_metrics_refresh.py",
+          "signature_hash": "496da3170158769aa1500ab0ba3b9ebdb4e56622c70cc882fa6d95c95be212c6",
+          "body_hash": "ef7c8cf477f40fa8aebca3a2b68b799c4a06a1c3b9fbac773691e2034b877b2e"
+        }
+      }
+    },
+    "invariant.read_only_queries": {
+      "verifier_symbols": {
+        "tests::test_cli::test_cli_query_preserves_phrases_operators_and_hyphen_terms": {
+          "file": "tests/test_cli.py",
+          "signature_hash": "2f33a8a5e919accdbee9f00125339b77c2a78bfdceacb005020ea2cd07445b54",
+          "body_hash": "48af490f8ca2427e44a403ecd6ef15c2d026ab5e53fe533a0ddb5e4e1be06adb"
+        },
+        "tests::test_cli::test_cli_query_reports_malformed_search_as_error": {
+          "file": "tests/test_cli.py",
+          "signature_hash": "c74ec2bc488c66f79c3e3ae196760d8bc3d9a892ca51516fcab0b601bd962170",
+          "body_hash": "174be25848d1ab91c499a296a480bc6e71a9fca4ee28dd957ab4cf51e4f56309"
+        }
+      }
+    },
+    "invariant.serialized_repository_writes": {
+      "verifier_symbols": {
+        "tests::test_atomic_lock::test_repository_lock_serializes_processes": {
+          "file": "tests/test_atomic_lock.py",
+          "signature_hash": "b6478ba14ac70d4a1e13002c6529259a810d7579bcc1bf8625125491896d8fd0",
+          "body_hash": "026a5584b62b7289dfedd6d3cea7c881231515681eb1b5ecbbd0fd9b77895c0a"
+        },
+        "tests::test_concurrency::test_concurrent_full_builds_leave_one_consistent_snapshot": {
+          "file": "tests/test_concurrency.py",
+          "signature_hash": "5eb488e692d4f7ce7dcd42e47330f99fe75146f84b91beb8f83cc05209e71417",
+          "body_hash": "35e54d5e90dfa29989f80341cb182d36c0d83fedefecdce70a385330699d45fc"
+        },
+        "tests::test_concurrency::test_discover_waits_for_build_lock_and_preserves_data": {
+          "file": "tests/test_concurrency.py",
+          "signature_hash": "e0a7ac94d480585e028249e04ea1ed94f532de4dc955b0448eed3ae1ba07003a",
+          "body_hash": "d030c94791b44704e273a08a7ca89d158b5f1d65464ab507fec4fe3178f65fb1"
+        },
+        "tests::test_metrics_refresh::test_discover_and_refresh_preserve_both_updates": {
+          "file": "tests/test_metrics_refresh.py",
+          "signature_hash": "30b3750c8c62b2b06317edea12eda1b84b192cac5606459c7e60b10a27d39751",
+          "body_hash": "591f573bd71f95dc555c886768adc67ecdac4b70fa562d2d9c8c9ec1f7ebf4df"
+        }
+      }
+    },
+    "invariant.source_failure_isolation": {
+      "verifier_symbols": {
+        "tests::test_crawlers::test_crossref_when_semantic_scholar_batch_fails": {
+          "file": "tests/test_crawlers.py",
+          "signature_hash": "f35883015306a89ef040d1f6ac85afedb213cad17d91d1c1e5d3743826090e4e",
+          "body_hash": "0b8be5d574025a0012cfbd99bcc33961a7fc752ebc6ab3bdba3395e27ba987a0"
+        }
+      }
+    },
+    "invariant.unique_entries": {
+      "verifier_symbols": {
+        "tests::test_discover::test_dedupe_across_existing_and_candidates": {
+          "file": "tests/test_discover.py",
+          "signature_hash": "935fdd229c729f4f72c1da4f85d273e2af13fc0f360e84863a813290ed638982",
+          "body_hash": "813abfd976452b14e16eaa2920497def44dea1b33c7ca40b79f2647aae187e11"
+        },
+        "tests::test_models::test_find_duplicate_errors": {
+          "file": "tests/test_models.py",
+          "signature_hash": "72ebfb814afaaf82fbb075a82aca1e0e5becc726375675c6120bd3c223c2da42",
+          "body_hash": "5912b4a199b2dd34dcce1b3ccc7f900fa97cd5cd49b899f38ea1f263c857e736"
+        },
+        "tests::test_models::test_validate_entry_rejects_bad_links_and_id_mismatch": {
+          "file": "tests/test_models.py",
+          "signature_hash": "afc262bb28c2707999440733b634dba57eb897b4d1ae89f67ae24b9ddd458b5c",
+          "body_hash": "38fd0eb98846303656287ca56e14164d9c5440c1164a10dfc13c100dd0cf6a36"
+        }
+      }
+    },
+    "operation.atomic_io::replace_atomic": {
+      "signatures": {
+        "src::rua_awesome::atomic::replace_atomic": {
+          "file": "src/rua_awesome/atomic.py",
+          "signature_hash": "fac72b029f80d0f1e7191903a508a2e5a91ff3a85496a4a2534e02c143166bc4"
+        }
+      },
+      "verifier_symbols": {
+        "tests::test_concurrency::test_build_preserves_existing_artifact_permissions": {
+          "file": "tests/test_concurrency.py",
+          "signature_hash": "6d96d5eeca62bbd0338d5e77ae1b5f3a18f7c149c20f0041385bb7b2005ea673",
+          "body_hash": "5f7b90c6c30abdeb482deebb3ed30959870617199e660d9bdde14dd92e033e05"
+        }
+      }
+    },
+    "operation.atomic_io::repository_lock": {
+      "signatures": {
+        "src::rua_awesome::atomic::repository_lock": {
+          "file": "src/rua_awesome/atomic.py",
+          "signature_hash": "5dff6484e27ee9ded0a741f8a4d6e55344ef8f937553f6ddc01406aa890c964f"
+        }
+      },
+      "verifier_symbols": {
+        "tests::test_atomic_lock::test_repository_lock_serializes_processes": {
+          "file": "tests/test_atomic_lock.py",
+          "signature_hash": "b6478ba14ac70d4a1e13002c6529259a810d7579bcc1bf8625125491896d8fd0",
+          "body_hash": "026a5584b62b7289dfedd6d3cea7c881231515681eb1b5ecbbd0fd9b77895c0a"
+        },
+        "tests::test_concurrency::test_concurrent_full_builds_leave_one_consistent_snapshot": {
+          "file": "tests/test_concurrency.py",
+          "signature_hash": "5eb488e692d4f7ce7dcd42e47330f99fe75146f84b91beb8f83cc05209e71417",
+          "body_hash": "35e54d5e90dfa29989f80341cb182d36c0d83fedefecdce70a385330699d45fc"
+        }
+      }
+    },
+    "operation.atomic_io::write_text_atomic": {
+      "signatures": {
+        "src::rua_awesome::atomic::write_text_atomic": {
+          "file": "src/rua_awesome/atomic.py",
+          "signature_hash": "a1f8791e2be41a6d7f2c385c0fba0c5c23eca1679ef9bf61cc110288ec95d234"
+        }
+      },
+      "verifier_symbols": {
+        "tests::test_concurrency::test_atomic_text_write_preserves_permissions_and_respects_umask": {
+          "file": "tests/test_concurrency.py",
+          "signature_hash": "8864f9279b59a161a68a5d27bd89431c5fe1c808265482b89c653960591c3670",
+          "body_hash": "4eae7c87c25afc1a7a7f726d56b70a1757bb54265c84dd6db6f16756c2a2de3d"
+        },
+        "tests::test_concurrency::test_concurrent_writes_use_unique_temp_files": {
+          "file": "tests/test_concurrency.py",
+          "signature_hash": "bd2558f60eef35401ddb69a20b0f752c193613b1d6c8a1c2523229dd0ba951ad",
+          "body_hash": "c3e5d668d2522fbc8a6115aaf915ced7be5682051ff81ed132c3d2c0c36586fa"
+        }
+      }
+    },
+    "operation.build::build_all": {
+      "signatures": {
+        "src::rua_awesome::build::build_all": {
+          "file": "src/rua_awesome/build.py",
+          "signature_hash": "275633f545c3558dac97e1544d834e10dd848e53bfb1a31a19507e2372bd05bf"
+        }
+      },
+      "verifier_symbols": {
+        "tests::test_build::test_build_all_creates_sqlite_exports_readme_and_tags": {
+          "file": "tests/test_build.py",
+          "signature_hash": "e39d165023f1d805153fe9a7d3831dfa500e49e6add79057dc23548d9eb0d5d7",
+          "body_hash": "a5a473d6213582158f964d410232a6a224dfbb2bf1fdfb97a4241f9fa98ca9bf"
+        },
+        "tests::test_build::test_build_rejects_non_finite_metrics_before_exporting": {
+          "file": "tests/test_build.py",
+          "signature_hash": "898b688f6f21631b04c2d313c3fe71e29d2ed02a07536dc6025751c2c6bfeab6",
+          "body_hash": "72d794a8d812c690a121d4162fe1ae397c463a9dc5791799f45ab0cc98d0c6e4"
+        },
+        "tests::test_build::test_build_rejects_stale_heat_snapshot": {
+          "file": "tests/test_build.py",
+          "signature_hash": "0ed1aeb316b8b8953523dd03bf15968b71391298ed0ca8d1a1a4d4847f36000e",
+          "body_hash": "430f86e20fc38e9ccff7adc78a532fae14d9bf60fb83a54f081f4ea2f65cdcf0"
+        },
+        "tests::test_concurrency::test_concurrent_full_builds_leave_one_consistent_snapshot": {
+          "file": "tests/test_concurrency.py",
+          "signature_hash": "5eb488e692d4f7ce7dcd42e47330f99fe75146f84b91beb8f83cc05209e71417",
+          "body_hash": "35e54d5e90dfa29989f80341cb182d36c0d83fedefecdce70a385330699d45fc"
+        }
+      }
+    },
+    "operation.build::load_entries": {
+      "signatures": {
+        "src::rua_awesome::build::load_entries": {
+          "file": "src/rua_awesome/build.py",
+          "signature_hash": "e7a1c91d88c4f53e819e240866574ad6bacad039f4ca7ed163a3758c2f89a46b"
+        }
+      },
+      "verifier_symbols": {
+        "tests::test_build::test_load_repository_ignores_non_yaml_files": {
+          "file": "tests/test_build.py",
+          "signature_hash": "01c39b38ceae98c0dec617d4a8b7c4372df10197426c8846d115111498f426a8",
+          "body_hash": "56431874b594cb220afc5bcaef69b8cc7187daa728c06a6ad27e8db9538e3198"
+        }
+      }
+    },
+    "operation.build::load_repository": {
+      "signatures": {
+        "src::rua_awesome::build::load_repository": {
+          "file": "src/rua_awesome/build.py",
+          "signature_hash": "8f778fd23d27d24b8af958b57300e4053fbed1f0b34baf3560e77ee4706fe2dc"
+        }
+      },
+      "verifier_symbols": {
+        "tests::test_build::test_build_rejects_non_finite_metrics_before_exporting": {
+          "file": "tests/test_build.py",
+          "signature_hash": "898b688f6f21631b04c2d313c3fe71e29d2ed02a07536dc6025751c2c6bfeab6",
+          "body_hash": "72d794a8d812c690a121d4162fe1ae397c463a9dc5791799f45ab0cc98d0c6e4"
+        },
+        "tests::test_build::test_build_synthesizes_zero_metrics_with_warning": {
+          "file": "tests/test_build.py",
+          "signature_hash": "1482ce1d349292ae9cdf94376d8427dc83fbf56ac9597a3b569b8f5873d25fbf",
+          "body_hash": "5add8db8564154934f01371b3b5d57ec60f0b8f6c15c27d4ba9b678c628fced7"
+        }
+      }
+    },
+    "operation.build::write_entry_file": {
+      "signatures": {
+        "src::rua_awesome::build::write_text_atomic": {
+          "file": "src/rua_awesome/build.py",
+          "signature_hash": "43c97c06d22ef3171fed5ed11eee619ef2482f4afa9963d008af698d53cc3e99"
+        }
+      },
+      "verifier_symbols": {
+        "tests::test_discover::test_discover_dry_run_and_metrics_defaults": {
+          "file": "tests/test_discover.py",
+          "signature_hash": "71c9fbcf03699a8acca053f33a1f3cea386e4f64b76e63fca91026d8f43a2719",
+          "body_hash": "2b0ef0bd7c4be299256129425a7fd3be15fe62a31c72421a57a920a90e048bdd"
+        }
+      }
+    },
+    "operation.build::write_exports": {
+      "signatures": {
+        "src::rua_awesome::build::write_exports": {
+          "file": "src/rua_awesome/build.py",
+          "signature_hash": "1f45c65c98996f89ac54abd909255417ce6d38fa81286ea04e052c10e14a069d"
+        }
+      },
+      "verifier_symbols": {
+        "tests::test_build::test_build_all_creates_sqlite_exports_readme_and_tags": {
+          "file": "tests/test_build.py",
+          "signature_hash": "e39d165023f1d805153fe9a7d3831dfa500e49e6add79057dc23548d9eb0d5d7",
+          "body_hash": "a5a473d6213582158f964d410232a6a224dfbb2bf1fdfb97a4241f9fa98ca9bf"
+        },
+        "tests::test_build::test_build_export_is_strict_json": {
+          "file": "tests/test_build.py",
+          "signature_hash": "fa23885efea712f0d4d742332861823f2a6678367675ae1866ac1e83b4ca4ee7",
+          "body_hash": "42a5745543a32cc2585d86552b58cee4b62650ee9c3375cfebbdd7816deb4064"
+        }
+      }
+    },
+    "operation.cli::create_draft": {
+      "signatures": {
+        "src::rua_awesome::cli::command_new": {
+          "file": "src/rua_awesome/cli.py",
+          "signature_hash": "d7d3d4798c397b83b650c8dede3b0baa912bd5f37c9a3af43a264f3344323994"
+        }
+      },
+      "verifier_symbols": {
+        "tests::test_cli::test_cli_new_creates_valid_draft": {
+          "file": "tests/test_cli.py",
+          "signature_hash": "a94ee213ee3c67ef5a4d3efd39b61854836ed7e3de155e3d939c25e9fd658ee9",
+          "body_hash": "177b5b0de0d02040b37e7eb78c8cbea1edd216eebaa7450d00dbf313d29875d2"
+        },
+        "tests::test_cli::test_cli_new_rejects_absolute_explicit_id": {
+          "file": "tests/test_cli.py",
+          "signature_hash": "8ab486b9ab06652e76104b0acb98a1caa349b61ee5bff7d4c7fbff43897ccf6c",
+          "body_hash": "420be37370c8a3b011abf6b745d6fffb71cef5b60f56f50d50b936a1bac2e180"
+        },
+        "tests::test_cli::test_cli_new_rejects_invalid_explicit_id": {
+          "file": "tests/test_cli.py",
+          "signature_hash": "5378957f50bbe5f29d50613483de5005ab28742f0ca0c977a7c7bc4eb68f91be",
+          "body_hash": "4cc7b580f5845ad253dc7449062de0a9155424e9b5750b8ddc4efc0d3221aa19"
+        }
+      }
+    },
+    "operation.cli::query_dataset": {
+      "signatures": {
+        "src::rua_awesome::cli::query_rows": {
+          "file": "src/rua_awesome/cli.py",
+          "signature_hash": "b87194f54bc715a2399c51eabfbc4b1df0f46815f62b6df7cd304c8c79cd8bb9"
+        }
+      },
+      "verifier_symbols": {
+        "tests::test_cli::test_cli_query_filters_sort_limit_and_json": {
+          "file": "tests/test_cli.py",
+          "signature_hash": "aed8e11989a4281687532c24825ea7eb2ae9e3704d271117e231240d23509981",
+          "body_hash": "e4c4390d3ee483934891a70e3e55ce27d50337bdf7c010af8a8a054835ee08b0"
+        },
+        "tests::test_cli::test_cli_query_preserves_phrases_operators_and_hyphen_terms": {
+          "file": "tests/test_cli.py",
+          "signature_hash": "2f33a8a5e919accdbee9f00125339b77c2a78bfdceacb005020ea2cd07445b54",
+          "body_hash": "48af490f8ca2427e44a403ecd6ef15c2d026ab5e53fe533a0ddb5e4e1be06adb"
+        },
+        "tests::test_cli::test_cli_query_reports_malformed_search_as_error": {
+          "file": "tests/test_cli.py",
+          "signature_hash": "c74ec2bc488c66f79c3e3ae196760d8bc3d9a892ca51516fcab0b601bd962170",
+          "body_hash": "174be25848d1ab91c499a296a480bc6e71a9fca4ee28dd957ab4cf51e4f56309"
+        }
+      }
+    },
+    "operation.crawler_http::build_session": {
+      "signatures": {
+        "src::rua_awesome::crawlers::http::build_session": {
+          "file": "src/rua_awesome/crawlers/http.py",
+          "signature_hash": "a52334e0a0d2007ad4be3fec96da232f8ca8478b778e3a930407d13fdabb000f"
+        }
+      }
+    },
+    "operation.crawler_http::request_json": {
+      "signatures": {
+        "src::rua_awesome::crawlers::http::request_json": {
+          "file": "src/rua_awesome/crawlers/http.py",
+          "signature_hash": "50735e6bd42b49d540573c77c53f202b70740987e5568ce9e7f66c0fabcd17c8"
+        }
+      }
+    },
+    "operation.crawler_http::request_text": {
+      "signatures": {
+        "src::rua_awesome::crawlers::http::request_text": {
+          "file": "src/rua_awesome/crawlers/http.py",
+          "signature_hash": "0a5abd263a29466185926971900bf0f422bf0180b8eeeb3ec3aaf8c2691b2be0"
+        }
+      }
+    },
+    "operation.discovery::discover": {
+      "signatures": {
+        "src::rua_awesome::crawlers::discover::discover": {
+          "file": "src/rua_awesome/crawlers/discover.py",
+          "signature_hash": "0738d21baef1c99eaf3a109e08c450aaf452b118e8768c289a4d91f1fbe9d639"
+        }
+      },
+      "verifier_symbols": {
+        "tests::test_discover::test_concurrent_discovers_preserve_both_entries_and_metrics": {
+          "file": "tests/test_discover.py",
+          "signature_hash": "90b14cf151ffd8f0ffdf4c15d44a4ac3f2675aaa44b2fec2db455e722a77cb15",
+          "body_hash": "78bbbb46020fcb11d73439fc8af5968c26eda69bd1bf3e02a6ff68b5caa50cba"
+        },
+        "tests::test_discover::test_discover_conflicts_when_target_metrics_change_after_snapshot": {
+          "file": "tests/test_discover.py",
+          "signature_hash": "7fbf2964d49ff4ccb658eb78fa7e5c0646340e5c8478a72192db48e4ff7ac305",
+          "body_hash": "6654aa2ec07277c6e296d09eb201d7ed3c955b9fe0c1a757d754f82bb7d8dbc6"
+        },
+        "tests::test_discover::test_discover_dry_run_and_metrics_defaults": {
+          "file": "tests/test_discover.py",
+          "signature_hash": "71c9fbcf03699a8acca053f33a1f3cea386e4f64b76e63fca91026d8f43a2719",
+          "body_hash": "2b0ef0bd7c4be299256129425a7fd3be15fe62a31c72421a57a920a90e048bdd"
+        },
+        "tests::test_discover::test_discover_preserves_non_target_metrics_change_after_snapshot": {
+          "file": "tests/test_discover.py",
+          "signature_hash": "0d9fc564824f6f1eb55b67cc98003e5a40c92a7eec973484afdef93ff9a95778",
+          "body_hash": "b4f6dc1e019c2edf579166fc06504876c4c246c172f4769422bb14815b4c95b0"
+        },
+        "tests::test_discover::test_discover_rolls_back_entries_when_metrics_save_fails": {
+          "file": "tests/test_discover.py",
+          "signature_hash": "eb2b72488ca47a00d35bac1e1cbca41e0285d9b950329ab1c6e7c285b75e5b27",
+          "body_hash": "e4553774b9193a785504718e04d9b84379a27d0abe9fccfe2bc2377deacbb49b"
+        }
+      }
+    },
+    "operation.graph_hook::normalize_graph": {
+      "signatures": {
+        "scripts::mkdocs_graph::_normalise_graph": {
+          "file": "scripts/mkdocs_graph.py",
+          "signature_hash": "027bde86c9e090a2ea3fcc1d65413620e43fedf34255e4604acd36191914534d"
+        },
+        "scripts::mkdocs_graph::on_post_build": {
+          "file": "scripts/mkdocs_graph.py",
+          "signature_hash": "0e3c1e20343653ab19b6e5c1bc7974c28b89a7bbc02712e7466c2f93d8ad354c"
+        }
+      },
+      "verifier_symbols": {
+        "tests::test_graph_hook::test_normalise_graph_deduplicates_reciprocal_edges_and_caps_sizes": {
+          "file": "tests/test_graph_hook.py",
+          "signature_hash": "fa86ae663ad2f74db7d058093cf5a6ad9a290a063a2bf444068d6158e994ed4d",
+          "body_hash": "9324c166b40ec5088e8a7b1d3ce78b589901f9dd41c6be8ccdab5c581fe4dceb"
+        },
+        "tests::test_graph_hook::test_post_build_rewrites_existing_graph_file": {
+          "file": "tests/test_graph_hook.py",
+          "signature_hash": "df38c08acf365fea050d4eaa8864c9c856cdde66b8ed95418a39dcde3b4a1ccc",
+          "body_hash": "09fdd7cf3d9b9e33d340c78b6832dc33a2eac6eb6c2da11c73f40b918e4b69dc"
+        }
+      }
+    },
+    "operation.graph_hook::remove_navigation_source": {
+      "signatures": {
+        "scripts::mkdocs_graph::on_files": {
+          "file": "scripts/mkdocs_graph.py",
+          "signature_hash": "fee423a0a0546460ac7c343baac158344a8098837fd851cda514fba9a3a5cd93"
+        }
+      },
+      "verifier_symbols": {
+        "tests::test_graph_hook::test_on_files_removes_only_generated_summary_after_literate_nav": {
+          "file": "tests/test_graph_hook.py",
+          "signature_hash": "d568c5303c514b803aabaf1e3120c115a42239cce78e518511626c38e299d3b5",
+          "body_hash": "c61c60917b4f4f882f9ecf9d2e804823dbde1edd9983dd9e375270c4c57d3aba"
+        }
+      }
+    },
+    "operation.heat::compute_heat": {
+      "signatures": {
+        "src::rua_awesome::heat::compute_heat": {
+          "file": "src/rua_awesome/heat.py",
+          "signature_hash": "ed1156c53645e14d857b605752379a1cb9a5201f69b057d30331da2b79ecb47e"
+        }
+      },
+      "verifier_symbols": {
+        "tests::test_heat::test_compute_heat_example": {
+          "file": "tests/test_heat.py",
+          "signature_hash": "b6f35747161b6db520e82bcc3dc9b4cf59faff20d805defe057f8cef71f6f30d",
+          "body_hash": "86f233c073e488ddf9f0d8211d5c22c0ea0c4599d86cd07e22242f44c2befe41"
+        },
+        "tests::test_heat::test_compute_heat_rejects_non_finite_values": {
+          "file": "tests/test_heat.py",
+          "signature_hash": "7d26706a6ad43e72d82759684251f88a19f70087f1795d38d932f781dfd06db2",
+          "body_hash": "a66acf12682ca78448e8ebe7c0d94422ab95027eaadad4997281b965ae6997fc"
+        },
+        "tests::test_heat::test_heat_level_thresholds": {
+          "file": "tests/test_heat.py",
+          "signature_hash": "011bf3412d614d7dcd3dc31611aa4c165f5c72e8f8aeeeb3c82becc153bed5a7",
+          "body_hash": "17d0968110329ecae074a62f3f3cb501779edb963fe719e4032a4f2bf667ee31"
+        }
+      }
+    },
+    "operation.heat::validate_signal": {
+      "signatures": {
+        "src::rua_awesome::heat::validate_signal": {
+          "file": "src/rua_awesome/heat.py",
+          "signature_hash": "9254abbb412fa30801a462a21adba9c37672d4fce5366c4853b328180d9960ef"
+        }
+      },
+      "verifier_symbols": {
+        "tests::test_heat::test_validate_signal_rejects_bad_values": {
+          "file": "tests/test_heat.py",
+          "signature_hash": "63ce29573e187206e0588ff9c8de94639619f0729b356770512b8aef6db45805",
+          "body_hash": "55e0bea2e656ee4da7d6797fb38f16c48fa123eb3e59fe7982b5225eb44d7d51"
+        },
+        "tests::test_heat::test_validate_signal_rejects_values_above_sqlite_real_range": {
+          "file": "tests/test_heat.py",
+          "signature_hash": "c0acceb6cb35e735d5beb145c13c06bfb97fc55ea7e551baa31df40783e0a24b",
+          "body_hash": "230dc25f8682e7ae1edd1b855c289d739fec7529878e0f1159445d6b792488e8"
+        }
+      }
+    },
+    "operation.metrics_refresh::refresh_metrics": {
+      "signatures": {
+        "src::rua_awesome::crawlers::metrics::refresh_metrics": {
+          "file": "src/rua_awesome/crawlers/metrics.py",
+          "signature_hash": "ce525d0917994a9d7726299d5917e5af6a377f8727b0aeb17e1ce831dd8c819b"
+        }
+      },
+      "verifier_symbols": {
+        "tests::test_crawlers::test_citation_refresh_upgrades_but_never_downgrades_source": {
+          "file": "tests/test_crawlers.py",
+          "signature_hash": "d59a015b0f464143a30796db37e5feccfc738b6e9919e8efe8b89d284370854c",
+          "body_hash": "ca619133e181f2d4182ceffe6f25853a05be5f4478a1ea3fd10bab946e89a7db"
+        },
+        "tests::test_crawlers::test_heat_integration_and_offline_refresh": {
+          "file": "tests/test_crawlers.py",
+          "signature_hash": "4bfc5cce60b354fa5eebb17a0a0263f7806f4c2539abef1e61e5a7c83e250e5c",
+          "body_hash": "126a1e6d604dc5e09e285807b9994b2a7728a3ea331d2932c51c6459881f7432"
+        },
+        "tests::test_crawlers::test_manual_citations_and_non_targets_are_preserved": {
+          "file": "tests/test_crawlers.py",
+          "signature_hash": "6161c6e80b8eec18be9548d04d2e520527242789c468bf6d35748de554313204",
+          "body_hash": "cd15f2d3960b926bf72fac56151c5499ca8a37893fc82385f4af9a7481de79cc"
+        },
+        "tests::test_metrics_refresh::test_overlapping_only_refreshes_preserve_both_targets": {
+          "file": "tests/test_metrics_refresh.py",
+          "signature_hash": "5c39970d4bf13fb5b64c2e8b5dd1127187892e00ebb9271542f1f2b9da50495e",
+          "body_hash": "ba59e4321684c81c3ce33144b2aa02c5116abe29476e4363cd9ffcc0dae19b3a"
+        },
+        "tests::test_metrics_refresh::test_refresh_conflicts_when_target_changes_during_fetch": {
+          "file": "tests/test_metrics_refresh.py",
+          "signature_hash": "060caaaab36a2f754226be2104791e75ef84268d822fe2175923a7082b24ae5a",
+          "body_hash": "207dbf3b553935a42642c34916c3fdc4b5e559024889c77a7d817965b6067e5e"
+        },
+        "tests::test_metrics_refresh::test_refresh_preserves_non_target_edit_made_during_fetch": {
+          "file": "tests/test_metrics_refresh.py",
+          "signature_hash": "86d8d075a37e86e41cd04a99e27d9757dfd6c44755f994c9b7dc8327559e88ca",
+          "body_hash": "91e7f11aa687548db10623363be0f91a031cbbd0eb5e31ba96ee89f30f67dbf8"
+        },
+        "tests::test_metrics_refresh::test_refresh_rejects_invalid_merged_snapshot_without_writing": {
+          "file": "tests/test_metrics_refresh.py",
+          "signature_hash": "22b7d5bf0810063f99b5f5b16cd9200827e33de465406de39fe4f530a55be5f9",
+          "body_hash": "5c242efd063adc5778c2ecc0b566c15e848d3d7474b7124bd4a93abb190dae14"
+        }
+      }
+    },
+    "operation.metrics_store::load_metrics": {
+      "signatures": {
+        "src::rua_awesome::metrics::load_metrics": {
+          "file": "src/rua_awesome/metrics.py",
+          "signature_hash": "2aee1b96435796ad91bd5c25f8a4721229a41af2d0cfa2ac45e4716c410bb79d"
+        }
+      },
+      "verifier_symbols": {
+        "tests::test_build::test_build_rejects_stale_heat_snapshot": {
+          "file": "tests/test_build.py",
+          "signature_hash": "0ed1aeb316b8b8953523dd03bf15968b71391298ed0ca8d1a1a4d4847f36000e",
+          "body_hash": "430f86e20fc38e9ccff7adc78a532fae14d9bf60fb83a54f081f4ea2f65cdcf0"
+        },
+        "tests::test_heat::test_validate_metrics_record_rejects_non_finite_signal_value": {
+          "file": "tests/test_heat.py",
+          "signature_hash": "eb6853d4a15889e648e0b70ce918933c83fb9cb5ba6d3458e8a57290fac4d337",
+          "body_hash": "0f1b08005510fb088657978d94ec102276176ddb2ce0a1bcd391e85ec764ca8e"
+        }
+      }
+    },
+    "operation.metrics_store::merge_default_records": {
+      "signatures": {
+        "src::rua_awesome::metrics::merge_default_records": {
+          "file": "src/rua_awesome/metrics.py",
+          "signature_hash": "795ac6073e194e07699035bc9f8b2143096af4c3bb446176f1bed305abf7933c"
+        }
+      },
+      "verifier_symbols": {
+        "tests::test_build::test_build_synthesizes_zero_metrics_with_warning": {
+          "file": "tests/test_build.py",
+          "signature_hash": "1482ce1d349292ae9cdf94376d8427dc83fbf56ac9597a3b569b8f5873d25fbf",
+          "body_hash": "5add8db8564154934f01371b3b5d57ec60f0b8f6c15c27d4ba9b678c628fced7"
+        }
+      }
+    },
+    "operation.metrics_store::save_metrics": {
+      "signatures": {
+        "src::rua_awesome::metrics::save_metrics": {
+          "file": "src/rua_awesome/metrics.py",
+          "signature_hash": "9ea63e7b7ce645d1f1f2737cc0c29fa569a4f07dd0f6ff49938779b83f1d1ed1"
+        }
+      },
+      "verifier_symbols": {
+        "tests::test_metrics_refresh::test_refresh_atomic_write_failure_leaves_original_file": {
+          "file": "tests/test_metrics_refresh.py",
+          "signature_hash": "d3e7f84c20d1f5af024415f69fd9736df7279639bf9da1b85eb6c8ff33e110ff",
+          "body_hash": "e69ac735a848dfe1f9844de0c0f61ef276a5afa939a3749409dd671e6d752e81"
+        },
+        "tests::test_metrics_refresh::test_save_metrics_rejects_stale_whole_file_snapshot": {
+          "file": "tests/test_metrics_refresh.py",
+          "signature_hash": "496da3170158769aa1500ab0ba3b9ebdb4e56622c70cc882fa6d95c95be212c6",
+          "body_hash": "ef7c8cf477f40fa8aebca3a2b68b799c4a06a1c3b9fbac773691e2034b877b2e"
+        }
+      }
+    },
+    "operation.render::render_readme": {
+      "signatures": {
+        "src::rua_awesome::render::render_readme": {
+          "file": "src/rua_awesome/render.py",
+          "signature_hash": "13cbd03c90d5c98d635670d0f86824f50f7b52a4aef1067755e755c6086ac73c"
+        }
+      },
+      "verifier_symbols": {
+        "tests::test_render::test_entry_table_keeps_escaped_venue_text_in_one_cell": {
+          "file": "tests/test_render.py",
+          "signature_hash": "c08fdc2b0abc90a501f5407650392a4a1a0d82269ec4f82285b0bb4c7d469ebc",
+          "body_hash": "5aa5da33544af960c86cc6be274999fb27b6daa2af32c5f57c2e361aa507b382"
+        },
+        "tests::test_render::test_entry_table_preserves_trusted_links_with_hostile_free_text": {
+          "file": "tests/test_render.py",
+          "signature_hash": "435e98355f62dfbf6d47848f434b4d185a5c4e677c74f7d1bf19da0c149a3b7d",
+          "body_hash": "14ba658e47a830cc4c8049b3c4d4315b6b3ea75873491b25d6567ec5c023ca9f"
+        }
+      }
+    },
+    "operation.render::render_tags_doc": {
+      "signatures": {
+        "src::rua_awesome::render::render_tags_doc": {
+          "file": "src/rua_awesome/render.py",
+          "signature_hash": "c6f8d667f4a97b6801b061fc443533963d14208d5b09232e7903ce6e8ea3bd9a"
+        }
+      },
+      "verifier_symbols": {
+        "tests::test_build::test_build_all_creates_sqlite_exports_readme_and_tags": {
+          "file": "tests/test_build.py",
+          "signature_hash": "e39d165023f1d805153fe9a7d3831dfa500e49e6add79057dc23548d9eb0d5d7",
+          "body_hash": "a5a473d6213582158f964d410232a6a224dfbb2bf1fdfb97a4241f9fa98ca9bf"
+        }
+      }
+    },
+    "operation.render::render_validation_report": {
+      "signatures": {
+        "src::rua_awesome::render::render_validation_report": {
+          "file": "src/rua_awesome/render.py",
+          "signature_hash": "1e5fdaec47331732a8afb7d67fbdcc30ff0c3fecb99ffa34d710c40bf94a2d07"
+        }
+      },
+      "verifier_symbols": {
+        "tests::test_cli::test_cli_build_query_validate": {
+          "file": "tests/test_cli.py",
+          "signature_hash": "cc0b54ab6a14c867de37b4a6a951997c9bcbc188421792c49d8ccf670dc0e1e9",
+          "body_hash": "f37d5d32d06b85821dd2908547905e6228607754055b46b0449ba1617e9338a3"
+        }
+      }
+    },
+    "operation.site::write_site": {
+      "signatures": {
+        "src::rua_awesome::site::write_site": {
+          "file": "src/rua_awesome/site.py",
+          "signature_hash": "1c6956f6e1da28763a4798391db32103df8e119ba04fec2f61319b685dbda82e"
+        }
+      },
+      "verifier_symbols": {
+        "tests::test_build::test_build_creates_linked_and_graph_ready_site_pages": {
+          "file": "tests/test_build.py",
+          "signature_hash": "54bb3cd4caf4683fdfe6e87e23b9810989077b11007b8f9cecc4c0e2812e0bdc",
+          "body_hash": "3d5fcf21c2ce154c6a680ada2babd1603a1d7598a91627c5ecb087e54d7d0ff3"
+        },
+        "tests::test_build::test_site_sync_removes_only_stale_generated_pages": {
+          "file": "tests/test_build.py",
+          "signature_hash": "9ba78617ffdc0b6d218d690a2d5ceb6f0d9a49035cb2352d3f9455806823df3f",
+          "body_hash": "1813ef7fbda69b97a45c7e8fb23aee035fa539f6a90889162ab977a4092271ee"
+        }
+      }
+    },
+    "operation.source_fetchers::fetch_citations": {
+      "signatures": {
+        "src::rua_awesome::crawlers::citations::fetch_citations": {
+          "file": "src/rua_awesome/crawlers/citations.py",
+          "signature_hash": "bdf06b36af54cbc3f4a616b3762ed9b33c136fc9e42b6de9469418154c633ec3"
+        }
+      },
+      "verifier_symbols": {
+        "tests::test_crawlers::test_citation_batch_mapping_and_crossref_fallback": {
+          "file": "tests/test_crawlers.py",
+          "signature_hash": "a3191130d2ce07741b61072edac82b956f4cac0a3ac20c59326245e90d3dcf3b",
+          "body_hash": "60bd114aa265edd07d0d71fac9a61347115eba967ea4a318a29b42b124f64b31"
+        },
+        "tests::test_crawlers::test_crossref_when_semantic_scholar_batch_fails": {
+          "file": "tests/test_crawlers.py",
+          "signature_hash": "f35883015306a89ef040d1f6ac85afedb213cad17d91d1c1e5d3743826090e4e",
+          "body_hash": "0b8be5d574025a0012cfbd99bcc33961a7fc752ebc6ab3bdba3395e27ba987a0"
+        },
+        "tests::test_crawlers::test_semantic_scholar_mapping_uses_batch_ids": {
+          "file": "tests/test_crawlers.py",
+          "signature_hash": "2ef7ebe472d0849fd7bdb28942c6882a3c9d672961d52097f2c4417c533c5bbd",
+          "body_hash": "791017e63fe35167d2c2125ae934ff509be06fd88e09003efa587cd8a36d920a"
+        }
+      }
+    },
+    "operation.source_fetchers::fetch_social_signals": {
+      "signatures": {
+        "src::rua_awesome::crawlers::bilibili::fetch_bilibili": {
+          "file": "src/rua_awesome/crawlers/bilibili.py",
+          "signature_hash": "fd0fccadb62f45a290f68c398edfe285e49a5ea237bab2cf86bad8d6be39e06f"
+        },
+        "src::rua_awesome::crawlers::github::fetch_github": {
+          "file": "src/rua_awesome/crawlers/github.py",
+          "signature_hash": "3f89679ce250f5ea6ac1eeb68cf8c08b1118828fa52ecb95fe66c20693beebd0"
+        },
+        "src::rua_awesome::crawlers::hackernews::fetch_hackernews": {
+          "file": "src/rua_awesome/crawlers/hackernews.py",
+          "signature_hash": "509bc17455dfc77afead5cef65e890c9b075dd285059a86609c898ac23e975ae"
+        },
+        "src::rua_awesome::crawlers::huggingface::fetch_huggingface": {
+          "file": "src/rua_awesome/crawlers/huggingface.py",
+          "signature_hash": "a0ce938cc76d1901aed76464cd56c4af9304743093cd022cc3f9e32518b96b60"
+        },
+        "src::rua_awesome::crawlers::reddit::fetch_reddit": {
+          "file": "src/rua_awesome/crawlers/reddit.py",
+          "signature_hash": "8ae0c1a1bbbc64ce9b80a61255320f2c4f13dcef53b3eb4bbda67d3637d34290"
+        },
+        "src::rua_awesome::crawlers::x::fetch_x": {
+          "file": "src/rua_awesome/crawlers/x.py",
+          "signature_hash": "d3c5fb04523ea676a00a89aba4829c665a0d350c75f84bd4a3661efabacc3530"
+        },
+        "src::rua_awesome::crawlers::youtube::fetch_youtube": {
+          "file": "src/rua_awesome/crawlers/youtube.py",
+          "signature_hash": "639771ebefdaf1a2dc270c819c672de85d2f9e55249de5c72174742636cf85ee"
+        }
+      },
+      "verifier_symbols": {
+        "tests::test_crawlers::test_bilibili_json_parsing": {
+          "file": "tests/test_crawlers.py",
+          "signature_hash": "44f1e096e31cb16d735352c7aac29335256ad38835fac2d3911f70b92092001e",
+          "body_hash": "1e641d45bea1d0e65756418417051a5fd89083e1aed8625fda995853af56839f"
+        },
+        "tests::test_crawlers::test_fxtwitter_mapping": {
+          "file": "tests/test_crawlers.py",
+          "signature_hash": "0d40468fbb4d6662ff8d81795cccda261306b3a6c145cbff8b3c6e16ccb50c1f",
+          "body_hash": "cb1e1b33ce5da3c0a2c2d6928d88b7c3853097bcf3fb764c92c59c09e861e8c4"
+        },
+        "tests::test_crawlers::test_github_url_extraction": {
+          "file": "tests/test_crawlers.py",
+          "signature_hash": "d4fe39944a23df048d0f5f8f1727154de1b44dc6f69ecfe50fefa0c1b606e9e7",
+          "body_hash": "e6d21716cc4e70280b3c43a8862ed853e6936587655ce4455f831c8f4c7c2a56"
+        },
+        "tests::test_crawlers::test_hn_matching_and_parsing": {
+          "file": "tests/test_crawlers.py",
+          "signature_hash": "bf5d486bd552b48e8dd050833300e57630d013b8ea04212289b2e7eece816ba1",
+          "body_hash": "6f7ce923e31f8f9e5d4a5788e9bd337d602cdb7eb95beeb6a2889f99a2fabbed"
+        },
+        "tests::test_crawlers::test_huggingface_json_parsing": {
+          "file": "tests/test_crawlers.py",
+          "signature_hash": "e133f9b5d10cdde54074f2dab8e7d9c883953e2746b2a6607b842acde6b68bed",
+          "body_hash": "df11f2b46ad72cf820c1dddbfb66f579d8ab658b86fe1c5c1e4d609ee8ed5fb2"
+        },
+        "tests::test_crawlers::test_reddit_json_parsing": {
+          "file": "tests/test_crawlers.py",
+          "signature_hash": "4e12b879efdf96ef432ac11edbdebe61a3835fcb1c7e4b75b1a0004856eb163f",
+          "body_hash": "5c084550a7fdd2748c18453a7ca80eb8a212fcf79a1642b226080c0a2133d83c"
+        },
+        "tests::test_crawlers::test_youtube_html_parsing": {
+          "file": "tests/test_crawlers.py",
+          "signature_hash": "a09da57e555bdc63ce247c9b0f57bb4ccd89f00ec8bc3e7bd781cf8de7028a70",
+          "body_hash": "048867c945e7f9a2123ee43d7312661d20893dfb4b128d423d26a813b357f6b3"
+        }
+      }
+    },
+    "operation.store::write_database": {
+      "signatures": {
+        "src::rua_awesome::store::write_database": {
+          "file": "src/rua_awesome/store.py",
+          "signature_hash": "6e8735f8d8accc604f41f4ebdbe9644cd1c43605e263fc2a60f5a22e11bc7006"
+        }
+      },
+      "verifier_symbols": {
+        "tests::test_build::test_build_all_creates_sqlite_exports_readme_and_tags": {
+          "file": "tests/test_build.py",
+          "signature_hash": "e39d165023f1d805153fe9a7d3831dfa500e49e6add79057dc23548d9eb0d5d7",
+          "body_hash": "a5a473d6213582158f964d410232a6a224dfbb2bf1fdfb97a4241f9fa98ca9bf"
+        },
+        "tests::test_build::test_write_database_rejects_unrepresentable_metrics_before_creation": {
+          "file": "tests/test_build.py",
+          "signature_hash": "8ee0c273b959395433a4cc54580c7069ab3a139f65a6b1af8f06affa33b930e1",
+          "body_hash": "38f48f477034463b403f133c868664e7eaf250afb91c0d2d3981f31a54cc579d"
+        }
+      }
+    },
+    "operation.validation::validate_repository": {
+      "signatures": {
+        "src::rua_awesome::validate::validate_repository": {
+          "file": "src/rua_awesome/validate.py",
+          "signature_hash": "4cc5e8f6d2a8b2c4c4105bdd9acf49d649ccf68e8c5d6039fe7d6df7f8df56e5"
+        }
+      },
+      "verifier_symbols": {
+        "tests::test_build::test_validate_repository_reports_changed_labels_and_errors": {
+          "file": "tests/test_build.py",
+          "signature_hash": "ec7712794bd60e172439a6bee26a775b302f9bae6d467368734caebda2313b4d",
+          "body_hash": "253d4fb39de3c5ab0394d879ed22bfed87909fb1dc8edfbd400aa536698f0972"
+        },
+        "tests::test_cli::test_cli_validate_reports_failure_for_invalid_entry": {
+          "file": "tests/test_cli.py",
+          "signature_hash": "68c83a81f701a0f96462162a736c4d9bcf00a0561de9bf57e91cfd894d327a8c",
+          "body_hash": "31d7367f13e6d749e65f79e7527724ca5776d6b9f4889bb0768764b38ea19db3"
+        }
+      }
+    }
+  }
+}

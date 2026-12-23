@@ -17,6 +17,7 @@ from typing import Any
 
 import yaml
 
+from .atomic import write_text_atomic
 from .config import REPO_URL, RepoPaths
 from .metrics import MetricsRecord
 from .models import SOURCE_SECTIONS, SOURCE_TYPES, Entry
@@ -69,10 +70,7 @@ def _write_text(path: Path, text: str) -> None:
         _write_text(Path("docs/index.md"), "# Home")
         ```
     """
-    path.parent.mkdir(parents=True, exist_ok=True)
-    tmp_path = path.with_name(path.name + ".tmp")
-    tmp_path.write_text(text, encoding="utf-8", newline="\n")
-    tmp_path.replace(path)
+    write_text_atomic(path, text)
 
 
 def _html(value: Any) -> str:
