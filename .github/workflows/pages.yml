@@ -44,7 +44,7 @@ jobs:
           cache-dependency-path: pyproject.toml
 
       - name: Configure Pages
-        uses: actions/configure-pages@v5
+        uses: actions/configure-pages@v6
 
       - name: Install documentation dependencies
         run: python -m pip install -e '.[docs]'
