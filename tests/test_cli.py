@@ -820,6 +820,76 @@ def test_cli_validate_and_build_export_normalized_derived_arxiv(tmp_path: Path) 
     assert sqlite_rows["derived-entry"] == "2610.12345v1"
     assert sqlite_rows["cli-entry"] == "2612.00009"
 
+
+def test_cli_validate_accepts_distinct_legacy_arxiv_ids(tmp_path: Path) -> None:
+    """Real CLI validation keeps distinct legacy solv-int arXiv ids apart.
+
+    Args:
+        tmp_path: Pytest temporary directory.
+
+    Returns:
+        None: Asserts distinct archive ids pass and version-only duplicates fail.
+
+    Examples:
+        ```python
+        test_cli_validate_accepts_distinct_legacy_arxiv_ids(tmp_path)
+        ```
+    """
+    root = make_cli_repo(tmp_path)
+    entry_path = root / "data" / "entries" / "journal" / "cli-entry.yml"
+    base = yaml.safe_load(entry_path.read_text(encoding="utf-8"))
+    entry_path.unlink()
+    for entry_id, arxiv, url, day in (
+        (
+            "solv-paper-1",
+            "solv-int/0001001",
+            "https://arxiv.org/abs/solv-int/0001001",
+            "2000-01-01",
+        ),
+        (
+            "solv-paper-2",
+            "solv-int/0001002",
+            "https://arxiv.org/abs/solv-int/0001002",
+            "2000-01-02",
+        ),
+    ):
+        payload = dict(base)
+        payload.update(
+            {
+                "id": entry_id,
+                "title": f"Legacy Archive Entry {entry_id}",
+                "arxiv": arxiv,
+                "url": url,
+                "date": day,
+                "tldr": f"Legacy archive entry {entry_id} that ends with a period.",
+            }
+        )
+        (root / "data" / "entries" / "journal" / f"{entry_id}.yml").write_text(
+            yaml.safe_dump(payload, sort_keys=False, allow_unicode=True), encoding="utf-8"
+        )
+
+    validate = _run_cli(root, "validate", "--json")
+    assert validate.returncode == 0
+    assert validate.stderr == ""
+    report = json.loads(validate.stdout)
+    assert report["ok"] is True
+    assert report["errors"] == []
+
+    duplicate_path = root / "data" / "entries" / "journal" / "solv-paper-2.yml"
+    duplicate = yaml.safe_load(duplicate_path.read_text(encoding="utf-8"))
+    duplicate["arxiv"] = "solv-int/0001001v2"
+    duplicate_path.write_text(
+        yaml.safe_dump(duplicate, sort_keys=False, allow_unicode=True), encoding="utf-8"
+    )
+    rejected = _run_cli(root, "validate", "--json")
+    assert rejected.returncode == 1
+    assert rejected.stderr == ""
+    rejected_report = json.loads(rejected.stdout)
+    assert rejected_report["ok"] is False
+    assert len(rejected_report["errors"]) == 1
+    assert "Duplicate arXiv id solv-int/0001001" in rejected_report["errors"][0]
+
+
 @pytest.mark.parametrize(
     "bad_url",
     [

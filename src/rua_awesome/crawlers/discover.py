@@ -17,14 +17,20 @@ import yaml
 from .. import build, metrics
 from ..atomic import repository_lock
 from ..config import RepoPaths
-from ..models import Entry, ValidationError, normalize_url, slugify, split_sentences
+from ..models import (
+    Entry,
+    ValidationError,
+    normalize_url,
+    slugify,
+    split_sentences,
+    strip_arxiv_version,
+)
 from ..taxonomy import Taxonomy, load_taxonomy
 from .http import CrawlerError, build_session, request_text
 
 ARXIV_FEED_URL = "https://export.arxiv.org/api/query"
 ARXIV_FALLBACK_URL = "http://export.arxiv.org/api/query"
 ATOM_NS = "{http://www.w3.org/2005/Atom}"
-ARXIV_VERSION_PATTERN = re.compile(r"v\d+$")
 ARXIV_ID_PATTERN = re.compile(r"arxiv\.org/(?:abs|pdf)/([^?#]+)", re.IGNORECASE)
 TOKEN_PATTERN = re.compile(r"[a-z0-9]+")
 ARXIV_QUERIES = (
@@ -85,23 +91,6 @@ def _collapse_whitespace(text: str) -> str:
         ```
     """
     return re.sub(r"\s+", " ", text).strip()
-
-
-def strip_arxiv_version(arxiv_id: str) -> str:
-    """Remove an arXiv version suffix from an identifier or URL path segment.
-
-    Args:
-        arxiv_id: Identifier such as ``2612.12345v2``.
-
-    Returns:
-        str: Base identifier without a trailing version.
-
-    Examples:
-        ```python
-        base = strip_arxiv_version("2612.12345v2")
-        ```
-    """
-    return ARXIV_VERSION_PATTERN.sub("", arxiv_id.strip())
 
 
 def arxiv_id_from_url(url: str) -> str | None:

@@ -14,6 +14,7 @@ from rua_awesome.models import (
     parse_entry,
     slugify,
     split_sentences,
+    strip_arxiv_version,
     validate_entry,
 )
 
@@ -671,6 +672,111 @@ def test_find_duplicate_errors() -> None:
     assert "Duplicate entry id" in joined
     assert "Duplicate URL" in joined
     assert "Duplicate arXiv id" in joined
+
+
+def test_strip_arxiv_version_removes_only_trailing_marker() -> None:
+    """Only a trailing v<digits> suffix is stripped from arXiv ids.
+
+    Returns:
+        None: Asserts new-style and legacy archive ids keep their base form.
+
+    Examples:
+        ```python
+        test_strip_arxiv_version_removes_only_trailing_marker()
+        ```
+    """
+    assert strip_arxiv_version("2610.12345v2") == "2610.12345"
+    assert strip_arxiv_version("2610.12345") == "2610.12345"
+    assert strip_arxiv_version("solv-int/0001001") == "solv-int/0001001"
+    assert strip_arxiv_version("solv-int/0001001v3") == "solv-int/0001001"
+
+
+def test_find_duplicate_errors_accepts_distinct_legacy_arxiv_ids() -> None:
+    """Legacy archive ids sharing a prefix are not reported as duplicates.
+
+    Returns:
+        None: Asserts distinct solv-int identifiers pass duplicate detection.
+
+    Examples:
+        ```python
+        test_find_duplicate_errors_accepts_distinct_legacy_arxiv_ids()
+        ```
+    """
+    first = Entry(
+        id="solv-paper-1",
+        source_type="journal",
+        kind="paper",
+        title="First Legacy Archive Entry",
+        authors=("A",),
+        date="2000-01-01",
+        venue="arXiv",
+        venue_type="preprint",
+        url="https://arxiv.org/abs/solv-int/0001001",
+        tldr="A first legacy archive entry that ends with a period.",
+        tags=("topic/robot-use-agents",),
+        arxiv="solv-int/0001001",
+    )
+    second = Entry(
+        id="solv-paper-2",
+        source_type="journal",
+        kind="paper",
+        title="Second Legacy Archive Entry",
+        authors=("B",),
+        date="2000-01-02",
+        venue="arXiv",
+        venue_type="preprint",
+        url="https://arxiv.org/abs/solv-int/0001002",
+        tldr="A second legacy archive entry that ends with a period.",
+        tags=("topic/robot-use-agents",),
+        arxiv="solv-int/0001002",
+    )
+    assert find_duplicate_errors([first, second]) == []
+
+
+def test_find_duplicate_errors_reports_version_only_arxiv_duplicates() -> None:
+    """Ids differing only by a trailing version marker stay duplicates.
+
+    Returns:
+        None: Asserts new-style and legacy base ids collide after stripping.
+
+    Examples:
+        ```python
+        test_find_duplicate_errors_reports_version_only_arxiv_duplicates()
+        ```
+    """
+    for index, (base_id, versioned_id) in enumerate(
+        (("2610.12345", "2610.12345v2"), ("solv-int/0001001", "solv-int/0001001v2"))
+    ):
+        first = Entry(
+            id=f"first-{index}",
+            source_type="journal",
+            kind="paper",
+            title="First Versioned Entry",
+            authors=("A",),
+            date="2026-12-01",
+            venue="arXiv",
+            venue_type="preprint",
+            url="https://arxiv.org/abs/2612.00001",
+            tldr="A first versioned entry that ends with a period.",
+            tags=("topic/robot-use-agents",),
+            arxiv=base_id,
+        )
+        second = Entry(
+            id=f"second-{index}",
+            source_type="journal",
+            kind="paper",
+            title="Second Versioned Entry",
+            authors=("B",),
+            date="2026-12-02",
+            venue="arXiv",
+            venue_type="preprint",
+            url="https://arxiv.org/abs/2612.00002",
+            tldr="A second versioned entry that ends with a period.",
+            tags=("topic/robot-use-agents",),
+            arxiv=versioned_id,
+        )
+        errors = find_duplicate_errors([first, second])
+        assert f"Duplicate arXiv id {base_id}" in "\n".join(errors)
 
 
 def test_validate_entry_rejects_unhashable_enum_and_tag_values() -> None:
