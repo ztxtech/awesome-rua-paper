@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import os
-import re
 from collections import defaultdict
 from typing import Any
 from urllib.parse import quote, urlencode
@@ -11,7 +10,7 @@ from urllib.parse import quote, urlencode
 import requests
 
 from ..metrics import today_utc
-from ..models import Entry
+from ..models import Entry, strip_arxiv_version
 from .http import CrawlerError, request_json
 
 SEMANTIC_SCHOLAR_BATCH_URL = (
@@ -21,7 +20,6 @@ SEMANTIC_SCHOLAR_BATCH_URL = (
 OPENALEX_WORKS_URL = "https://api.openalex.org/works"
 SEMANTIC_SCHOLAR_BATCH_SIZE = 500
 OPENALEX_BATCH_SIZE = 50
-ARXIV_VERSION_PATTERN = re.compile(r"v\d+$")
 
 
 def normalize_doi(doi: str) -> str:
@@ -44,23 +42,6 @@ def normalize_doi(doi: str) -> str:
             value = value[len(prefix) :]
             break
     return value
-
-
-def strip_arxiv_version(arxiv_id: str) -> str:
-    """Remove a trailing arXiv version marker.
-
-    Args:
-        arxiv_id: arXiv identifier with or without a version suffix.
-
-    Returns:
-        str: Base arXiv identifier.
-
-    Examples:
-        ```python
-        base_id = strip_arxiv_version("2610.12345v2")
-        ```
-    """
-    return ARXIV_VERSION_PATTERN.sub("", arxiv_id.strip())
 
 
 def build_citation_queries(entries: list[Entry]) -> dict[str, str]:

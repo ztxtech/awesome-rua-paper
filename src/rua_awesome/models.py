@@ -111,6 +111,7 @@ ID_PATTERN = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 ARXIV_PATTERN = re.compile(
     r"^(?:\d{4}\.\d{4,5}|[a-z-]+(?:\.[A-Z]{2})?/\d{7})(?:v\d+)?$"
 )
+ARXIV_VERSION_PATTERN = re.compile(r"v\d+$")
 ARXIV_URL_PATH_PATTERN = re.compile(r"^/(?:abs|pdf)/([^?#]+)", re.IGNORECASE)
 DOI_PATTERN = re.compile(r"^10\.\d{4,9}/[-._;()/:A-Za-z0-9]+$")
 LANGUAGE_PATTERN = re.compile(r"^[a-z]{2,3}(?:-[A-Z]{2})?$")
@@ -428,6 +429,30 @@ def normalize_url(url: str) -> str:
         if not key.lower().startswith("utm_") and key.lower() not in {"ref", "fbclid", "gclid"}
     ]
     return urlunparse((scheme, host, path, "", urlencode(sorted(query)), ""))
+
+
+def strip_arxiv_version(arxiv_id: str) -> str:
+    """Remove a trailing arXiv version marker from an identifier.
+
+    Only a trailing ``v<digits>`` suffix is removed. Legacy archive identifiers
+    keep their base form because their archive name may itself contain a letter
+    ``v`` (``solv-int/0001001`` must not become ``sol``).
+
+    Args:
+        arxiv_id: arXiv identifier with or without a version suffix.
+
+    Returns:
+        str: Base arXiv identifier.
+
+    Examples:
+        ```python
+        strip_arxiv_version("2610.12345v2")
+        # '2610.12345'
+        strip_arxiv_version("solv-int/0001001")
+        # 'solv-int/0001001'
+        ```
+    """
+    return ARXIV_VERSION_PATTERN.sub("", arxiv_id.strip())
 
 
 def arxiv_id_from_url(url: str) -> str | None:
@@ -782,7 +807,7 @@ def find_duplicate_errors(entries: list[Entry]) -> list[str]:
             )
         seen_urls[normalized] = entry.id
         if entry.arxiv:
-            base = entry.arxiv.split("v")[0]
+            base = strip_arxiv_version(entry.arxiv)
             if base in seen_arxiv:
                 errors.append(
                     f"Duplicate arXiv id {base}: '{entry.id}' and '{seen_arxiv[base]}'."

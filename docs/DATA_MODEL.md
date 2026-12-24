@@ -297,7 +297,7 @@ The `meta.fts_enabled` value records whether FTS5 was available. On builds witho
 
 `id`, `source_type`, `kind`, `title`, `authors`, `date`, `venue`, `venue_type`, `url`, `tldr`, `tags`, `links`, `arxiv`, `doi`, `language`, `featured`, `citation_count`, `citation_source`, `citation_updated_at`, `heat_score`, `heat_level`, `heat_updated_at`.
 
-In CSV, `authors` and `tags` are semicolon-separated, `links` is a JSON object, missing `arxiv`/`doi` are empty, and `featured` is `true` or `false`. Signals are available in JSON and SQLite, not in the CSV.
+In CSV, `authors` and `tags` are semicolon-separated, `links` is a JSON object, missing `arxiv`/`doi` are empty, and `featured` is `true` or `false`. Signals are available in JSON and SQLite, not in the CSV. CSV text cells that begin with `=`, `+`, `-`, `@`, a tab, or a line break are prefixed with a single quote (`'`) so spreadsheet applications open them as literal text instead of formulas; strip one leading quote to recover the stored value. `entries.json` and SQLite always keep the unstripped original text.
 
 `data/exports/stats.json` contains `generated_at`, `total_entries`, `featured_entries`, `by_source_type`, `by_kind`, `by_venue_type`, `by_tag`, `top_tags` (up to 30 nonzero tags), `total_citations`, `entries_with_social_signals`, and `missing_metrics`.
 
