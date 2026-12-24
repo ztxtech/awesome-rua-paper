@@ -33,10 +33,10 @@
     "featured": false,
     "citation_count": 2,
     "citation_source": "semantic_scholar",
-    "citation_updated_at": "2026-12-23",
+    "citation_updated_at": "2026-12-24",
     "heat_score": 1.0,
     "heat_level": "cold",
-    "heat_updated_at": "2026-12-23",
+    "heat_updated_at": "2026-12-24",
     "signals": []
   },
   {
@@ -77,10 +77,10 @@
     "featured": false,
     "citation_count": 1,
     "citation_source": "semantic_scholar",
-    "citation_updated_at": "2026-12-23",
+    "citation_updated_at": "2026-12-24",
     "heat_score": 2.3,
     "heat_level": "cold",
-    "heat_updated_at": "2026-12-23",
+    "heat_updated_at": "2026-12-24",
     "signals": [
       {
         "source": "github",
@@ -134,10 +134,10 @@
     "featured": false,
     "citation_count": 1,
     "citation_source": "semantic_scholar",
-    "citation_updated_at": "2026-12-23",
+    "citation_updated_at": "2026-12-24",
     "heat_score": 3.0,
     "heat_level": "cold",
-    "heat_updated_at": "2026-12-23",
+    "heat_updated_at": "2026-12-24",
     "signals": [
       {
         "source": "github",
@@ -202,10 +202,10 @@
     "featured": false,
     "citation_count": 1,
     "citation_source": "semantic_scholar",
-    "citation_updated_at": "2026-12-23",
+    "citation_updated_at": "2026-12-24",
     "heat_score": 2.7,
     "heat_level": "cold",
-    "heat_updated_at": "2026-12-23",
+    "heat_updated_at": "2026-12-24",
     "signals": [
       {
         "source": "github",
@@ -266,10 +266,10 @@
     "featured": false,
     "citation_count": 1,
     "citation_source": "semantic_scholar",
-    "citation_updated_at": "2026-12-23",
+    "citation_updated_at": "2026-12-24",
     "heat_score": 1.3,
     "heat_level": "cold",
-    "heat_updated_at": "2026-12-23",
+    "heat_updated_at": "2026-12-24",
     "signals": [
       {
         "source": "github",
@@ -320,10 +320,10 @@
     "featured": false,
     "citation_count": 0,
     "citation_source": "semantic_scholar",
-    "citation_updated_at": "2026-12-23",
+    "citation_updated_at": "2026-12-24",
     "heat_score": 1.7,
     "heat_level": "cold",
-    "heat_updated_at": "2026-12-23",
+    "heat_updated_at": "2026-12-24",
     "signals": [
       {
         "source": "github",
@@ -380,10 +380,10 @@
     "featured": false,
     "citation_count": 3,
     "citation_source": "semantic_scholar",
-    "citation_updated_at": "2026-12-23",
+    "citation_updated_at": "2026-12-24",
     "heat_score": 9.5,
     "heat_level": "warm",
-    "heat_updated_at": "2026-12-23",
+    "heat_updated_at": "2026-12-24",
     "signals": [
       {
         "source": "github",
@@ -404,14 +404,14 @@
         "metric": "likes",
         "value": 1,
         "url": "https://huggingface.co/datasets/manyuan97/SPAR-CPT-RoboDesk",
-        "collected_at": "2026-12-23T14:16:37Z"
+        "collected_at": "2026-12-24T08:35:47Z"
       },
       {
         "source": "huggingface",
         "metric": "downloads",
         "value": 9204,
         "url": "https://huggingface.co/datasets/manyuan97/SPAR-CPT-RoboDesk",
-        "collected_at": "2026-12-23T14:16:37Z"
+        "collected_at": "2026-12-24T08:35:47Z"
       }
     ]
   },
@@ -457,10 +457,10 @@
     "featured": false,
     "citation_count": 5,
     "citation_source": "semantic_scholar",
-    "citation_updated_at": "2026-12-23",
+    "citation_updated_at": "2026-12-24",
     "heat_score": 5.5,
     "heat_level": "warm",
-    "heat_updated_at": "2026-12-23",
+    "heat_updated_at": "2026-12-24",
     "signals": [
       {
         "source": "github",
@@ -515,10 +515,10 @@
     "featured": false,
     "citation_count": 1,
     "citation_source": "semantic_scholar",
-    "citation_updated_at": "2026-12-23",
+    "citation_updated_at": "2026-12-24",
     "heat_score": 0.6,
     "heat_level": "cold",
-    "heat_updated_at": "2026-12-23",
+    "heat_updated_at": "2026-12-24",
     "signals": []
   },
   {
@@ -559,10 +559,10 @@
     "featured": false,
     "citation_count": 1,
     "citation_source": "semantic_scholar",
-    "citation_updated_at": "2026-12-23",
+    "citation_updated_at": "2026-12-24",
     "heat_score": 7.1,
     "heat_level": "warm",
-    "heat_updated_at": "2026-12-23",
+    "heat_updated_at": "2026-12-24",
     "signals": [
       {
         "source": "github",
@@ -612,10 +612,10 @@
     "featured": false,
     "citation_count": 1,
     "citation_source": "semantic_scholar",
-    "citation_updated_at": "2026-12-23",
+    "citation_updated_at": "2026-12-24",
     "heat_score": 3.1,
     "heat_level": "cold",
-    "heat_updated_at": "2026-12-23",
+    "heat_updated_at": "2026-12-24",
     "signals": [
       {
         "source": "github",
@@ -666,10 +666,10 @@
     "featured": false,
     "citation_count": 1,
     "citation_source": "semantic_scholar",
-    "citation_updated_at": "2026-12-23",
+    "citation_updated_at": "2026-12-24",
     "heat_score": 0.6,
     "heat_level": "cold",
-    "heat_updated_at": "2026-12-23",
+    "heat_updated_at": "2026-12-24",
     "signals": []
   },
   {
@@ -718,10 +718,10 @@
     "featured": false,
     "citation_count": 2,
     "citation_source": "semantic_scholar",
-    "citation_updated_at": "2026-12-23",
+    "citation_updated_at": "2026-12-24",
     "heat_score": 3.2,
     "heat_level": "cold",
-    "heat_updated_at": "2026-12-23",
+    "heat_updated_at": "2026-12-24",
     "signals": [
       {
         "source": "github",
@@ -804,10 +804,10 @@
     "featured": false,
     "citation_count": 4,
     "citation_source": "semantic_scholar",
-    "citation_updated_at": "2026-12-23",
+    "citation_updated_at": "2026-12-24",
     "heat_score": 9.8,
     "heat_level": "warm",
-    "heat_updated_at": "2026-12-23",
+    "heat_updated_at": "2026-12-24",
     "signals": [
       {
         "source": "github",
@@ -849,12 +849,12 @@
     "doi": null,
     "language": "en",
     "featured": false,
-    "citation_count": 2,
+    "citation_count": 3,
     "citation_source": "semantic_scholar",
-    "citation_updated_at": "2026-12-23",
-    "heat_score": 1.0,
+    "citation_updated_at": "2026-12-24",
+    "heat_score": 1.2,
     "heat_level": "cold",
-    "heat_updated_at": "2026-12-23",
+    "heat_updated_at": "2026-12-24",
     "signals": []
   },
   {
@@ -893,10 +893,10 @@
     "featured": false,
     "citation_count": 1,
     "citation_source": "semantic_scholar",
-    "citation_updated_at": "2026-12-23",
+    "citation_updated_at": "2026-12-24",
     "heat_score": 3.1,
     "heat_level": "cold",
-    "heat_updated_at": "2026-12-23",
+    "heat_updated_at": "2026-12-24",
     "signals": [
       {
         "source": "github",
@@ -957,10 +957,10 @@
     "featured": false,
     "citation_count": 2,
     "citation_source": "semantic_scholar",
-    "citation_updated_at": "2026-12-23",
+    "citation_updated_at": "2026-12-24",
     "heat_score": 1.0,
     "heat_level": "cold",
-    "heat_updated_at": "2026-12-23",
+    "heat_updated_at": "2026-12-24",
     "signals": []
   },
   {
@@ -998,10 +998,10 @@
     "featured": true,
     "citation_count": 0,
     "citation_source": "semantic_scholar",
-    "citation_updated_at": "2026-12-23",
+    "citation_updated_at": "2026-12-24",
     "heat_score": 0.0,
     "heat_level": "cold",
-    "heat_updated_at": "2026-12-23",
+    "heat_updated_at": "2026-12-24",
     "signals": []
   },
   {
@@ -1035,10 +1035,10 @@
     "featured": false,
     "citation_count": 0,
     "citation_source": "semantic_scholar",
-    "citation_updated_at": "2026-12-23",
+    "citation_updated_at": "2026-12-24",
     "heat_score": 0.0,
     "heat_level": "cold",
-    "heat_updated_at": "2026-12-23",
+    "heat_updated_at": "2026-12-24",
     "signals": []
   },
   {
@@ -1075,10 +1075,10 @@
     "featured": true,
     "citation_count": 1,
     "citation_source": "semantic_scholar",
-    "citation_updated_at": "2026-12-23",
+    "citation_updated_at": "2026-12-24",
     "heat_score": 0.6,
     "heat_level": "cold",
-    "heat_updated_at": "2026-12-23",
+    "heat_updated_at": "2026-12-24",
     "signals": []
   },
   {
@@ -1120,10 +1120,10 @@
     "featured": false,
     "citation_count": 2,
     "citation_source": "semantic_scholar",
-    "citation_updated_at": "2026-12-23",
+    "citation_updated_at": "2026-12-24",
     "heat_score": 1.0,
     "heat_level": "cold",
-    "heat_updated_at": "2026-12-23",
+    "heat_updated_at": "2026-12-24",
     "signals": []
   },
   {
@@ -1154,10 +1154,10 @@
     "featured": false,
     "citation_count": 3,
     "citation_source": "semantic_scholar",
-    "citation_updated_at": "2026-12-23",
+    "citation_updated_at": "2026-12-24",
     "heat_score": 1.2,
     "heat_level": "cold",
-    "heat_updated_at": "2026-12-23",
+    "heat_updated_at": "2026-12-24",
     "signals": []
   },
   {
@@ -1203,10 +1203,10 @@
     "featured": false,
     "citation_count": 1,
     "citation_source": "semantic_scholar",
-    "citation_updated_at": "2026-12-23",
+    "citation_updated_at": "2026-12-24",
     "heat_score": 0.6,
     "heat_level": "cold",
-    "heat_updated_at": "2026-12-23",
+    "heat_updated_at": "2026-12-24",
     "signals": []
   },
   {
@@ -1240,10 +1240,10 @@
     "featured": false,
     "citation_count": 1,
     "citation_source": "semantic_scholar",
-    "citation_updated_at": "2026-12-23",
+    "citation_updated_at": "2026-12-24",
     "heat_score": 0.6,
     "heat_level": "cold",
-    "heat_updated_at": "2026-12-23",
+    "heat_updated_at": "2026-12-24",
     "signals": []
   },
   {
@@ -1281,10 +1281,10 @@
     "featured": false,
     "citation_count": 0,
     "citation_source": "semantic_scholar",
-    "citation_updated_at": "2026-12-23",
+    "citation_updated_at": "2026-12-24",
     "heat_score": 0.8,
     "heat_level": "cold",
-    "heat_updated_at": "2026-12-23",
+    "heat_updated_at": "2026-12-24",
     "signals": [
       {
         "source": "github",
@@ -1349,12 +1349,12 @@
     "doi": null,
     "language": "en",
     "featured": false,
-    "citation_count": 27,
+    "citation_count": 31,
     "citation_source": "semantic_scholar",
-    "citation_updated_at": "2026-12-23",
-    "heat_score": 10.4,
+    "citation_updated_at": "2026-12-24",
+    "heat_score": 10.5,
     "heat_level": "warm",
-    "heat_updated_at": "2026-12-23",
+    "heat_updated_at": "2026-12-24",
     "signals": [
       {
         "source": "github",
@@ -1403,12 +1403,12 @@
     "doi": null,
     "language": "en",
     "featured": false,
-    "citation_count": 2,
+    "citation_count": 3,
     "citation_source": "semantic_scholar",
-    "citation_updated_at": "2026-12-23",
-    "heat_score": 4.0,
+    "citation_updated_at": "2026-12-24",
+    "heat_score": 4.2,
     "heat_level": "cold",
-    "heat_updated_at": "2026-12-23",
+    "heat_updated_at": "2026-12-24",
     "signals": [
       {
         "source": "github",
@@ -1458,10 +1458,10 @@
     "featured": false,
     "citation_count": 1,
     "citation_source": "semantic_scholar",
-    "citation_updated_at": "2026-12-23",
+    "citation_updated_at": "2026-12-24",
     "heat_score": 0.6,
     "heat_level": "cold",
-    "heat_updated_at": "2026-12-23",
+    "heat_updated_at": "2026-12-24",
     "signals": []
   },
   {
@@ -1497,10 +1497,10 @@
     "featured": false,
     "citation_count": 0,
     "citation_source": "semantic_scholar",
-    "citation_updated_at": "2026-12-23",
+    "citation_updated_at": "2026-12-24",
     "heat_score": 0.0,
     "heat_level": "cold",
-    "heat_updated_at": "2026-12-23",
+    "heat_updated_at": "2026-12-24",
     "signals": []
   },
   {
@@ -1545,10 +1545,10 @@
     "featured": false,
     "citation_count": 4,
     "citation_source": "semantic_scholar",
-    "citation_updated_at": "2026-12-23",
+    "citation_updated_at": "2026-12-24",
     "heat_score": 6.4,
     "heat_level": "warm",
-    "heat_updated_at": "2026-12-23",
+    "heat_updated_at": "2026-12-24",
     "signals": [
       {
         "source": "github",
@@ -1608,10 +1608,10 @@
     "featured": false,
     "citation_count": 0,
     "citation_source": "semantic_scholar",
-    "citation_updated_at": "2026-12-23",
+    "citation_updated_at": "2026-12-24",
     "heat_score": 0.0,
     "heat_level": "cold",
-    "heat_updated_at": "2026-12-23",
+    "heat_updated_at": "2026-12-24",
     "signals": []
   },
   {
@@ -1649,10 +1649,10 @@
     "featured": false,
     "citation_count": 0,
     "citation_source": "semantic_scholar",
-    "citation_updated_at": "2026-12-23",
+    "citation_updated_at": "2026-12-24",
     "heat_score": 0.0,
     "heat_level": "cold",
-    "heat_updated_at": "2026-12-23",
+    "heat_updated_at": "2026-12-24",
     "signals": []
   },
   {
@@ -1698,10 +1698,10 @@
     "featured": false,
     "citation_count": 0,
     "citation_source": "semantic_scholar",
-    "citation_updated_at": "2026-12-23",
+    "citation_updated_at": "2026-12-24",
     "heat_score": 2.1,
     "heat_level": "cold",
-    "heat_updated_at": "2026-12-23",
+    "heat_updated_at": "2026-12-24",
     "signals": [
       {
         "source": "github",
@@ -1760,12 +1760,12 @@
     "doi": null,
     "language": "en",
     "featured": false,
-    "citation_count": 6,
+    "citation_count": 7,
     "citation_source": "semantic_scholar",
-    "citation_updated_at": "2026-12-23",
-    "heat_score": 1.7,
+    "citation_updated_at": "2026-12-24",
+    "heat_score": 1.8,
     "heat_level": "cold",
-    "heat_updated_at": "2026-12-23",
+    "heat_updated_at": "2026-12-24",
     "signals": []
   },
   {
@@ -1810,12 +1810,12 @@
     "doi": null,
     "language": "en",
     "featured": true,
-    "citation_count": 44,
+    "citation_count": 46,
     "citation_source": "semantic_scholar",
-    "citation_updated_at": "2026-12-23",
+    "citation_updated_at": "2026-12-24",
     "heat_score": 11.9,
     "heat_level": "warm",
-    "heat_updated_at": "2026-12-23",
+    "heat_updated_at": "2026-12-24",
     "signals": [
       {
         "source": "github",
@@ -1836,14 +1836,14 @@
         "metric": "points",
         "value": 1,
         "url": "https://news.ycombinator.com/item?id=50585532",
-        "collected_at": "2026-12-23T14:16:37Z"
+        "collected_at": "2026-12-24T08:35:47Z"
       },
       {
         "source": "hacker_news",
         "metric": "comments",
         "value": 0,
         "url": "https://news.ycombinator.com/item?id=50585532",
-        "collected_at": "2026-12-23T14:16:37Z"
+        "collected_at": "2026-12-24T08:35:47Z"
       }
     ]
   },
@@ -1895,10 +1895,10 @@
     "featured": false,
     "citation_count": 4,
     "citation_source": "semantic_scholar",
-    "citation_updated_at": "2026-12-23",
+    "citation_updated_at": "2026-12-24",
     "heat_score": 7.4,
     "heat_level": "warm",
-    "heat_updated_at": "2026-12-23",
+    "heat_updated_at": "2026-12-24",
     "signals": [
       {
         "source": "github",
@@ -1945,10 +1945,10 @@
     "featured": false,
     "citation_count": 4,
     "citation_source": "semantic_scholar",
-    "citation_updated_at": "2026-12-23",
+    "citation_updated_at": "2026-12-24",
     "heat_score": 1.4,
     "heat_level": "cold",
-    "heat_updated_at": "2026-12-23",
+    "heat_updated_at": "2026-12-24",
     "signals": []
   },
   {
@@ -1995,12 +1995,12 @@
     "doi": null,
     "language": "en",
     "featured": false,
-    "citation_count": 12,
+    "citation_count": 13,
     "citation_source": "semantic_scholar",
-    "citation_updated_at": "2026-12-23",
-    "heat_score": 8.0,
+    "citation_updated_at": "2026-12-24",
+    "heat_score": 8.1,
     "heat_level": "warm",
-    "heat_updated_at": "2026-12-23",
+    "heat_updated_at": "2026-12-24",
     "signals": [
       {
         "source": "github",
@@ -2065,10 +2065,10 @@
     "featured": false,
     "citation_count": 90,
     "citation_source": "semantic_scholar",
-    "citation_updated_at": "2026-12-23",
+    "citation_updated_at": "2026-12-24",
     "heat_score": 10.7,
     "heat_level": "warm",
-    "heat_updated_at": "2026-12-23",
+    "heat_updated_at": "2026-12-24",
     "signals": [
       {
         "source": "github",
@@ -2122,12 +2122,12 @@
     "doi": null,
     "language": "en",
     "featured": true,
-    "citation_count": 68,
+    "citation_count": 71,
     "citation_source": "semantic_scholar",
-    "citation_updated_at": "2026-12-23",
+    "citation_updated_at": "2026-12-24",
     "heat_score": 9.4,
     "heat_level": "warm",
-    "heat_updated_at": "2026-12-23",
+    "heat_updated_at": "2026-12-24",
     "signals": [
       {
         "source": "github",
@@ -2181,12 +2181,12 @@
     "doi": null,
     "language": "en",
     "featured": false,
-    "citation_count": 80,
+    "citation_count": 83,
     "citation_source": "semantic_scholar",
-    "citation_updated_at": "2026-12-23",
+    "citation_updated_at": "2026-12-24",
     "heat_score": 11.2,
     "heat_level": "warm",
-    "heat_updated_at": "2026-12-23",
+    "heat_updated_at": "2026-12-24",
     "signals": [
       {
         "source": "github",
@@ -2207,14 +2207,14 @@
         "metric": "likes",
         "value": 4,
         "url": "https://huggingface.co/datasets/Agent-as-Policy/agent-as-policy",
-        "collected_at": "2026-12-23T14:16:37Z"
+        "collected_at": "2026-12-24T08:35:47Z"
       },
       {
         "source": "huggingface",
         "metric": "downloads",
         "value": 4917,
         "url": "https://huggingface.co/datasets/Agent-as-Policy/agent-as-policy",
-        "collected_at": "2026-12-23T14:16:37Z"
+        "collected_at": "2026-12-24T08:35:47Z"
       }
     ]
   },
@@ -2260,12 +2260,12 @@
     "doi": null,
     "language": "en",
     "featured": true,
-    "citation_count": 96,
+    "citation_count": 97,
     "citation_source": "semantic_scholar",
-    "citation_updated_at": "2026-12-23",
+    "citation_updated_at": "2026-12-24",
     "heat_score": 14.1,
     "heat_level": "hot",
-    "heat_updated_at": "2026-12-23",
+    "heat_updated_at": "2026-12-24",
     "signals": [
       {
         "source": "github",
@@ -2286,14 +2286,14 @@
         "metric": "likes",
         "value": 6,
         "url": "https://huggingface.co/datasets/showlab/Show-Harness-Data",
-        "collected_at": "2026-12-23T14:16:37Z"
+        "collected_at": "2026-12-24T08:35:47Z"
       },
       {
         "source": "huggingface",
         "metric": "downloads",
         "value": 5170,
         "url": "https://huggingface.co/datasets/showlab/Show-Harness-Data",
-        "collected_at": "2026-12-23T14:16:37Z"
+        "collected_at": "2026-12-24T08:35:47Z"
       }
     ]
   },
@@ -2335,10 +2335,10 @@
     "featured": false,
     "citation_count": 59,
     "citation_source": "semantic_scholar",
-    "citation_updated_at": "2026-12-23",
+    "citation_updated_at": "2026-12-24",
     "heat_score": 7.6,
     "heat_level": "warm",
-    "heat_updated_at": "2026-12-23",
+    "heat_updated_at": "2026-12-24",
     "signals": [
       {
         "source": "github",
@@ -2389,10 +2389,10 @@
     "featured": false,
     "citation_count": 10,
     "citation_source": "semantic_scholar",
-    "citation_updated_at": "2026-12-23",
+    "citation_updated_at": "2026-12-24",
     "heat_score": 2.1,
     "heat_level": "cold",
-    "heat_updated_at": "2026-12-23",
+    "heat_updated_at": "2026-12-24",
     "signals": []
   },
   {
@@ -2424,10 +2424,10 @@
     "featured": false,
     "citation_count": 147,
     "citation_source": "semantic_scholar",
-    "citation_updated_at": "2026-12-23",
+    "citation_updated_at": "2026-12-24",
     "heat_score": 4.3,
     "heat_level": "cold",
-    "heat_updated_at": "2026-12-23",
+    "heat_updated_at": "2026-12-24",
     "signals": []
   },
   {
@@ -2460,10 +2460,10 @@
     "featured": false,
     "citation_count": 10,
     "citation_source": "semantic_scholar",
-    "citation_updated_at": "2026-12-23",
+    "citation_updated_at": "2026-12-24",
     "heat_score": 2.1,
     "heat_level": "cold",
-    "heat_updated_at": "2026-12-23",
+    "heat_updated_at": "2026-12-24",
     "signals": []
   },
   {
@@ -2498,12 +2498,12 @@
     "doi": null,
     "language": "en",
     "featured": false,
-    "citation_count": 8,
+    "citation_count": 9,
     "citation_source": "semantic_scholar",
-    "citation_updated_at": "2026-12-23",
-    "heat_score": 1.9,
+    "citation_updated_at": "2026-12-24",
+    "heat_score": 2.0,
     "heat_level": "cold",
-    "heat_updated_at": "2026-12-23",
+    "heat_updated_at": "2026-12-24",
     "signals": []
   },
   {
@@ -2535,10 +2535,10 @@
     "featured": false,
     "citation_count": 30,
     "citation_source": "semantic_scholar",
-    "citation_updated_at": "2026-12-23",
+    "citation_updated_at": "2026-12-24",
     "heat_score": 3.0,
     "heat_level": "cold",
-    "heat_updated_at": "2026-12-23",
+    "heat_updated_at": "2026-12-24",
     "signals": []
   },
   {
@@ -2571,10 +2571,10 @@
     "featured": false,
     "citation_count": 33,
     "citation_source": "semantic_scholar",
-    "citation_updated_at": "2026-12-23",
+    "citation_updated_at": "2026-12-24",
     "heat_score": 3.1,
     "heat_level": "cold",
-    "heat_updated_at": "2026-12-23",
+    "heat_updated_at": "2026-12-24",
     "signals": []
   },
   {
@@ -2606,10 +2606,10 @@
     "featured": false,
     "citation_count": 46,
     "citation_source": "semantic_scholar",
-    "citation_updated_at": "2026-12-23",
+    "citation_updated_at": "2026-12-24",
     "heat_score": 3.3,
     "heat_level": "cold",
-    "heat_updated_at": "2026-12-23",
+    "heat_updated_at": "2026-12-24",
     "signals": []
   },
   {
@@ -2641,10 +2641,10 @@
     "featured": false,
     "citation_count": 524,
     "citation_source": "semantic_scholar",
-    "citation_updated_at": "2026-12-23",
+    "citation_updated_at": "2026-12-24",
     "heat_score": 5.4,
     "heat_level": "warm",
-    "heat_updated_at": "2026-12-23",
+    "heat_updated_at": "2026-12-24",
     "signals": []
   },
   {
@@ -2682,10 +2682,10 @@
     "featured": false,
     "citation_count": 137,
     "citation_source": "semantic_scholar",
-    "citation_updated_at": "2026-12-23",
+    "citation_updated_at": "2026-12-24",
     "heat_score": 4.3,
     "heat_level": "cold",
-    "heat_updated_at": "2026-12-23",
+    "heat_updated_at": "2026-12-24",
     "signals": []
   },
   {
@@ -2727,10 +2727,10 @@
     "featured": false,
     "citation_count": 77,
     "citation_source": "semantic_scholar",
-    "citation_updated_at": "2026-12-23",
+    "citation_updated_at": "2026-12-24",
     "heat_score": 7.3,
     "heat_level": "warm",
-    "heat_updated_at": "2026-12-23",
+    "heat_updated_at": "2026-12-24",
     "signals": [
       {
         "source": "github",
@@ -2779,10 +2779,10 @@
     "featured": false,
     "citation_count": 332,
     "citation_source": "semantic_scholar",
-    "citation_updated_at": "2026-12-23",
+    "citation_updated_at": "2026-12-24",
     "heat_score": 5.0,
     "heat_level": "warm",
-    "heat_updated_at": "2026-12-23",
+    "heat_updated_at": "2026-12-24",
     "signals": []
   },
   {
@@ -2821,10 +2821,10 @@
     "featured": false,
     "citation_count": 817,
     "citation_source": "semantic_scholar",
-    "citation_updated_at": "2026-12-23",
+    "citation_updated_at": "2026-12-24",
     "heat_score": 14.3,
     "heat_level": "hot",
-    "heat_updated_at": "2026-12-23",
+    "heat_updated_at": "2026-12-24",
     "signals": [
       {
         "source": "github",
@@ -2874,10 +2874,10 @@
     "featured": false,
     "citation_count": 0,
     "citation_source": "semantic_scholar",
-    "citation_updated_at": "2026-12-23",
+    "citation_updated_at": "2026-12-24",
     "heat_score": 3.1,
     "heat_level": "cold",
-    "heat_updated_at": "2026-12-23",
+    "heat_updated_at": "2026-12-24",
     "signals": [
       {
         "source": "github",
@@ -2898,14 +2898,14 @@
         "metric": "points",
         "value": 1,
         "url": "https://news.ycombinator.com/item?id=50399612",
-        "collected_at": "2026-12-23T14:16:37Z"
+        "collected_at": "2026-12-24T08:35:47Z"
       },
       {
         "source": "hacker_news",
         "metric": "comments",
         "value": 0,
         "url": "https://news.ycombinator.com/item?id=50399612",
-        "collected_at": "2026-12-23T14:16:37Z"
+        "collected_at": "2026-12-24T08:35:47Z"
       }
     ]
   },
@@ -2946,10 +2946,10 @@
     "featured": false,
     "citation_count": 9,
     "citation_source": "semantic_scholar",
-    "citation_updated_at": "2026-12-23",
+    "citation_updated_at": "2026-12-24",
     "heat_score": 5.8,
     "heat_level": "warm",
-    "heat_updated_at": "2026-12-23",
+    "heat_updated_at": "2026-12-24",
     "signals": [
       {
         "source": "github",
@@ -3011,10 +3011,10 @@
     "featured": false,
     "citation_count": 9,
     "citation_source": "semantic_scholar",
-    "citation_updated_at": "2026-12-23",
+    "citation_updated_at": "2026-12-24",
     "heat_score": 6.2,
     "heat_level": "warm",
-    "heat_updated_at": "2026-12-23",
+    "heat_updated_at": "2026-12-24",
     "signals": [
       {
         "source": "github",
@@ -3068,10 +3068,10 @@
     "featured": false,
     "citation_count": 10,
     "citation_source": "semantic_scholar",
-    "citation_updated_at": "2026-12-23",
+    "citation_updated_at": "2026-12-24",
     "heat_score": 2.1,
     "heat_level": "cold",
-    "heat_updated_at": "2026-12-23",
+    "heat_updated_at": "2026-12-24",
     "signals": []
   },
   {
@@ -3116,10 +3116,10 @@
     "featured": false,
     "citation_count": 49,
     "citation_source": "semantic_scholar",
-    "citation_updated_at": "2026-12-23",
+    "citation_updated_at": "2026-12-24",
     "heat_score": 10.2,
     "heat_level": "warm",
-    "heat_updated_at": "2026-12-23",
+    "heat_updated_at": "2026-12-24",
     "signals": [
       {
         "source": "github",
@@ -3170,10 +3170,10 @@
     "featured": false,
     "citation_count": 2,
     "citation_source": "semantic_scholar",
-    "citation_updated_at": "2026-12-23",
+    "citation_updated_at": "2026-12-24",
     "heat_score": 2.8,
     "heat_level": "cold",
-    "heat_updated_at": "2026-12-23",
+    "heat_updated_at": "2026-12-24",
     "signals": [
       {
         "source": "github",
@@ -3237,12 +3237,12 @@
     "doi": null,
     "language": "en",
     "featured": false,
-    "citation_count": 340,
+    "citation_count": 344,
     "citation_source": "semantic_scholar",
-    "citation_updated_at": "2026-12-23",
+    "citation_updated_at": "2026-12-24",
     "heat_score": 12.7,
     "heat_level": "hot",
-    "heat_updated_at": "2026-12-23",
+    "heat_updated_at": "2026-12-24",
     "signals": [
       {
         "source": "github",
@@ -3296,10 +3296,10 @@
     "featured": false,
     "citation_count": 325,
     "citation_source": "semantic_scholar",
-    "citation_updated_at": "2026-12-23",
+    "citation_updated_at": "2026-12-24",
     "heat_score": 13.5,
     "heat_level": "hot",
-    "heat_updated_at": "2026-12-23",
+    "heat_updated_at": "2026-12-24",
     "signals": [
       {
         "source": "github",
@@ -3352,10 +3352,10 @@
     "featured": false,
     "citation_count": 4,
     "citation_source": "semantic_scholar",
-    "citation_updated_at": "2026-12-23",
+    "citation_updated_at": "2026-12-24",
     "heat_score": 2.7,
     "heat_level": "cold",
-    "heat_updated_at": "2026-12-23",
+    "heat_updated_at": "2026-12-24",
     "signals": [
       {
         "source": "github",
@@ -3405,12 +3405,12 @@
     "doi": null,
     "language": "en",
     "featured": true,
-    "citation_count": 13,
+    "citation_count": 15,
     "citation_source": "semantic_scholar",
-    "citation_updated_at": "2026-12-23",
-    "heat_score": 2.3,
+    "citation_updated_at": "2026-12-24",
+    "heat_score": 2.4,
     "heat_level": "cold",
-    "heat_updated_at": "2026-12-23",
+    "heat_updated_at": "2026-12-24",
     "signals": []
   },
   {
@@ -3442,12 +3442,12 @@
     "doi": null,
     "language": "en",
     "featured": false,
-    "citation_count": 62,
+    "citation_count": 63,
     "citation_source": "semantic_scholar",
-    "citation_updated_at": "2026-12-23",
+    "citation_updated_at": "2026-12-24",
     "heat_score": 3.6,
     "heat_level": "cold",
-    "heat_updated_at": "2026-12-23",
+    "heat_updated_at": "2026-12-24",
     "signals": []
   },
   {
@@ -3489,10 +3489,10 @@
     "featured": false,
     "citation_count": 72,
     "citation_source": "semantic_scholar",
-    "citation_updated_at": "2026-12-23",
+    "citation_updated_at": "2026-12-24",
     "heat_score": 11.6,
     "heat_level": "warm",
-    "heat_updated_at": "2026-12-23",
+    "heat_updated_at": "2026-12-24",
     "signals": [
       {
         "source": "github",
@@ -3513,14 +3513,14 @@
         "metric": "likes",
         "value": 11,
         "url": "https://huggingface.co/datasets/qiukingballball/RoboCerebra",
-        "collected_at": "2026-12-23T14:16:37Z"
+        "collected_at": "2026-12-24T08:35:47Z"
       },
       {
         "source": "huggingface",
         "metric": "downloads",
         "value": 3577,
         "url": "https://huggingface.co/datasets/qiukingballball/RoboCerebra",
-        "collected_at": "2026-12-23T14:16:37Z"
+        "collected_at": "2026-12-24T08:35:47Z"
       }
     ]
   },
@@ -3567,12 +3567,12 @@
     "doi": null,
     "language": "en",
     "featured": true,
-    "citation_count": 454,
+    "citation_count": 455,
     "citation_source": "semantic_scholar",
-    "citation_updated_at": "2026-12-23",
+    "citation_updated_at": "2026-12-24",
     "heat_score": 5.3,
     "heat_level": "warm",
-    "heat_updated_at": "2026-12-23",
+    "heat_updated_at": "2026-12-24",
     "signals": []
   },
   {
@@ -3618,12 +3618,12 @@
     "doi": null,
     "language": "en",
     "featured": false,
-    "citation_count": 394,
+    "citation_count": 393,
     "citation_source": "semantic_scholar",
-    "citation_updated_at": "2026-12-23",
+    "citation_updated_at": "2026-12-24",
     "heat_score": 11.7,
     "heat_level": "warm",
-    "heat_updated_at": "2026-12-23",
+    "heat_updated_at": "2026-12-24",
     "signals": [
       {
         "source": "github",
@@ -3681,12 +3681,12 @@
     "doi": null,
     "language": "en",
     "featured": false,
-    "citation_count": 213,
+    "citation_count": 214,
     "citation_source": "semantic_scholar",
-    "citation_updated_at": "2026-12-23",
+    "citation_updated_at": "2026-12-24",
     "heat_score": 9.2,
     "heat_level": "warm",
-    "heat_updated_at": "2026-12-23",
+    "heat_updated_at": "2026-12-24",
     "signals": [
       {
         "source": "github",
@@ -3753,12 +3753,12 @@
     "doi": null,
     "language": "en",
     "featured": false,
-    "citation_count": 153,
+    "citation_count": 154,
     "citation_source": "semantic_scholar",
-    "citation_updated_at": "2026-12-23",
+    "citation_updated_at": "2026-12-24",
     "heat_score": 11.6,
     "heat_level": "warm",
-    "heat_updated_at": "2026-12-23",
+    "heat_updated_at": "2026-12-24",
     "signals": [
       {
         "source": "github",
@@ -3779,14 +3779,14 @@
         "metric": "points",
         "value": 1,
         "url": "https://news.ycombinator.com/item?id=42979341",
-        "collected_at": "2026-12-23T14:16:37Z"
+        "collected_at": "2026-12-24T08:35:47Z"
       },
       {
         "source": "hacker_news",
         "metric": "comments",
         "value": 0,
         "url": "https://news.ycombinator.com/item?id=42979341",
-        "collected_at": "2026-12-23T14:16:37Z"
+        "collected_at": "2026-12-24T08:35:47Z"
       }
     ]
   },
@@ -3831,10 +3831,10 @@
     "featured": false,
     "citation_count": 68,
     "citation_source": "semantic_scholar",
-    "citation_updated_at": "2026-12-23",
+    "citation_updated_at": "2026-12-24",
     "heat_score": 8.5,
     "heat_level": "warm",
-    "heat_updated_at": "2026-12-23",
+    "heat_updated_at": "2026-12-24",
     "signals": [
       {
         "source": "github",
@@ -3897,12 +3897,12 @@
     "doi": null,
     "language": "en",
     "featured": false,
-    "citation_count": 254,
+    "citation_count": 255,
     "citation_source": "semantic_scholar",
-    "citation_updated_at": "2026-12-23",
+    "citation_updated_at": "2026-12-24",
     "heat_score": 13.3,
     "heat_level": "hot",
-    "heat_updated_at": "2026-12-23",
+    "heat_updated_at": "2026-12-24",
     "signals": [
       {
         "source": "github",
@@ -3923,14 +3923,14 @@
         "metric": "likes",
         "value": 7,
         "url": "https://huggingface.co/datasets/Inevitablevalor/EmbodiedAgentInterface",
-        "collected_at": "2026-12-23T14:16:37Z"
+        "collected_at": "2026-12-24T08:35:47Z"
       },
       {
         "source": "huggingface",
         "metric": "downloads",
         "value": 218,
         "url": "https://huggingface.co/datasets/Inevitablevalor/EmbodiedAgentInterface",
-        "collected_at": "2026-12-23T14:16:37Z"
+        "collected_at": "2026-12-24T08:35:47Z"
       }
     ]
   },
@@ -3973,12 +3973,12 @@
     "doi": null,
     "language": "en",
     "featured": false,
-    "citation_count": 300,
+    "citation_count": 302,
     "citation_source": "semantic_scholar",
-    "citation_updated_at": "2026-12-23",
+    "citation_updated_at": "2026-12-24",
     "heat_score": 9.6,
     "heat_level": "warm",
-    "heat_updated_at": "2026-12-23",
+    "heat_updated_at": "2026-12-24",
     "signals": [
       {
         "source": "github",
@@ -4030,12 +4030,12 @@
     "doi": null,
     "language": "en",
     "featured": false,
-    "citation_count": 692,
+    "citation_count": 695,
     "citation_source": "semantic_scholar",
-    "citation_updated_at": "2026-12-23",
+    "citation_updated_at": "2026-12-24",
     "heat_score": 13.3,
     "heat_level": "hot",
-    "heat_updated_at": "2026-12-23",
+    "heat_updated_at": "2026-12-24",
     "signals": [
       {
         "source": "github",
@@ -4089,12 +4089,12 @@
     "doi": null,
     "language": "en",
     "featured": false,
-    "citation_count": 830,
+    "citation_count": 832,
     "citation_source": "semantic_scholar",
-    "citation_updated_at": "2026-12-23",
+    "citation_updated_at": "2026-12-24",
     "heat_score": 14.9,
     "heat_level": "hot",
-    "heat_updated_at": "2026-12-23",
+    "heat_updated_at": "2026-12-24",
     "signals": [
       {
         "source": "github",
@@ -4115,14 +4115,14 @@
         "metric": "points",
         "value": 1,
         "url": "https://news.ycombinator.com/item?id=40698359",
-        "collected_at": "2026-12-23T14:16:37Z"
+        "collected_at": "2026-12-24T08:35:47Z"
       },
       {
         "source": "hacker_news",
         "metric": "comments",
         "value": 0,
         "url": "https://news.ycombinator.com/item?id=40698359",
-        "collected_at": "2026-12-23T14:16:37Z"
+        "collected_at": "2026-12-24T08:35:47Z"
       }
     ]
   },
@@ -4169,12 +4169,12 @@
     "doi": null,
     "language": "en",
     "featured": false,
-    "citation_count": 87,
+    "citation_count": 88,
     "citation_source": "semantic_scholar",
-    "citation_updated_at": "2026-12-23",
+    "citation_updated_at": "2026-12-24",
     "heat_score": 3.9,
     "heat_level": "cold",
-    "heat_updated_at": "2026-12-23",
+    "heat_updated_at": "2026-12-24",
     "signals": []
   },
   {
@@ -4212,10 +4212,10 @@
     "featured": false,
     "citation_count": 78,
     "citation_source": "semantic_scholar",
-    "citation_updated_at": "2026-12-23",
+    "citation_updated_at": "2026-12-24",
     "heat_score": 8.6,
     "heat_level": "warm",
-    "heat_updated_at": "2026-12-23",
+    "heat_updated_at": "2026-12-24",
     "signals": [
       {
         "source": "github",
@@ -4269,12 +4269,12 @@
     "doi": null,
     "language": "en",
     "featured": false,
-    "citation_count": 66,
+    "citation_count": 67,
     "citation_source": "semantic_scholar",
-    "citation_updated_at": "2026-12-23",
+    "citation_updated_at": "2026-12-24",
     "heat_score": 10.6,
     "heat_level": "warm",
-    "heat_updated_at": "2026-12-23",
+    "heat_updated_at": "2026-12-24",
     "signals": [
       {
         "source": "github",
@@ -4325,12 +4325,12 @@
     "doi": null,
     "language": "en",
     "featured": false,
-    "citation_count": 616,
+    "citation_count": 617,
     "citation_source": "semantic_scholar",
-    "citation_updated_at": "2026-12-23",
+    "citation_updated_at": "2026-12-24",
     "heat_score": 5.6,
     "heat_level": "warm",
-    "heat_updated_at": "2026-12-23",
+    "heat_updated_at": "2026-12-24",
     "signals": []
   },
   {
@@ -4368,12 +4368,12 @@
     "doi": null,
     "language": "en",
     "featured": false,
-    "citation_count": 1629,
+    "citation_count": 1633,
     "citation_source": "semantic_scholar",
-    "citation_updated_at": "2026-12-23",
+    "citation_updated_at": "2026-12-24",
     "heat_score": 13.9,
     "heat_level": "hot",
-    "heat_updated_at": "2026-12-23",
+    "heat_updated_at": "2026-12-24",
     "signals": [
       {
         "source": "github",
@@ -4425,10 +4425,10 @@
     "featured": false,
     "citation_count": 373,
     "citation_source": "semantic_scholar",
-    "citation_updated_at": "2026-12-23",
+    "citation_updated_at": "2026-12-24",
     "heat_score": 11.3,
     "heat_level": "warm",
-    "heat_updated_at": "2026-12-23",
+    "heat_updated_at": "2026-12-24",
     "signals": [
       {
         "source": "github",
@@ -4477,12 +4477,12 @@
     "doi": null,
     "language": "en",
     "featured": false,
-    "citation_count": 157,
+    "citation_count": 158,
     "citation_source": "semantic_scholar",
-    "citation_updated_at": "2026-12-23",
+    "citation_updated_at": "2026-12-24",
     "heat_score": 4.4,
     "heat_level": "cold",
-    "heat_updated_at": "2026-12-23",
+    "heat_updated_at": "2026-12-24",
     "signals": []
   },
   {
@@ -4517,12 +4517,12 @@
     "doi": null,
     "language": "en",
     "featured": false,
-    "citation_count": 443,
+    "citation_count": 444,
     "citation_source": "semantic_scholar",
-    "citation_updated_at": "2026-12-23",
+    "citation_updated_at": "2026-12-24",
     "heat_score": 10.4,
     "heat_level": "warm",
-    "heat_updated_at": "2026-12-23",
+    "heat_updated_at": "2026-12-24",
     "signals": [
       {
         "source": "github",
@@ -4580,7 +4580,7 @@
     "citation_updated_at": "2026-12-16",
     "heat_score": 22.7,
     "heat_level": "blazing",
-    "heat_updated_at": "2026-12-23",
+    "heat_updated_at": "2026-12-24",
     "signals": [
       {
         "source": "github",
@@ -4601,14 +4601,14 @@
         "metric": "points",
         "value": 108,
         "url": "https://news.ycombinator.com/item?id=35238937",
-        "collected_at": "2026-12-23T14:16:37Z"
+        "collected_at": "2026-12-24T08:35:47Z"
       },
       {
         "source": "hacker_news",
         "metric": "comments",
         "value": 29,
         "url": "https://news.ycombinator.com/item?id=35238937",
-        "collected_at": "2026-12-23T14:16:37Z"
+        "collected_at": "2026-12-24T08:35:47Z"
       }
     ]
   },
@@ -4651,10 +4651,10 @@
     "featured": false,
     "citation_count": 1354,
     "citation_source": "semantic_scholar",
-    "citation_updated_at": "2026-12-23",
+    "citation_updated_at": "2026-12-24",
     "heat_score": 11.8,
     "heat_level": "warm",
-    "heat_updated_at": "2026-12-23",
+    "heat_updated_at": "2026-12-24",
     "signals": [
       {
         "source": "github",
@@ -4709,12 +4709,12 @@
     "doi": null,
     "language": "en",
     "featured": true,
-    "citation_count": 2777,
+    "citation_count": 2791,
     "citation_source": "semantic_scholar",
-    "citation_updated_at": "2026-12-23",
+    "citation_updated_at": "2026-12-24",
     "heat_score": 19.0,
     "heat_level": "hot",
-    "heat_updated_at": "2026-12-23",
+    "heat_updated_at": "2026-12-24",
     "signals": [
       {
         "source": "github",
@@ -4776,26 +4776,26 @@
     "doi": null,
     "language": "en",
     "featured": false,
-    "citation_count": 2074,
+    "citation_count": 2077,
     "citation_source": "semantic_scholar",
-    "citation_updated_at": "2026-12-23",
+    "citation_updated_at": "2026-12-24",
     "heat_score": 7.8,
     "heat_level": "warm",
-    "heat_updated_at": "2026-12-23",
+    "heat_updated_at": "2026-12-24",
     "signals": [
       {
         "source": "hacker_news",
         "metric": "points",
         "value": 2,
         "url": "https://news.ycombinator.com/item?id=32358477",
-        "collected_at": "2026-12-23T14:16:37Z"
+        "collected_at": "2026-12-24T08:35:47Z"
       },
       {
         "source": "hacker_news",
         "metric": "comments",
         "value": 1,
         "url": "https://news.ycombinator.com/item?id=32358477",
-        "collected_at": "2026-12-23T14:16:37Z"
+        "collected_at": "2026-12-24T08:35:47Z"
       }
     ]
   },
@@ -4874,12 +4874,12 @@
     "doi": null,
     "language": "en",
     "featured": true,
-    "citation_count": 4653,
+    "citation_count": 4661,
     "citation_source": "semantic_scholar",
-    "citation_updated_at": "2026-12-23",
+    "citation_updated_at": "2026-12-24",
     "heat_score": 20.0,
     "heat_level": "blazing",
-    "heat_updated_at": "2026-12-23",
+    "heat_updated_at": "2026-12-24",
     "signals": [
       {
         "source": "github",
@@ -4900,14 +4900,14 @@
         "metric": "points",
         "value": 1,
         "url": "https://news.ycombinator.com/item?id=32508736",
-        "collected_at": "2026-12-23T14:16:37Z"
+        "collected_at": "2026-12-24T08:35:47Z"
       },
       {
         "source": "hacker_news",
         "metric": "comments",
         "value": 0,
         "url": "https://news.ycombinator.com/item?id=32508736",
-        "collected_at": "2026-12-23T14:16:37Z"
+        "collected_at": "2026-12-24T08:35:47Z"
       }
     ]
   },
@@ -4946,12 +4946,12 @@
     "doi": null,
     "language": "en",
     "featured": false,
-    "citation_count": 1726,
+    "citation_count": 1729,
     "citation_source": "semantic_scholar",
-    "citation_updated_at": "2026-12-23",
+    "citation_updated_at": "2026-12-24",
     "heat_score": 14.0,
     "heat_level": "hot",
-    "heat_updated_at": "2026-12-23",
+    "heat_updated_at": "2026-12-24",
     "signals": [
       {
         "source": "github",
@@ -5001,7 +5001,7 @@
     "citation_updated_at": "2026-12-16",
     "heat_score": 0.0,
     "heat_level": "cold",
-    "heat_updated_at": "2026-12-23",
+    "heat_updated_at": "2026-12-24",
     "signals": []
   },
   {
@@ -5037,7 +5037,7 @@
     "citation_updated_at": "2026-12-16",
     "heat_score": 3.4,
     "heat_level": "cold",
-    "heat_updated_at": "2026-12-23",
+    "heat_updated_at": "2026-12-24",
     "signals": [
       {
         "source": "github",
@@ -5085,7 +5085,7 @@
     "citation_updated_at": "2026-12-16",
     "heat_score": 0.0,
     "heat_level": "cold",
-    "heat_updated_at": "2026-12-23",
+    "heat_updated_at": "2026-12-24",
     "signals": []
   },
   {
@@ -5118,7 +5118,7 @@
     "citation_updated_at": "2026-12-16",
     "heat_score": 0.0,
     "heat_level": "cold",
-    "heat_updated_at": "2026-12-23",
+    "heat_updated_at": "2026-12-24",
     "signals": []
   },
   {
@@ -5156,7 +5156,7 @@
     "citation_updated_at": "2026-12-16",
     "heat_score": 5.5,
     "heat_level": "warm",
-    "heat_updated_at": "2026-12-23",
+    "heat_updated_at": "2026-12-24",
     "signals": [
       {
         "source": "github",
@@ -5205,7 +5205,7 @@
     "citation_updated_at": "2026-12-16",
     "heat_score": 0.0,
     "heat_level": "cold",
-    "heat_updated_at": "2026-12-23",
+    "heat_updated_at": "2026-12-24",
     "signals": []
   },
   {
@@ -5238,7 +5238,7 @@
     "citation_updated_at": "2026-12-16",
     "heat_score": 3.7,
     "heat_level": "cold",
-    "heat_updated_at": "2026-12-23",
+    "heat_updated_at": "2026-12-24",
     "signals": [
       {
         "source": "github",
@@ -5292,7 +5292,7 @@
     "citation_updated_at": "2026-12-16",
     "heat_score": 5.9,
     "heat_level": "warm",
-    "heat_updated_at": "2026-12-23",
+    "heat_updated_at": "2026-12-24",
     "signals": [
       {
         "source": "github",
@@ -5343,21 +5343,21 @@
     "citation_updated_at": "2026-12-16",
     "heat_score": 8.4,
     "heat_level": "warm",
-    "heat_updated_at": "2026-12-23",
+    "heat_updated_at": "2026-12-24",
     "signals": [
       {
         "source": "hacker_news",
         "metric": "points",
         "value": 1705,
         "url": "https://news.ycombinator.com/item?id=50895017",
-        "collected_at": "2026-12-23T14:16:37Z"
+        "collected_at": "2026-12-24T08:35:47Z"
       },
       {
         "source": "hacker_news",
         "metric": "comments",
-        "value": 1479,
+        "value": 1481,
         "url": "https://news.ycombinator.com/item?id=50895017",
-        "collected_at": "2026-12-23T14:16:37Z"
+        "collected_at": "2026-12-24T08:35:47Z"
       }
     ]
   },
@@ -5395,42 +5395,42 @@
     "citation_updated_at": "2026-12-16",
     "heat_score": 11.2,
     "heat_level": "warm",
-    "heat_updated_at": "2026-12-23",
+    "heat_updated_at": "2026-12-24",
     "signals": [
       {
         "source": "x",
         "metric": "likes",
         "value": 399,
         "url": "https://x.com/i/status/2131324410074480797",
-        "collected_at": "2026-12-23T14:16:37Z"
+        "collected_at": "2026-12-24T08:35:47Z"
       },
       {
         "source": "x",
         "metric": "reposts",
         "value": 45,
         "url": "https://x.com/i/status/2131324410074480797",
-        "collected_at": "2026-12-23T14:16:37Z"
+        "collected_at": "2026-12-24T08:35:47Z"
       },
       {
         "source": "x",
         "metric": "replies",
         "value": 18,
         "url": "https://x.com/i/status/2131324410074480797",
-        "collected_at": "2026-12-23T14:16:37Z"
+        "collected_at": "2026-12-24T08:35:47Z"
       },
       {
         "source": "x",
         "metric": "bookmarks",
         "value": 534,
         "url": "https://x.com/i/status/2131324410074480797",
-        "collected_at": "2026-12-23T14:16:37Z"
+        "collected_at": "2026-12-24T08:35:47Z"
       },
       {
         "source": "x",
         "metric": "views",
-        "value": 45117,
+        "value": 45154,
         "url": "https://x.com/i/status/2131324410074480797",
-        "collected_at": "2026-12-23T14:16:37Z"
+        "collected_at": "2026-12-24T08:35:47Z"
       }
     ]
   },
@@ -5464,7 +5464,7 @@
     "citation_updated_at": "2026-12-16",
     "heat_score": 1.7,
     "heat_level": "cold",
-    "heat_updated_at": "2026-12-23",
+    "heat_updated_at": "2026-12-24",
     "signals": [
       {
         "source": "github",
@@ -5515,21 +5515,21 @@
     "citation_updated_at": "2026-12-16",
     "heat_score": 1.0,
     "heat_level": "cold",
-    "heat_updated_at": "2026-12-23",
+    "heat_updated_at": "2026-12-24",
     "signals": [
       {
         "source": "hacker_news",
         "metric": "points",
         "value": 2,
         "url": "https://news.ycombinator.com/item?id=50800636",
-        "collected_at": "2026-12-23T14:16:37Z"
+        "collected_at": "2026-12-24T08:35:47Z"
       },
       {
         "source": "hacker_news",
         "metric": "comments",
         "value": 0,
         "url": "https://news.ycombinator.com/item?id=50800636",
-        "collected_at": "2026-12-23T14:16:37Z"
+        "collected_at": "2026-12-24T08:35:47Z"
       }
     ]
   },
@@ -5565,7 +5565,7 @@
     "citation_updated_at": "2026-12-16",
     "heat_score": 0.0,
     "heat_level": "cold",
-    "heat_updated_at": "2026-12-23",
+    "heat_updated_at": "2026-12-24",
     "signals": []
   },
   {
@@ -5599,7 +5599,7 @@
     "citation_updated_at": "2026-12-16",
     "heat_score": 5.1,
     "heat_level": "warm",
-    "heat_updated_at": "2026-12-23",
+    "heat_updated_at": "2026-12-24",
     "signals": [
       {
         "source": "github",
@@ -5649,7 +5649,7 @@
     "citation_updated_at": "2026-12-16",
     "heat_score": 3.9,
     "heat_level": "cold",
-    "heat_updated_at": "2026-12-23",
+    "heat_updated_at": "2026-12-24",
     "signals": [
       {
         "source": "github",
@@ -5697,7 +5697,7 @@
     "citation_updated_at": "2026-12-16",
     "heat_score": 0.0,
     "heat_level": "cold",
-    "heat_updated_at": "2026-12-23",
+    "heat_updated_at": "2026-12-24",
     "signals": []
   },
   {
@@ -5731,7 +5731,7 @@
     "citation_updated_at": "2026-12-16",
     "heat_score": 4.7,
     "heat_level": "cold",
-    "heat_updated_at": "2026-12-23",
+    "heat_updated_at": "2026-12-24",
     "signals": [
       {
         "source": "github",
@@ -5780,7 +5780,7 @@
     "citation_updated_at": "2026-12-16",
     "heat_score": 5.8,
     "heat_level": "warm",
-    "heat_updated_at": "2026-12-23",
+    "heat_updated_at": "2026-12-24",
     "signals": [
       {
         "source": "github",
@@ -5831,42 +5831,42 @@
     "citation_updated_at": "2026-12-16",
     "heat_score": 9.9,
     "heat_level": "warm",
-    "heat_updated_at": "2026-12-23",
+    "heat_updated_at": "2026-12-24",
     "signals": [
       {
         "source": "x",
         "metric": "likes",
         "value": 260,
         "url": "https://x.com/i/status/2122389760903659532",
-        "collected_at": "2026-12-23T14:16:37Z"
+        "collected_at": "2026-12-24T08:35:47Z"
       },
       {
         "source": "x",
         "metric": "reposts",
         "value": 21,
         "url": "https://x.com/i/status/2122389760903659532",
-        "collected_at": "2026-12-23T14:16:37Z"
+        "collected_at": "2026-12-24T08:35:47Z"
       },
       {
         "source": "x",
         "metric": "replies",
         "value": 8,
         "url": "https://x.com/i/status/2122389760903659532",
-        "collected_at": "2026-12-23T14:16:37Z"
+        "collected_at": "2026-12-24T08:35:47Z"
       },
       {
         "source": "x",
         "metric": "bookmarks",
         "value": 231,
         "url": "https://x.com/i/status/2122389760903659532",
-        "collected_at": "2026-12-23T14:16:37Z"
+        "collected_at": "2026-12-24T08:35:47Z"
       },
       {
         "source": "x",
         "metric": "views",
-        "value": 18567,
+        "value": 18577,
         "url": "https://x.com/i/status/2122389760903659532",
-        "collected_at": "2026-12-23T14:16:37Z"
+        "collected_at": "2026-12-24T08:35:47Z"
       }
     ]
   },
@@ -5903,7 +5903,7 @@
     "citation_updated_at": "2026-12-16",
     "heat_score": 0.0,
     "heat_level": "cold",
-    "heat_updated_at": "2026-12-23",
+    "heat_updated_at": "2026-12-24",
     "signals": []
   },
   {
@@ -5937,7 +5937,7 @@
     "citation_updated_at": "2026-12-16",
     "heat_score": 0.0,
     "heat_level": "cold",
-    "heat_updated_at": "2026-12-23",
+    "heat_updated_at": "2026-12-24",
     "signals": []
   },
   {
@@ -5971,7 +5971,7 @@
     "citation_updated_at": "2026-12-16",
     "heat_score": 4.4,
     "heat_level": "cold",
-    "heat_updated_at": "2026-12-23",
+    "heat_updated_at": "2026-12-24",
     "signals": [
       {
         "source": "github",
@@ -6020,21 +6020,21 @@
     "citation_updated_at": "2026-12-16",
     "heat_score": 1.0,
     "heat_level": "cold",
-    "heat_updated_at": "2026-12-23",
+    "heat_updated_at": "2026-12-24",
     "signals": [
       {
         "source": "hacker_news",
         "metric": "points",
         "value": 2,
         "url": "https://news.ycombinator.com/item?id=50642904",
-        "collected_at": "2026-12-23T14:16:37Z"
+        "collected_at": "2026-12-24T08:35:47Z"
       },
       {
         "source": "hacker_news",
         "metric": "comments",
         "value": 0,
         "url": "https://news.ycombinator.com/item?id=50642904",
-        "collected_at": "2026-12-23T14:16:37Z"
+        "collected_at": "2026-12-24T08:35:47Z"
       }
     ]
   },
@@ -6070,21 +6070,21 @@
     "citation_updated_at": "2026-12-16",
     "heat_score": 1.2,
     "heat_level": "cold",
-    "heat_updated_at": "2026-12-23",
+    "heat_updated_at": "2026-12-24",
     "signals": [
       {
         "source": "hacker_news",
         "metric": "points",
         "value": 3,
         "url": "https://news.ycombinator.com/item?id=48980787",
-        "collected_at": "2026-12-23T14:16:37Z"
+        "collected_at": "2026-12-24T08:35:47Z"
       },
       {
         "source": "hacker_news",
         "metric": "comments",
         "value": 0,
         "url": "https://news.ycombinator.com/item?id=48980787",
-        "collected_at": "2026-12-23T14:16:37Z"
+        "collected_at": "2026-12-24T08:35:47Z"
       }
     ]
   },
@@ -6120,7 +6120,7 @@
     "citation_updated_at": "2026-12-16",
     "heat_score": 0.0,
     "heat_level": "cold",
-    "heat_updated_at": "2026-12-23",
+    "heat_updated_at": "2026-12-24",
     "signals": []
   },
   {
@@ -6154,7 +6154,7 @@
     "citation_updated_at": "2026-12-16",
     "heat_score": 6.0,
     "heat_level": "warm",
-    "heat_updated_at": "2026-12-23",
+    "heat_updated_at": "2026-12-24",
     "signals": [
       {
         "source": "github",
@@ -6204,21 +6204,21 @@
     "citation_updated_at": "2026-12-16",
     "heat_score": 1.2,
     "heat_level": "cold",
-    "heat_updated_at": "2026-12-23",
+    "heat_updated_at": "2026-12-24",
     "signals": [
       {
         "source": "hacker_news",
         "metric": "points",
         "value": 3,
         "url": "https://news.ycombinator.com/item?id=46514069",
-        "collected_at": "2026-12-23T14:16:37Z"
+        "collected_at": "2026-12-24T08:35:47Z"
       },
       {
         "source": "hacker_news",
         "metric": "comments",
         "value": 0,
         "url": "https://news.ycombinator.com/item?id=46514069",
-        "collected_at": "2026-12-23T14:16:37Z"
+        "collected_at": "2026-12-24T08:35:47Z"
       }
     ]
   },
@@ -6252,42 +6252,42 @@
     "citation_updated_at": "2026-12-16",
     "heat_score": 13.3,
     "heat_level": "hot",
-    "heat_updated_at": "2026-12-23",
+    "heat_updated_at": "2026-12-24",
     "signals": [
       {
         "source": "x",
         "metric": "likes",
-        "value": 1234,
+        "value": 1238,
         "url": "https://x.com/i/status/2132690652102037679",
-        "collected_at": "2026-12-23T14:16:37Z"
+        "collected_at": "2026-12-24T08:35:47Z"
       },
       {
         "source": "x",
         "metric": "reposts",
-        "value": 122,
+        "value": 123,
         "url": "https://x.com/i/status/2132690652102037679",
-        "collected_at": "2026-12-23T14:16:37Z"
+        "collected_at": "2026-12-24T08:35:47Z"
       },
       {
         "source": "x",
         "metric": "replies",
         "value": 57,
         "url": "https://x.com/i/status/2132690652102037679",
-        "collected_at": "2026-12-23T14:16:37Z"
+        "collected_at": "2026-12-24T08:35:47Z"
       },
       {
         "source": "x",
         "metric": "bookmarks",
         "value": 569,
         "url": "https://x.com/i/status/2132690652102037679",
-        "collected_at": "2026-12-23T14:16:37Z"
+        "collected_at": "2026-12-24T08:35:47Z"
       },
       {
         "source": "x",
         "metric": "views",
-        "value": 337905,
+        "value": 338314,
         "url": "https://x.com/i/status/2132690652102037679",
-        "collected_at": "2026-12-23T14:16:37Z"
+        "collected_at": "2026-12-24T08:35:47Z"
       }
     ]
   },
@@ -6322,7 +6322,7 @@
     "citation_updated_at": "2026-12-16",
     "heat_score": 0.0,
     "heat_level": "cold",
-    "heat_updated_at": "2026-12-23",
+    "heat_updated_at": "2026-12-24",
     "signals": []
   },
   {
@@ -6355,21 +6355,21 @@
     "citation_updated_at": "2026-12-16",
     "heat_score": 8.0,
     "heat_level": "warm",
-    "heat_updated_at": "2026-12-23",
+    "heat_updated_at": "2026-12-24",
     "signals": [
       {
         "source": "hacker_news",
         "metric": "points",
         "value": 1705,
         "url": "https://news.ycombinator.com/item?id=50895017",
-        "collected_at": "2026-12-23T14:16:37Z"
+        "collected_at": "2026-12-24T08:35:47Z"
       },
       {
         "source": "hacker_news",
         "metric": "comments",
         "value": 421,
         "url": "https://news.ycombinator.com/item?id=50895017",
-        "collected_at": "2026-12-23T14:16:37Z"
+        "collected_at": "2026-12-24T08:35:47Z"
       }
     ]
   },
@@ -6406,42 +6406,42 @@
     "citation_updated_at": "2026-12-16",
     "heat_score": 11.2,
     "heat_level": "warm",
-    "heat_updated_at": "2026-12-23",
+    "heat_updated_at": "2026-12-24",
     "signals": [
       {
         "source": "x",
         "metric": "likes",
         "value": 399,
         "url": "https://x.com/i/status/2131324410074480797",
-        "collected_at": "2026-12-23T14:16:37Z"
+        "collected_at": "2026-12-24T08:35:47Z"
       },
       {
         "source": "x",
         "metric": "reposts",
         "value": 45,
         "url": "https://x.com/i/status/2131324410074480797",
-        "collected_at": "2026-12-23T14:16:37Z"
+        "collected_at": "2026-12-24T08:35:47Z"
       },
       {
         "source": "x",
         "metric": "replies",
         "value": 18,
         "url": "https://x.com/i/status/2131324410074480797",
-        "collected_at": "2026-12-23T14:16:37Z"
+        "collected_at": "2026-12-24T08:35:47Z"
       },
       {
         "source": "x",
         "metric": "bookmarks",
         "value": 534,
         "url": "https://x.com/i/status/2131324410074480797",
-        "collected_at": "2026-12-23T14:16:37Z"
+        "collected_at": "2026-12-24T08:35:47Z"
       },
       {
         "source": "x",
         "metric": "views",
-        "value": 45117,
+        "value": 45154,
         "url": "https://x.com/i/status/2131324410074480797",
-        "collected_at": "2026-12-23T14:16:37Z"
+        "collected_at": "2026-12-24T08:35:47Z"
       }
     ]
   },
@@ -6477,42 +6477,42 @@
     "citation_updated_at": "2026-12-16",
     "heat_score": 10.4,
     "heat_level": "warm",
-    "heat_updated_at": "2026-12-23",
+    "heat_updated_at": "2026-12-24",
     "signals": [
       {
         "source": "x",
         "metric": "likes",
-        "value": 285,
+        "value": 286,
         "url": "https://x.com/i/status/2130295900228784160",
-        "collected_at": "2026-12-23T14:16:37Z"
+        "collected_at": "2026-12-24T08:35:47Z"
       },
       {
         "source": "x",
         "metric": "reposts",
         "value": 32,
         "url": "https://x.com/i/status/2130295900228784160",
-        "collected_at": "2026-12-23T14:16:37Z"
+        "collected_at": "2026-12-24T08:35:47Z"
       },
       {
         "source": "x",
         "metric": "replies",
         "value": 11,
         "url": "https://x.com/i/status/2130295900228784160",
-        "collected_at": "2026-12-23T14:16:37Z"
+        "collected_at": "2026-12-24T08:35:47Z"
       },
       {
         "source": "x",
         "metric": "bookmarks",
-        "value": 356,
+        "value": 355,
         "url": "https://x.com/i/status/2130295900228784160",
-        "collected_at": "2026-12-23T14:16:37Z"
+        "collected_at": "2026-12-24T08:35:47Z"
       },
       {
         "source": "x",
         "metric": "views",
-        "value": 21853,
+        "value": 21901,
         "url": "https://x.com/i/status/2130295900228784160",
-        "collected_at": "2026-12-23T14:16:37Z"
+        "collected_at": "2026-12-24T08:35:47Z"
       }
     ]
   },
@@ -6547,42 +6547,42 @@
     "citation_updated_at": "2026-12-16",
     "heat_score": 12.4,
     "heat_level": "hot",
-    "heat_updated_at": "2026-12-23",
+    "heat_updated_at": "2026-12-24",
     "signals": [
       {
         "source": "x",
         "metric": "likes",
         "value": 559,
         "url": "https://x.com/i/status/2130329499149451609",
-        "collected_at": "2026-12-23T14:16:37Z"
+        "collected_at": "2026-12-24T08:35:47Z"
       },
       {
         "source": "x",
         "metric": "reposts",
         "value": 76,
         "url": "https://x.com/i/status/2130329499149451609",
-        "collected_at": "2026-12-23T14:16:37Z"
+        "collected_at": "2026-12-24T08:35:47Z"
       },
       {
         "source": "x",
         "metric": "replies",
         "value": 72,
         "url": "https://x.com/i/status/2130329499149451609",
-        "collected_at": "2026-12-23T14:16:37Z"
+        "collected_at": "2026-12-24T08:35:47Z"
       },
       {
         "source": "x",
         "metric": "bookmarks",
-        "value": 819,
+        "value": 818,
         "url": "https://x.com/i/status/2130329499149451609",
-        "collected_at": "2026-12-23T14:16:37Z"
+        "collected_at": "2026-12-24T08:35:47Z"
       },
       {
         "source": "x",
         "metric": "views",
-        "value": 111065,
+        "value": 111152,
         "url": "https://x.com/i/status/2130329499149451609",
-        "collected_at": "2026-12-23T14:16:37Z"
+        "collected_at": "2026-12-24T08:35:47Z"
       }
     ]
   },
@@ -6617,42 +6617,42 @@
     "citation_updated_at": "2026-12-16",
     "heat_score": 9.8,
     "heat_level": "warm",
-    "heat_updated_at": "2026-12-23",
+    "heat_updated_at": "2026-12-24",
     "signals": [
       {
         "source": "x",
         "metric": "likes",
         "value": 195,
         "url": "https://x.com/i/status/2129968746865521130",
-        "collected_at": "2026-12-23T14:16:37Z"
+        "collected_at": "2026-12-24T08:35:47Z"
       },
       {
         "source": "x",
         "metric": "reposts",
         "value": 28,
         "url": "https://x.com/i/status/2129968746865521130",
-        "collected_at": "2026-12-23T14:16:37Z"
+        "collected_at": "2026-12-24T08:35:47Z"
       },
       {
         "source": "x",
         "metric": "replies",
         "value": 6,
         "url": "https://x.com/i/status/2129968746865521130",
-        "collected_at": "2026-12-23T14:16:37Z"
+        "collected_at": "2026-12-24T08:35:47Z"
       },
       {
         "source": "x",
         "metric": "bookmarks",
-        "value": 208,
+        "value": 207,
         "url": "https://x.com/i/status/2129968746865521130",
-        "collected_at": "2026-12-23T14:16:37Z"
+        "collected_at": "2026-12-24T08:35:47Z"
       },
       {
         "source": "x",
         "metric": "views",
-        "value": 15346,
+        "value": 15373,
         "url": "https://x.com/i/status/2129968746865521130",
-        "collected_at": "2026-12-23T14:16:37Z"
+        "collected_at": "2026-12-24T08:35:47Z"
       }
     ]
   },
@@ -6687,42 +6687,42 @@
     "citation_updated_at": "2026-12-16",
     "heat_score": 10.9,
     "heat_level": "warm",
-    "heat_updated_at": "2026-12-23",
+    "heat_updated_at": "2026-12-24",
     "signals": [
       {
         "source": "x",
         "metric": "likes",
         "value": 269,
         "url": "https://x.com/i/status/2128919996499972173",
-        "collected_at": "2026-12-23T14:16:37Z"
+        "collected_at": "2026-12-24T08:35:47Z"
       },
       {
         "source": "x",
         "metric": "reposts",
         "value": 24,
         "url": "https://x.com/i/status/2128919996499972173",
-        "collected_at": "2026-12-23T14:16:37Z"
+        "collected_at": "2026-12-24T08:35:47Z"
       },
       {
         "source": "x",
         "metric": "replies",
         "value": 14,
         "url": "https://x.com/i/status/2128919996499972173",
-        "collected_at": "2026-12-23T14:16:37Z"
+        "collected_at": "2026-12-24T08:35:47Z"
       },
       {
         "source": "x",
         "metric": "bookmarks",
         "value": 180,
         "url": "https://x.com/i/status/2128919996499972173",
-        "collected_at": "2026-12-23T14:16:37Z"
+        "collected_at": "2026-12-24T08:35:47Z"
       },
       {
         "source": "x",
         "metric": "views",
-        "value": 537016,
+        "value": 537082,
         "url": "https://x.com/i/status/2128919996499972173",
-        "collected_at": "2026-12-23T14:16:37Z"
+        "collected_at": "2026-12-24T08:35:47Z"
       }
     ]
   },
@@ -6757,42 +6757,42 @@
     "citation_updated_at": "2026-12-16",
     "heat_score": 10.1,
     "heat_level": "warm",
-    "heat_updated_at": "2026-12-23",
+    "heat_updated_at": "2026-12-24",
     "signals": [
       {
         "source": "x",
         "metric": "likes",
         "value": 257,
         "url": "https://x.com/i/status/2128681942363304107",
-        "collected_at": "2026-12-23T14:16:37Z"
+        "collected_at": "2026-12-24T08:35:47Z"
       },
       {
         "source": "x",
         "metric": "reposts",
         "value": 24,
         "url": "https://x.com/i/status/2128681942363304107",
-        "collected_at": "2026-12-23T14:16:37Z"
+        "collected_at": "2026-12-24T08:35:47Z"
       },
       {
         "source": "x",
         "metric": "replies",
         "value": 6,
         "url": "https://x.com/i/status/2128681942363304107",
-        "collected_at": "2026-12-23T14:16:37Z"
+        "collected_at": "2026-12-24T08:35:47Z"
       },
       {
         "source": "x",
         "metric": "bookmarks",
         "value": 337,
         "url": "https://x.com/i/status/2128681942363304107",
-        "collected_at": "2026-12-23T14:16:37Z"
+        "collected_at": "2026-12-24T08:35:47Z"
       },
       {
         "source": "x",
         "metric": "views",
-        "value": 26834,
+        "value": 26871,
         "url": "https://x.com/i/status/2128681942363304107",
-        "collected_at": "2026-12-23T14:16:37Z"
+        "collected_at": "2026-12-24T08:35:47Z"
       }
     ]
   },
@@ -6828,42 +6828,42 @@
     "citation_updated_at": "2026-12-16",
     "heat_score": 9.9,
     "heat_level": "warm",
-    "heat_updated_at": "2026-12-23",
+    "heat_updated_at": "2026-12-24",
     "signals": [
       {
         "source": "x",
         "metric": "likes",
         "value": 260,
         "url": "https://x.com/i/status/2122389760903659532",
-        "collected_at": "2026-12-23T14:16:37Z"
+        "collected_at": "2026-12-24T08:35:47Z"
       },
       {
         "source": "x",
         "metric": "reposts",
         "value": 21,
         "url": "https://x.com/i/status/2122389760903659532",
-        "collected_at": "2026-12-23T14:16:37Z"
+        "collected_at": "2026-12-24T08:35:47Z"
       },
       {
         "source": "x",
         "metric": "replies",
         "value": 8,
         "url": "https://x.com/i/status/2122389760903659532",
-        "collected_at": "2026-12-23T14:16:37Z"
+        "collected_at": "2026-12-24T08:35:47Z"
       },
       {
         "source": "x",
         "metric": "bookmarks",
         "value": 231,
         "url": "https://x.com/i/status/2122389760903659532",
-        "collected_at": "2026-12-23T14:16:37Z"
+        "collected_at": "2026-12-24T08:35:47Z"
       },
       {
         "source": "x",
         "metric": "views",
-        "value": 18567,
+        "value": 18577,
         "url": "https://x.com/i/status/2122389760903659532",
-        "collected_at": "2026-12-23T14:16:37Z"
+        "collected_at": "2026-12-24T08:35:47Z"
       }
     ]
   },
@@ -6897,42 +6897,42 @@
     "citation_updated_at": "2026-12-16",
     "heat_score": 18.0,
     "heat_level": "hot",
-    "heat_updated_at": "2026-12-23",
+    "heat_updated_at": "2026-12-24",
     "signals": [
       {
         "source": "x",
         "metric": "likes",
-        "value": 10936,
+        "value": 10935,
         "url": "https://x.com/i/status/2101118049944543545",
-        "collected_at": "2026-12-23T14:16:37Z"
+        "collected_at": "2026-12-24T08:35:47Z"
       },
       {
         "source": "x",
         "metric": "reposts",
-        "value": 1152,
+        "value": 1151,
         "url": "https://x.com/i/status/2101118049944543545",
-        "collected_at": "2026-12-23T14:16:37Z"
+        "collected_at": "2026-12-24T08:35:47Z"
       },
       {
         "source": "x",
         "metric": "replies",
         "value": 855,
         "url": "https://x.com/i/status/2101118049944543545",
-        "collected_at": "2026-12-23T14:16:37Z"
+        "collected_at": "2026-12-24T08:35:47Z"
       },
       {
         "source": "x",
         "metric": "bookmarks",
-        "value": 4152,
+        "value": 4149,
         "url": "https://x.com/i/status/2101118049944543545",
-        "collected_at": "2026-12-23T14:16:37Z"
+        "collected_at": "2026-12-24T08:35:47Z"
       },
       {
         "source": "x",
         "metric": "views",
-        "value": 12156047,
+        "value": 12156146,
         "url": "https://x.com/i/status/2101118049944543545",
-        "collected_at": "2026-12-23T14:16:37Z"
+        "collected_at": "2026-12-24T08:35:47Z"
       }
     ]
   },
@@ -6968,56 +6968,56 @@
     "citation_updated_at": "2026-12-16",
     "heat_score": 14.7,
     "heat_level": "hot",
-    "heat_updated_at": "2026-12-23",
+    "heat_updated_at": "2026-12-24",
     "signals": [
       {
         "source": "hacker_news",
         "metric": "points",
         "value": 3,
         "url": "https://news.ycombinator.com/item?id=49765295",
-        "collected_at": "2026-12-23T14:16:37Z"
+        "collected_at": "2026-12-24T08:35:47Z"
       },
       {
         "source": "hacker_news",
         "metric": "comments",
         "value": 0,
         "url": "https://news.ycombinator.com/item?id=49765295",
-        "collected_at": "2026-12-23T14:16:37Z"
+        "collected_at": "2026-12-24T08:35:47Z"
       },
       {
         "source": "x",
         "metric": "likes",
-        "value": 897,
+        "value": 898,
         "url": "https://x.com/i/status/2100986412762087909",
-        "collected_at": "2026-12-23T14:16:37Z"
+        "collected_at": "2026-12-24T08:35:47Z"
       },
       {
         "source": "x",
         "metric": "reposts",
         "value": 120,
         "url": "https://x.com/i/status/2100986412762087909",
-        "collected_at": "2026-12-23T14:16:37Z"
+        "collected_at": "2026-12-24T08:35:47Z"
       },
       {
         "source": "x",
         "metric": "replies",
         "value": 35,
         "url": "https://x.com/i/status/2100986412762087909",
-        "collected_at": "2026-12-23T14:16:37Z"
+        "collected_at": "2026-12-24T08:35:47Z"
       },
       {
         "source": "x",
         "metric": "bookmarks",
         "value": 1106,
         "url": "https://x.com/i/status/2100986412762087909",
-        "collected_at": "2026-12-23T14:16:37Z"
+        "collected_at": "2026-12-24T08:35:47Z"
       },
       {
         "source": "x",
         "metric": "views",
-        "value": 1104983,
+        "value": 1105079,
         "url": "https://x.com/i/status/2100986412762087909",
-        "collected_at": "2026-12-23T14:16:37Z"
+        "collected_at": "2026-12-24T08:35:47Z"
       }
     ]
   },
@@ -7051,42 +7051,42 @@
     "citation_updated_at": "2026-12-16",
     "heat_score": 12.8,
     "heat_level": "hot",
-    "heat_updated_at": "2026-12-23",
+    "heat_updated_at": "2026-12-24",
     "signals": [
       {
         "source": "x",
         "metric": "likes",
         "value": 995,
         "url": "https://x.com/i/status/2098427488787730636",
-        "collected_at": "2026-12-23T14:16:37Z"
+        "collected_at": "2026-12-24T08:35:47Z"
       },
       {
         "source": "x",
         "metric": "reposts",
         "value": 85,
         "url": "https://x.com/i/status/2098427488787730636",
-        "collected_at": "2026-12-23T14:16:37Z"
+        "collected_at": "2026-12-24T08:35:47Z"
       },
       {
         "source": "x",
         "metric": "replies",
         "value": 65,
         "url": "https://x.com/i/status/2098427488787730636",
-        "collected_at": "2026-12-23T14:16:37Z"
+        "collected_at": "2026-12-24T08:35:47Z"
       },
       {
         "source": "x",
         "metric": "bookmarks",
         "value": 438,
         "url": "https://x.com/i/status/2098427488787730636",
-        "collected_at": "2026-12-23T14:16:37Z"
+        "collected_at": "2026-12-24T08:35:47Z"
       },
       {
         "source": "x",
         "metric": "views",
-        "value": 217952,
+        "value": 217962,
         "url": "https://x.com/i/status/2098427488787730636",
-        "collected_at": "2026-12-23T14:16:37Z"
+        "collected_at": "2026-12-24T08:35:47Z"
       }
     ]
   },
@@ -7121,42 +7121,42 @@
     "citation_updated_at": "2026-12-16",
     "heat_score": 14.9,
     "heat_level": "hot",
-    "heat_updated_at": "2026-12-23",
+    "heat_updated_at": "2026-12-24",
     "signals": [
       {
         "source": "x",
         "metric": "likes",
-        "value": 2128,
+        "value": 2126,
         "url": "https://x.com/i/status/2098103320208712049",
-        "collected_at": "2026-12-23T14:16:37Z"
+        "collected_at": "2026-12-24T08:35:47Z"
       },
       {
         "source": "x",
         "metric": "reposts",
         "value": 237,
         "url": "https://x.com/i/status/2098103320208712049",
-        "collected_at": "2026-12-23T14:16:37Z"
+        "collected_at": "2026-12-24T08:35:47Z"
       },
       {
         "source": "x",
         "metric": "replies",
         "value": 310,
         "url": "https://x.com/i/status/2098103320208712049",
-        "collected_at": "2026-12-23T14:16:37Z"
+        "collected_at": "2026-12-24T08:35:47Z"
       },
       {
         "source": "x",
         "metric": "bookmarks",
         "value": 857,
         "url": "https://x.com/i/status/2098103320208712049",
-        "collected_at": "2026-12-23T14:16:37Z"
+        "collected_at": "2026-12-24T08:35:47Z"
       },
       {
         "source": "x",
         "metric": "views",
-        "value": 1985232,
+        "value": 1985259,
         "url": "https://x.com/i/status/2098103320208712049",
-        "collected_at": "2026-12-23T14:16:37Z"
+        "collected_at": "2026-12-24T08:35:47Z"
       }
     ]
   },
@@ -7191,42 +7191,42 @@
     "citation_updated_at": "2026-12-16",
     "heat_score": 13.4,
     "heat_level": "hot",
-    "heat_updated_at": "2026-12-23",
+    "heat_updated_at": "2026-12-24",
     "signals": [
       {
         "source": "x",
         "metric": "likes",
-        "value": 1487,
+        "value": 1486,
         "url": "https://x.com/i/status/2097801944119349455",
-        "collected_at": "2026-12-23T14:16:37Z"
+        "collected_at": "2026-12-24T08:35:47Z"
       },
       {
         "source": "x",
         "metric": "reposts",
         "value": 143,
         "url": "https://x.com/i/status/2097801944119349455",
-        "collected_at": "2026-12-23T14:16:37Z"
+        "collected_at": "2026-12-24T08:35:47Z"
       },
       {
         "source": "x",
         "metric": "replies",
         "value": 56,
         "url": "https://x.com/i/status/2097801944119349455",
-        "collected_at": "2026-12-23T14:16:37Z"
+        "collected_at": "2026-12-24T08:35:47Z"
       },
       {
         "source": "x",
         "metric": "bookmarks",
         "value": 567,
         "url": "https://x.com/i/status/2097801944119349455",
-        "collected_at": "2026-12-23T14:16:37Z"
+        "collected_at": "2026-12-24T08:35:47Z"
       },
       {
         "source": "x",
         "metric": "views",
-        "value": 245733,
+        "value": 245756,
         "url": "https://x.com/i/status/2097801944119349455",
-        "collected_at": "2026-12-23T14:16:37Z"
+        "collected_at": "2026-12-24T08:35:47Z"
       }
     ]
   },
@@ -7260,42 +7260,42 @@
     "citation_updated_at": "2026-12-16",
     "heat_score": 16.2,
     "heat_level": "hot",
-    "heat_updated_at": "2026-12-23",
+    "heat_updated_at": "2026-12-24",
     "signals": [
       {
         "source": "x",
         "metric": "likes",
-        "value": 5716,
+        "value": 5718,
         "url": "https://x.com/i/status/2096064315115839904",
-        "collected_at": "2026-12-23T14:16:37Z"
+        "collected_at": "2026-12-24T08:35:47Z"
       },
       {
         "source": "x",
         "metric": "reposts",
         "value": 626,
         "url": "https://x.com/i/status/2096064315115839904",
-        "collected_at": "2026-12-23T14:16:37Z"
+        "collected_at": "2026-12-24T08:35:47Z"
       },
       {
         "source": "x",
         "metric": "replies",
         "value": 163,
         "url": "https://x.com/i/status/2096064315115839904",
-        "collected_at": "2026-12-23T14:16:37Z"
+        "collected_at": "2026-12-24T08:35:47Z"
       },
       {
         "source": "x",
         "metric": "bookmarks",
         "value": 1778,
         "url": "https://x.com/i/status/2096064315115839904",
-        "collected_at": "2026-12-23T14:16:37Z"
+        "collected_at": "2026-12-24T08:35:47Z"
       },
       {
         "source": "x",
         "metric": "views",
-        "value": 1987557,
+        "value": 1987625,
         "url": "https://x.com/i/status/2096064315115839904",
-        "collected_at": "2026-12-23T14:16:37Z"
+        "collected_at": "2026-12-24T08:35:47Z"
       }
     ]
   },
@@ -7328,30 +7328,30 @@
     "citation_count": 0,
     "citation_source": "none",
     "citation_updated_at": "2026-12-16",
-    "heat_score": 11.3,
+    "heat_score": 11.4,
     "heat_level": "warm",
-    "heat_updated_at": "2026-12-23",
+    "heat_updated_at": "2026-12-24",
     "signals": [
       {
         "source": "bilibili",
         "metric": "views",
-        "value": 85191,
+        "value": 87277,
         "url": "https://www.bilibili.com/video/BV1iJUTzWEhP",
-        "collected_at": "2026-12-23T14:16:37Z"
+        "collected_at": "2026-12-24T08:35:47Z"
       },
       {
         "source": "bilibili",
         "metric": "likes",
-        "value": 1693,
+        "value": 1711,
         "url": "https://www.bilibili.com/video/BV1iJUTzWEhP",
-        "collected_at": "2026-12-23T14:16:37Z"
+        "collected_at": "2026-12-24T08:35:47Z"
       },
       {
         "source": "bilibili",
         "metric": "comments",
-        "value": 719,
+        "value": 721,
         "url": "https://www.bilibili.com/video/BV1iJUTzWEhP",
-        "collected_at": "2026-12-23T14:16:37Z"
+        "collected_at": "2026-12-24T08:35:47Z"
       }
     ]
   },
@@ -7388,14 +7388,14 @@
     "citation_updated_at": "2026-12-16",
     "heat_score": 11.8,
     "heat_level": "warm",
-    "heat_updated_at": "2026-12-23",
+    "heat_updated_at": "2026-12-24",
     "signals": [
       {
         "source": "youtube",
         "metric": "views",
-        "value": 3743779,
+        "value": 3765279,
         "url": "https://www.youtube.com/watch?v=suIHOhNhgao",
-        "collected_at": "2026-12-23T14:16:37Z"
+        "collected_at": "2026-12-24T08:35:47Z"
       }
     ]
   },
@@ -7430,28 +7430,28 @@
     "citation_updated_at": "2026-12-16",
     "heat_score": 12.3,
     "heat_level": "hot",
-    "heat_updated_at": "2026-12-23",
+    "heat_updated_at": "2026-12-24",
     "signals": [
       {
         "source": "bilibili",
         "metric": "views",
-        "value": 200391,
+        "value": 201946,
         "url": "https://www.bilibili.com/video/BV1NEUPz4EK9",
-        "collected_at": "2026-12-23T14:16:37Z"
+        "collected_at": "2026-12-24T08:35:47Z"
       },
       {
         "source": "bilibili",
         "metric": "likes",
-        "value": 3784,
+        "value": 3798,
         "url": "https://www.bilibili.com/video/BV1NEUPz4EK9",
-        "collected_at": "2026-12-23T14:16:37Z"
+        "collected_at": "2026-12-24T08:35:47Z"
       },
       {
         "source": "bilibili",
         "metric": "comments",
-        "value": 1291,
+        "value": 1293,
         "url": "https://www.bilibili.com/video/BV1NEUPz4EK9",
-        "collected_at": "2026-12-23T14:16:37Z"
+        "collected_at": "2026-12-24T08:35:47Z"
       }
     ]
   },
@@ -7486,14 +7486,14 @@
     "citation_updated_at": "2026-12-16",
     "heat_score": 5.8,
     "heat_level": "warm",
-    "heat_updated_at": "2026-12-23",
+    "heat_updated_at": "2026-12-24",
     "signals": [
       {
         "source": "youtube",
         "metric": "views",
-        "value": 1674,
+        "value": 1680,
         "url": "https://www.youtube.com/watch?v=SuZwqlS-weA",
-        "collected_at": "2026-12-23T14:16:37Z"
+        "collected_at": "2026-12-24T08:35:47Z"
       }
     ]
   },
@@ -7528,7 +7528,7 @@
     "citation_updated_at": "2026-12-16",
     "heat_score": 0.0,
     "heat_level": "cold",
-    "heat_updated_at": "2026-12-23",
+    "heat_updated_at": "2026-12-24",
     "signals": []
   },
   {
@@ -7563,14 +7563,14 @@
     "citation_updated_at": "2026-12-16",
     "heat_score": 6.3,
     "heat_level": "warm",
-    "heat_updated_at": "2026-12-23",
+    "heat_updated_at": "2026-12-24",
     "signals": [
       {
         "source": "youtube",
         "metric": "views",
-        "value": 3090,
+        "value": 3092,
         "url": "https://www.youtube.com/watch?v=Hco-tpjsEuc",
-        "collected_at": "2026-12-23T14:16:37Z"
+        "collected_at": "2026-12-24T08:35:47Z"
       }
     ]
   },
@@ -7604,7 +7604,7 @@
     "citation_updated_at": "2026-12-16",
     "heat_score": 0.0,
     "heat_level": "cold",
-    "heat_updated_at": "2026-12-23",
+    "heat_updated_at": "2026-12-24",
     "signals": []
   },
   {
@@ -7638,14 +7638,14 @@
     "citation_updated_at": "2026-12-16",
     "heat_score": 6.0,
     "heat_level": "warm",
-    "heat_updated_at": "2026-12-23",
+    "heat_updated_at": "2026-12-24",
     "signals": [
       {
         "source": "youtube",
         "metric": "views",
         "value": 2066,
         "url": "https://www.youtube.com/watch?v=9YioJzz0tpk",
-        "collected_at": "2026-12-23T14:16:37Z"
+        "collected_at": "2026-12-24T08:35:47Z"
       }
     ]
   }
