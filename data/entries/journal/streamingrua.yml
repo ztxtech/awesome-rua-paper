@@ -1,0 +1,28 @@
+id: streamingrua
+source_type: journal
+kind: paper
+title: 'StreamingRUA: Physical Choices Are All You Need for Streaming Robot-Use Agents'
+authors:
+- Ruotong Wang
+date: '2026-12-22'
+venue: arXiv
+venue_type: preprint
+url: https://arxiv.org/abs/2612.37232
+tldr: StreamingRUA derives which requests a moving robot can still complete while a language model is answering and uses this separation law to steer an arm so that later corrections stay reachable, with tests on seven simulated arms and a full-duplex model.
+tags:
+- topic/robot-use-agents
+- topic/manipulation
+- media/full-duplex
+- media/streaming
+- media/real-time
+- media/latency
+- artifact/paper
+- artifact/open-source
+- platform/arxiv
+- platform/github
+links:
+  code: https://github.com/mikamikasuki/StreamingRUA
+  dataset: https://github.com/mikamikasuki/StreamingRUA/tree/main/data
+arxiv: '2612.37232'
+language: en
+featured: false
