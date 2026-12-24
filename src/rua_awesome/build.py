@@ -59,6 +59,36 @@ CSV_COLUMNS = [
     "heat_updated_at",
 ]
 
+CSV_FORMULA_TRIGGERS = ("=", "+", "-", "@", "\t", "\r", "\n")
+
+
+def csv_safe_cell(value: Any) -> Any:
+    r"""Neutralize spreadsheet formula triggers in one CSV cell value.
+
+    Spreadsheet applications treat a cell whose first character is ``=``, ``+``,
+    ``-``, ``@``, a tab, or a line break as a formula before quoting is
+    considered. Text cells starting with one of those characters are prefixed
+    with a single quote so the exported CSV opens as inert text. Non-string and
+    ordinary cell values pass through unchanged.
+
+    Args:
+        value: One cell value destined for the CSV export.
+
+    Returns:
+        Any: Quote-prefixed text for formula-like strings, otherwise the input.
+
+    Examples:
+        ```python
+        csv_safe_cell("=1+1")
+        # "'=1+1"
+        csv_safe_cell("plain")
+        # 'plain'
+        ```
+    """
+    if isinstance(value, str) and value.startswith(CSV_FORMULA_TRIGGERS):
+        return f"'{value}"
+    return value
+
 
 @dataclass
 class RepositoryState:
@@ -435,17 +465,16 @@ def write_exports(
     )
     writer.writeheader()
     for row in rows:
-        writer.writerow(
-            {
-                **row,
-                "authors": "; ".join(row["authors"]),
-                "tags": ";".join(row["tags"]),
-                "links": json.dumps(row["links"], ensure_ascii=False, sort_keys=True),
-                "arxiv": row.get("arxiv") or "",
-                "doi": row.get("doi") or "",
-                "featured": "true" if row.get("featured") else "false",
-            }
-        )
+        csv_row = {
+            **row,
+            "authors": "; ".join(row["authors"]),
+            "tags": ";".join(row["tags"]),
+            "links": json.dumps(row["links"], ensure_ascii=False, sort_keys=True),
+            "arxiv": row.get("arxiv") or "",
+            "doi": row.get("doi") or "",
+            "featured": "true" if row.get("featured") else "false",
+        }
+        writer.writerow({key: csv_safe_cell(value) for key, value in csv_row.items()})
     write_text_atomic(csv_path, buffer.getvalue())
     write_text_atomic(
         paths.exports_dir / "stats.json",

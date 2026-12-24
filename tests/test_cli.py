@@ -1472,3 +1472,137 @@ def test_cli_refresh_offline_success_output_unchanged(tmp_path: Path) -> None:
         f"README: {root / 'README.md'}",
         f"Exports: {root / 'data' / 'exports'}",
     ]
+
+
+def test_cli_build_neutralizes_csv_formula_prefixes(tmp_path: Path) -> None:
+    """A real CLI build neutralizes formula prefixes in entries.csv only.
+
+    Args:
+        tmp_path: Pytest temporary directory.
+
+    Returns:
+        None: Asserts CSV cells are neutralized while JSON and SQLite keep raw text.
+
+    Examples:
+        ```python
+        test_cli_build_neutralizes_csv_formula_prefixes(tmp_path)
+        ```
+    """
+    root = make_cli_repo(tmp_path)
+    journal_dir = root / "data" / "entries" / "journal"
+    (journal_dir / "cli-entry.yml").unlink()
+    raw_entries = {
+        "equals-entry": {
+            "title": '=HYPERLINK("http://example.com","click") Formula Title',
+            "authors": ["=A1", "Alice Example"],
+            "venue": "=1+1 Venue",
+            "tldr": "=SUM(1,2) formula summary that is long enough to validate.",
+        },
+        "plus-entry": {
+            "title": "+1+1 Formula Title",
+            "authors": ["+Alice Example"],
+            "venue": "+Summit",
+            "tldr": "Plain plus summary that is long enough to validate cleanly.",
+        },
+        "minus-entry": {
+            "title": "-2-3 Formula Title",
+            "authors": ["-Bob Example"],
+            "venue": "-Workshop",
+            "tldr": "Plain minus summary that is long enough to validate cleanly.",
+        },
+        "at-entry": {
+            "title": '@SUM(1,2) Formula "Title"',
+            "authors": ["@carol", "Carol Example"],
+            "venue": "@Channel",
+            "tldr": '-Summary, with a comma, "quotes", and enough length to pass.',
+        },
+        "plain-entry": {
+            "title": 'Plain, "quoted" Title',
+            "authors": ["Alice Example", "Bob Example"],
+            "venue": "Normal, Venue",
+            "tldr": 'Plain summary with a comma, "quotes", and enough length to pass.',
+        },
+    }
+    for entry_id, fields in raw_entries.items():
+        entry = {
+            "id": entry_id,
+            "source_type": "journal",
+            "kind": "paper",
+            "date": "2026-12-10",
+            "venue_type": "preprint",
+            "url": f"https://example.com/{entry_id}",
+            "tags": ["topic/robot-use-agents", "artifact/paper"],
+            **fields,
+        }
+        (journal_dir / f"{entry_id}.yml").write_text(
+            yaml.safe_dump(entry, sort_keys=False, allow_unicode=True), encoding="utf-8"
+        )
+
+    validate = _run_cli(root, "validate", "--json")
+    assert validate.returncode == 0, validate.stderr
+    assert json.loads(validate.stdout)["ok"] is True
+
+    build = _run_cli(root, "build")
+    assert build.returncode == 0, build.stderr
+    assert "Traceback" not in build.stderr
+
+    with (root / "data" / "exports" / "entries.csv").open(encoding="utf-8", newline="") as handle:
+        parsed_rows = list(csv.DictReader(handle))
+    csv_rows = {row["id"]: row for row in parsed_rows}
+    assert set(csv_rows) == set(raw_entries)
+
+    assert csv_rows["equals-entry"]["title"] == (
+        "'=HYPERLINK(\"http://example.com\",\"click\") Formula Title"
+    )
+    assert csv_rows["equals-entry"]["authors"] == "'=A1; Alice Example"
+    assert csv_rows["equals-entry"]["venue"] == "'=1+1 Venue"
+    assert csv_rows["equals-entry"]["tldr"] == (
+        "'=SUM(1,2) formula summary that is long enough to validate."
+    )
+    assert csv_rows["plus-entry"]["title"] == "'+1+1 Formula Title"
+    assert csv_rows["plus-entry"]["authors"] == "'+Alice Example"
+    assert csv_rows["plus-entry"]["venue"] == "'+Summit"
+    assert csv_rows["minus-entry"]["title"] == "'-2-3 Formula Title"
+    assert csv_rows["minus-entry"]["authors"] == "'-Bob Example"
+    assert csv_rows["minus-entry"]["venue"] == "'-Workshop"
+    assert csv_rows["at-entry"]["title"] == '\'@SUM(1,2) Formula "Title"'
+    assert csv_rows["at-entry"]["authors"] == "'@carol; Carol Example"
+    assert csv_rows["at-entry"]["venue"] == "'@Channel"
+    assert csv_rows["at-entry"]["tldr"] == (
+        "\'-Summary, with a comma, \"quotes\", and enough length to pass."
+    )
+
+    assert csv_rows["plain-entry"]["title"] == 'Plain, "quoted" Title'
+    assert csv_rows["plain-entry"]["authors"] == "Alice Example; Bob Example"
+    assert csv_rows["plain-entry"]["venue"] == "Normal, Venue"
+    assert csv_rows["plain-entry"]["tldr"] == (
+        'Plain summary with a comma, "quotes", and enough length to pass.'
+    )
+    assert csv_rows["plus-entry"]["date"] == "2026-12-10"
+    assert csv_rows["plus-entry"]["url"] == "https://example.com/plus-entry"
+    assert csv_rows["plus-entry"]["tags"] == "topic/robot-use-agents;artifact/paper"
+
+    for row in parsed_rows:
+        for column, value in row.items():
+            assert not value.startswith(("=", "+", "-", "@", "\t", "\r", "\n")), column
+
+    exported = json.loads((root / "data" / "exports" / "entries.json").read_text(encoding="utf-8"))
+    by_id = {item["id"]: item for item in exported}
+    for entry_id, fields in raw_entries.items():
+        assert by_id[entry_id]["title"] == fields["title"]
+        assert by_id[entry_id]["venue"] == fields["venue"]
+        assert by_id[entry_id]["tldr"] == fields["tldr"]
+        assert by_id[entry_id]["authors"] == fields["authors"]
+
+    connection = sqlite3.connect(root / "data" / "rua.sqlite")
+    try:
+        sqlite_rows = {
+            row_id: (title, venue, tldr)
+            for row_id, title, venue, tldr in connection.execute(
+                "SELECT id, title, venue, tldr FROM entries"
+            )
+        }
+    finally:
+        connection.close()
+    for entry_id, fields in raw_entries.items():
+        assert sqlite_rows[entry_id] == (fields["title"], fields["venue"], fields["tldr"])

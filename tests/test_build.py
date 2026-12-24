@@ -2,19 +2,21 @@
 
 from __future__ import annotations
 
+import csv
 import io
 import json
 import math
 import posixpath
 import re
 from contextlib import redirect_stderr, redirect_stdout
+from dataclasses import replace
 from datetime import date
 from pathlib import Path
 
 import pytest
 import yaml
 
-from rua_awesome.build import build_all, load_repository
+from rua_awesome.build import build_all, csv_safe_cell, load_repository, write_exports
 from rua_awesome.cli import main
 from rua_awesome.config import WEBSITE_URL
 from rua_awesome.heat import (
@@ -1137,3 +1139,91 @@ def test_project_primary_resource_and_benchmark_validation() -> None:
     data["links"] = {"benchmark/bad|label": "https://example.com/bad"}
     entry, errors = parse_entry(data, today=TODAY)
     assert entry is None and any("Unknown link key" in error for error in errors)
+
+
+@pytest.mark.parametrize(
+    ("value", "expected"),
+    [
+        ("=1+1", "'=1+1"),
+        ("+1+1", "'+1+1"),
+        ("-1-1", "'-1-1"),
+        ("@SUM(A1)", "'@SUM(A1)"),
+        ("\tindented", "'\tindented"),
+        ("\rcarriage", "'\rcarriage"),
+        ("\nleading newline", "'\nleading newline"),
+        ("plain, quoted \"text\"", "plain, quoted \"text\""),
+        ("", ""),
+    ],
+)
+def test_csv_safe_cell_neutralizes_formula_prefixes(value: str, expected: str) -> None:
+    """Text cells starting with a formula trigger gain a leading quote.
+
+    Args:
+        value: Raw text cell value.
+        expected: Expected neutralized CSV cell value.
+
+    Returns:
+        None: Asserts the neutralized value.
+
+    Examples:
+        ```python
+        test_csv_safe_cell_neutralizes_formula_prefixes("=1+1", "'=1+1")
+        ```
+    """
+    assert csv_safe_cell(value) == expected
+
+
+def test_csv_safe_cell_leaves_non_text_values_unchanged() -> None:
+    """Numeric and boolean cells keep their type and value.
+
+    Returns:
+        None: Asserts non-text values pass through untouched.
+
+    Examples:
+        ```python
+        test_csv_safe_cell_leaves_non_text_values_unchanged()
+        ```
+    """
+    assert csv_safe_cell(12) == 12
+    assert csv_safe_cell(0.0) == 0.0
+    assert csv_safe_cell(False) is False
+    assert csv_safe_cell(None) is None
+
+
+def test_write_exports_neutralizes_csv_cells_but_keeps_json_raw(tmp_path: Path) -> None:
+    """CSV formula prefixes are neutralized while JSON retains raw entry text.
+
+    Args:
+        tmp_path: Pytest temporary directory.
+
+    Returns:
+        None: Asserts CSV cells are neutralized and JSON values are unchanged.
+
+    Examples:
+        ```python
+        test_write_exports_neutralizes_csv_cells_but_keeps_json_raw(tmp_path)
+        ```
+    """
+    root = make_repo(tmp_path)
+    state = load_repository(root, today=TODAY)
+    target = next(entry for entry in state.entries if entry.id == "journal-entry")
+    title = '=HYPERLINK("http://example.com","click") Export Title'
+    tldr = '-Summary, with "quotes"\nand a newline, ending with a period.'
+    entries = [
+        replace(entry, title=title, tldr=tldr) if entry.id == target.id else entry
+        for entry in state.entries
+    ]
+    write_exports(state.paths, entries, state.records, {})
+    buffer = io.StringIO(
+        (state.paths.exports_dir / "entries.csv").read_text(encoding="utf-8"),
+        newline="",
+    )
+    rows = {row["id"]: row for row in csv.DictReader(buffer)}
+    assert rows["journal-entry"]["title"] == "'" + title
+    assert rows["journal-entry"]["tldr"] == "'" + tldr
+    exported = json.loads(
+        (state.paths.exports_dir / "entries.json").read_text(encoding="utf-8")
+    )
+    by_id = {item["id"]: item for item in exported}
+    assert by_id["journal-entry"]["title"] == title
+    assert by_id["journal-entry"]["tldr"] == tldr
