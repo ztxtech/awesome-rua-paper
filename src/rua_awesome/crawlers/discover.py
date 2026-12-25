@@ -17,7 +17,14 @@ import yaml
 from .. import build, metrics
 from ..atomic import repository_lock
 from ..config import RepoPaths
-from ..models import Entry, ValidationError, normalize_url, slugify, split_sentences
+from ..models import (
+    Entry,
+    ValidationError,
+    normalize_url,
+    slugify,
+    split_sentences,
+    validate_entry,
+)
 from ..taxonomy import Taxonomy, load_taxonomy
 from .http import CrawlerError, build_session, request_text
 
@@ -734,8 +741,9 @@ def select_discoveries(
     limit: int = 25,
     today: date | None = None,
     reserved_ids: set[str] | None = None,
+    errors: list[str] | None = None,
 ) -> tuple[list[dict[str, Any]], int]:
-    """Filter, deduplicate, and convert arXiv papers into entry mappings.
+    """Filter, deduplicate, validate, and convert arXiv papers into entry mappings.
 
     Args:
         papers: Parsed arXiv paper mappings, possibly repeated across queries.
@@ -745,6 +753,8 @@ def select_discoveries(
         limit: Maximum new entries to return. Defaults to ``25``.
         today: Reference UTC date; ``None`` uses the current UTC date.
         reserved_ids: Additional ids that must not be reused.
+        errors: Optional list that receives actionable diagnostics for candidates
+            rejected by schema or taxonomy validation.
 
     Returns:
         tuple[list[dict[str, Any]], int]: New entry mappings and count of papers skipped.
@@ -761,8 +771,9 @@ def select_discoveries(
     selected: list[dict[str, Any]] = []
     skipped = 0
     max_new = max(int(limit), 0)
+    reference_today = today or datetime.now(UTC).date()
     for paper in papers:
-        if not paper_within_days(paper, days=days, today=today):
+        if not paper_within_days(paper, days=days, today=reference_today):
             skipped += 1
             continue
         title = _truncate_title(str(paper.get("title", "")))
@@ -791,10 +802,6 @@ def select_discoveries(
             skipped += 1
             continue
         entry_id = unique_entry_id(title, arxiv_id, used_ids=used_ids)
-        used_ids.add(entry_id)
-        seen_arxiv.add(arxiv_id)
-        seen_urls.add(url_key)
-        seen_titles.add(title_key)
         authors = [
             _collapse_whitespace(str(author))
             for author in (paper.get("authors") or [])
@@ -823,6 +830,29 @@ def select_discoveries(
             "language": "en",
             "featured": False,
         }
+        validation_errors = validate_entry(
+            entry,
+            tag_ids=taxonomy.tag_ids,
+            today=reference_today,
+            expected_id=entry_id,
+            expected_source_type="journal",
+        )
+        if validation_errors:
+            seen_arxiv.add(arxiv_id)
+            seen_urls.add(url_key)
+            seen_titles.add(title_key)
+            skipped += 1
+            if errors is not None:
+                identifier = f"arXiv {arxiv_id}" if arxiv_id else "paper"
+                errors.append(
+                    f"Skipped {identifier} candidate '{entry_id}': "
+                    + "; ".join(validation_errors)
+                )
+            continue
+        used_ids.add(entry_id)
+        seen_arxiv.add(arxiv_id)
+        seen_urls.add(url_key)
+        seen_titles.add(title_key)
         selected.append(entry)
     return selected, skipped
 
@@ -970,6 +1000,7 @@ def discover(
         days=days,
         limit=limit,
         reserved_ids=_reserved_file_ids(paths),
+        errors=errors,
     )
     created_ids = [str(entry["id"]) for entry in selected]
     if dry_run or not selected:

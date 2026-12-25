@@ -627,6 +627,8 @@ def command_discover(root: Path, args: argparse.Namespace) -> int:
     print(f"Discovered {len(created)} new candidate entries.")
     for entry_id in created:
         print(f"  + {entry_id}")
+    for error in summary.get("errors", [])[:20]:
+        print(f"warning: {error}", file=sys.stderr)
     if args.dry_run:
         return 0
     if not created:
