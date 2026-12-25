@@ -12,6 +12,7 @@ import pytest
 import yaml
 
 from rua_awesome import build
+from rua_awesome.cli import main
 from rua_awesome.config import RepoPaths
 from rua_awesome.crawlers import discover as discover_module
 from rua_awesome.crawlers.discover import (
@@ -998,3 +999,258 @@ def test_discover_rolls_back_entries_when_metrics_save_fails(
     assert list((paths.entries_dir / "journal").glob("*.yml")) == []
     assert paths.metrics_path.read_bytes() == original_bytes
     assert list(paths.root.rglob("*.tmp")) == []
+
+
+def _discovery_entry_with_summary_xml(
+    title: str,
+    arxiv_id: str,
+    summary: str,
+) -> str:
+    """Build one recent arXiv entry with a custom title and abstract.
+
+    Args:
+        title: Paper title used to derive the curated entry id.
+        arxiv_id: Base arXiv identifier without a version suffix.
+        summary: Abstract text used for relevance and TLDR generation.
+
+    Returns:
+        str: Atom ``<entry>`` fragment accepted by the discovery parser.
+
+    Examples:
+        ```python
+        entry_xml = _discovery_entry_with_summary_xml(
+            "Robot-Use Agents", "2612.61001", "We present a robot-use agent."
+        )
+        ```
+    """
+    published = f"{_recent_date().isoformat()}T10:00:00Z"
+    return f"""
+  <entry>
+    <id>http://arxiv.org/abs/{arxiv_id}v1</id>
+    <title>{title}</title>
+    <summary>{summary}</summary>
+    <published>{published}</published>
+    <updated>{published}</updated>
+    <author><name>Test Author</name></author>
+    <category term="cs.RO"/>
+  </entry>"""
+
+
+def test_select_discoveries_skips_invalid_schema_candidates(tmp_path: Path) -> None:
+    """Selection rejects candidates that fail entry schema or taxonomy validation.
+
+    Args:
+        tmp_path: Pytest temporary directory.
+
+    Returns:
+        None: Asserts invalid candidates are skipped with actionable diagnostics while
+            a valid candidate remains selected.
+
+    Examples:
+        ```python
+        test_select_discoveries_skips_invalid_schema_candidates(tmp_path)
+        ```
+    """
+    paths = _write_taxonomy(tmp_path)
+    taxonomy = load_taxonomy(paths.taxonomy_path)
+    base = parse_arxiv_feed(_atom_xml("2026-12-15T10:00:00Z"))[0]
+    papers = [
+        {**base, "arxiv": "2612.61001", "title": "RUA"},
+        {
+            **base,
+            "arxiv": "2612.61002",
+            "title": "TODO Robot-Use Agents",
+            "summary": (
+                "We propose TODO for robot-use agents that coordinate tools and "
+                "streaming interaction."
+            ),
+        },
+        {**base, "arxiv": "2612.61003", "title": "Robot-Use Agents Valid Candidate"},
+    ]
+    errors: list[str] = []
+
+    selected, skipped = select_discoveries(
+        papers,
+        existing_entries=[],
+        taxonomy=taxonomy,
+        days=14,
+        limit=10,
+        today=date(2026, 12, 16),
+        errors=errors,
+    )
+
+    assert [entry["arxiv"] for entry in selected] == ["2612.61003"]
+    assert skipped == 2
+    assert len(errors) == 2
+    assert any("2612.61001" in error and "title" in error for error in errors)
+    assert any("2612.61002" in error and "placeholder" in error for error in errors)
+    valid = selected[0]
+    assert (
+        validate_entry(
+            valid,
+            tag_ids=taxonomy.tag_ids,
+            today=date(2026, 12, 16),
+            expected_id=valid["id"],
+            expected_source_type="journal",
+        )
+        == []
+    )
+
+
+def test_discover_skips_invalid_schema_candidates_without_writing(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Invalid discovered candidates never leave YAML or metrics behind.
+
+    Args:
+        tmp_path: Pytest temporary directory.
+        monkeypatch: Pytest monkeypatch fixture.
+
+    Returns:
+        None: Asserts rejected candidates are reported without writes, while a later
+            valid candidate is written and passes a full build.
+
+    Examples:
+        ```python
+        test_discover_skips_invalid_schema_candidates_without_writing(tmp_path, monkeypatch)
+        ```
+    """
+    paths = _write_taxonomy(tmp_path)
+    invalid_feed = _atom_feed(
+        _discovery_entry_with_summary_xml(
+            "RUA",
+            "2612.61004",
+            "We present a robot-use agent harness with full-duplex scheduling and "
+            "generated code.",
+        ),
+        _discovery_entry_with_summary_xml(
+            "TODO Robot-Use Agents Draft",
+            "2612.61005",
+            "We propose TODO for robot-use agents that coordinate tools and "
+            "streaming interaction.",
+        ),
+    )
+    monkeypatch.setattr(
+        discover_module, "fetch_arxiv_query", lambda query, **kwargs: invalid_feed
+    )
+
+    preview = discover(tmp_path, days=14, limit=5, dry_run=True)
+    assert preview["created"] == []
+    assert len(preview["errors"]) == 2
+    assert list((paths.entries_dir / "journal").glob("*.yml")) == []
+    assert not paths.metrics_path.exists()
+
+    result = discover(tmp_path, days=14, limit=5, dry_run=False)
+    assert result["created"] == []
+    assert len(result["errors"]) == 2
+    joined_errors = "\n".join(result["errors"])
+    assert "2612.61004" in joined_errors and "title" in joined_errors
+    assert "2612.61005" in joined_errors and "placeholder" in joined_errors
+    assert list((paths.entries_dir / "journal").glob("*.yml")) == []
+    assert not paths.metrics_path.exists()
+
+    valid_feed = _atom_feed(
+        _discovery_entry_xml("Robot-Use Agents Valid Discovery", "2612.61006")
+    )
+    monkeypatch.setattr(
+        discover_module, "fetch_arxiv_query", lambda query, **kwargs: valid_feed
+    )
+    result = discover(tmp_path, days=14, limit=5, dry_run=False)
+
+    assert len(result["created"]) == 1
+    assert result["errors"] == []
+    entry_id = result["created"][0]
+    entry_path = paths.entries_dir / "journal" / f"{entry_id}.yml"
+    taxonomy = load_taxonomy(paths.taxonomy_path)
+    raw = yaml.safe_load(entry_path.read_text(encoding="utf-8"))
+    assert (
+        validate_entry(
+            raw,
+            tag_ids=taxonomy.tag_ids,
+            today=datetime.now(UTC).date(),
+        )
+        == []
+    )
+    loaded_metrics = load_metrics(paths.metrics_path, strict_heat=True)
+    assert set(loaded_metrics.entries) == {entry_id}
+    built = build.build_all(tmp_path)
+    assert built.stats["total_entries"] == 1
+
+
+def test_cli_discover_reports_invalid_candidates_and_builds_valid(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    """The CLI reports skipped invalid candidates and builds a later valid entry.
+
+    Args:
+        tmp_path: Pytest temporary directory.
+        monkeypatch: Pytest monkeypatch fixture.
+        capsys: Pytest capture fixture.
+
+    Returns:
+        None: Asserts warning output, unchanged files for invalid candidates, and a
+            successful build for a valid candidate.
+
+    Examples:
+        ```python
+        test_cli_discover_reports_invalid_candidates_and_builds_valid(
+            tmp_path, monkeypatch, capsys
+        )
+        ```
+    """
+    paths = _write_taxonomy(tmp_path)
+    invalid_feed = _atom_feed(
+        _discovery_entry_with_summary_xml(
+            "RUA",
+            "2612.61007",
+            "We present a robot-use agent harness with full-duplex scheduling and "
+            "generated code.",
+        ),
+        _discovery_entry_with_summary_xml(
+            "TODO Robot-Use Agents Draft",
+            "2612.61008",
+            "We propose TODO for robot-use agents that coordinate tools and "
+            "streaming interaction.",
+        ),
+    )
+    monkeypatch.setattr(
+        discover_module, "fetch_arxiv_query", lambda query, **kwargs: invalid_feed
+    )
+
+    assert main(["--root", str(tmp_path), "discover", "--days", "14", "--limit", "5"]) == 0
+    captured = capsys.readouterr()
+    assert "Discovered 0 new candidate entries." in captured.out
+    assert "warning:" in captured.err
+    assert "2612.61007" in captured.err and "title" in captured.err
+    assert "2612.61008" in captured.err and "placeholder" in captured.err
+    assert list((paths.entries_dir / "journal").glob("*.yml")) == []
+    assert not paths.metrics_path.exists()
+
+    valid_feed = _atom_feed(
+        _discovery_entry_xml("Robot-Use Agents Valid CLI", "2612.61009")
+    )
+    monkeypatch.setattr(
+        discover_module, "fetch_arxiv_query", lambda query, **kwargs: valid_feed
+    )
+
+    assert main(["--root", str(tmp_path), "discover", "--days", "14", "--limit", "5"]) == 0
+    captured = capsys.readouterr()
+    entry_id = "robot-use-agents-valid-cli"
+    assert f"+ {entry_id}" in captured.out
+    assert "Built 1 entries" in captured.out
+    assert paths.db_path.exists()
+    entry_path = paths.entries_dir / "journal" / f"{entry_id}.yml"
+    raw = yaml.safe_load(entry_path.read_text(encoding="utf-8"))
+    taxonomy = load_taxonomy(paths.taxonomy_path)
+    assert (
+        validate_entry(
+            raw,
+            tag_ids=taxonomy.tag_ids,
+            today=datetime.now(UTC).date(),
+        )
+        == []
+    )
+    loaded_metrics = load_metrics(paths.metrics_path, strict_heat=True)
+    assert set(loaded_metrics.entries) == {entry_id}
