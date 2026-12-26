@@ -1,0 +1,32 @@
+id: what-makes-a-good-harness-for-robot-use-agents
+source_type: journal
+kind: paper
+title: What Makes a Good Harness for Robot-Use Agents?
+authors:
+- Hengyi Liu
+- Jiawei Gu
+- Linjie Li
+- Benlin Liu
+- Kangrui Wang
+- Yiming Liu
+- Xiang Fan
+- Manling Li
+- Ranjay Krishna
+date: '2026-12-23'
+venue: arXiv
+venue_type: preprint
+url: https://arxiv.org/abs/2612.38661
+tldr: Builds Robo-Pi, a simple, extensible harness that runs the model's code in a persistent Python workspace.
+  Its core can schedule a controller to read sensors and adjust commands while the model reasons.
+links: {}
+tags:
+- artifact/paper
+- platform/arxiv
+- topic/robot-use-agents
+- system/scheduling
+- interface/generated-code
+- interface/skill-orchestration
+- topic/agent-harness
+arxiv: '2612.38661'
+language: en
+featured: false

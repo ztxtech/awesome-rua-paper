@@ -1,0 +1,26 @@
+id: keep-moving-robot
+source_type: journal
+kind: paper
+title: Keep Moving, Robot
+authors:
+- Shihua Zhang
+- Zhenxiong Tan
+- Shizun Wang
+- Qiuhong Shen
+- Xinchao Wang
+date: '2026-12-21'
+venue: arXiv
+venue_type: preprint
+url: https://arxiv.org/abs/2612.35234
+tldr: Proposes AsyncRUA, an asynchronous framework for native RUAs that improves both motion continuity
+  and smoothness. With Speculative Forecasting, the VLM drafts the next command while the robot executes
+  the current one.
+links: {}
+tags:
+- artifact/paper
+- platform/arxiv
+- topic/robot-use-agents
+- system/asynchronous
+arxiv: '2612.35234'
+language: en
+featured: false

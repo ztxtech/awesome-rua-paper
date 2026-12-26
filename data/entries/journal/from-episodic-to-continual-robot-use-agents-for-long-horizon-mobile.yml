@@ -1,0 +1,29 @@
+id: from-episodic-to-continual-robot-use-agents-for-long-horizon-mobile
+source_type: journal
+kind: paper
+title: From Episodic to Continual Robot-Use Agents for Long-Horizon Mobile Manipulation
+authors:
+- Chenxin Ma
+- Xin Liu
+- Hao Jing
+- Zhihao Zhang
+- Zeyu Zhang
+- Ziyuan Jiao
+date: '2026-12-18'
+venue: arXiv
+venue_type: preprint
+url: https://arxiv.org/abs/2612.31068
+tldr: Identifies complementary roles of interaction continuity and persistent experience reuse in reducing
+  agent-side overhead and improving physical execution efficiency.
+links: {}
+tags:
+- artifact/paper
+- platform/arxiv
+- topic/robot-use-agents
+- system/asynchronous
+- interface/skill-orchestration
+- topic/manipulation
+- topic/navigation
+arxiv: '2612.31068'
+language: en
+featured: false

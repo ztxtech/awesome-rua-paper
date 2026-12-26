@@ -4,7 +4,7 @@
 
 Tags use the form `dimension/slug`. Every entry must carry at least one `topic/*` tag; social and video entries must also carry a `platform/*` tag. Tags are assigned in priority order because the README shows the first four.
 
-Last built: 2026-12-23T14:17:26Z
+Last built: 2026-12-26T14:27:24Z
 
 ## Technical topic (`topic/*`)
 
@@ -12,33 +12,33 @@ Research area, problem setting, or subfield.
 
 | Tag | Name | Description | Entries |
 | --- | --- | --- | ---: |
-| `topic/robot-use-agents` | Robot-use agents | Foundation-model agents that operate robots through tools, code, or learned skills. _e.g._ `smoke-before-fire-sequential-vla-failure-detection-for-timely-robot-use`, `bayesian-rua` | 76 |
+| `topic/robot-use-agents` | Robot-use agents | Foundation-model agents that operate robots through tools, code, or learned skills. _e.g._ `groundedrua-local-physical-grounding-for-long-horizon-robot-use-agents`, `looprua-a-self-improving-robot-use-agent-the-winning-solution-to-phyrc` | 101 |
 | `topic/agentic-robotics` | Agentic robotics | Systems, roadmaps, and studies about agents that plan, act, and improve on robots. _e.g._ `atomharness`, `thinker-rsi` | 30 |
 | `topic/vla` | VLA policies | Vision-language-action models and generalist robot policies. _e.g._ `smoke-before-fire-sequential-vla-failure-detection-for-timely-robot-use`, `beyond-static-policies` | 5 |
 | `topic/world-action-models` | World-action models | World models coupled with action prediction or robot control. | 0 |
 | `topic/embodied-ai` | Embodied AI | General embodied intelligence and physical AI. _e.g._ `levels-of-embodied-intelligence`, `towards-agentic-embodied-intelligence` | 14 |
 | `topic/embodied-reasoning` | Embodied reasoning | Reasoning and planning for physical tasks. _e.g._ `gemini-robotics-1-5`, `spatialclaw` | 11 |
-| `topic/manipulation` | Manipulation | Tabletop and general robotic manipulation. _e.g._ `bayesian-rua`, `priora` | 14 |
+| `topic/manipulation` | Manipulation | Tabletop and general robotic manipulation. _e.g._ `groundedrua-local-physical-grounding-for-long-horizon-robot-use-agents`, `looprua-a-self-improving-robot-use-agent-the-winning-solution-to-phyrc` | 26 |
 | `topic/mobile-manipulation` | Mobile manipulation | Manipulation from mobile bases or in open environments. _e.g._ `real-mobile-manipulation`, `language-to-action-robot-cognition` | 3 |
-| `topic/navigation` | Navigation | Navigation, object search, and spatial recall. _e.g._ `nav-rua`, `ok-robot` | 4 |
+| `topic/navigation` | Navigation | Navigation, object search, and spatial recall. _e.g._ `groundedrua-local-physical-grounding-for-long-horizon-robot-use-agents`, `aerodive-skydive-as-a-zero-shot-pilot-for-aerial-vision-language` | 7 |
 | `topic/humanoid` | Humanoid robots | Humanoid platforms and whole-body loco-manipulation. _e.g._ `thinker-rsi`, `hu-po-real2sim2real` | 2 |
 | `topic/dexterous-manipulation` | Dexterous manipulation | Multi-finger hands, in-hand manipulation, and fine contact control. | 0 |
 | `topic/legged-locomotion` | Legged locomotion | Walking, running, and legged platform control. | 0 |
 | `topic/aerial-robotics` | Aerial robotics | Drones and aerial robot agents. _e.g._ `andon-labs-drone-bench` | 1 |
-| `topic/multi-robot` | Multi-robot systems | Coordination and task allocation across multiple robots. _e.g._ `s-atlas-conformal-planning`, `closed-loop-multi-robot-manipulation` | 5 |
+| `topic/multi-robot` | Multi-robot systems | Coordination and task allocation across multiple robots. _e.g._ `embodied-studio-benchmarking-robot-use-agents-with-agent-driven-task`, `s-atlas-conformal-planning` | 6 |
 | `topic/task-planning` | Task & motion planning | Task decomposition, planning, and classical motion planning. _e.g._ `agentic-ai-long-horizon`, `human-in-loop-robot-replanning` | 12 |
 | `topic/code-as-policies` | Code as policies | Agents that write and repair executable robot programs. _e.g._ `pyrua-lean`, `agent-as-policy` | 12 |
-| `topic/agent-harness` | Agent harness | Harnesses, runtimes, and orchestration layers around foundation models. _e.g._ `atomharness`, `emerge-harness` | 25 |
+| `topic/agent-harness` | Agent harness | Harnesses, runtimes, and orchestration layers around foundation models. _e.g._ `rua-r1-scaling-reinforcement-learning-across-heterogeneous-simulators`, `what-makes-a-good-harness-for-robot-use-agents` | 31 |
 | `topic/tool-use` | Tool use | Tool calling and interface use by agents. _e.g._ `emos`, `react` | 7 |
 | `topic/skills` | Skills | Reusable skills, skill libraries, and skill discovery. _e.g._ `emerge-harness`, `demoevo` | 12 |
-| `topic/memory` | Memory | Context, experience, and long-term memory for robot agents. _e.g._ `emerge-icl`, `nav-rua` | 7 |
+| `topic/memory` | Memory | Context, experience, and long-term memory for robot agents. _e.g._ `looprua-a-self-improving-robot-use-agent-the-winning-solution-to-phyrc`, `worldrua-zero-shot-robot-use-agents-with-a-built-in-world-model` | 10 |
 | `topic/self-improvement` | Self-improvement | Recursive self-improvement and experience reuse. _e.g._ `thinker-rsi`, `robota-rsi` | 7 |
 | `topic/post-training` | Post-training | Fine-tuning, distillation, and reinforcement learning for agents. _e.g._ `spar-native-robot-control`, `turborua` | 7 |
 | `topic/imitation-learning` | Imitation learning | Learning from demonstrations and teleoperation. _e.g._ `demoevo`, `codescaff` | 5 |
 | `topic/reinforcement-learning` | Reinforcement learning | RL for robot control and agent training. _e.g._ `insync`, `pear-native-robot-use` | 5 |
 | `topic/sim-to-real` | Sim-to-real | Transfer from simulation to physical robots. _e.g._ `strands-robots`, `marilyn-liu-real2sim2real-comeback` | 3 |
 | `topic/real-to-sim` | Real-to-sim | Reconstructing scenes, twins, and assets from real observations. _e.g._ `scenerig`, `percepttwin` | 6 |
-| `topic/safety-reliability` | Safety & reliability | Safety, recovery, verification, and failure handling. _e.g._ `smoke-before-fire-sequential-vla-failure-detection-for-timely-robot-use`, `bayesian-rua` | 16 |
+| `topic/safety-reliability` | Safety & reliability | Safety, recovery, verification, and failure handling. _e.g._ `groundedrua-local-physical-grounding-for-long-horizon-robot-use-agents`, `when-should-robot-use-agents-forget` | 23 |
 | `topic/evaluation` | Evaluation & benchmarks | Benchmarks, protocols, and empirical comparisons. _e.g._ `world-as-test-suite`, `reporting-guidelines-llm-hri` | 21 |
 | `topic/datasets` | Datasets | Dataset releases and data collection pipelines. _e.g._ `robocasa365`, `robocasa` | 2 |
 | `topic/surveys` | Surveys & tutorials | Surveys, tutorials, and roadmaps. _e.g._ `recursive-self-improvement-embodied`, `agentic-policies-tutorial` | 13 |
@@ -58,8 +58,8 @@ What one agent decision commands or how the agent acts on the robot.
 | Tag | Name | Description | Entries |
 | --- | --- | --- | ---: |
 | `interface/tool-calls` | Tool calls | Structured tool or API calls. _e.g._ `nav-rua`, `human-in-loop-robot-replanning` | 16 |
-| `interface/generated-code` | Generated code | Programs or scripts written by the agent. _e.g._ `lento-1-0`, `pyrua-lean` | 16 |
-| `interface/skill-orchestration` | Skill orchestration | Calling learned skills such as VLA policies. _e.g._ `atomharness`, `emerge-harness` | 15 |
+| `interface/generated-code` | Generated code | Programs or scripts written by the agent. _e.g._ `looprua-a-self-improving-robot-use-agent-the-winning-solution-to-phyrc`, `rua-r1-scaling-reinforcement-learning-across-heterogeneous-simulators` | 26 |
+| `interface/skill-orchestration` | Skill orchestration | Calling learned skills such as VLA policies. _e.g._ `what-makes-a-good-harness-for-robot-use-agents`, `rua-arena-benchmarking-recursive-self-improvement-for-robot-use-agents` | 21 |
 | `interface/direct-control` | Direct control | Outputting poses, waypoints, or joint commands directly. _e.g._ `bayesian-rua`, `spar-native-robot-control` | 13 |
 | `interface/native-stack` | Native stack | Operating terminal, ROS, or OS interfaces directly. _e.g._ `openrua` | 1 |
 | `interface/visual-interface` | Visual interface | Acting through screenshots, cursors, or a GUI workspace. _e.g._ `computer-use-agents-embodied-generalists` | 1 |
@@ -71,9 +71,9 @@ Modalities and real-time interaction properties.
 
 | Tag | Name | Description | Entries |
 | --- | --- | --- | ---: |
-| `media/full-duplex` | Full duplex | Listening, watching, speaking, or acting concurrently. _e.g._ `cadence-full-duplex`, `x-live` | 11 |
-| `media/real-time` | Real-time | Low-latency live interaction. _e.g._ `spar-native-robot-control`, `lento-1-0` | 17 |
-| `media/streaming` | Streaming | Streaming audio, video, or action pipelines. _e.g._ `cadence-full-duplex`, `embodied-interaction-policy` | 8 |
+| `media/full-duplex` | Full duplex | Listening, watching, speaking, or acting concurrently. _e.g._ `forceduplex-full-duplex-force-aware-robot-agents-that-listen-feel-and`, `streamingrua-physical-choices-are-all-you-need-for-streaming-robot-use` | 13 |
+| `media/real-time` | Real-time | Low-latency live interaction. _e.g._ `vsap-visual-servoing-as-policies-agentic-design-for-real-time`, `liverua-towards-real-time-physically-interactive-robot-use-agents` | 19 |
+| `media/streaming` | Streaming | Streaming audio, video, or action pipelines. _e.g._ `streamingrua-physical-choices-are-all-you-need-for-streaming-robot-use`, `cadence-full-duplex` | 9 |
 | `media/voice` | Voice | Spoken interaction and voice interfaces. _e.g._ `amphionlive`, `embodied-interaction-policy` | 2 |
 | `media/audio` | Audio | Audio understanding or generation. _e.g._ `embodied-interaction-policy` | 1 |
 | `media/video` | Video | Video input, output, or demonstrations. _e.g._ `openai-skydive-youtube`, `bilibili-skydive-first-look` | 2 |
@@ -89,13 +89,13 @@ Architecture, scheduling, and infrastructure.
 
 | Tag | Name | Description | Entries |
 | --- | --- | --- | ---: |
-| `system/scheduling` | Scheduling | Multi-clock or concurrent scheduling for full-duplex and real-time systems. _e.g._ `cadence-full-duplex`, `findgoodai-skydive-rua-robodive` | 3 |
-| `system/asynchronous` | Asynchronous execution | Asynchronous loops, background workers, or non-blocking pipelines. _e.g._ `x-live`, `flashrua` | 3 |
+| `system/scheduling` | Scheduling | Multi-clock or concurrent scheduling for full-duplex and real-time systems. _e.g._ `when-should-robot-use-agents-forget`, `what-makes-a-good-harness-for-robot-use-agents` | 7 |
+| `system/asynchronous` | Asynchronous execution | Asynchronous loops, background workers, or non-blocking pipelines. _e.g._ `rua-r1-scaling-reinforcement-learning-across-heterogeneous-simulators`, `keep-moving-robot` | 8 |
 | `system/three-clock` | Three-clock streaming | Separating slow planning, mid-rate perception, and high-rate control clocks. _e.g._ `findgoodai-skydive-rua-robodive`, `opendcai-robodive-three-clock` | 2 |
 | `system/protocol-bridge` | Protocol bridge | Bridging an agent protocol to robot interfaces. _e.g._ `findgoodai-skydive-rua-robodive`, `roboparty-skydive-rua` | 2 |
 | `system/webrtc` | WebRTC | Real-time transport using WebRTC. _e.g._ `findgoodai-skydive-rua-robodive`, `roboparty-skydive-rua` | 2 |
 | `system/inference-serving` | Inference serving | Model serving, caching, and inference optimization. | 0 |
-| `system/routing` | Model routing | Routing requests across models, edge, and cloud. _e.g._ `apxinf-race-an-efficient-robot-use-agent-system-via-cloud-edge`, `cadence-full-duplex` | 2 |
+| `system/routing` | Model routing | Routing requests across models, edge, and cloud. _e.g._ `longrua-mech-agency-above-accountability-below-for-compositional-robot`, `apxinf-race-an-efficient-robot-use-agent-system-via-cloud-edge` | 3 |
 
 ## Artifact type (`artifact/*`)
 
@@ -104,11 +104,11 @@ What the linked artifact is.
 | Tag | Name | Description | Entries |
 | --- | --- | --- | ---: |
 | `artifact/article` | Article | Blog post, report, or news article. _e.g._ `findgoodai-skydive-rua-robodive`, `business-insider-skydive-reactions` | 18 |
-| `artifact/paper` | Paper | Research paper or preprint. _e.g._ `smoke-before-fire-sequential-vla-failure-detection-for-timely-robot-use`, `atomharness` | 90 |
-| `artifact/survey` | Survey | Survey, review, or tutorial paper. _e.g._ `recursive-self-improvement-embodied`, `agentic-policies-tutorial` | 12 |
-| `artifact/benchmark` | Benchmark | Benchmark or evaluation suite. _e.g._ `cap-x`, `robocasa365` | 10 |
+| `artifact/paper` | Paper | Research paper or preprint. _e.g._ `groundedrua-local-physical-grounding-for-long-horizon-robot-use-agents`, `looprua-a-self-improving-robot-use-agent-the-winning-solution-to-phyrc` | 115 |
+| `artifact/survey` | Survey | Survey, review, or tutorial paper. _e.g._ `whole-body-coordination-in-mobile-manipulation-when-how-and-to-what-end`, `recursive-self-improvement-embodied` | 13 |
+| `artifact/benchmark` | Benchmark | Benchmark or evaluation suite. _e.g._ `rua-arena-benchmarking-recursive-self-improvement-for-robot-use-agents`, `whole-body-coordination-in-mobile-manipulation-when-how-and-to-what-end` | 16 |
 | `artifact/dataset` | Dataset | Dataset or data collection. _e.g._ `reflect` | 1 |
-| `artifact/open-source` | Open source | Public source code or framework. _e.g._ `atomharness`, `bayesian-rua` | 36 |
+| `artifact/open-source` | Open source | Public source code or framework. _e.g._ `aurorua-training-vlms-into-open-source-robot-use-agents-with-reflective`, `atomharness` | 37 |
 | `artifact/open-weights` | Open weights | Publicly released model weights. _e.g._ `spar-native-robot-control`, `turborua` | 5 |
 | `artifact/system` | System | End-to-end system or agent framework. | 0 |
 | `artifact/position` | Position | Position paper, essay, or perspective. _e.g._ `envisioning-agentic-robotics`, `reporting-guidelines-llm-hri` | 7 |
@@ -123,7 +123,7 @@ Where the item was published or discovered.
 
 | Tag | Name | Description | Entries |
 | --- | --- | --- | ---: |
-| `platform/arxiv` | arXiv | arXiv preprint server. _e.g._ `smoke-before-fire-sequential-vla-failure-detection-for-timely-robot-use`, `atomharness` | 86 |
+| `platform/arxiv` | arXiv | arXiv preprint server. _e.g._ `groundedrua-local-physical-grounding-for-long-horizon-robot-use-agents`, `looprua-a-self-improving-robot-use-agent-the-winning-solution-to-phyrc` | 111 |
 | `platform/github` | GitHub | GitHub repository or project page. _e.g._ `atomharness`, `bayesian-rua` | 48 |
 | `platform/huggingface` | Hugging Face | Hugging Face model, dataset, or blog. _e.g._ `huggingface-nvidia-reachy-mini` | 1 |
 | `platform/x-twitter` | X / Twitter | X (Twitter) post or article. _e.g._ `joshgruenstein-skydive-robot-foundation-model`, `yusen-xie-agentic-robot-x` | 14 |

@@ -1,0 +1,39 @@
+id: whole-body-coordination-in-mobile-manipulation-when-how-and-to-what-end
+source_type: journal
+kind: paper
+title: 'Whole-Body Coordination in Mobile Manipulation: When, How, and to What End?'
+authors:
+- Douyu Wu
+- Yinghua Hong
+- Gengxiong Zhuang
+- Zhixu Yue
+- Zhiyuan Zhu
+- Hong-Wei Ding
+- Ji Wu
+- Xirui Li
+- Shu Han
+- Fengyuan Yang
+- Jinli Liao
+- Luying Huang
+- Qingqiu Huang
+- Tong Wu
+- Gui-Song Xia
+- Xiaoqing Ye
+date: '2026-12-22'
+venue: arXiv
+venue_type: preprint
+url: https://arxiv.org/abs/2612.37522
+tldr: We focus on whole-body coordination, a central problem in mobile manipulation. Body motion shapes
+  what the hands can reach and exert, while physical interaction constrains how the body can move.
+links: {}
+tags:
+- artifact/paper
+- platform/arxiv
+- topic/robot-use-agents
+- interface/generated-code
+- artifact/survey
+- artifact/benchmark
+- topic/manipulation
+arxiv: '2612.37522'
+language: en
+featured: false

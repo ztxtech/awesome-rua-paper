@@ -1,0 +1,29 @@
+id: infinirua-asynchronous-context-compaction-for-continuous-robot-use
+source_type: journal
+kind: paper
+title: 'InfiniRUA: Asynchronous Context Compaction for Continuous Robot Use'
+authors:
+- Yihan Xia
+- Lele Geng
+- Zibin Lin
+- Deen Ma
+- Jingwen Tong
+- Fang Liu
+- Taotao Wang
+date: '2026-12-20'
+venue: arXiv
+venue_type: preprint
+url: https://arxiv.org/abs/2612.32891
+tldr: Presents InfiniRUA, a runtime that separates active working memory from completed-task history.
+  It summarizes older records in the background as the agent works on the next task.
+links: {}
+tags:
+- artifact/paper
+- platform/arxiv
+- topic/robot-use-agents
+- system/scheduling
+- system/asynchronous
+- topic/memory
+arxiv: '2612.32891'
+language: en
+featured: false

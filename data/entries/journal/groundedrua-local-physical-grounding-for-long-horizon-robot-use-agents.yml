@@ -1,0 +1,29 @@
+id: groundedrua-local-physical-grounding-for-long-horizon-robot-use-agents
+source_type: journal
+kind: paper
+title: 'GroundedRUA: Local Physical Grounding for Long-Horizon Robot-Use Agents'
+authors:
+- Yuanshuai Li
+- Yuping Yan
+- Yunqi Zhao
+- Jiaqi Cheng
+- Bingxun Guo
+- Yaochu Jin
+date: '2026-12-24'
+venue: arXiv
+venue_type: preprint
+url: https://arxiv.org/abs/2612.41331
+tldr: Introduces GroundedRUA, which equips a frozen foundation model with lightweight, deterministic physical
+  computation derived solely from onboard observations and local robot state, without policy training,
+  privileged state, persistent world modeling, or scripted recovery.
+links: {}
+tags:
+- artifact/paper
+- platform/arxiv
+- topic/robot-use-agents
+- topic/safety-reliability
+- topic/manipulation
+- topic/navigation
+arxiv: '2612.41331'
+language: en
+featured: false

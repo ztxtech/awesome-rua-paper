@@ -1,0 +1,23 @@
+id: looprua-a-self-improving-robot-use-agent-the-winning-solution-to-phyrc
+source_type: journal
+kind: paper
+title: 'LoopRUA: A Self-Improving Robot-Use Agent: the Winning Solution to PhyRC 2027 Phase 1'
+authors:
+- Jiaming Wang
+date: '2026-12-24'
+venue: arXiv
+venue_type: preprint
+url: https://arxiv.org/abs/2612.40549
+tldr: Presents LoopRUA, a robot-use agent that improves a program through recursive self-improvement (RSI)
+  on a long-horizon task in which two mobile manipulators dress a seated manikin in a T-shirt.
+links: {}
+tags:
+- artifact/paper
+- platform/arxiv
+- topic/robot-use-agents
+- interface/generated-code
+- topic/manipulation
+- topic/memory
+arxiv: '2612.40549'
+language: en
+featured: false

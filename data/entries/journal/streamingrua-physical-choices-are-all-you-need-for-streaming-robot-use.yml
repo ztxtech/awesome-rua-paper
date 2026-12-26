@@ -1,0 +1,24 @@
+id: streamingrua-physical-choices-are-all-you-need-for-streaming-robot-use
+source_type: journal
+kind: paper
+title: 'StreamingRUA: Physical Choices Are All You Need for Streaming Robot-Use Agents'
+authors:
+- Ruotong Wang
+date: '2026-12-22'
+venue: arXiv
+venue_type: preprint
+url: https://arxiv.org/abs/2612.37232
+tldr: A streaming robot-use agent moves while its large language model (LLM) is still deciding what to
+  do. Because of model latency, the motion comes before the answer and uses up the robot's ability to
+  carry the answer out.
+links: {}
+tags:
+- artifact/paper
+- platform/arxiv
+- topic/robot-use-agents
+- media/full-duplex
+- media/streaming
+- topic/safety-reliability
+arxiv: '2612.37232'
+language: en
+featured: false

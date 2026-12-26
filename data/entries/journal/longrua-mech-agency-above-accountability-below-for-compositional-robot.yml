@@ -1,0 +1,27 @@
+id: longrua-mech-agency-above-accountability-below-for-compositional-robot
+source_type: journal
+kind: paper
+title: 'LongRua-Mech: Agency Above, Accountability Below for Compositional Robot-Use Agents'
+authors:
+- Dongping Liu
+- Wei Xiong
+- Chao Hua
+- Fei Huang
+date: '2026-12-22'
+venue: arXiv
+venue_type: preprint
+url: https://arxiv.org/abs/2612.36158
+tldr: 'Presents LongRua-Mech, a training-free, contract-governed robot-use agent runtime built on an explicit
+  architectural separation: policy agency above, deterministic physical accountability below.'
+links: {}
+tags:
+- artifact/paper
+- platform/arxiv
+- topic/robot-use-agents
+- interface/generated-code
+- system/routing
+- topic/safety-reliability
+- topic/manipulation
+arxiv: '2612.36158'
+language: en
+featured: false

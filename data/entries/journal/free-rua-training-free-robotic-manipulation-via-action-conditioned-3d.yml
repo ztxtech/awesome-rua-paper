@@ -1,0 +1,24 @@
+id: free-rua-training-free-robotic-manipulation-via-action-conditioned-3d
+source_type: journal
+kind: paper
+title: 'Free-RUA: Training-Free Robotic Manipulation via Action-Conditioned 3D Grounding'
+authors:
+- Yansong Lin
+- Zheng Zhou
+- Jielei Wang
+- Guoming Lu
+date: '2026-12-20'
+venue: arXiv
+venue_type: preprint
+url: https://arxiv.org/abs/2612.32974
+tldr: Proposes Free-RUA, a training-free robot-use agent for action-conditioned 3D grounding. A frozen
+  VLM predicts the action, target, and geometry class.
+links: {}
+tags:
+- artifact/paper
+- platform/arxiv
+- topic/robot-use-agents
+- topic/manipulation
+arxiv: '2612.32974'
+language: en
+featured: false

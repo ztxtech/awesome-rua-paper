@@ -1,0 +1,29 @@
+id: aurorua-training-vlms-into-open-source-robot-use-agents-with-reflective
+source_type: journal
+kind: paper
+title: 'AuroRUA: Training VLMs into Open-Source Robot-Use Agents with Reflective Fine-Tuning'
+authors:
+- Rui Li
+- Zexin He
+- Chengkai Jin
+- Zhi Hou
+- Xingang Pan
+date: '2026-12-18'
+venue: arXiv
+venue_type: preprint
+url: https://arxiv.org/abs/2612.31345
+tldr: Presents AuroRUA, a robot-use agent trained with a proper harness and an effective self-training
+  scheme. Designs a harness comprising a complementary toolset, offering alternative perception and execution
+  solutions in challenging tasks while remaining simple to learn.
+links: {}
+tags:
+- artifact/paper
+- platform/arxiv
+- topic/robot-use-agents
+- topic/agent-harness
+- artifact/open-source
+- topic/safety-reliability
+- topic/manipulation
+arxiv: '2612.31345'
+language: en
+featured: false

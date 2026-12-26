@@ -1,6 +1,17 @@
 schema_version: 1
-generated_at: '2026-12-23T14:16:33Z'
+generated_at: '2026-12-26T14:27:24Z'
 entries:
+  aerodive-skydive-as-a-zero-shot-pilot-for-aerial-vision-language:
+    updated_at: '2026-12-26'
+    citations:
+      count: 0
+      source: none
+      updated_at: '2026-12-26'
+    heat:
+      score: 0.0
+      level: cold
+      updated_at: '2026-12-26'
+    signals: []
   agent-as-policy:
     updated_at: '2026-12-23'
     citations:
@@ -248,6 +259,17 @@ entries:
       value: 0
       url: https://github.com/BWR-hhh/AtomHarness
       collected_at: '2026-12-23T14:16:37Z'
+  aurorua-training-vlms-into-open-source-robot-use-agents-with-reflective:
+    updated_at: '2026-12-26'
+    citations:
+      count: 0
+      source: none
+      updated_at: '2026-12-26'
+    heat:
+      score: 0.0
+      level: cold
+      updated_at: '2026-12-26'
+    signals: []
   bayesian-rua:
     updated_at: '2026-12-23'
     citations:
@@ -607,6 +629,17 @@ entries:
       value: 1674
       url: https://www.youtube.com/watch?v=SuZwqlS-weA
       collected_at: '2026-12-23T14:16:37Z'
+  datum-a-simple-yet-surprisingly-strong-baseline-for-native-robot-use:
+    updated_at: '2026-12-26'
+    citations:
+      count: 0
+      source: none
+      updated_at: '2026-12-26'
+    heat:
+      score: 0.0
+      level: cold
+      updated_at: '2026-12-26'
+    signals: []
   demoevo:
     updated_at: '2026-12-23'
     citations:
@@ -692,6 +725,17 @@ entries:
       score: 0.0
       level: cold
       updated_at: '2026-12-23'
+    signals: []
+  embodied-studio-benchmarking-robot-use-agents-with-agent-driven-task:
+    updated_at: '2026-12-26'
+    citations:
+      count: 0
+      source: none
+      updated_at: '2026-12-26'
+    heat:
+      score: 0.0
+      level: cold
+      updated_at: '2026-12-26'
     signals: []
   embodiedbench:
     updated_at: '2026-12-23'
@@ -852,6 +896,17 @@ entries:
       level: cold
       updated_at: '2026-12-23'
     signals: []
+  forceduplex-full-duplex-force-aware-robot-agents-that-listen-feel-and:
+    updated_at: '2026-12-26'
+    citations:
+      count: 0
+      source: none
+      updated_at: '2026-12-26'
+    heat:
+      score: 0.0
+      level: cold
+      updated_at: '2026-12-26'
+    signals: []
   foundation-models-in-robotics-ijrr:
     updated_at: '2026-12-23'
     citations:
@@ -862,6 +917,28 @@ entries:
       score: 5.4
       level: warm
       updated_at: '2026-12-23'
+    signals: []
+  free-rua-training-free-robotic-manipulation-via-action-conditioned-3d:
+    updated_at: '2026-12-26'
+    citations:
+      count: 0
+      source: none
+      updated_at: '2026-12-26'
+    heat:
+      score: 0.0
+      level: cold
+      updated_at: '2026-12-26'
+    signals: []
+  from-episodic-to-continual-robot-use-agents-for-long-horizon-mobile:
+    updated_at: '2026-12-26'
+    citations:
+      count: 0
+      source: none
+      updated_at: '2026-12-26'
+    heat:
+      score: 0.0
+      level: cold
+      updated_at: '2026-12-26'
     signals: []
   gemini-robotics-1-5:
     updated_at: '2026-12-23'
@@ -884,6 +961,17 @@ entries:
       score: 0.0
       level: cold
       updated_at: '2026-12-23'
+    signals: []
+  groundedrua-local-physical-grounding-for-long-horizon-robot-use-agents:
+    updated_at: '2026-12-26'
+    citations:
+      count: 0
+      source: none
+      updated_at: '2026-12-26'
+    heat:
+      score: 0.0
+      level: cold
+      updated_at: '2026-12-26'
     signals: []
   hacker-news-skydive:
     updated_at: '2026-12-23'
@@ -980,6 +1068,17 @@ entries:
       level: warm
       updated_at: '2026-12-23'
     signals: []
+  holoagent-1-technical-report:
+    updated_at: '2026-12-26'
+    citations:
+      count: 0
+      source: none
+      updated_at: '2026-12-26'
+    heat:
+      score: 0.0
+      level: cold
+      updated_at: '2026-12-26'
+    signals: []
   hu-po-agentic-robotics:
     updated_at: '2026-12-23'
     citations:
@@ -1054,6 +1153,17 @@ entries:
       score: 2.1
       level: cold
       updated_at: '2026-12-23'
+    signals: []
+  infinirua-asynchronous-context-compaction-for-continuous-robot-use:
+    updated_at: '2026-12-26'
+    citations:
+      count: 0
+      source: none
+      updated_at: '2026-12-26'
+    heat:
+      score: 0.0
+      level: cold
+      updated_at: '2026-12-26'
     signals: []
   inner-monologue:
     updated_at: '2026-12-23'
@@ -1133,6 +1243,17 @@ entries:
       value: 111065
       url: https://x.com/i/status/2130329499149451609
       collected_at: '2026-12-23T14:16:37Z'
+  jevbot-embodied-decision-models-as-efficient-robot-use-agents:
+    updated_at: '2026-12-26'
+    citations:
+      count: 0
+      source: none
+      updated_at: '2026-12-26'
+    heat:
+      score: 0.0
+      level: cold
+      updated_at: '2026-12-26'
+    signals: []
   joint-robot-planning-llm:
     updated_at: '2026-12-23'
     citations:
@@ -1180,6 +1301,17 @@ entries:
       value: 337905
       url: https://x.com/i/status/2132690652102037679
       collected_at: '2026-12-23T14:16:37Z'
+  keep-moving-robot:
+    updated_at: '2026-12-26'
+    citations:
+      count: 0
+      source: none
+      updated_at: '2026-12-26'
+    heat:
+      score: 0.0
+      level: cold
+      updated_at: '2026-12-26'
+    signals: []
   ken-goldberg-goosebumps-agentic-robotics:
     updated_at: '2026-12-23'
     citations:
@@ -1336,6 +1468,17 @@ entries:
       level: cold
       updated_at: '2026-12-23'
     signals: []
+  liverua-towards-real-time-physically-interactive-robot-use-agents:
+    updated_at: '2026-12-26'
+    citations:
+      count: 0
+      source: none
+      updated_at: '2026-12-26'
+    heat:
+      score: 0.0
+      level: cold
+      updated_at: '2026-12-26'
+    signals: []
   llms-for-hri-review:
     updated_at: '2026-12-23'
     citations:
@@ -1346,6 +1489,28 @@ entries:
       score: 5.0
       level: warm
       updated_at: '2026-12-23'
+    signals: []
+  longrua-mech-agency-above-accountability-below-for-compositional-robot:
+    updated_at: '2026-12-26'
+    citations:
+      count: 0
+      source: none
+      updated_at: '2026-12-26'
+    heat:
+      score: 0.0
+      level: cold
+      updated_at: '2026-12-26'
+    signals: []
+  looprua-a-self-improving-robot-use-agent-the-winning-solution-to-phyrc:
+    updated_at: '2026-12-26'
+    citations:
+      count: 0
+      source: none
+      updated_at: '2026-12-26'
+    heat:
+      score: 0.0
+      level: cold
+      updated_at: '2026-12-26'
     signals: []
   lota-bench:
     updated_at: '2026-12-23'
@@ -2112,6 +2277,17 @@ entries:
       value: 1
       url: https://github.com/Roboparty/skydive-RUA
       collected_at: '2026-12-23T14:16:37Z'
+  robot-design-and-use-agent-towards-autonomous-embodied-morphology:
+    updated_at: '2026-12-26'
+    citations:
+      count: 0
+      source: none
+      updated_at: '2026-12-26'
+    heat:
+      score: 0.0
+      level: cold
+      updated_at: '2026-12-26'
+    signals: []
   robot-harness:
     updated_at: '2026-12-23'
     citations:
@@ -2176,6 +2352,28 @@ entries:
       value: 44
       url: https://github.com/MandiZhao/robot-collab
       collected_at: '2026-12-23T14:16:37Z'
+  rua-arena-benchmarking-recursive-self-improvement-for-robot-use-agents:
+    updated_at: '2026-12-26'
+    citations:
+      count: 0
+      source: none
+      updated_at: '2026-12-26'
+    heat:
+      score: 0.0
+      level: cold
+      updated_at: '2026-12-26'
+    signals: []
+  rua-r1-scaling-reinforcement-learning-across-heterogeneous-simulators:
+    updated_at: '2026-12-26'
+    citations:
+      count: 0
+      source: none
+      updated_at: '2026-12-26'
+    heat:
+      score: 0.0
+      level: cold
+      updated_at: '2026-12-26'
+    signals: []
   ruaboard:
     updated_at: '2026-12-23'
     citations:
@@ -2512,6 +2710,17 @@ entries:
       value: 44
       url: https://github.com/strands-labs/robots
       collected_at: '2026-12-23T14:16:37Z'
+  streamingrua-physical-choices-are-all-you-need-for-streaming-robot-use:
+    updated_at: '2026-12-26'
+    citations:
+      count: 0
+      source: none
+      updated_at: '2026-12-26'
+    heat:
+      score: 0.0
+      level: cold
+      updated_at: '2026-12-26'
+    signals: []
   thinker-rsi:
     updated_at: '2026-12-23'
     citations:
@@ -2533,6 +2742,17 @@ entries:
       score: 0.0
       level: cold
       updated_at: '2026-12-23'
+    signals: []
+  touchicl-efficient-and-evolving-tactile-in-context-learning-for-contact:
+    updated_at: '2026-12-26'
+    citations:
+      count: 0
+      source: none
+      updated_at: '2026-12-26'
+    heat:
+      score: 0.0
+      level: cold
+      updated_at: '2026-12-26'
     signals: []
   towards-agentic-embodied-intelligence:
     updated_at: '2026-12-23'
@@ -2619,6 +2839,17 @@ entries:
       value: 113
       url: https://github.com/huangwl18/VoxPoser
       collected_at: '2026-12-23T14:16:37Z'
+  vsap-visual-servoing-as-policies-agentic-design-for-real-time:
+    updated_at: '2026-12-26'
+    citations:
+      count: 0
+      source: none
+      updated_at: '2026-12-26'
+    heat:
+      score: 0.0
+      level: cold
+      updated_at: '2026-12-26'
+    signals: []
   waddle-labs-introducing-waddle:
     updated_at: '2026-12-23'
     citations:
@@ -2666,6 +2897,39 @@ entries:
       value: 245733
       url: https://x.com/i/status/2097801944119349455
       collected_at: '2026-12-23T14:16:37Z'
+  what-makes-a-good-harness-for-robot-use-agents:
+    updated_at: '2026-12-26'
+    citations:
+      count: 0
+      source: none
+      updated_at: '2026-12-26'
+    heat:
+      score: 0.0
+      level: cold
+      updated_at: '2026-12-26'
+    signals: []
+  when-should-robot-use-agents-forget:
+    updated_at: '2026-12-26'
+    citations:
+      count: 0
+      source: none
+      updated_at: '2026-12-26'
+    heat:
+      score: 0.0
+      level: cold
+      updated_at: '2026-12-26'
+    signals: []
+  whole-body-coordination-in-mobile-manipulation-when-how-and-to-what-end:
+    updated_at: '2026-12-26'
+    citations:
+      count: 0
+      source: none
+      updated_at: '2026-12-26'
+    heat:
+      score: 0.0
+      level: cold
+      updated_at: '2026-12-26'
+    signals: []
   world-as-test-suite:
     updated_at: '2026-12-23'
     citations:
@@ -2687,6 +2951,17 @@ entries:
       value: 1
       url: https://github.com/PhysicalWorldAgent/Awesome-PhysicalWorldAgent
       collected_at: '2026-12-23T14:16:37Z'
+  worldrua-zero-shot-robot-use-agents-with-a-built-in-world-model:
+    updated_at: '2026-12-26'
+    citations:
+      count: 0
+      source: none
+      updated_at: '2026-12-26'
+    heat:
+      score: 0.0
+      level: cold
+      updated_at: '2026-12-26'
+    signals: []
   x-live:
     updated_at: '2026-12-23'
     citations:
