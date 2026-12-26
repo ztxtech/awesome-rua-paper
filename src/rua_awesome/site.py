@@ -1487,7 +1487,7 @@ def render_data(
         "-- Full-text search across titles, TLDRs, venues, authors, and tags",
         "SELECT id, title, tldr",
         "FROM entries_fts",
-        "WHERE entries_fts MATCH 'robot-use'",
+        "WHERE entries_fts MATCH '\"robot-use\"'",
         "LIMIT 10;",
         "```",
         "",
