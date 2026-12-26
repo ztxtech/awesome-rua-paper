@@ -1,0 +1,29 @@
+id: datum-a-simple-yet-surprisingly-strong-baseline-for-native-robot-use
+source_type: journal
+kind: paper
+title: 'Datum: A Simple yet Surprisingly Strong Baseline for Native Robot-Use Agents'
+authors:
+- Chubin Zhang
+- Zhibin Wang
+- He Zhu
+- Xingrui Yu
+- Yikai Zhao
+- Yuhan Chen
+- Bo An
+- Lingkai Kong
+date: '2026-12-21'
+venue: arXiv
+venue_type: preprint
+url: https://arxiv.org/abs/2612.35146
+tldr: Introduces Datum, a simple approach to supervised fine-tuning (SFT) that requires neither human
+  demonstrations nor a stronger teacher model.
+links: {}
+tags:
+- artifact/paper
+- platform/arxiv
+- topic/robot-use-agents
+- interface/skill-orchestration
+- artifact/benchmark
+arxiv: '2612.35146'
+language: en
+featured: false

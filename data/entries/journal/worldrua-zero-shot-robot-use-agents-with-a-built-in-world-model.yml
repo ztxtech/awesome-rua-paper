@@ -1,0 +1,30 @@
+id: worldrua-zero-shot-robot-use-agents-with-a-built-in-world-model
+source_type: journal
+kind: paper
+title: 'WorldRUA: Zero-Shot Robot-Use Agents with a Built-in World Model'
+authors:
+- Guangyang Wu
+- Zhibin Qin
+- Wenting Luan
+- Xiufeng Song
+- Wenzhen Li
+- Xinchao Wang
+- Yongbin Zheng
+- Xiaohong Liu
+date: '2026-12-23'
+venue: arXiv
+venue_type: preprint
+url: https://arxiv.org/abs/2612.38306
+tldr: We argue that the agent should grow its own world model while it acts, and present WorldRUA, which
+  rehearses every program in this model and runs on the robot only the steps that the rehearsal certifies
+  as safe.
+links: {}
+tags:
+- artifact/paper
+- platform/arxiv
+- topic/robot-use-agents
+- interface/generated-code
+- topic/memory
+arxiv: '2612.38306'
+language: en
+featured: false

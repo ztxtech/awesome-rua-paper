@@ -1,0 +1,27 @@
+id: forceduplex-full-duplex-force-aware-robot-agents-that-listen-feel-and
+source_type: journal
+kind: paper
+title: 'ForceDuplex: Full-Duplex Force-Aware Robot Agents that Listen, Feel and Revise While Acting'
+authors:
+- Wangyu Sun
+- Shuai Li
+- Yuhua Zheng
+- Naimeng Cang
+- Suoquan Wu
+- Yihong Zhao
+date: '2026-12-22'
+venue: arXiv
+venue_type: preprint
+url: https://arxiv.org/abs/2612.36391
+tldr: Introduces ForceDuplex, a full-duplex robot-use agent that integrates language, vision and force
+  feedback while moving and in contact. A semantic-physical contract lets a vision-language model (VLM)
+  steer a fast local controller through versioned, time-limited and revocable commands.
+links: {}
+tags:
+- artifact/paper
+- platform/arxiv
+- topic/robot-use-agents
+- media/full-duplex
+arxiv: '2612.36391'
+language: en
+featured: false

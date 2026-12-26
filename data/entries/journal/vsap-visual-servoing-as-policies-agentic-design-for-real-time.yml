@@ -1,0 +1,27 @@
+id: vsap-visual-servoing-as-policies-agentic-design-for-real-time
+source_type: journal
+kind: paper
+title: 'VSAP: Visual Servoing as Policies -- Agentic Design for Real-Time Manipulation'
+authors:
+- Tianqi Zhu
+- Jiangtong Wang
+- Cong Li
+- Jianliang Mao
+- Jun Yang
+date: '2026-12-22'
+venue: arXiv
+venue_type: preprint
+url: https://arxiv.org/abs/2612.36946
+tldr: Proposes Visual Servoing as Policies (VSAP), an architecture in which an offline agent builds a
+  digital twin from real observations. The agent then selects image features and their references before
+  compiling physical models, limits, and phase logic into a declarative task specification.
+links: {}
+tags:
+- artifact/paper
+- platform/arxiv
+- topic/robot-use-agents
+- media/real-time
+- topic/manipulation
+arxiv: '2612.36946'
+language: en
+featured: false

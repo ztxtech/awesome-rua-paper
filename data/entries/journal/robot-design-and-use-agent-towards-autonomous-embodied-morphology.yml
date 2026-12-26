@@ -1,0 +1,29 @@
+id: robot-design-and-use-agent-towards-autonomous-embodied-morphology
+source_type: journal
+kind: paper
+title: 'Robot Design-and-Use Agent: Towards Autonomous Embodied Morphology-Control Co-Design for Modular
+  Manipulators'
+authors:
+- Alfonsus Rodriques Rendy
+- Jiacheng Liu
+- Zeyu Xiao
+- Hao Wen
+- Ya-Qin Zhang
+- Yuanchun Li
+date: '2026-12-18'
+venue: arXiv
+venue_type: preprint
+url: https://arxiv.org/abs/2612.30328
+tldr: Introduces Robot Design-and-Use Agents (RDUAs), extending RUAs from operating static hardware to
+  jointly designing morphologies and synthesizing task-specific control policies.
+links: {}
+tags:
+- artifact/paper
+- platform/arxiv
+- topic/robot-use-agents
+- artifact/benchmark
+- topic/safety-reliability
+- topic/manipulation
+arxiv: '2612.30328'
+language: en
+featured: false

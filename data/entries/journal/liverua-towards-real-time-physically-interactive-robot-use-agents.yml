@@ -1,0 +1,28 @@
+id: liverua-towards-real-time-physically-interactive-robot-use-agents
+source_type: journal
+kind: paper
+title: 'LiveRUA: Towards Real-Time, Physically Interactive Robot-Use Agents'
+authors:
+- Yixiang Zhu
+- Chenxi Xu
+- Jiangtao Xu
+- Yusong Hu
+- Xinyu Chen
+date: '2026-12-21'
+venue: arXiv
+venue_type: preprint
+url: https://arxiv.org/abs/2612.34811
+tldr: Presents LiveRUA, an asynchronous three-loop framework pairing any frozen planner with a 0.99% frozen-vision
+  LoRA telemetry monitor and a 20-30 Hz first-trigger soft-settle harness with variable-preserving unwind.
+links: {}
+tags:
+- artifact/paper
+- platform/arxiv
+- topic/robot-use-agents
+- media/real-time
+- system/asynchronous
+- interface/generated-code
+- topic/agent-harness
+arxiv: '2612.34811'
+language: en
+featured: false

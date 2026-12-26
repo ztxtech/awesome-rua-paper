@@ -1,0 +1,32 @@
+id: touchicl-efficient-and-evolving-tactile-in-context-learning-for-contact
+source_type: journal
+kind: paper
+title: 'TouchICL: Efficient and Evolving Tactile In-Context Learning for Contact-Rich Robot Manipulation'
+authors:
+- Jiawen Wen
+- Yichi Zhang
+- Xidong Zhang
+- Xuewei Huang
+- Wenxuan Song
+- Yutian Zhang
+- Fucai Zhu
+- Haoang Li
+- Xiaowen Chu
+- Weihao Yuan
+date: '2026-12-22'
+venue: arXiv
+venue_type: preprint
+url: https://arxiv.org/abs/2612.37035
+tldr: Proposes TouchICL, a training-free framework that organizes tactile experience by three physical
+  roles.
+links: {}
+tags:
+- artifact/paper
+- platform/arxiv
+- topic/robot-use-agents
+- interface/skill-orchestration
+- topic/safety-reliability
+- topic/manipulation
+arxiv: '2612.37035'
+language: en
+featured: false

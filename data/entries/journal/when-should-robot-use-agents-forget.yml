@@ -1,0 +1,26 @@
+id: when-should-robot-use-agents-forget
+source_type: journal
+kind: paper
+title: When Should Robot-Use Agents Forget?
+authors:
+- Yi Zhang
+- Linseng Zhang
+- Xiqiao Xiong
+- Xiang Fan
+- Hongwei Du
+date: '2026-12-24'
+venue: arXiv
+venue_type: preprint
+url: https://arxiv.org/abs/2612.41181
+tldr: Introduces counterfactual post-grasp branching, comparing retained versus cleared dialogue from
+  identical states and fresh cameras when a grasp holds or slips.
+links: {}
+tags:
+- artifact/paper
+- platform/arxiv
+- topic/robot-use-agents
+- system/scheduling
+- topic/safety-reliability
+arxiv: '2612.41181'
+language: en
+featured: false

@@ -1,0 +1,44 @@
+id: rua-r1-scaling-reinforcement-learning-across-heterogeneous-simulators
+source_type: journal
+kind: paper
+title: 'RUA-R1: Scaling Reinforcement Learning across Heterogeneous Simulators for Robot-Use Agents'
+authors:
+- Zhexuan Xu
+- Yuchen Yan
+- Zuojun Li
+- Ke Cheng
+- Changwei Peng
+- Hao Lin
+- Chunyang Zhu
+- Zhen Guo
+- Zhanpeng Huang
+- Ranwen Jia
+- Caizimu Shen
+- Jialin Zhang
+- Xu Fu
+- Lei Ke
+- Zhijun Chen
+- Yanghao Li
+- Wenhao Tang
+- Wenbo Li
+- Yinuo Chen
+- Qi Yao
+- et al.
+date: '2026-12-24'
+venue: arXiv
+venue_type: preprint
+url: https://arxiv.org/abs/2612.41437
+tldr: Introduces RUA-R1, a generalist RUA trained from Qwen3.8-27B via online RL alone across 13,890 scenarios
+  spanning seven simulators, five physics engines, and ten robot embodiments.
+links: {}
+tags:
+- artifact/paper
+- platform/arxiv
+- topic/robot-use-agents
+- system/asynchronous
+- interface/generated-code
+- topic/agent-harness
+- topic/manipulation
+arxiv: '2612.41437'
+language: en
+featured: false

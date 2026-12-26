@@ -1,0 +1,30 @@
+id: aerodive-skydive-as-a-zero-shot-pilot-for-aerial-vision-language
+source_type: journal
+kind: paper
+title: 'AeroDive: Skydive as a Zero-Shot Pilot for Aerial Vision-Language Navigation'
+authors:
+- Jiabin Lou
+- Chenxi Sang
+- Haobo Zhou
+- Yifan Chen
+- Yirong Yang
+- Haopeng Wang
+- Xinyu Liu
+- Wenjun Wu
+date: '2026-12-18'
+venue: arXiv
+venue_type: preprint
+url: https://arxiv.org/abs/2612.30655
+tldr: Presents AeroDive, a zero-shot framework that enables Skydive to pilot a simulated drone as a robot-use
+  agent. Given a language instruction, Skydive combines five synchronized views with motion feedback to
+  plan short paths, select a site for depth-guided descent and decide whether to stop after a.
+links: {}
+tags:
+- artifact/paper
+- platform/arxiv
+- topic/robot-use-agents
+- interface/generated-code
+- topic/navigation
+arxiv: '2612.30655'
+language: en
+featured: false

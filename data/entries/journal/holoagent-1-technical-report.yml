@@ -1,0 +1,33 @@
+id: holoagent-1-technical-report
+source_type: journal
+kind: paper
+title: HoloAgent-1 Technical Report
+authors:
+- Xiaolin Zhou
+- Tingyang Xiao
+- Pengna Li
+- Jialiang Han
+- Boyang Yu
+- Zhijie Ni
+- Liu Liu
+- Yucheng Wang
+- Zhizhong Su
+date: '2026-12-21'
+venue: arXiv
+venue_type: preprint
+url: https://arxiv.org/abs/2612.35204
+tldr: Introduces HoloAgent-1, a unified Robot-Use Agent (RUA) framework for navigation and manipulation.
+  Throughout execution, the model uses observations, tool feedback, and task memory to decide whether
+  to advance to the next subtask, recover from failure, or replan.
+links: {}
+tags:
+- artifact/paper
+- platform/arxiv
+- topic/robot-use-agents
+- system/scheduling
+- interface/skill-orchestration
+- topic/agent-harness
+- artifact/benchmark
+arxiv: '2612.35204'
+language: en
+featured: false
