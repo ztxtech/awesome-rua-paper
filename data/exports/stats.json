@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T14:17:26Z",
+  "generated_at": "2026-12-26T15:07:40Z",
   "total_entries": 141,
   "featured_entries": 17,
   "by_source_type": {
@@ -249,7 +249,7 @@
       "count": 10
     }
   ],
-  "total_citations": 38797,
+  "total_citations": 38869,
   "entries_with_social_signals": 94,
   "missing_metrics": []
 }
