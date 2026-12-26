@@ -617,12 +617,17 @@ def command_discover(root: Path, args: argparse.Namespace) -> int:
     """
     from .crawlers.discover import discover
 
-    summary = discover(
-        root,
-        days=int(args.days),
-        limit=int(args.limit),
-        dry_run=bool(args.dry_run),
-    )
+    try:
+        summary = discover(
+            root,
+            days=int(args.days),
+            limit=int(args.limit),
+            dry_run=bool(args.dry_run),
+        )
+    except ValidationError as exc:
+        for message in exc.errors:
+            print(f"error: {message}", file=sys.stderr)
+        return 1
     created = summary.get("created", [])
     print(f"Discovered {len(created)} new candidate entries.")
     for entry_id in created:
