@@ -458,6 +458,60 @@ def test_validate_entry_rejects_unsafe_url_characters() -> None:
         assert "Field 'url' must be an absolute http(s) URL." in errors
 
 
+def test_validate_entry_rejects_backslash_urls() -> None:
+    r"""Backslashes are rejected in both primary and link URLs.
+
+    Returns:
+        None: Asserts trailing and embedded backslashes fail URL validation.
+
+    Examples:
+        ```python
+        test_validate_entry_rejects_backslash_urls()
+        ```
+    """
+    bad_urls = (
+        "https://example.com/a\\",
+        "https://example.com/a\\b",
+    )
+    for url in bad_urls:
+        assert is_valid_http_url(url) is False
+        assert validate_entry(
+            make_entry(url=url),
+            tag_ids=TAG_IDS,
+            today=date(2026, 12, 16),
+        ) == ["Field 'url' must be an absolute http(s) URL."]
+        assert validate_entry(
+            make_entry(links={"code": url}),
+            tag_ids=TAG_IDS,
+            today=date(2026, 12, 16),
+        ) == ["Link 'code' must be an absolute http(s) URL."]
+
+
+def test_is_valid_http_url_accepts_parentheses_pipes_and_unicode() -> None:
+    """Parentheses, pipes, and Unicode path characters remain valid.
+
+    Returns:
+        None: Asserts existing legal URL forms stay accepted unchanged.
+
+    Examples:
+        ```python
+        test_is_valid_http_url_accepts_parentheses_pipes_and_unicode()
+        ```
+    """
+    good_urls = (
+        "https://example.com/paper(v1)",
+        "https://example.com/a|b",
+        "https://example.com/论文/机器人",
+    )
+    for url in good_urls:
+        assert is_valid_http_url(url) is True
+        assert validate_entry(
+            make_entry(url=url, links={"code": url}),
+            tag_ids=TAG_IDS,
+            today=date(2026, 12, 16),
+        ) == []
+
+
 def test_is_valid_http_url_rejects_malformed_ipv6_brackets() -> None:
     """Malformed IPv6 bracket URLs return False instead of raising ValueError.
 
