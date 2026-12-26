@@ -36,7 +36,7 @@
     "citation_updated_at": "2026-12-24",
     "heat_score": 1.0,
     "heat_level": "cold",
-    "heat_updated_at": "2026-12-25",
+    "heat_updated_at": "2026-12-26",
     "signals": []
   },
   {
@@ -80,7 +80,7 @@
     "citation_updated_at": "2026-12-24",
     "heat_score": 2.3,
     "heat_level": "cold",
-    "heat_updated_at": "2026-12-25",
+    "heat_updated_at": "2026-12-26",
     "signals": [
       {
         "source": "github",
@@ -137,7 +137,7 @@
     "citation_updated_at": "2026-12-24",
     "heat_score": 3.0,
     "heat_level": "cold",
-    "heat_updated_at": "2026-12-25",
+    "heat_updated_at": "2026-12-26",
     "signals": [
       {
         "source": "github",
@@ -205,7 +205,7 @@
     "citation_updated_at": "2026-12-24",
     "heat_score": 2.7,
     "heat_level": "cold",
-    "heat_updated_at": "2026-12-25",
+    "heat_updated_at": "2026-12-26",
     "signals": [
       {
         "source": "github",
@@ -269,7 +269,7 @@
     "citation_updated_at": "2026-12-24",
     "heat_score": 1.3,
     "heat_level": "cold",
-    "heat_updated_at": "2026-12-25",
+    "heat_updated_at": "2026-12-26",
     "signals": [
       {
         "source": "github",
@@ -323,7 +323,7 @@
     "citation_updated_at": "2026-12-24",
     "heat_score": 1.7,
     "heat_level": "cold",
-    "heat_updated_at": "2026-12-25",
+    "heat_updated_at": "2026-12-26",
     "signals": [
       {
         "source": "github",
@@ -383,7 +383,7 @@
     "citation_updated_at": "2026-12-24",
     "heat_score": 9.6,
     "heat_level": "warm",
-    "heat_updated_at": "2026-12-25",
+    "heat_updated_at": "2026-12-26",
     "signals": [
       {
         "source": "github",
@@ -404,14 +404,14 @@
         "metric": "likes",
         "value": 1,
         "url": "https://huggingface.co/datasets/manyuan97/SPAR-CPT-RoboDesk",
-        "collected_at": "2026-12-25T08:50:23Z"
+        "collected_at": "2026-12-26T15:02:57Z"
       },
       {
         "source": "huggingface",
         "metric": "downloads",
-        "value": 9610,
+        "value": 10646,
         "url": "https://huggingface.co/datasets/manyuan97/SPAR-CPT-RoboDesk",
-        "collected_at": "2026-12-25T08:50:23Z"
+        "collected_at": "2026-12-26T15:02:57Z"
       }
     ]
   },
@@ -460,7 +460,7 @@
     "citation_updated_at": "2026-12-24",
     "heat_score": 5.6,
     "heat_level": "warm",
-    "heat_updated_at": "2026-12-25",
+    "heat_updated_at": "2026-12-26",
     "signals": [
       {
         "source": "github",
@@ -518,7 +518,7 @@
     "citation_updated_at": "2026-12-24",
     "heat_score": 0.6,
     "heat_level": "cold",
-    "heat_updated_at": "2026-12-25",
+    "heat_updated_at": "2026-12-26",
     "signals": []
   },
   {
@@ -562,7 +562,7 @@
     "citation_updated_at": "2026-12-24",
     "heat_score": 7.1,
     "heat_level": "warm",
-    "heat_updated_at": "2026-12-25",
+    "heat_updated_at": "2026-12-26",
     "signals": [
       {
         "source": "github",
@@ -615,7 +615,7 @@
     "citation_updated_at": "2026-12-24",
     "heat_score": 3.7,
     "heat_level": "cold",
-    "heat_updated_at": "2026-12-25",
+    "heat_updated_at": "2026-12-26",
     "signals": [
       {
         "source": "github",
@@ -669,7 +669,7 @@
     "citation_updated_at": "2026-12-24",
     "heat_score": 0.6,
     "heat_level": "cold",
-    "heat_updated_at": "2026-12-25",
+    "heat_updated_at": "2026-12-26",
     "signals": []
   },
   {
@@ -721,7 +721,7 @@
     "citation_updated_at": "2026-12-24",
     "heat_score": 3.3,
     "heat_level": "cold",
-    "heat_updated_at": "2026-12-25",
+    "heat_updated_at": "2026-12-26",
     "signals": [
       {
         "source": "github",
@@ -807,7 +807,7 @@
     "citation_updated_at": "2026-12-24",
     "heat_score": 9.8,
     "heat_level": "warm",
-    "heat_updated_at": "2026-12-25",
+    "heat_updated_at": "2026-12-26",
     "signals": [
       {
         "source": "github",
@@ -854,7 +854,7 @@
     "citation_updated_at": "2026-12-24",
     "heat_score": 1.2,
     "heat_level": "cold",
-    "heat_updated_at": "2026-12-25",
+    "heat_updated_at": "2026-12-26",
     "signals": []
   },
   {
@@ -896,7 +896,7 @@
     "citation_updated_at": "2026-12-24",
     "heat_score": 3.1,
     "heat_level": "cold",
-    "heat_updated_at": "2026-12-25",
+    "heat_updated_at": "2026-12-26",
     "signals": [
       {
         "source": "github",
@@ -960,7 +960,7 @@
     "citation_updated_at": "2026-12-24",
     "heat_score": 1.0,
     "heat_level": "cold",
-    "heat_updated_at": "2026-12-25",
+    "heat_updated_at": "2026-12-26",
     "signals": []
   },
   {
@@ -1001,7 +1001,7 @@
     "citation_updated_at": "2026-12-24",
     "heat_score": 0.0,
     "heat_level": "cold",
-    "heat_updated_at": "2026-12-25",
+    "heat_updated_at": "2026-12-26",
     "signals": []
   },
   {
@@ -1038,7 +1038,7 @@
     "citation_updated_at": "2026-12-24",
     "heat_score": 0.0,
     "heat_level": "cold",
-    "heat_updated_at": "2026-12-25",
+    "heat_updated_at": "2026-12-26",
     "signals": []
   },
   {
@@ -1078,7 +1078,7 @@
     "citation_updated_at": "2026-12-24",
     "heat_score": 0.6,
     "heat_level": "cold",
-    "heat_updated_at": "2026-12-25",
+    "heat_updated_at": "2026-12-26",
     "signals": []
   },
   {
@@ -1123,7 +1123,7 @@
     "citation_updated_at": "2026-12-24",
     "heat_score": 1.0,
     "heat_level": "cold",
-    "heat_updated_at": "2026-12-25",
+    "heat_updated_at": "2026-12-26",
     "signals": []
   },
   {
@@ -1157,7 +1157,7 @@
     "citation_updated_at": "2026-12-24",
     "heat_score": 1.2,
     "heat_level": "cold",
-    "heat_updated_at": "2026-12-25",
+    "heat_updated_at": "2026-12-26",
     "signals": []
   },
   {
@@ -1206,7 +1206,7 @@
     "citation_updated_at": "2026-12-24",
     "heat_score": 0.6,
     "heat_level": "cold",
-    "heat_updated_at": "2026-12-25",
+    "heat_updated_at": "2026-12-26",
     "signals": []
   },
   {
@@ -1243,7 +1243,7 @@
     "citation_updated_at": "2026-12-24",
     "heat_score": 0.6,
     "heat_level": "cold",
-    "heat_updated_at": "2026-12-25",
+    "heat_updated_at": "2026-12-26",
     "signals": []
   },
   {
@@ -1284,7 +1284,7 @@
     "citation_updated_at": "2026-12-24",
     "heat_score": 0.8,
     "heat_level": "cold",
-    "heat_updated_at": "2026-12-25",
+    "heat_updated_at": "2026-12-26",
     "signals": [
       {
         "source": "github",
@@ -1354,7 +1354,7 @@
     "citation_updated_at": "2026-12-24",
     "heat_score": 10.5,
     "heat_level": "warm",
-    "heat_updated_at": "2026-12-25",
+    "heat_updated_at": "2026-12-26",
     "signals": [
       {
         "source": "github",
@@ -1408,7 +1408,7 @@
     "citation_updated_at": "2026-12-24",
     "heat_score": 4.2,
     "heat_level": "cold",
-    "heat_updated_at": "2026-12-25",
+    "heat_updated_at": "2026-12-26",
     "signals": [
       {
         "source": "github",
@@ -1461,7 +1461,7 @@
     "citation_updated_at": "2026-12-24",
     "heat_score": 0.6,
     "heat_level": "cold",
-    "heat_updated_at": "2026-12-25",
+    "heat_updated_at": "2026-12-26",
     "signals": []
   },
   {
@@ -1500,7 +1500,7 @@
     "citation_updated_at": "2026-12-24",
     "heat_score": 0.0,
     "heat_level": "cold",
-    "heat_updated_at": "2026-12-25",
+    "heat_updated_at": "2026-12-26",
     "signals": []
   },
   {
@@ -1548,7 +1548,7 @@
     "citation_updated_at": "2026-12-24",
     "heat_score": 6.4,
     "heat_level": "warm",
-    "heat_updated_at": "2026-12-25",
+    "heat_updated_at": "2026-12-26",
     "signals": [
       {
         "source": "github",
@@ -1611,7 +1611,7 @@
     "citation_updated_at": "2026-12-24",
     "heat_score": 0.0,
     "heat_level": "cold",
-    "heat_updated_at": "2026-12-25",
+    "heat_updated_at": "2026-12-26",
     "signals": []
   },
   {
@@ -1652,7 +1652,7 @@
     "citation_updated_at": "2026-12-24",
     "heat_score": 0.0,
     "heat_level": "cold",
-    "heat_updated_at": "2026-12-25",
+    "heat_updated_at": "2026-12-26",
     "signals": []
   },
   {
@@ -1701,7 +1701,7 @@
     "citation_updated_at": "2026-12-24",
     "heat_score": 2.1,
     "heat_level": "cold",
-    "heat_updated_at": "2026-12-25",
+    "heat_updated_at": "2026-12-26",
     "signals": [
       {
         "source": "github",
@@ -1765,7 +1765,7 @@
     "citation_updated_at": "2026-12-24",
     "heat_score": 1.8,
     "heat_level": "cold",
-    "heat_updated_at": "2026-12-25",
+    "heat_updated_at": "2026-12-26",
     "signals": []
   },
   {
@@ -1815,7 +1815,7 @@
     "citation_updated_at": "2026-12-24",
     "heat_score": 11.9,
     "heat_level": "warm",
-    "heat_updated_at": "2026-12-25",
+    "heat_updated_at": "2026-12-26",
     "signals": [
       {
         "source": "github",
@@ -1836,14 +1836,14 @@
         "metric": "points",
         "value": 1,
         "url": "https://news.ycombinator.com/item?id=50585532",
-        "collected_at": "2026-12-25T08:50:23Z"
+        "collected_at": "2026-12-26T15:02:57Z"
       },
       {
         "source": "hacker_news",
         "metric": "comments",
         "value": 0,
         "url": "https://news.ycombinator.com/item?id=50585532",
-        "collected_at": "2026-12-25T08:50:23Z"
+        "collected_at": "2026-12-26T15:02:57Z"
       }
     ]
   },
@@ -1898,7 +1898,7 @@
     "citation_updated_at": "2026-12-24",
     "heat_score": 7.4,
     "heat_level": "warm",
-    "heat_updated_at": "2026-12-25",
+    "heat_updated_at": "2026-12-26",
     "signals": [
       {
         "source": "github",
@@ -1948,7 +1948,7 @@
     "citation_updated_at": "2026-12-24",
     "heat_score": 1.4,
     "heat_level": "cold",
-    "heat_updated_at": "2026-12-25",
+    "heat_updated_at": "2026-12-26",
     "signals": []
   },
   {
@@ -2000,7 +2000,7 @@
     "citation_updated_at": "2026-12-24",
     "heat_score": 8.1,
     "heat_level": "warm",
-    "heat_updated_at": "2026-12-25",
+    "heat_updated_at": "2026-12-26",
     "signals": [
       {
         "source": "github",
@@ -2068,7 +2068,7 @@
     "citation_updated_at": "2026-12-24",
     "heat_score": 10.8,
     "heat_level": "warm",
-    "heat_updated_at": "2026-12-25",
+    "heat_updated_at": "2026-12-26",
     "signals": [
       {
         "source": "github",
@@ -2127,7 +2127,7 @@
     "citation_updated_at": "2026-12-24",
     "heat_score": 9.5,
     "heat_level": "warm",
-    "heat_updated_at": "2026-12-25",
+    "heat_updated_at": "2026-12-26",
     "signals": [
       {
         "source": "github",
@@ -2186,7 +2186,7 @@
     "citation_updated_at": "2026-12-24",
     "heat_score": 11.2,
     "heat_level": "warm",
-    "heat_updated_at": "2026-12-25",
+    "heat_updated_at": "2026-12-26",
     "signals": [
       {
         "source": "github",
@@ -2207,14 +2207,14 @@
         "metric": "likes",
         "value": 4,
         "url": "https://huggingface.co/datasets/Agent-as-Policy/agent-as-policy",
-        "collected_at": "2026-12-25T08:50:23Z"
+        "collected_at": "2026-12-26T15:02:57Z"
       },
       {
         "source": "huggingface",
         "metric": "downloads",
-        "value": 4827,
+        "value": 5051,
         "url": "https://huggingface.co/datasets/Agent-as-Policy/agent-as-policy",
-        "collected_at": "2026-12-25T08:50:23Z"
+        "collected_at": "2026-12-26T15:02:57Z"
       }
     ]
   },
@@ -2265,7 +2265,7 @@
     "citation_updated_at": "2026-12-24",
     "heat_score": 14.1,
     "heat_level": "hot",
-    "heat_updated_at": "2026-12-25",
+    "heat_updated_at": "2026-12-26",
     "signals": [
       {
         "source": "github",
@@ -2286,14 +2286,14 @@
         "metric": "likes",
         "value": 6,
         "url": "https://huggingface.co/datasets/showlab/Show-Harness-Data",
-        "collected_at": "2026-12-25T08:50:23Z"
+        "collected_at": "2026-12-26T15:02:57Z"
       },
       {
         "source": "huggingface",
         "metric": "downloads",
-        "value": 5211,
+        "value": 5345,
         "url": "https://huggingface.co/datasets/showlab/Show-Harness-Data",
-        "collected_at": "2026-12-25T08:50:23Z"
+        "collected_at": "2026-12-26T15:02:57Z"
       }
     ]
   },
@@ -2338,7 +2338,7 @@
     "citation_updated_at": "2026-12-24",
     "heat_score": 7.6,
     "heat_level": "warm",
-    "heat_updated_at": "2026-12-25",
+    "heat_updated_at": "2026-12-26",
     "signals": [
       {
         "source": "github",
@@ -2392,7 +2392,7 @@
     "citation_updated_at": "2026-12-24",
     "heat_score": 2.1,
     "heat_level": "cold",
-    "heat_updated_at": "2026-12-25",
+    "heat_updated_at": "2026-12-26",
     "signals": []
   },
   {
@@ -2427,7 +2427,7 @@
     "citation_updated_at": "2026-12-24",
     "heat_score": 4.3,
     "heat_level": "cold",
-    "heat_updated_at": "2026-12-25",
+    "heat_updated_at": "2026-12-26",
     "signals": []
   },
   {
@@ -2463,7 +2463,7 @@
     "citation_updated_at": "2026-12-24",
     "heat_score": 2.1,
     "heat_level": "cold",
-    "heat_updated_at": "2026-12-25",
+    "heat_updated_at": "2026-12-26",
     "signals": []
   },
   {
@@ -2503,7 +2503,7 @@
     "citation_updated_at": "2026-12-24",
     "heat_score": 2.0,
     "heat_level": "cold",
-    "heat_updated_at": "2026-12-25",
+    "heat_updated_at": "2026-12-26",
     "signals": []
   },
   {
@@ -2538,7 +2538,7 @@
     "citation_updated_at": "2026-12-24",
     "heat_score": 3.0,
     "heat_level": "cold",
-    "heat_updated_at": "2026-12-25",
+    "heat_updated_at": "2026-12-26",
     "signals": []
   },
   {
@@ -2574,7 +2574,7 @@
     "citation_updated_at": "2026-12-24",
     "heat_score": 3.1,
     "heat_level": "cold",
-    "heat_updated_at": "2026-12-25",
+    "heat_updated_at": "2026-12-26",
     "signals": []
   },
   {
@@ -2609,7 +2609,7 @@
     "citation_updated_at": "2026-12-24",
     "heat_score": 3.3,
     "heat_level": "cold",
-    "heat_updated_at": "2026-12-25",
+    "heat_updated_at": "2026-12-26",
     "signals": []
   },
   {
@@ -2644,7 +2644,7 @@
     "citation_updated_at": "2026-12-24",
     "heat_score": 5.4,
     "heat_level": "warm",
-    "heat_updated_at": "2026-12-25",
+    "heat_updated_at": "2026-12-26",
     "signals": []
   },
   {
@@ -2685,7 +2685,7 @@
     "citation_updated_at": "2026-12-24",
     "heat_score": 4.3,
     "heat_level": "cold",
-    "heat_updated_at": "2026-12-25",
+    "heat_updated_at": "2026-12-26",
     "signals": []
   },
   {
@@ -2730,7 +2730,7 @@
     "citation_updated_at": "2026-12-24",
     "heat_score": 7.3,
     "heat_level": "warm",
-    "heat_updated_at": "2026-12-25",
+    "heat_updated_at": "2026-12-26",
     "signals": [
       {
         "source": "github",
@@ -2782,7 +2782,7 @@
     "citation_updated_at": "2026-12-24",
     "heat_score": 5.0,
     "heat_level": "warm",
-    "heat_updated_at": "2026-12-25",
+    "heat_updated_at": "2026-12-26",
     "signals": []
   },
   {
@@ -2824,7 +2824,7 @@
     "citation_updated_at": "2026-12-24",
     "heat_score": 14.3,
     "heat_level": "hot",
-    "heat_updated_at": "2026-12-25",
+    "heat_updated_at": "2026-12-26",
     "signals": [
       {
         "source": "github",
@@ -2877,7 +2877,7 @@
     "citation_updated_at": "2026-12-24",
     "heat_score": 3.1,
     "heat_level": "cold",
-    "heat_updated_at": "2026-12-25",
+    "heat_updated_at": "2026-12-26",
     "signals": [
       {
         "source": "github",
@@ -2898,14 +2898,14 @@
         "metric": "points",
         "value": 1,
         "url": "https://news.ycombinator.com/item?id=50399612",
-        "collected_at": "2026-12-25T08:50:23Z"
+        "collected_at": "2026-12-26T15:02:57Z"
       },
       {
         "source": "hacker_news",
         "metric": "comments",
         "value": 0,
         "url": "https://news.ycombinator.com/item?id=50399612",
-        "collected_at": "2026-12-25T08:50:23Z"
+        "collected_at": "2026-12-26T15:02:57Z"
       }
     ]
   },
@@ -2949,7 +2949,7 @@
     "citation_updated_at": "2026-12-24",
     "heat_score": 5.8,
     "heat_level": "warm",
-    "heat_updated_at": "2026-12-25",
+    "heat_updated_at": "2026-12-26",
     "signals": [
       {
         "source": "github",
@@ -3014,7 +3014,7 @@
     "citation_updated_at": "2026-12-24",
     "heat_score": 6.2,
     "heat_level": "warm",
-    "heat_updated_at": "2026-12-25",
+    "heat_updated_at": "2026-12-26",
     "signals": [
       {
         "source": "github",
@@ -3071,7 +3071,7 @@
     "citation_updated_at": "2026-12-24",
     "heat_score": 2.1,
     "heat_level": "cold",
-    "heat_updated_at": "2026-12-25",
+    "heat_updated_at": "2026-12-26",
     "signals": []
   },
   {
@@ -3119,7 +3119,7 @@
     "citation_updated_at": "2026-12-24",
     "heat_score": 10.2,
     "heat_level": "warm",
-    "heat_updated_at": "2026-12-25",
+    "heat_updated_at": "2026-12-26",
     "signals": [
       {
         "source": "github",
@@ -3173,7 +3173,7 @@
     "citation_updated_at": "2026-12-24",
     "heat_score": 2.8,
     "heat_level": "cold",
-    "heat_updated_at": "2026-12-25",
+    "heat_updated_at": "2026-12-26",
     "signals": [
       {
         "source": "github",
@@ -3242,7 +3242,7 @@
     "citation_updated_at": "2026-12-24",
     "heat_score": 12.7,
     "heat_level": "hot",
-    "heat_updated_at": "2026-12-25",
+    "heat_updated_at": "2026-12-26",
     "signals": [
       {
         "source": "github",
@@ -3299,7 +3299,7 @@
     "citation_updated_at": "2026-12-24",
     "heat_score": 13.5,
     "heat_level": "hot",
-    "heat_updated_at": "2026-12-25",
+    "heat_updated_at": "2026-12-26",
     "signals": [
       {
         "source": "github",
@@ -3355,7 +3355,7 @@
     "citation_updated_at": "2026-12-24",
     "heat_score": 2.7,
     "heat_level": "cold",
-    "heat_updated_at": "2026-12-25",
+    "heat_updated_at": "2026-12-26",
     "signals": [
       {
         "source": "github",
@@ -3410,7 +3410,7 @@
     "citation_updated_at": "2026-12-24",
     "heat_score": 2.4,
     "heat_level": "cold",
-    "heat_updated_at": "2026-12-25",
+    "heat_updated_at": "2026-12-26",
     "signals": []
   },
   {
@@ -3447,7 +3447,7 @@
     "citation_updated_at": "2026-12-24",
     "heat_score": 3.6,
     "heat_level": "cold",
-    "heat_updated_at": "2026-12-25",
+    "heat_updated_at": "2026-12-26",
     "signals": []
   },
   {
@@ -3492,7 +3492,7 @@
     "citation_updated_at": "2026-12-24",
     "heat_score": 11.6,
     "heat_level": "warm",
-    "heat_updated_at": "2026-12-25",
+    "heat_updated_at": "2026-12-26",
     "signals": [
       {
         "source": "github",
@@ -3513,14 +3513,14 @@
         "metric": "likes",
         "value": 11,
         "url": "https://huggingface.co/datasets/qiukingballball/RoboCerebra",
-        "collected_at": "2026-12-25T08:50:23Z"
+        "collected_at": "2026-12-26T15:02:57Z"
       },
       {
         "source": "huggingface",
         "metric": "downloads",
-        "value": 3589,
+        "value": 3788,
         "url": "https://huggingface.co/datasets/qiukingballball/RoboCerebra",
-        "collected_at": "2026-12-25T08:50:23Z"
+        "collected_at": "2026-12-26T15:02:57Z"
       }
     ]
   },
@@ -3572,7 +3572,7 @@
     "citation_updated_at": "2026-12-24",
     "heat_score": 5.3,
     "heat_level": "warm",
-    "heat_updated_at": "2026-12-25",
+    "heat_updated_at": "2026-12-26",
     "signals": []
   },
   {
@@ -3623,7 +3623,7 @@
     "citation_updated_at": "2026-12-24",
     "heat_score": 11.7,
     "heat_level": "warm",
-    "heat_updated_at": "2026-12-25",
+    "heat_updated_at": "2026-12-26",
     "signals": [
       {
         "source": "github",
@@ -3686,7 +3686,7 @@
     "citation_updated_at": "2026-12-24",
     "heat_score": 9.2,
     "heat_level": "warm",
-    "heat_updated_at": "2026-12-25",
+    "heat_updated_at": "2026-12-26",
     "signals": [
       {
         "source": "github",
@@ -3758,7 +3758,7 @@
     "citation_updated_at": "2026-12-24",
     "heat_score": 11.6,
     "heat_level": "warm",
-    "heat_updated_at": "2026-12-25",
+    "heat_updated_at": "2026-12-26",
     "signals": [
       {
         "source": "github",
@@ -3779,14 +3779,14 @@
         "metric": "points",
         "value": 1,
         "url": "https://news.ycombinator.com/item?id=42979341",
-        "collected_at": "2026-12-25T08:50:23Z"
+        "collected_at": "2026-12-26T15:02:57Z"
       },
       {
         "source": "hacker_news",
         "metric": "comments",
         "value": 0,
         "url": "https://news.ycombinator.com/item?id=42979341",
-        "collected_at": "2026-12-25T08:50:23Z"
+        "collected_at": "2026-12-26T15:02:57Z"
       }
     ]
   },
@@ -3834,7 +3834,7 @@
     "citation_updated_at": "2026-12-24",
     "heat_score": 8.5,
     "heat_level": "warm",
-    "heat_updated_at": "2026-12-25",
+    "heat_updated_at": "2026-12-26",
     "signals": [
       {
         "source": "github",
@@ -3900,9 +3900,9 @@
     "citation_count": 255,
     "citation_source": "semantic_scholar",
     "citation_updated_at": "2026-12-24",
-    "heat_score": 13.3,
+    "heat_score": 13.4,
     "heat_level": "hot",
-    "heat_updated_at": "2026-12-25",
+    "heat_updated_at": "2026-12-26",
     "signals": [
       {
         "source": "github",
@@ -3923,14 +3923,14 @@
         "metric": "likes",
         "value": 7,
         "url": "https://huggingface.co/datasets/Inevitablevalor/EmbodiedAgentInterface",
-        "collected_at": "2026-12-25T08:50:23Z"
+        "collected_at": "2026-12-26T15:02:57Z"
       },
       {
         "source": "huggingface",
         "metric": "downloads",
-        "value": 225,
+        "value": 256,
         "url": "https://huggingface.co/datasets/Inevitablevalor/EmbodiedAgentInterface",
-        "collected_at": "2026-12-25T08:50:23Z"
+        "collected_at": "2026-12-26T15:02:57Z"
       }
     ]
   },
@@ -3978,7 +3978,7 @@
     "citation_updated_at": "2026-12-24",
     "heat_score": 9.6,
     "heat_level": "warm",
-    "heat_updated_at": "2026-12-25",
+    "heat_updated_at": "2026-12-26",
     "signals": [
       {
         "source": "github",
@@ -4035,7 +4035,7 @@
     "citation_updated_at": "2026-12-24",
     "heat_score": 13.3,
     "heat_level": "hot",
-    "heat_updated_at": "2026-12-25",
+    "heat_updated_at": "2026-12-26",
     "signals": [
       {
         "source": "github",
@@ -4094,7 +4094,7 @@
     "citation_updated_at": "2026-12-24",
     "heat_score": 14.9,
     "heat_level": "hot",
-    "heat_updated_at": "2026-12-25",
+    "heat_updated_at": "2026-12-26",
     "signals": [
       {
         "source": "github",
@@ -4115,14 +4115,14 @@
         "metric": "points",
         "value": 1,
         "url": "https://news.ycombinator.com/item?id=40698359",
-        "collected_at": "2026-12-25T08:50:23Z"
+        "collected_at": "2026-12-26T15:02:57Z"
       },
       {
         "source": "hacker_news",
         "metric": "comments",
         "value": 0,
         "url": "https://news.ycombinator.com/item?id=40698359",
-        "collected_at": "2026-12-25T08:50:23Z"
+        "collected_at": "2026-12-26T15:02:57Z"
       }
     ]
   },
@@ -4174,7 +4174,7 @@
     "citation_updated_at": "2026-12-24",
     "heat_score": 3.9,
     "heat_level": "cold",
-    "heat_updated_at": "2026-12-25",
+    "heat_updated_at": "2026-12-26",
     "signals": []
   },
   {
@@ -4215,7 +4215,7 @@
     "citation_updated_at": "2026-12-24",
     "heat_score": 8.6,
     "heat_level": "warm",
-    "heat_updated_at": "2026-12-25",
+    "heat_updated_at": "2026-12-26",
     "signals": [
       {
         "source": "github",
@@ -4274,7 +4274,7 @@
     "citation_updated_at": "2026-12-24",
     "heat_score": 10.6,
     "heat_level": "warm",
-    "heat_updated_at": "2026-12-25",
+    "heat_updated_at": "2026-12-26",
     "signals": [
       {
         "source": "github",
@@ -4330,7 +4330,7 @@
     "citation_updated_at": "2026-12-24",
     "heat_score": 5.6,
     "heat_level": "warm",
-    "heat_updated_at": "2026-12-25",
+    "heat_updated_at": "2026-12-26",
     "signals": []
   },
   {
@@ -4373,7 +4373,7 @@
     "citation_updated_at": "2026-12-24",
     "heat_score": 13.9,
     "heat_level": "hot",
-    "heat_updated_at": "2026-12-25",
+    "heat_updated_at": "2026-12-26",
     "signals": [
       {
         "source": "github",
@@ -4428,7 +4428,7 @@
     "citation_updated_at": "2026-12-24",
     "heat_score": 11.3,
     "heat_level": "warm",
-    "heat_updated_at": "2026-12-25",
+    "heat_updated_at": "2026-12-26",
     "signals": [
       {
         "source": "github",
@@ -4482,7 +4482,7 @@
     "citation_updated_at": "2026-12-24",
     "heat_score": 4.4,
     "heat_level": "cold",
-    "heat_updated_at": "2026-12-25",
+    "heat_updated_at": "2026-12-26",
     "signals": []
   },
   {
@@ -4522,7 +4522,7 @@
     "citation_updated_at": "2026-12-24",
     "heat_score": 10.4,
     "heat_level": "warm",
-    "heat_updated_at": "2026-12-25",
+    "heat_updated_at": "2026-12-26",
     "signals": [
       {
         "source": "github",
@@ -4580,7 +4580,7 @@
     "citation_updated_at": "2026-12-16",
     "heat_score": 22.7,
     "heat_level": "blazing",
-    "heat_updated_at": "2026-12-25",
+    "heat_updated_at": "2026-12-26",
     "signals": [
       {
         "source": "github",
@@ -4601,14 +4601,14 @@
         "metric": "points",
         "value": 108,
         "url": "https://news.ycombinator.com/item?id=35238937",
-        "collected_at": "2026-12-25T08:50:23Z"
+        "collected_at": "2026-12-26T15:02:57Z"
       },
       {
         "source": "hacker_news",
         "metric": "comments",
         "value": 29,
         "url": "https://news.ycombinator.com/item?id=35238937",
-        "collected_at": "2026-12-25T08:50:23Z"
+        "collected_at": "2026-12-26T15:02:57Z"
       }
     ]
   },
@@ -4654,7 +4654,7 @@
     "citation_updated_at": "2026-12-24",
     "heat_score": 11.8,
     "heat_level": "warm",
-    "heat_updated_at": "2026-12-25",
+    "heat_updated_at": "2026-12-26",
     "signals": [
       {
         "source": "github",
@@ -4714,7 +4714,7 @@
     "citation_updated_at": "2026-12-24",
     "heat_score": 19.0,
     "heat_level": "hot",
-    "heat_updated_at": "2026-12-25",
+    "heat_updated_at": "2026-12-26",
     "signals": [
       {
         "source": "github",
@@ -4781,21 +4781,21 @@
     "citation_updated_at": "2026-12-24",
     "heat_score": 7.8,
     "heat_level": "warm",
-    "heat_updated_at": "2026-12-25",
+    "heat_updated_at": "2026-12-26",
     "signals": [
       {
         "source": "hacker_news",
         "metric": "points",
         "value": 2,
         "url": "https://news.ycombinator.com/item?id=32358477",
-        "collected_at": "2026-12-25T08:50:23Z"
+        "collected_at": "2026-12-26T15:02:57Z"
       },
       {
         "source": "hacker_news",
         "metric": "comments",
         "value": 1,
         "url": "https://news.ycombinator.com/item?id=32358477",
-        "collected_at": "2026-12-25T08:50:23Z"
+        "collected_at": "2026-12-26T15:02:57Z"
       }
     ]
   },
@@ -4879,7 +4879,7 @@
     "citation_updated_at": "2026-12-24",
     "heat_score": 20.0,
     "heat_level": "blazing",
-    "heat_updated_at": "2026-12-25",
+    "heat_updated_at": "2026-12-26",
     "signals": [
       {
         "source": "github",
@@ -4900,14 +4900,14 @@
         "metric": "points",
         "value": 1,
         "url": "https://news.ycombinator.com/item?id=32508736",
-        "collected_at": "2026-12-25T08:50:23Z"
+        "collected_at": "2026-12-26T15:02:57Z"
       },
       {
         "source": "hacker_news",
         "metric": "comments",
         "value": 0,
         "url": "https://news.ycombinator.com/item?id=32508736",
-        "collected_at": "2026-12-25T08:50:23Z"
+        "collected_at": "2026-12-26T15:02:57Z"
       }
     ]
   },
@@ -4951,7 +4951,7 @@
     "citation_updated_at": "2026-12-24",
     "heat_score": 14.0,
     "heat_level": "hot",
-    "heat_updated_at": "2026-12-25",
+    "heat_updated_at": "2026-12-26",
     "signals": [
       {
         "source": "github",
@@ -5001,7 +5001,7 @@
     "citation_updated_at": "2026-12-16",
     "heat_score": 0.0,
     "heat_level": "cold",
-    "heat_updated_at": "2026-12-25",
+    "heat_updated_at": "2026-12-26",
     "signals": []
   },
   {
@@ -5037,7 +5037,7 @@
     "citation_updated_at": "2026-12-16",
     "heat_score": 3.6,
     "heat_level": "cold",
-    "heat_updated_at": "2026-12-25",
+    "heat_updated_at": "2026-12-26",
     "signals": [
       {
         "source": "github",
@@ -5085,7 +5085,7 @@
     "citation_updated_at": "2026-12-16",
     "heat_score": 0.0,
     "heat_level": "cold",
-    "heat_updated_at": "2026-12-25",
+    "heat_updated_at": "2026-12-26",
     "signals": []
   },
   {
@@ -5118,7 +5118,7 @@
     "citation_updated_at": "2026-12-16",
     "heat_score": 0.0,
     "heat_level": "cold",
-    "heat_updated_at": "2026-12-25",
+    "heat_updated_at": "2026-12-26",
     "signals": []
   },
   {
@@ -5156,7 +5156,7 @@
     "citation_updated_at": "2026-12-16",
     "heat_score": 5.5,
     "heat_level": "warm",
-    "heat_updated_at": "2026-12-25",
+    "heat_updated_at": "2026-12-26",
     "signals": [
       {
         "source": "github",
@@ -5205,7 +5205,7 @@
     "citation_updated_at": "2026-12-16",
     "heat_score": 0.0,
     "heat_level": "cold",
-    "heat_updated_at": "2026-12-25",
+    "heat_updated_at": "2026-12-26",
     "signals": []
   },
   {
@@ -5238,7 +5238,7 @@
     "citation_updated_at": "2026-12-16",
     "heat_score": 3.8,
     "heat_level": "cold",
-    "heat_updated_at": "2026-12-25",
+    "heat_updated_at": "2026-12-26",
     "signals": [
       {
         "source": "github",
@@ -5292,7 +5292,7 @@
     "citation_updated_at": "2026-12-16",
     "heat_score": 5.9,
     "heat_level": "warm",
-    "heat_updated_at": "2026-12-25",
+    "heat_updated_at": "2026-12-26",
     "signals": [
       {
         "source": "github",
@@ -5343,21 +5343,21 @@
     "citation_updated_at": "2026-12-16",
     "heat_score": 8.4,
     "heat_level": "warm",
-    "heat_updated_at": "2026-12-25",
+    "heat_updated_at": "2026-12-26",
     "signals": [
       {
         "source": "hacker_news",
         "metric": "points",
-        "value": 1705,
+        "value": 1706,
         "url": "https://news.ycombinator.com/item?id=50895017",
-        "collected_at": "2026-12-25T08:50:23Z"
+        "collected_at": "2026-12-26T15:02:57Z"
       },
       {
         "source": "hacker_news",
         "metric": "comments",
         "value": 1481,
         "url": "https://news.ycombinator.com/item?id=50895017",
-        "collected_at": "2026-12-25T08:50:23Z"
+        "collected_at": "2026-12-26T15:02:57Z"
       }
     ]
   },
@@ -5395,42 +5395,42 @@
     "citation_updated_at": "2026-12-16",
     "heat_score": 11.2,
     "heat_level": "warm",
-    "heat_updated_at": "2026-12-25",
+    "heat_updated_at": "2026-12-26",
     "signals": [
       {
         "source": "x",
         "metric": "likes",
-        "value": 399,
+        "value": 398,
         "url": "https://x.com/i/status/2131324410074480797",
-        "collected_at": "2026-12-25T08:50:23Z"
+        "collected_at": "2026-12-26T15:02:57Z"
       },
       {
         "source": "x",
         "metric": "reposts",
-        "value": 45,
+        "value": 44,
         "url": "https://x.com/i/status/2131324410074480797",
-        "collected_at": "2026-12-25T08:50:23Z"
+        "collected_at": "2026-12-26T15:02:57Z"
       },
       {
         "source": "x",
         "metric": "replies",
         "value": 18,
         "url": "https://x.com/i/status/2131324410074480797",
-        "collected_at": "2026-12-25T08:50:23Z"
+        "collected_at": "2026-12-26T15:02:57Z"
       },
       {
         "source": "x",
         "metric": "bookmarks",
         "value": 534,
         "url": "https://x.com/i/status/2131324410074480797",
-        "collected_at": "2026-12-25T08:50:23Z"
+        "collected_at": "2026-12-26T15:02:57Z"
       },
       {
         "source": "x",
         "metric": "views",
-        "value": 45202,
+        "value": 45263,
         "url": "https://x.com/i/status/2131324410074480797",
-        "collected_at": "2026-12-25T08:50:23Z"
+        "collected_at": "2026-12-26T15:02:57Z"
       }
     ]
   },
@@ -5464,7 +5464,7 @@
     "citation_updated_at": "2026-12-16",
     "heat_score": 1.7,
     "heat_level": "cold",
-    "heat_updated_at": "2026-12-25",
+    "heat_updated_at": "2026-12-26",
     "signals": [
       {
         "source": "github",
@@ -5515,21 +5515,21 @@
     "citation_updated_at": "2026-12-16",
     "heat_score": 1.0,
     "heat_level": "cold",
-    "heat_updated_at": "2026-12-25",
+    "heat_updated_at": "2026-12-26",
     "signals": [
       {
         "source": "hacker_news",
         "metric": "points",
         "value": 2,
         "url": "https://news.ycombinator.com/item?id=50800636",
-        "collected_at": "2026-12-25T08:50:23Z"
+        "collected_at": "2026-12-26T15:02:57Z"
       },
       {
         "source": "hacker_news",
         "metric": "comments",
         "value": 0,
         "url": "https://news.ycombinator.com/item?id=50800636",
-        "collected_at": "2026-12-25T08:50:23Z"
+        "collected_at": "2026-12-26T15:02:57Z"
       }
     ]
   },
@@ -5565,7 +5565,7 @@
     "citation_updated_at": "2026-12-16",
     "heat_score": 0.0,
     "heat_level": "cold",
-    "heat_updated_at": "2026-12-25",
+    "heat_updated_at": "2026-12-26",
     "signals": []
   },
   {
@@ -5599,7 +5599,7 @@
     "citation_updated_at": "2026-12-16",
     "heat_score": 5.1,
     "heat_level": "warm",
-    "heat_updated_at": "2026-12-25",
+    "heat_updated_at": "2026-12-26",
     "signals": [
       {
         "source": "github",
@@ -5649,7 +5649,7 @@
     "citation_updated_at": "2026-12-16",
     "heat_score": 3.9,
     "heat_level": "cold",
-    "heat_updated_at": "2026-12-25",
+    "heat_updated_at": "2026-12-26",
     "signals": [
       {
         "source": "github",
@@ -5697,7 +5697,7 @@
     "citation_updated_at": "2026-12-16",
     "heat_score": 0.0,
     "heat_level": "cold",
-    "heat_updated_at": "2026-12-25",
+    "heat_updated_at": "2026-12-26",
     "signals": []
   },
   {
@@ -5731,7 +5731,7 @@
     "citation_updated_at": "2026-12-16",
     "heat_score": 4.7,
     "heat_level": "cold",
-    "heat_updated_at": "2026-12-25",
+    "heat_updated_at": "2026-12-26",
     "signals": [
       {
         "source": "github",
@@ -5780,7 +5780,7 @@
     "citation_updated_at": "2026-12-16",
     "heat_score": 5.8,
     "heat_level": "warm",
-    "heat_updated_at": "2026-12-25",
+    "heat_updated_at": "2026-12-26",
     "signals": [
       {
         "source": "github",
@@ -5831,42 +5831,42 @@
     "citation_updated_at": "2026-12-16",
     "heat_score": 9.9,
     "heat_level": "warm",
-    "heat_updated_at": "2026-12-25",
+    "heat_updated_at": "2026-12-26",
     "signals": [
       {
         "source": "x",
         "metric": "likes",
         "value": 260,
         "url": "https://x.com/i/status/2122389760903659532",
-        "collected_at": "2026-12-25T08:50:23Z"
+        "collected_at": "2026-12-26T15:02:57Z"
       },
       {
         "source": "x",
         "metric": "reposts",
         "value": 21,
         "url": "https://x.com/i/status/2122389760903659532",
-        "collected_at": "2026-12-25T08:50:23Z"
+        "collected_at": "2026-12-26T15:02:57Z"
       },
       {
         "source": "x",
         "metric": "replies",
         "value": 8,
         "url": "https://x.com/i/status/2122389760903659532",
-        "collected_at": "2026-12-25T08:50:23Z"
+        "collected_at": "2026-12-26T15:02:57Z"
       },
       {
         "source": "x",
         "metric": "bookmarks",
-        "value": 231,
+        "value": 230,
         "url": "https://x.com/i/status/2122389760903659532",
-        "collected_at": "2026-12-25T08:50:23Z"
+        "collected_at": "2026-12-26T15:02:57Z"
       },
       {
         "source": "x",
         "metric": "views",
-        "value": 18580,
+        "value": 18592,
         "url": "https://x.com/i/status/2122389760903659532",
-        "collected_at": "2026-12-25T08:50:23Z"
+        "collected_at": "2026-12-26T15:02:57Z"
       }
     ]
   },
@@ -5903,7 +5903,7 @@
     "citation_updated_at": "2026-12-16",
     "heat_score": 0.0,
     "heat_level": "cold",
-    "heat_updated_at": "2026-12-25",
+    "heat_updated_at": "2026-12-26",
     "signals": []
   },
   {
@@ -5937,7 +5937,7 @@
     "citation_updated_at": "2026-12-16",
     "heat_score": 0.0,
     "heat_level": "cold",
-    "heat_updated_at": "2026-12-25",
+    "heat_updated_at": "2026-12-26",
     "signals": []
   },
   {
@@ -5971,7 +5971,7 @@
     "citation_updated_at": "2026-12-16",
     "heat_score": 4.4,
     "heat_level": "cold",
-    "heat_updated_at": "2026-12-25",
+    "heat_updated_at": "2026-12-26",
     "signals": [
       {
         "source": "github",
@@ -6020,21 +6020,21 @@
     "citation_updated_at": "2026-12-16",
     "heat_score": 1.0,
     "heat_level": "cold",
-    "heat_updated_at": "2026-12-25",
+    "heat_updated_at": "2026-12-26",
     "signals": [
       {
         "source": "hacker_news",
         "metric": "points",
         "value": 2,
         "url": "https://news.ycombinator.com/item?id=50642904",
-        "collected_at": "2026-12-25T08:50:23Z"
+        "collected_at": "2026-12-26T15:02:57Z"
       },
       {
         "source": "hacker_news",
         "metric": "comments",
         "value": 0,
         "url": "https://news.ycombinator.com/item?id=50642904",
-        "collected_at": "2026-12-25T08:50:23Z"
+        "collected_at": "2026-12-26T15:02:57Z"
       }
     ]
   },
@@ -6070,21 +6070,21 @@
     "citation_updated_at": "2026-12-16",
     "heat_score": 1.2,
     "heat_level": "cold",
-    "heat_updated_at": "2026-12-25",
+    "heat_updated_at": "2026-12-26",
     "signals": [
       {
         "source": "hacker_news",
         "metric": "points",
         "value": 3,
         "url": "https://news.ycombinator.com/item?id=48980787",
-        "collected_at": "2026-12-25T08:50:23Z"
+        "collected_at": "2026-12-26T15:02:57Z"
       },
       {
         "source": "hacker_news",
         "metric": "comments",
         "value": 0,
         "url": "https://news.ycombinator.com/item?id=48980787",
-        "collected_at": "2026-12-25T08:50:23Z"
+        "collected_at": "2026-12-26T15:02:57Z"
       }
     ]
   },
@@ -6120,7 +6120,7 @@
     "citation_updated_at": "2026-12-16",
     "heat_score": 0.0,
     "heat_level": "cold",
-    "heat_updated_at": "2026-12-25",
+    "heat_updated_at": "2026-12-26",
     "signals": []
   },
   {
@@ -6154,7 +6154,7 @@
     "citation_updated_at": "2026-12-16",
     "heat_score": 6.0,
     "heat_level": "warm",
-    "heat_updated_at": "2026-12-25",
+    "heat_updated_at": "2026-12-26",
     "signals": [
       {
         "source": "github",
@@ -6204,21 +6204,21 @@
     "citation_updated_at": "2026-12-16",
     "heat_score": 1.2,
     "heat_level": "cold",
-    "heat_updated_at": "2026-12-25",
+    "heat_updated_at": "2026-12-26",
     "signals": [
       {
         "source": "hacker_news",
         "metric": "points",
         "value": 3,
         "url": "https://news.ycombinator.com/item?id=46514069",
-        "collected_at": "2026-12-25T08:50:23Z"
+        "collected_at": "2026-12-26T15:02:57Z"
       },
       {
         "source": "hacker_news",
         "metric": "comments",
         "value": 0,
         "url": "https://news.ycombinator.com/item?id=46514069",
-        "collected_at": "2026-12-25T08:50:23Z"
+        "collected_at": "2026-12-26T15:02:57Z"
       }
     ]
   },
@@ -6252,42 +6252,42 @@
     "citation_updated_at": "2026-12-16",
     "heat_score": 13.3,
     "heat_level": "hot",
-    "heat_updated_at": "2026-12-25",
+    "heat_updated_at": "2026-12-26",
     "signals": [
       {
         "source": "x",
         "metric": "likes",
         "value": 1238,
         "url": "https://x.com/i/status/2132690652102037679",
-        "collected_at": "2026-12-25T08:50:23Z"
+        "collected_at": "2026-12-26T15:02:57Z"
       },
       {
         "source": "x",
         "metric": "reposts",
         "value": 123,
         "url": "https://x.com/i/status/2132690652102037679",
-        "collected_at": "2026-12-25T08:50:23Z"
+        "collected_at": "2026-12-26T15:02:57Z"
       },
       {
         "source": "x",
         "metric": "replies",
         "value": 57,
         "url": "https://x.com/i/status/2132690652102037679",
-        "collected_at": "2026-12-25T08:50:23Z"
+        "collected_at": "2026-12-26T15:02:57Z"
       },
       {
         "source": "x",
         "metric": "bookmarks",
         "value": 569,
         "url": "https://x.com/i/status/2132690652102037679",
-        "collected_at": "2026-12-25T08:50:23Z"
+        "collected_at": "2026-12-26T15:02:57Z"
       },
       {
         "source": "x",
         "metric": "views",
-        "value": 338923,
+        "value": 339443,
         "url": "https://x.com/i/status/2132690652102037679",
-        "collected_at": "2026-12-25T08:50:23Z"
+        "collected_at": "2026-12-26T15:02:57Z"
       }
     ]
   },
@@ -6322,7 +6322,7 @@
     "citation_updated_at": "2026-12-16",
     "heat_score": 0.0,
     "heat_level": "cold",
-    "heat_updated_at": "2026-12-25",
+    "heat_updated_at": "2026-12-26",
     "signals": []
   },
   {
@@ -6355,21 +6355,21 @@
     "citation_updated_at": "2026-12-16",
     "heat_score": 8.0,
     "heat_level": "warm",
-    "heat_updated_at": "2026-12-25",
+    "heat_updated_at": "2026-12-26",
     "signals": [
       {
         "source": "hacker_news",
         "metric": "points",
-        "value": 1705,
+        "value": 1706,
         "url": "https://news.ycombinator.com/item?id=50895017",
-        "collected_at": "2026-12-25T08:50:23Z"
+        "collected_at": "2026-12-26T15:02:57Z"
       },
       {
         "source": "hacker_news",
         "metric": "comments",
         "value": 421,
         "url": "https://news.ycombinator.com/item?id=50895017",
-        "collected_at": "2026-12-25T08:50:23Z"
+        "collected_at": "2026-12-26T15:02:57Z"
       }
     ]
   },
@@ -6406,42 +6406,42 @@
     "citation_updated_at": "2026-12-16",
     "heat_score": 11.2,
     "heat_level": "warm",
-    "heat_updated_at": "2026-12-25",
+    "heat_updated_at": "2026-12-26",
     "signals": [
       {
         "source": "x",
         "metric": "likes",
-        "value": 399,
+        "value": 398,
         "url": "https://x.com/i/status/2131324410074480797",
-        "collected_at": "2026-12-25T08:50:23Z"
+        "collected_at": "2026-12-26T15:02:57Z"
       },
       {
         "source": "x",
         "metric": "reposts",
-        "value": 45,
+        "value": 44,
         "url": "https://x.com/i/status/2131324410074480797",
-        "collected_at": "2026-12-25T08:50:23Z"
+        "collected_at": "2026-12-26T15:02:57Z"
       },
       {
         "source": "x",
         "metric": "replies",
         "value": 18,
         "url": "https://x.com/i/status/2131324410074480797",
-        "collected_at": "2026-12-25T08:50:23Z"
+        "collected_at": "2026-12-26T15:02:57Z"
       },
       {
         "source": "x",
         "metric": "bookmarks",
         "value": 534,
         "url": "https://x.com/i/status/2131324410074480797",
-        "collected_at": "2026-12-25T08:50:23Z"
+        "collected_at": "2026-12-26T15:02:57Z"
       },
       {
         "source": "x",
         "metric": "views",
-        "value": 45202,
+        "value": 45263,
         "url": "https://x.com/i/status/2131324410074480797",
-        "collected_at": "2026-12-25T08:50:23Z"
+        "collected_at": "2026-12-26T15:02:57Z"
       }
     ]
   },
@@ -6477,42 +6477,42 @@
     "citation_updated_at": "2026-12-16",
     "heat_score": 10.4,
     "heat_level": "warm",
-    "heat_updated_at": "2026-12-25",
+    "heat_updated_at": "2026-12-26",
     "signals": [
       {
         "source": "x",
         "metric": "likes",
         "value": 287,
         "url": "https://x.com/i/status/2130295900228784160",
-        "collected_at": "2026-12-25T08:50:23Z"
+        "collected_at": "2026-12-26T15:02:57Z"
       },
       {
         "source": "x",
         "metric": "reposts",
         "value": 32,
         "url": "https://x.com/i/status/2130295900228784160",
-        "collected_at": "2026-12-25T08:50:23Z"
+        "collected_at": "2026-12-26T15:02:57Z"
       },
       {
         "source": "x",
         "metric": "replies",
         "value": 11,
         "url": "https://x.com/i/status/2130295900228784160",
-        "collected_at": "2026-12-25T08:50:23Z"
+        "collected_at": "2026-12-26T15:02:57Z"
       },
       {
         "source": "x",
         "metric": "bookmarks",
         "value": 355,
         "url": "https://x.com/i/status/2130295900228784160",
-        "collected_at": "2026-12-25T08:50:23Z"
+        "collected_at": "2026-12-26T15:02:57Z"
       },
       {
         "source": "x",
         "metric": "views",
-        "value": 21977,
+        "value": 22054,
         "url": "https://x.com/i/status/2130295900228784160",
-        "collected_at": "2026-12-25T08:50:23Z"
+        "collected_at": "2026-12-26T15:02:57Z"
       }
     ]
   },
@@ -6547,42 +6547,42 @@
     "citation_updated_at": "2026-12-16",
     "heat_score": 12.4,
     "heat_level": "hot",
-    "heat_updated_at": "2026-12-25",
+    "heat_updated_at": "2026-12-26",
     "signals": [
       {
         "source": "x",
         "metric": "likes",
-        "value": 560,
+        "value": 559,
         "url": "https://x.com/i/status/2130329499149451609",
-        "collected_at": "2026-12-25T08:50:23Z"
+        "collected_at": "2026-12-26T15:02:57Z"
       },
       {
         "source": "x",
         "metric": "reposts",
         "value": 76,
         "url": "https://x.com/i/status/2130329499149451609",
-        "collected_at": "2026-12-25T08:50:23Z"
+        "collected_at": "2026-12-26T15:02:57Z"
       },
       {
         "source": "x",
         "metric": "replies",
         "value": 72,
         "url": "https://x.com/i/status/2130329499149451609",
-        "collected_at": "2026-12-25T08:50:23Z"
+        "collected_at": "2026-12-26T15:02:57Z"
       },
       {
         "source": "x",
         "metric": "bookmarks",
-        "value": 818,
+        "value": 819,
         "url": "https://x.com/i/status/2130329499149451609",
-        "collected_at": "2026-12-25T08:50:23Z"
+        "collected_at": "2026-12-26T15:02:57Z"
       },
       {
         "source": "x",
         "metric": "views",
-        "value": 111267,
+        "value": 111376,
         "url": "https://x.com/i/status/2130329499149451609",
-        "collected_at": "2026-12-25T08:50:23Z"
+        "collected_at": "2026-12-26T15:02:57Z"
       }
     ]
   },
@@ -6617,42 +6617,42 @@
     "citation_updated_at": "2026-12-16",
     "heat_score": 9.8,
     "heat_level": "warm",
-    "heat_updated_at": "2026-12-25",
+    "heat_updated_at": "2026-12-26",
     "signals": [
       {
         "source": "x",
         "metric": "likes",
         "value": 195,
         "url": "https://x.com/i/status/2129968746865521130",
-        "collected_at": "2026-12-25T08:50:23Z"
+        "collected_at": "2026-12-26T15:02:57Z"
       },
       {
         "source": "x",
         "metric": "reposts",
         "value": 28,
         "url": "https://x.com/i/status/2129968746865521130",
-        "collected_at": "2026-12-25T08:50:23Z"
+        "collected_at": "2026-12-26T15:02:57Z"
       },
       {
         "source": "x",
         "metric": "replies",
         "value": 6,
         "url": "https://x.com/i/status/2129968746865521130",
-        "collected_at": "2026-12-25T08:50:23Z"
+        "collected_at": "2026-12-26T15:02:57Z"
       },
       {
         "source": "x",
         "metric": "bookmarks",
         "value": 207,
         "url": "https://x.com/i/status/2129968746865521130",
-        "collected_at": "2026-12-25T08:50:23Z"
+        "collected_at": "2026-12-26T15:02:57Z"
       },
       {
         "source": "x",
         "metric": "views",
-        "value": 15390,
+        "value": 15406,
         "url": "https://x.com/i/status/2129968746865521130",
-        "collected_at": "2026-12-25T08:50:23Z"
+        "collected_at": "2026-12-26T15:02:57Z"
       }
     ]
   },
@@ -6687,42 +6687,42 @@
     "citation_updated_at": "2026-12-16",
     "heat_score": 10.9,
     "heat_level": "warm",
-    "heat_updated_at": "2026-12-25",
+    "heat_updated_at": "2026-12-26",
     "signals": [
       {
         "source": "x",
         "metric": "likes",
-        "value": 269,
+        "value": 268,
         "url": "https://x.com/i/status/2128919996499972173",
-        "collected_at": "2026-12-25T08:50:23Z"
+        "collected_at": "2026-12-26T15:02:57Z"
       },
       {
         "source": "x",
         "metric": "reposts",
         "value": 24,
         "url": "https://x.com/i/status/2128919996499972173",
-        "collected_at": "2026-12-25T08:50:23Z"
+        "collected_at": "2026-12-26T15:02:57Z"
       },
       {
         "source": "x",
         "metric": "replies",
         "value": 14,
         "url": "https://x.com/i/status/2128919996499972173",
-        "collected_at": "2026-12-25T08:50:23Z"
+        "collected_at": "2026-12-26T15:02:57Z"
       },
       {
         "source": "x",
         "metric": "bookmarks",
         "value": 180,
         "url": "https://x.com/i/status/2128919996499972173",
-        "collected_at": "2026-12-25T08:50:23Z"
+        "collected_at": "2026-12-26T15:02:57Z"
       },
       {
         "source": "x",
         "metric": "views",
-        "value": 537140,
+        "value": 537185,
         "url": "https://x.com/i/status/2128919996499972173",
-        "collected_at": "2026-12-25T08:50:23Z"
+        "collected_at": "2026-12-26T15:02:57Z"
       }
     ]
   },
@@ -6757,42 +6757,42 @@
     "citation_updated_at": "2026-12-16",
     "heat_score": 10.1,
     "heat_level": "warm",
-    "heat_updated_at": "2026-12-25",
+    "heat_updated_at": "2026-12-26",
     "signals": [
       {
         "source": "x",
         "metric": "likes",
         "value": 257,
         "url": "https://x.com/i/status/2128681942363304107",
-        "collected_at": "2026-12-25T08:50:23Z"
+        "collected_at": "2026-12-26T15:02:57Z"
       },
       {
         "source": "x",
         "metric": "reposts",
         "value": 24,
         "url": "https://x.com/i/status/2128681942363304107",
-        "collected_at": "2026-12-25T08:50:23Z"
+        "collected_at": "2026-12-26T15:02:57Z"
       },
       {
         "source": "x",
         "metric": "replies",
         "value": 6,
         "url": "https://x.com/i/status/2128681942363304107",
-        "collected_at": "2026-12-25T08:50:23Z"
+        "collected_at": "2026-12-26T15:02:57Z"
       },
       {
         "source": "x",
         "metric": "bookmarks",
-        "value": 337,
+        "value": 338,
         "url": "https://x.com/i/status/2128681942363304107",
-        "collected_at": "2026-12-25T08:50:23Z"
+        "collected_at": "2026-12-26T15:02:57Z"
       },
       {
         "source": "x",
         "metric": "views",
-        "value": 26917,
+        "value": 26994,
         "url": "https://x.com/i/status/2128681942363304107",
-        "collected_at": "2026-12-25T08:50:23Z"
+        "collected_at": "2026-12-26T15:02:57Z"
       }
     ]
   },
@@ -6828,42 +6828,42 @@
     "citation_updated_at": "2026-12-16",
     "heat_score": 9.9,
     "heat_level": "warm",
-    "heat_updated_at": "2026-12-25",
+    "heat_updated_at": "2026-12-26",
     "signals": [
       {
         "source": "x",
         "metric": "likes",
         "value": 260,
         "url": "https://x.com/i/status/2122389760903659532",
-        "collected_at": "2026-12-25T08:50:23Z"
+        "collected_at": "2026-12-26T15:02:57Z"
       },
       {
         "source": "x",
         "metric": "reposts",
         "value": 21,
         "url": "https://x.com/i/status/2122389760903659532",
-        "collected_at": "2026-12-25T08:50:23Z"
+        "collected_at": "2026-12-26T15:02:57Z"
       },
       {
         "source": "x",
         "metric": "replies",
         "value": 8,
         "url": "https://x.com/i/status/2122389760903659532",
-        "collected_at": "2026-12-25T08:50:23Z"
+        "collected_at": "2026-12-26T15:02:57Z"
       },
       {
         "source": "x",
         "metric": "bookmarks",
-        "value": 231,
+        "value": 230,
         "url": "https://x.com/i/status/2122389760903659532",
-        "collected_at": "2026-12-25T08:50:23Z"
+        "collected_at": "2026-12-26T15:02:57Z"
       },
       {
         "source": "x",
         "metric": "views",
-        "value": 18580,
+        "value": 18592,
         "url": "https://x.com/i/status/2122389760903659532",
-        "collected_at": "2026-12-25T08:50:23Z"
+        "collected_at": "2026-12-26T15:02:57Z"
       }
     ]
   },
@@ -6897,42 +6897,42 @@
     "citation_updated_at": "2026-12-16",
     "heat_score": 18.0,
     "heat_level": "hot",
-    "heat_updated_at": "2026-12-25",
+    "heat_updated_at": "2026-12-26",
     "signals": [
       {
         "source": "x",
         "metric": "likes",
-        "value": 10935,
+        "value": 10929,
         "url": "https://x.com/i/status/2101118049944543545",
-        "collected_at": "2026-12-25T08:50:23Z"
+        "collected_at": "2026-12-26T15:02:57Z"
       },
       {
         "source": "x",
         "metric": "reposts",
         "value": 1151,
         "url": "https://x.com/i/status/2101118049944543545",
-        "collected_at": "2026-12-25T08:50:23Z"
+        "collected_at": "2026-12-26T15:02:57Z"
       },
       {
         "source": "x",
         "metric": "replies",
         "value": 855,
         "url": "https://x.com/i/status/2101118049944543545",
-        "collected_at": "2026-12-25T08:50:23Z"
+        "collected_at": "2026-12-26T15:02:57Z"
       },
       {
         "source": "x",
         "metric": "bookmarks",
-        "value": 4146,
+        "value": 4145,
         "url": "https://x.com/i/status/2101118049944543545",
-        "collected_at": "2026-12-25T08:50:23Z"
+        "collected_at": "2026-12-26T15:02:57Z"
       },
       {
         "source": "x",
         "metric": "views",
-        "value": 12156275,
+        "value": 12156410,
         "url": "https://x.com/i/status/2101118049944543545",
-        "collected_at": "2026-12-25T08:50:23Z"
+        "collected_at": "2026-12-26T15:02:57Z"
       }
     ]
   },
@@ -6968,56 +6968,56 @@
     "citation_updated_at": "2026-12-16",
     "heat_score": 14.7,
     "heat_level": "hot",
-    "heat_updated_at": "2026-12-25",
+    "heat_updated_at": "2026-12-26",
     "signals": [
       {
         "source": "hacker_news",
         "metric": "points",
         "value": 3,
         "url": "https://news.ycombinator.com/item?id=49765295",
-        "collected_at": "2026-12-25T08:50:23Z"
+        "collected_at": "2026-12-26T15:02:57Z"
       },
       {
         "source": "hacker_news",
         "metric": "comments",
         "value": 0,
         "url": "https://news.ycombinator.com/item?id=49765295",
-        "collected_at": "2026-12-25T08:50:23Z"
+        "collected_at": "2026-12-26T15:02:57Z"
       },
       {
         "source": "x",
         "metric": "likes",
-        "value": 898,
+        "value": 897,
         "url": "https://x.com/i/status/2100986412762087909",
-        "collected_at": "2026-12-25T08:50:23Z"
+        "collected_at": "2026-12-26T15:02:57Z"
       },
       {
         "source": "x",
         "metric": "reposts",
         "value": 120,
         "url": "https://x.com/i/status/2100986412762087909",
-        "collected_at": "2026-12-25T08:50:23Z"
+        "collected_at": "2026-12-26T15:02:57Z"
       },
       {
         "source": "x",
         "metric": "replies",
-        "value": 35,
+        "value": 36,
         "url": "https://x.com/i/status/2100986412762087909",
-        "collected_at": "2026-12-25T08:50:23Z"
+        "collected_at": "2026-12-26T15:02:57Z"
       },
       {
         "source": "x",
         "metric": "bookmarks",
         "value": 1107,
         "url": "https://x.com/i/status/2100986412762087909",
-        "collected_at": "2026-12-25T08:50:23Z"
+        "collected_at": "2026-12-26T15:02:57Z"
       },
       {
         "source": "x",
         "metric": "views",
-        "value": 1105220,
+        "value": 1105333,
         "url": "https://x.com/i/status/2100986412762087909",
-        "collected_at": "2026-12-25T08:50:23Z"
+        "collected_at": "2026-12-26T15:02:57Z"
       }
     ]
   },
@@ -7051,42 +7051,42 @@
     "citation_updated_at": "2026-12-16",
     "heat_score": 12.8,
     "heat_level": "hot",
-    "heat_updated_at": "2026-12-25",
+    "heat_updated_at": "2026-12-26",
     "signals": [
       {
         "source": "x",
         "metric": "likes",
-        "value": 995,
+        "value": 994,
         "url": "https://x.com/i/status/2098427488787730636",
-        "collected_at": "2026-12-25T08:50:23Z"
+        "collected_at": "2026-12-26T15:02:57Z"
       },
       {
         "source": "x",
         "metric": "reposts",
         "value": 85,
         "url": "https://x.com/i/status/2098427488787730636",
-        "collected_at": "2026-12-25T08:50:23Z"
+        "collected_at": "2026-12-26T15:02:57Z"
       },
       {
         "source": "x",
         "metric": "replies",
         "value": 65,
         "url": "https://x.com/i/status/2098427488787730636",
-        "collected_at": "2026-12-25T08:50:23Z"
+        "collected_at": "2026-12-26T15:02:57Z"
       },
       {
         "source": "x",
         "metric": "bookmarks",
         "value": 438,
         "url": "https://x.com/i/status/2098427488787730636",
-        "collected_at": "2026-12-25T08:50:23Z"
+        "collected_at": "2026-12-26T15:02:57Z"
       },
       {
         "source": "x",
         "metric": "views",
-        "value": 217976,
+        "value": 217990,
         "url": "https://x.com/i/status/2098427488787730636",
-        "collected_at": "2026-12-25T08:50:23Z"
+        "collected_at": "2026-12-26T15:02:57Z"
       }
     ]
   },
@@ -7121,42 +7121,42 @@
     "citation_updated_at": "2026-12-16",
     "heat_score": 14.9,
     "heat_level": "hot",
-    "heat_updated_at": "2026-12-25",
+    "heat_updated_at": "2026-12-26",
     "signals": [
       {
         "source": "x",
         "metric": "likes",
-        "value": 2125,
+        "value": 2126,
         "url": "https://x.com/i/status/2098103320208712049",
-        "collected_at": "2026-12-25T08:50:23Z"
+        "collected_at": "2026-12-26T15:02:57Z"
       },
       {
         "source": "x",
         "metric": "reposts",
         "value": 237,
         "url": "https://x.com/i/status/2098103320208712049",
-        "collected_at": "2026-12-25T08:50:23Z"
+        "collected_at": "2026-12-26T15:02:57Z"
       },
       {
         "source": "x",
         "metric": "replies",
         "value": 310,
         "url": "https://x.com/i/status/2098103320208712049",
-        "collected_at": "2026-12-25T08:50:23Z"
+        "collected_at": "2026-12-26T15:02:57Z"
       },
       {
         "source": "x",
         "metric": "bookmarks",
         "value": 857,
         "url": "https://x.com/i/status/2098103320208712049",
-        "collected_at": "2026-12-25T08:50:23Z"
+        "collected_at": "2026-12-26T15:02:57Z"
       },
       {
         "source": "x",
         "metric": "views",
-        "value": 1985288,
+        "value": 1985313,
         "url": "https://x.com/i/status/2098103320208712049",
-        "collected_at": "2026-12-25T08:50:23Z"
+        "collected_at": "2026-12-26T15:02:57Z"
       }
     ]
   },
@@ -7191,42 +7191,42 @@
     "citation_updated_at": "2026-12-16",
     "heat_score": 13.4,
     "heat_level": "hot",
-    "heat_updated_at": "2026-12-25",
+    "heat_updated_at": "2026-12-26",
     "signals": [
       {
         "source": "x",
         "metric": "likes",
         "value": 1488,
         "url": "https://x.com/i/status/2097801944119349455",
-        "collected_at": "2026-12-25T08:50:23Z"
+        "collected_at": "2026-12-26T15:02:57Z"
       },
       {
         "source": "x",
         "metric": "reposts",
         "value": 143,
         "url": "https://x.com/i/status/2097801944119349455",
-        "collected_at": "2026-12-25T08:50:23Z"
+        "collected_at": "2026-12-26T15:02:57Z"
       },
       {
         "source": "x",
         "metric": "replies",
         "value": 56,
         "url": "https://x.com/i/status/2097801944119349455",
-        "collected_at": "2026-12-25T08:50:23Z"
+        "collected_at": "2026-12-26T15:02:57Z"
       },
       {
         "source": "x",
         "metric": "bookmarks",
         "value": 567,
         "url": "https://x.com/i/status/2097801944119349455",
-        "collected_at": "2026-12-25T08:50:23Z"
+        "collected_at": "2026-12-26T15:02:57Z"
       },
       {
         "source": "x",
         "metric": "views",
-        "value": 245779,
+        "value": 245796,
         "url": "https://x.com/i/status/2097801944119349455",
-        "collected_at": "2026-12-25T08:50:23Z"
+        "collected_at": "2026-12-26T15:02:57Z"
       }
     ]
   },
@@ -7260,42 +7260,42 @@
     "citation_updated_at": "2026-12-16",
     "heat_score": 16.2,
     "heat_level": "hot",
-    "heat_updated_at": "2026-12-25",
+    "heat_updated_at": "2026-12-26",
     "signals": [
       {
         "source": "x",
         "metric": "likes",
         "value": 5717,
         "url": "https://x.com/i/status/2096064315115839904",
-        "collected_at": "2026-12-25T08:50:23Z"
+        "collected_at": "2026-12-26T15:02:57Z"
       },
       {
         "source": "x",
         "metric": "reposts",
         "value": 626,
         "url": "https://x.com/i/status/2096064315115839904",
-        "collected_at": "2026-12-25T08:50:23Z"
+        "collected_at": "2026-12-26T15:02:57Z"
       },
       {
         "source": "x",
         "metric": "replies",
         "value": 163,
         "url": "https://x.com/i/status/2096064315115839904",
-        "collected_at": "2026-12-25T08:50:23Z"
+        "collected_at": "2026-12-26T15:02:57Z"
       },
       {
         "source": "x",
         "metric": "bookmarks",
         "value": 1778,
         "url": "https://x.com/i/status/2096064315115839904",
-        "collected_at": "2026-12-25T08:50:23Z"
+        "collected_at": "2026-12-26T15:02:57Z"
       },
       {
         "source": "x",
         "metric": "views",
-        "value": 1987708,
+        "value": 1987767,
         "url": "https://x.com/i/status/2096064315115839904",
-        "collected_at": "2026-12-25T08:50:23Z"
+        "collected_at": "2026-12-26T15:02:57Z"
       }
     ]
   },
@@ -7330,28 +7330,28 @@
     "citation_updated_at": "2026-12-16",
     "heat_score": 11.4,
     "heat_level": "warm",
-    "heat_updated_at": "2026-12-25",
+    "heat_updated_at": "2026-12-26",
     "signals": [
       {
         "source": "bilibili",
         "metric": "views",
-        "value": 89988,
+        "value": 91402,
         "url": "https://www.bilibili.com/video/BV1iJUTzWEhP",
-        "collected_at": "2026-12-25T08:50:23Z"
+        "collected_at": "2026-12-26T15:02:57Z"
       },
       {
         "source": "bilibili",
         "metric": "likes",
-        "value": 1723,
+        "value": 1732,
         "url": "https://www.bilibili.com/video/BV1iJUTzWEhP",
-        "collected_at": "2026-12-25T08:50:23Z"
+        "collected_at": "2026-12-26T15:02:57Z"
       },
       {
         "source": "bilibili",
         "metric": "comments",
-        "value": 724,
+        "value": 726,
         "url": "https://www.bilibili.com/video/BV1iJUTzWEhP",
-        "collected_at": "2026-12-25T08:50:23Z"
+        "collected_at": "2026-12-26T15:02:57Z"
       }
     ]
   },
@@ -7388,14 +7388,14 @@
     "citation_updated_at": "2026-12-16",
     "heat_score": 11.8,
     "heat_level": "warm",
-    "heat_updated_at": "2026-12-25",
+    "heat_updated_at": "2026-12-26",
     "signals": [
       {
         "source": "youtube",
         "metric": "views",
-        "value": 3788199,
+        "value": 3811603,
         "url": "https://www.youtube.com/watch?v=suIHOhNhgao",
-        "collected_at": "2026-12-25T08:50:23Z"
+        "collected_at": "2026-12-26T15:02:57Z"
       }
     ]
   },
@@ -7430,28 +7430,28 @@
     "citation_updated_at": "2026-12-16",
     "heat_score": 12.3,
     "heat_level": "hot",
-    "heat_updated_at": "2026-12-25",
+    "heat_updated_at": "2026-12-26",
     "signals": [
       {
         "source": "bilibili",
         "metric": "views",
-        "value": 204006,
+        "value": 206692,
         "url": "https://www.bilibili.com/video/BV1NEUPz4EK9",
-        "collected_at": "2026-12-25T08:50:23Z"
+        "collected_at": "2026-12-26T15:02:57Z"
       },
       {
         "source": "bilibili",
         "metric": "likes",
-        "value": 3816,
+        "value": 3845,
         "url": "https://www.bilibili.com/video/BV1NEUPz4EK9",
-        "collected_at": "2026-12-25T08:50:23Z"
+        "collected_at": "2026-12-26T15:02:57Z"
       },
       {
         "source": "bilibili",
         "metric": "comments",
-        "value": 1300,
+        "value": 1307,
         "url": "https://www.bilibili.com/video/BV1NEUPz4EK9",
-        "collected_at": "2026-12-25T08:50:23Z"
+        "collected_at": "2026-12-26T15:02:57Z"
       }
     ]
   },
@@ -7486,14 +7486,14 @@
     "citation_updated_at": "2026-12-16",
     "heat_score": 5.8,
     "heat_level": "warm",
-    "heat_updated_at": "2026-12-25",
+    "heat_updated_at": "2026-12-26",
     "signals": [
       {
         "source": "youtube",
         "metric": "views",
-        "value": 1684,
+        "value": 1693,
         "url": "https://www.youtube.com/watch?v=SuZwqlS-weA",
-        "collected_at": "2026-12-25T08:50:23Z"
+        "collected_at": "2026-12-26T15:02:57Z"
       }
     ]
   },
@@ -7528,7 +7528,7 @@
     "citation_updated_at": "2026-12-16",
     "heat_score": 0.0,
     "heat_level": "cold",
-    "heat_updated_at": "2026-12-25",
+    "heat_updated_at": "2026-12-26",
     "signals": []
   },
   {
@@ -7563,14 +7563,14 @@
     "citation_updated_at": "2026-12-16",
     "heat_score": 6.3,
     "heat_level": "warm",
-    "heat_updated_at": "2026-12-25",
+    "heat_updated_at": "2026-12-26",
     "signals": [
       {
         "source": "youtube",
         "metric": "views",
-        "value": 3104,
+        "value": 3113,
         "url": "https://www.youtube.com/watch?v=Hco-tpjsEuc",
-        "collected_at": "2026-12-25T08:50:23Z"
+        "collected_at": "2026-12-26T15:02:57Z"
       }
     ]
   },
@@ -7604,7 +7604,7 @@
     "citation_updated_at": "2026-12-16",
     "heat_score": 0.0,
     "heat_level": "cold",
-    "heat_updated_at": "2026-12-25",
+    "heat_updated_at": "2026-12-26",
     "signals": []
   },
   {
@@ -7638,14 +7638,14 @@
     "citation_updated_at": "2026-12-16",
     "heat_score": 6.0,
     "heat_level": "warm",
-    "heat_updated_at": "2026-12-25",
+    "heat_updated_at": "2026-12-26",
     "signals": [
       {
         "source": "youtube",
         "metric": "views",
         "value": 2066,
         "url": "https://www.youtube.com/watch?v=9YioJzz0tpk",
-        "collected_at": "2026-12-25T08:50:23Z"
+        "collected_at": "2026-12-26T15:02:57Z"
       }
     ]
   }
