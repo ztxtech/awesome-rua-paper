@@ -272,6 +272,34 @@ def test_build_all_creates_sqlite_exports_readme_and_tags(tmp_path: Path) -> Non
     assert "`media/full-duplex`" in tags_doc
 
 
+def test_data_page_fts_recipe_executes_against_built_database(tmp_path: Path) -> None:
+    """The generated data page SQL recipe runs and returns matches on the built database.
+
+    Args:
+        tmp_path: Pytest temporary directory.
+
+    Returns:
+        None: Asserts the quoted FTS5 recipe executes and matches rows.
+
+    Examples:
+        ```python
+        test_data_page_fts_recipe_executes_against_built_database(tmp_path)
+        ```
+    """
+    root = make_repo(tmp_path)
+    build_all(root, generated_at="2026-12-16T12:00:00Z", today=TODAY)
+    data_page = (root / "docs" / "data.md").read_text(encoding="utf-8")
+    assert "WHERE entries_fts MATCH '\"robot-use\"'" in data_page
+    recipe = re.search(r"```sql\n(.*?)\n```", data_page, re.DOTALL)
+    assert recipe is not None
+    statements = [part.strip() for part in recipe.group(1).split(";") if part.strip()]
+    fts_statements = [statement for statement in statements if "entries_fts MATCH" in statement]
+    assert len(fts_statements) == 1
+    rows = query_database(root / "data" / "rua.sqlite", fts_statements[0])
+    assert rows
+    assert {"journal-entry", "blog-entry"} <= {row["id"] for row in rows}
+
+
 def test_build_synthesizes_zero_metrics_with_warning(tmp_path: Path) -> None:
     """Entries without metrics build with zeroed defaults and a pending warning.
 

@@ -317,7 +317,12 @@ def refresh_metrics(
         loaded = metrics.load_metrics(paths.metrics_path, strict_heat=False)
     except ValidationError as exc:
         raise ValidationError(
-            [f"data/metrics.yml: {message}" for message in exc.errors]
+            [
+                message
+                if message.startswith("data/metrics.yml:")
+                else f"data/metrics.yml: {message}"
+                for message in exc.errors
+            ]
         ) from exc
 
     targets, errors = _target_entries(entries, only)

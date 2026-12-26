@@ -266,7 +266,12 @@ def load_repository(
     try:
         metrics = load_metrics(paths.metrics_path, strict_heat=strict_heat)
     except ValidationError as exc:
-        errors.extend(f"data/metrics.yml: {message}" for message in exc.errors)
+        errors.extend(
+            message
+            if message.startswith("data/metrics.yml:")
+            else f"data/metrics.yml: {message}"
+            for message in exc.errors
+        )
 
     entry_ids = [entry.id for entry in entries]
     entry_id_set = set(entry_ids)

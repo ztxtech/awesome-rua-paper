@@ -115,8 +115,20 @@ def load_taxonomy(path: Path | str) -> Taxonomy:
     file_path = Path(path)
     if not file_path.exists():
         raise ValidationError([f"Taxonomy file not found: {file_path}"])
+    display_path = (
+        f"data/{file_path.name}" if file_path.parent.name == "data" else file_path.as_posix()
+    )
     try:
-        raw: Any = yaml.safe_load(file_path.read_text(encoding="utf-8"))
+        text = file_path.read_text(encoding="utf-8")
+    except UnicodeDecodeError as exc:
+        raise ValidationError(
+            [
+                f"{display_path}: file is not valid UTF-8 ({exc}). "
+                "Re-save the file with UTF-8 encoding."
+            ]
+        ) from exc
+    try:
+        raw: Any = yaml.safe_load(text)
     except yaml.YAMLError as exc:
         raise ValidationError([f"Taxonomy YAML is invalid: {exc}"]) from exc
     if not isinstance(raw, dict):

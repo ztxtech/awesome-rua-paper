@@ -59,7 +59,8 @@ def _metrics_file_digest(path: Path) -> str:
         path: Metrics YAML path.
 
     Returns:
-        str: Content digest, or ``"missing"`` when the file does not exist.
+        str: Content digest, or ``"missing"`` when the file does not exist or is
+            not valid UTF-8.
 
     Examples:
         ```python
@@ -68,7 +69,7 @@ def _metrics_file_digest(path: Path) -> str:
     """
     try:
         text = path.read_text(encoding="utf-8")
-    except FileNotFoundError:
+    except (FileNotFoundError, UnicodeDecodeError):
         return _MISSING_METRICS_DIGEST
     return _metrics_text_digest(text)
 
@@ -447,7 +448,18 @@ def load_metrics(path: Path | str, *, strict_heat: bool = True) -> MetricsFile:
             entries={},
             source_digest=_MISSING_METRICS_DIGEST,
         )
-    text = file_path.read_text(encoding="utf-8")
+    display_path = (
+        f"data/{file_path.name}" if file_path.parent.name == "data" else file_path.as_posix()
+    )
+    try:
+        text = file_path.read_text(encoding="utf-8")
+    except UnicodeDecodeError as exc:
+        raise ValidationError(
+            [
+                f"{display_path}: file is not valid UTF-8 ({exc}). "
+                "Re-save the file with UTF-8 encoding."
+            ]
+        ) from exc
     digest = _metrics_text_digest(text)
     try:
         raw: Any = yaml.safe_load(text)
