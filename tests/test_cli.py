@@ -1472,3 +1472,77 @@ def test_cli_refresh_offline_success_output_unchanged(tmp_path: Path) -> None:
         f"README: {root / 'README.md'}",
         f"Exports: {root / 'data' / 'exports'}",
     ]
+
+
+@pytest.mark.parametrize(
+    ("taxonomy_setup", "expected_error"),
+    [
+        ("missing", "Taxonomy file not found"),
+        ("malformed", "Taxonomy YAML is invalid"),
+        ("structure", "Taxonomy 'dimensions' must be a non-empty mapping."),
+        ("encoding", "Taxonomy file is not valid UTF-8"),
+    ],
+)
+@pytest.mark.parametrize("command", ["stats", "new"])
+def test_cli_stats_and_new_reject_invalid_taxonomy_without_writing(
+    tmp_path: Path,
+    taxonomy_setup: str,
+    expected_error: str,
+    command: str,
+) -> None:
+    """Invalid taxonomy fails stats and new cleanly without writing files.
+
+    Args:
+        tmp_path: Pytest temporary directory.
+        taxonomy_setup: Taxonomy failure mode to install in the temporary repo.
+        expected_error: Error fragment identifying the concrete failure.
+        command: CLI command exercised.
+
+    Returns:
+        None: Asserts exit code, single-line stderr, and an unchanged tree.
+
+    Examples:
+        ```python
+        test_cli_stats_and_new_reject_invalid_taxonomy_without_writing(
+            tmp_path, "malformed", "Taxonomy YAML is invalid", "stats"
+        )
+        ```
+    """
+    root = make_cli_repo(tmp_path)
+    taxonomy_path = root / "data" / "taxonomy.yml"
+    if taxonomy_setup == "missing":
+        taxonomy_path.unlink()
+    elif taxonomy_setup == "malformed":
+        taxonomy_path.write_text("dimensions: [broken\n", encoding="utf-8")
+    elif taxonomy_setup == "structure":
+        taxonomy_path.write_text("schema_version: 1\ndimensions: {}\n", encoding="utf-8")
+    else:
+        taxonomy_path.write_bytes(b"schema_version: 1\n\xff\n")
+    before = _tree_hashes(root)
+
+    if command == "stats":
+        args = ["stats"]
+    else:
+        args = [
+            "new",
+            "--source-type",
+            "blog",
+            "--title",
+            "A Valid Draft Title",
+            "--url",
+            "https://example.com/paper",
+            "--id",
+            "valid-draft",
+        ]
+    result = _run_cli(root, "--root", str(root), *args)
+
+    assert result.returncode != 0
+    assert result.stderr
+    assert "Traceback" not in result.stderr
+    assert all(line.startswith("error: ") for line in result.stderr.splitlines())
+    assert "data/taxonomy.yml" in result.stderr
+    assert expected_error in result.stderr
+    assert _tree_hashes(root) == before
+    if command == "new":
+        assert not (root / "data" / "entries" / "blog").exists()
+        assert not (root / "data" / "entries" / "blog" / "valid-draft.yml").exists()
