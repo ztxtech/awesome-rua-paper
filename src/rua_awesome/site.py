@@ -45,6 +45,7 @@ BIBTEX_ESCAPES = {
     "\\": r"\textbackslash{}",
     "{": r"\{",
     "}": r"\}",
+    ",": r"\,",
     "&": r"\&",
     "%": r"\%",
     "$": r"\$",
@@ -1286,7 +1287,7 @@ def _bibtex_entry(entry: Entry) -> str:
         f"@{entry_type}{{{key},",
         f"  title = {{{_bibtex_text(entry.title)}}},",
         f"  author = {{{_bibtex_text(' and '.join(entry.authors))}}},",
-        f"  year = {{{entry.date[:4]}}},",
+        f"  year = {{{_bibtex_text(entry.date[:4])}}},",
     ]
     if entry.venue_type in {"journal", "conference", "workshop"}:
         field = "journal" if entry.venue_type == "journal" else "booktitle"
@@ -1294,15 +1295,15 @@ def _bibtex_entry(entry: Entry) -> str:
     if entry.arxiv:
         lines.extend(
             [
-                f"  eprint = {{{entry.arxiv}}},",
+                f"  eprint = {{{_bibtex_text(entry.arxiv)}}},",
                 "  archivePrefix = {arXiv},",
             ]
         )
     if entry.doi:
-        lines.append(f"  doi = {{{entry.doi}}},")
+        lines.append(f"  doi = {{{_bibtex_text(entry.doi)}}},")
     lines.extend(
         [
-            f"  url = {{{entry.url}}},",
+            f"  url = {{{_bibtex_text(entry.url)}}},",
             "  keywords = {" + _bibtex_text(", ".join(entry.tags)) + "},",
             "  note = {Awesome RUA Papers},",
             "}",

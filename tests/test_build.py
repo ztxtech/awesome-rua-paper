@@ -833,6 +833,101 @@ def test_build_creates_linked_and_graph_ready_site_pages(tmp_path: Path) -> None
             assert (docs / f"{resolved}.md").exists(), (page, target, resolved)
 
 
+def _parse_bibtex_fields(block: str) -> list[tuple[str, str]]:
+    """Parse top-level field names and values from a BibTeX record.
+
+    Args:
+        block: BibTeX record without its Markdown code fence.
+
+    Returns:
+        list[tuple[str, str]]: Field name and escaped value pairs in order.
+
+    Examples:
+        ```python
+        _parse_bibtex_fields("@misc{key,\n  title = {T},\n}")
+        ```
+    """
+    lines = block.splitlines()
+    assert lines[0].startswith("@") and lines[0].endswith(",")
+    assert lines[-1] == "}"
+    fields: list[tuple[str, str]] = []
+    for line in lines[1:-1]:
+        match = re.fullmatch(r"  ([A-Za-z]+) = \{(.*)\},", line)
+        assert match is not None, line
+        name, value = match.groups()
+        depth = 0
+        escaped = False
+        for char in value:
+            if escaped:
+                escaped = False
+                continue
+            if char == "\\":
+                escaped = True
+            elif char == "{":
+                depth += 1
+            elif char == "}":
+                depth -= 1
+                assert depth >= 0, line
+        assert not escaped and depth == 0, line
+        fields.append((name, value))
+    return fields
+
+
+def test_generated_bibtex_escapes_entry_url_structural_characters(
+    tmp_path: Path,
+) -> None:
+    """Entry URLs cannot close a BibTeX field or inject extra fields.
+
+    Args:
+        tmp_path: Pytest temporary directory.
+
+    Returns:
+        None: Asserts generated BibTeX field boundaries and escaped URL text.
+
+    Examples:
+        ```python
+        test_generated_bibtex_escapes_entry_url_structural_characters(Path("/tmp/example"))
+        ```
+    """
+    root = make_repo(tmp_path)
+    entry_path = root / "data" / "entries" / "blog" / "blog-entry.yml"
+    payload = yaml.safe_load(entry_path.read_text(encoding="utf-8"))
+    hostile_url = (
+        "https://example.com/paper},author={Injected},"
+        "title={Injected},rate=50%25"
+    )
+    payload["url"] = hostile_url
+    write_yaml(entry_path, payload)
+
+    build_all(root, generated_at="2026-12-16T12:00:00Z", today=TODAY)
+
+    page = (root / "docs" / "entries" / "blog-entry.md").read_text(
+        encoding="utf-8"
+    )
+    block = page.split("````bibtex\n", 1)[1].split("\n````", 1)[0]
+    fields = _parse_bibtex_fields(block)
+    assert [name for name, _ in fields] == [
+        "title",
+        "author",
+        "year",
+        "url",
+        "keywords",
+        "note",
+    ]
+    values = dict(fields)
+    assert values["url"] == (
+        r"https://example.com/paper\}\,author=\{Injected\}\,"
+        r"title=\{Injected\}\,rate=50\%25"
+    )
+    assert "author={Injected}" not in block
+    assert "title={Injected}" not in block
+
+    journal_page = (
+        root / "docs" / "entries" / "journal-entry.md"
+    ).read_text(encoding="utf-8")
+    assert "  url = {https://arxiv.org/abs/2612.00001}," in journal_page
+
+
 def test_summary_nav_preserves_literal_pipes(tmp_path: Path) -> None:
     """Navigation labels escape markup while preserving literal pipes.
 
