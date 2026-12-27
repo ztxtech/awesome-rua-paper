@@ -25,8 +25,17 @@ from rua_awesome.heat import (
     heat_level_for,
 )
 from rua_awesome.models import ValidationError
-from rua_awesome.site import GENERATED_MARKER, _escape_nav_label, _md_text
+from rua_awesome.render import render_tags_doc
+from rua_awesome.site import (
+    GENERATED_MARKER,
+    _escape_nav_label,
+    _md_text,
+    render_summary,
+    render_tag,
+    render_topics,
+)
 from rua_awesome.store import query_database, write_database
+from rua_awesome.taxonomy import Tag, Taxonomy, load_taxonomy
 from rua_awesome.validate import validate_repository
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
@@ -994,6 +1003,242 @@ def test_markdown_literal_text_neutralises_parser_syntax() -> None:
         _escape_nav_label('Agent "A" <B> & [Draft] { .x } | RUA')
         == "Agent &quot;A&quot; &lt;B&gt; &amp; "
         "&#91;Draft&#93; &#123; .x &#125; | RUA"
+    )
+
+
+def test_markdown_literal_text_collapses_line_breaks() -> None:
+    """Line breaks cannot start new Markdown blocks or inject headings.
+
+    Returns:
+        None: Asserts multiline text collapses into one escaped line.
+
+    Examples:
+        ```python
+        test_markdown_literal_text_collapses_line_breaks()
+        ```
+    """
+    assert _md_text("one\ntwo") == "one two"
+    assert _md_text("one\n# two") == "one \\# two"
+    assert _md_text("one\r\n- two") == "one \\- two"
+    assert _md_text("one\n2. two") == "one 2\\. two"
+    assert _md_text("\n  # two") == "   \\# two"
+    assert _md_text("  # indented heading") == "  \\# indented heading"
+
+
+def test_load_taxonomy_rejects_multiline_metadata(tmp_path: Path) -> None:
+    """Taxonomy dimensions and tags reject line breaks in names and descriptions.
+
+    Args:
+        tmp_path: Pytest temporary directory.
+
+    Returns:
+        None: Asserts validation errors and that builds write no artifacts.
+
+    Examples:
+        ```python
+        test_load_taxonomy_rejects_multiline_metadata(Path("/tmp/example"))
+        ```
+    """
+    root = make_repo(tmp_path)
+    taxonomy_path = root / "data" / "taxonomy.yml"
+    base_text = taxonomy_path.read_text(encoding="utf-8")
+    cases = (
+        (
+            "dimension-name",
+            ("dimensions", "topic", "name"),
+            "Technical\ntopic",
+            "Dimension 'topic' 'name' must be a single line.",
+        ),
+        (
+            "dimension-description",
+            ("dimensions", "topic", "description"),
+            "Research area.\r\n# Injected heading",
+            "Dimension 'topic' 'description' must be a single line.",
+        ),
+        (
+            "dimension-name-unicode-break",
+            ("dimensions", "topic", "name"),
+            "Technical\u2028topic",
+            "Dimension 'topic' 'name' must be a single line.",
+        ),
+        (
+            "tag-name",
+            ("dimensions", "topic", "tags", "robot-use-agents", "name"),
+            "Robot\nuse",
+            "Tag 'topic/robot-use-agents' 'name' must be a single line.",
+        ),
+        (
+            "tag-description",
+            ("dimensions", "topic", "tags", "robot-use-agents", "description"),
+            "Line one.\u2029Line two.",
+            "Tag 'topic/robot-use-agents' 'description' must be a single line.",
+        ),
+    )
+    for label, path, value, expected in cases:
+        payload = yaml.safe_load(base_text)
+        parent = payload
+        for key in path[:-1]:
+            parent = parent[key]
+        parent[path[-1]] = value
+        write_yaml(taxonomy_path, payload)
+        with pytest.raises(ValidationError) as excinfo:
+            load_taxonomy(taxonomy_path)
+        assert expected in str(excinfo.value), (label, str(excinfo.value))
+
+    payload = yaml.safe_load(base_text)
+    payload["dimensions"]["topic"]["name"] = "Technical\ntopic"
+    write_yaml(taxonomy_path, payload)
+    with pytest.raises(ValidationError):
+        build_all(root, generated_at="2026-12-16T12:00:00Z", today=TODAY)
+    assert not (root / "docs").exists()
+    assert not (root / "README.md").exists()
+
+
+def test_tags_doc_and_site_pages_escape_taxonomy_metadata(tmp_path: Path) -> None:
+    """Taxonomy metadata cannot inject HTML, links, or headings into generated Markdown.
+
+    Args:
+        tmp_path: Pytest temporary directory.
+
+    Returns:
+        None: Asserts Markdown, site pages, and navigation escape hostile taxonomy text.
+
+    Examples:
+        ```python
+        test_tags_doc_and_site_pages_escape_taxonomy_metadata(Path("/tmp/example"))
+        ```
+    """
+    root = make_repo(tmp_path)
+    state = load_repository(root, today=TODAY)
+    dimension = {
+        "name": (
+            "Technical <img src=x onerror=alert(1)> "
+            "[guide](https://evil.example)\n# Injected heading"
+        ),
+        "description": (
+            "# Heading <script>alert(2)</script> and "
+            "[link](https://evil.example)\r\nSecond line"
+        ),
+    }
+    tag = Tag(
+        id="topic/robot-use-agents",
+        dimension="topic",
+        slug="robot-use-agents",
+        name=(
+            "Robot <b>agents</b> [tag](https://evil.example)"
+            "\n## Injected tag heading"
+        ),
+        description=(
+            "Tag [description](https://evil.example) <img src=x>"
+            "\n# Injected tag description"
+        ),
+    )
+    taxonomy = Taxonomy(
+        schema_version=1,
+        dimensions={"topic": dimension},
+        tags={tag.id: tag},
+    )
+
+    tags_doc = render_tags_doc(
+        taxonomy, state.entries, generated_at="2026-12-16T12:00:00Z"
+    )
+    assert [line for line in tags_doc.splitlines() if line.startswith("#")] == [
+        "# Tag Reference",
+        "## Technical &lt;img src=x onerror=alert(1)&gt; "
+        "\\[guide\\](https://evil.example) # Injected heading (`topic/*`)",
+        "## Adding a tag",
+    ]
+    assert "\\# Heading &lt;script&gt;alert(2)&lt;/script&gt; and " in tags_doc
+    assert "Robot &lt;b&gt;agents&lt;/b&gt; \\[tag\\](https://evil.example)" in tags_doc
+    assert "Tag \\[description\\](https://evil.example) &lt;img src=x&gt;" in tags_doc
+
+    topics = render_topics(state.entries, taxonomy)
+    assert [line for line in topics.splitlines() if line.startswith("#")] == [
+        "# Topic atlas",
+        "## Technical &lt;img src=x onerror=alert(1)&gt; "
+        "\\[guide\\](https://evil.example) \\# Injected heading",
+    ]
+    assert "\\# Heading &lt;script&gt;alert(2)&lt;/script&gt; and " in topics
+    assert (
+        "-   [Robot &lt;b&gt;agents&lt;/b&gt; \\[tag\\](https://evil.example) "
+        "\\## Injected tag heading]"
+    ) in topics
+
+    tag_page = render_tag(tag, state.entries, state.records, taxonomy)
+    headings = [line for line in tag_page.splitlines() if line.startswith("#")]
+    assert headings[:3] == [
+        "# Robot &lt;b&gt;agents&lt;/b&gt; \\[tag\\](https://evil.example) "
+        "\\## Injected tag heading",
+        "## Entries",
+        "### [Sample Journal Entry Entry](../../entries/journal-entry)",
+    ]
+    assert (
+        '<span class="rua-pill">Technical &lt;img src=x onerror=alert(1)&gt; '
+        "\\[guide\\](https://evil.example) \\# Injected heading</span>"
+    ) in tag_page
+    assert (
+        "Tag \\[description\\](https://evil.example) &lt;img src=x&gt; "
+        "\\# Injected tag description"
+    ) in tag_page
+
+    summary = render_summary(state.entries, taxonomy)
+    assert "\n# Injected" not in summary
+    assert (
+        "    * Technical &lt;img src=x onerror=alert(1)&gt; "
+        "&#91;guide&#93;(https://evil.example) # Injected heading\n"
+    ) in summary
+    assert (
+        "[Robot &lt;b&gt;agents&lt;/b&gt; "
+        "&#91;tag&#93;(https://evil.example) ## Injected tag heading]"
+        "(tags/topic--robot-use-agents.md)"
+    ) in summary
+
+    for text in (tags_doc, topics, tag_page, summary):
+        assert "<img" not in text
+        assert "<script" not in text
+        assert "<b>" not in text
+        for marker in ("[guide](", "[link](", "[tag](", "[description]("):
+            assert marker not in text
+
+
+def test_valid_taxonomy_output_is_unchanged(tmp_path: Path) -> None:
+    """Escaping preserves ordinary taxonomy text in generated Markdown.
+
+    Args:
+        tmp_path: Pytest temporary directory.
+
+    Returns:
+        None: Asserts normal dimension and tag metadata render literally.
+
+    Examples:
+        ```python
+        test_valid_taxonomy_output_is_unchanged(Path("/tmp/example"))
+        ```
+    """
+    root = make_repo(tmp_path)
+    build_all(root, generated_at="2026-12-16T12:00:00Z", today=TODAY)
+    tags_doc = (root / "docs" / "TAGS.md").read_text(encoding="utf-8")
+    assert "## Technical topic (`topic/*`)\n" in tags_doc
+    assert "\nResearch area, problem setting, or subfield.\n" in tags_doc
+    assert (
+        "| `topic/robot-use-agents` | Robot-use agents | "
+        "Foundation-model agents that operate robots through tools, code, or learned skills."
+        in tags_doc
+    )
+    dimension_line = next(
+        line for line in tags_doc.splitlines() if line.startswith("## Technical topic")
+    )
+    assert "\\" not in dimension_line
+    topics = (root / "docs" / "topics.md").read_text(encoding="utf-8")
+    assert "## Technical topic\n" in topics
+    assert "\nResearch area, problem setting, or subfield.\n" in topics
+    tag_page = (
+        root / "docs" / "tags" / "topic--robot-use-agents.md"
+    ).read_text(encoding="utf-8")
+    assert "# Robot-use agents\n" in tag_page
+    assert (
+        "Foundation-model agents that operate robots through tools, code, or learned skills."
+        in tag_page
     )
 
 

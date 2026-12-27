@@ -76,11 +76,14 @@ def _write_text(path: Path, text: str) -> None:
 def _html(value: Any) -> str:
     """Escape text for insertion into an HTML node.
 
+    Line breaks collapse into spaces so text cannot split an HTML block or
+    start a new Markdown line inside an inline HTML context.
+
     Args:
         value: Value whose string form should be displayed.
 
     Returns:
-        str: HTML-escaped text safe inside element content and attributes.
+        str: Single-line HTML-escaped text safe inside element content and attributes.
 
     Examples:
         ```python
@@ -88,7 +91,8 @@ def _html(value: Any) -> str:
         # 'A &amp; B'
         ```
     """
-    return html.escape(str(value), quote=True)
+    collapsed = " ".join(str(value).splitlines())
+    return html.escape(collapsed, quote=True)
 
 
 def _md_text(value: Any) -> str:
@@ -98,20 +102,28 @@ def _md_text(value: Any) -> str:
     emphasis, code spans, attribute lists, and block prefixes. HTML-significant
     characters use entities, while Markdown-significant punctuation uses
     backslash escapes so the rendered page retains the original characters.
+    Line breaks collapse into spaces so a value cannot start a new Markdown
+    block or inject extra headings.
 
     Args:
         value: Value whose string form should be displayed literally.
 
     Returns:
-        str: Markdown-safe text with HTML and Markdown syntax escaped.
+        str: Single-line Markdown-safe text with HTML and Markdown syntax escaped.
 
     Examples:
         ```python
         _md_text('<b>A & B</b> { .x } [link](https://example.com)')
         # '&lt;b&gt;A &amp; B&lt;/b&gt; \\{ .x \\} \\[link\\](https://example.com)'
+        _md_text("one\\n# two")
+        # 'one \\\\# two'
         ```
     """
-    return _escape_markdown_literal(html.escape(str(value), quote=False))
+    parts = str(value).splitlines() or [""]
+    return " ".join(
+        _escape_markdown_literal(html.escape(part, quote=False))
+        for part in parts
+    )
 
 
 def _escape_markdown_literal(escaped: str) -> str:
@@ -133,13 +145,17 @@ def _escape_markdown_literal(escaped: str) -> str:
     protected = escaped.replace("\\", "\\\\")
     for character in ("`", "*", "_", "{", "}", "[", "]"):
         protected = protected.replace(character, f"\\{character}")
-    if protected.startswith(("#", "-", "+")):
-        protected = f"\\{protected}"
-    digit_end = 0
+    marker_index = len(protected) - len(protected.lstrip(" \t"))
+    if (
+        marker_index < len(protected)
+        and protected[marker_index] in "#-+"
+    ):
+        protected = protected[:marker_index] + "\\" + protected[marker_index:]
+    digit_end = marker_index
     while digit_end < len(protected) and protected[digit_end].isdigit():
         digit_end += 1
     if (
-        digit_end
+        digit_end > marker_index
         and digit_end + 1 < len(protected)
         and protected[digit_end] in ".)"
         and protected[digit_end + 1].isspace()
@@ -1352,7 +1368,7 @@ def render_tag(
         f"# {_md_text(tag.name)}",
         "",
         '<p class="rua-entry-meta">'
-        f'<span class="rua-pill">{_html(dimension["name"])}</span>'
+        f'<span class="rua-pill">{_md_text(dimension["name"])}</span>'
         f'<span class="rua-pill">{len(subset)} entries</span>'
         "</p>",
         "",
