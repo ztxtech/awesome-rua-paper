@@ -66,6 +66,43 @@ def escape_cell(text: str) -> str:
     return protected
 
 
+def _escape_block_line(text: str) -> str:
+    r"""Escape literal text that occupies its own Markdown line.
+
+    ``escape_cell`` neutralizes inline Markdown, raw HTML, table pipes, and
+    line breaks; this helper additionally protects block-leading markers so a
+    standalone paragraph cannot become a heading, list item, or ordered list.
+
+    Args:
+        text: Raw text to render on its own line.
+
+    Returns:
+        str: Single-line literal text safe at the start of a Markdown block.
+
+    Examples:
+        ```python
+        _escape_block_line("# heading")
+        # '\\# heading'
+        _escape_block_line("1. item")
+        # '1\\. item'
+        ```
+    """
+    escaped = escape_cell(text)
+    if escaped.startswith(("#", "-", "+")):
+        return f"\\{escaped}"
+    digit_end = 0
+    while digit_end < len(escaped) and escaped[digit_end].isdigit():
+        digit_end += 1
+    if (
+        digit_end
+        and digit_end + 1 < len(escaped)
+        and escaped[digit_end] in ".)"
+        and escaped[digit_end + 1].isspace()
+    ):
+        escaped = escaped[:digit_end] + "\\" + escaped[digit_end:]
+    return escaped
+
+
 def escape_link_text(text: str) -> str:
     r"""Escape literal Markdown link labels inside table cells.
 
@@ -609,11 +646,13 @@ def render_tags_doc(
         "",
     ]
     for dimension, meta in taxonomy.dimensions.items():
+        dimension_name = escape_cell(meta["name"])
+        dimension_description = _escape_block_line(meta["description"])
         lines.extend(
             [
-                f"## {meta['name']} (`{dimension}/*`)",
+                f"## {dimension_name} (`{dimension}/*`)",
                 "",
-                f"{meta['description']}",
+                f"{dimension_description}",
                 "",
                 "| Tag | Name | Description | Entries |",
                 "| --- | --- | --- | ---: |",

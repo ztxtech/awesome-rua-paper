@@ -9,7 +9,7 @@ from typing import Any
 
 import yaml
 
-from .models import ID_PATTERN, ValidationError
+from .models import ID_PATTERN, LINE_BREAKS, ValidationError
 
 
 @dataclass(frozen=True)
@@ -95,6 +95,24 @@ class Taxonomy:
         return [tag for tag in self.tags.values() if tag.dimension == dimension]
 
 
+def _has_line_break(value: str) -> bool:
+    r"""Return whether text contains a line break of any common form.
+
+    Args:
+        value: Text to inspect.
+
+    Returns:
+        bool: ``True`` when the text contains a newline or Unicode line break.
+
+    Examples:
+        ```python
+        _has_line_break("one line")  # False
+        _has_line_break("two\\nlines")  # True
+        ```
+    """
+    return any(character in LINE_BREAKS for character in value)
+
+
 def load_taxonomy(path: Path | str) -> Taxonomy:
     """Load and validate the taxonomy YAML file.
 
@@ -147,8 +165,12 @@ def load_taxonomy(path: Path | str) -> Taxonomy:
         description = meta.get("description")
         if not isinstance(name, str) or not name.strip():
             errors.append(f"Dimension '{dimension}' needs a non-empty 'name'.")
+        elif _has_line_break(name):
+            errors.append(f"Dimension '{dimension}' 'name' must be a single line.")
         if not isinstance(description, str) or not description.strip():
             errors.append(f"Dimension '{dimension}' needs a non-empty 'description'.")
+        elif _has_line_break(description):
+            errors.append(f"Dimension '{dimension}' 'description' must be a single line.")
         tag_map = meta.get("tags")
         if not isinstance(tag_map, dict) or not tag_map:
             errors.append(f"Dimension '{dimension}' needs a non-empty 'tags' mapping.")
@@ -169,8 +191,14 @@ def load_taxonomy(path: Path | str) -> Taxonomy:
             if not isinstance(tag_name, str) or not tag_name.strip():
                 errors.append(f"Tag '{dimension}/{slug}' needs a non-empty 'name'.")
                 continue
+            if _has_line_break(tag_name):
+                errors.append(f"Tag '{dimension}/{slug}' 'name' must be a single line.")
+                continue
             if not isinstance(tag_description, str) or not tag_description.strip():
                 errors.append(f"Tag '{dimension}/{slug}' needs a non-empty 'description'.")
+                continue
+            if _has_line_break(tag_description):
+                errors.append(f"Tag '{dimension}/{slug}' 'description' must be a single line.")
                 continue
             tag_id = f"{dimension}/{slug}"
             if tag_id in tags:
