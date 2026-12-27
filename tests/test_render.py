@@ -4,13 +4,18 @@ from __future__ import annotations
 
 from dataclasses import replace
 from html.parser import HTMLParser
+from pathlib import Path
 
 import markdown
 import pytest
 
 from rua_awesome.metrics import MetricsRecord
 from rua_awesome.models import Entry, is_valid_http_url
-from rua_awesome.render import entry_table
+from rua_awesome.render import entry_table, render_readme, sort_entries_for_display
+from rua_awesome.site import render_source
+from rua_awesome.taxonomy import load_taxonomy
+
+REPO_ROOT = Path(__file__).resolve().parents[1]
 
 
 def test_entry_table_has_explicit_official_resource_columns() -> None:
@@ -206,6 +211,98 @@ def _render_entry(title: str, venue: str) -> Entry:
         tldr="Summary text",
         tags=("topic/computer-use-agents",),
     )
+
+
+def _dated_entry(entry_id: str, title: str, date: str) -> Entry:
+    """Build an entry with a chosen title and date for sorting tests.
+
+    Args:
+        entry_id: Stable entry identifier.
+        title: Raw title text.
+        date: Publication date in YYYY-MM-DD form.
+
+    Returns:
+        Entry: Entry with a unique URL.
+
+    Examples:
+        ```python
+        _dated_entry("alpha", "Alpha Paper", "2026-11-06")
+        ```
+    """
+    return replace(
+        _render_entry(title, "Venue"),
+        id=entry_id,
+        date=date,
+        url=f"https://example.com/{entry_id}",
+    )
+
+
+def test_sort_entries_for_display_orders_date_desc_then_title_asc() -> None:
+    """Same-day entries sort by case-insensitive title ascending.
+
+    Returns:
+        None: Asserts mixed date and title ordering without mutating the input.
+
+    Examples:
+        ```python
+        test_sort_entries_for_display_orders_date_desc_then_title_asc()
+        ```
+    """
+    entries = [
+        _dated_entry("older-z", "Zulu older", "2026-11-05"),
+        _dated_entry("same-beta", "Beta paper", "2026-11-06"),
+        _dated_entry("newer", "Alpha newer", "2026-11-07"),
+        _dated_entry("same-alpha", "alpha paper", "2026-11-06"),
+        _dated_entry("same-gamma", "Gamma paper", "2026-11-06"),
+    ]
+    original = [entry.id for entry in entries]
+
+    ordered = sort_entries_for_display(entries)
+
+    assert [entry.id for entry in ordered] == [
+        "newer",
+        "same-alpha",
+        "same-beta",
+        "same-gamma",
+        "older-z",
+    ]
+    assert [entry.id for entry in entries] == original
+
+
+def test_readme_and_source_page_order_same_day_titles_ascending() -> None:
+    """README and site source pages share date descending, title ascending order.
+
+    Returns:
+        None: Asserts generated README and site page list entries in the same order.
+
+    Examples:
+        ```python
+        test_readme_and_source_page_order_same_day_titles_ascending()
+        ```
+    """
+    entries = [
+        _dated_entry("same-beta", "Beta paper", "2026-12-10"),
+        _dated_entry("newer", "Zulu newer", "2026-12-11"),
+        _dated_entry("same-alpha", "alpha paper", "2026-12-10"),
+    ]
+    records = {entry.id: MetricsRecord() for entry in entries}
+    taxonomy = load_taxonomy(REPO_ROOT / "data" / "taxonomy.yml")
+    readme = render_readme(
+        entries,
+        records,
+        taxonomy,
+        stats={"total_entries": len(entries)},
+        generated_at="2026-12-16T12:00:00Z",
+    )
+    site = render_source("journal", entries, records, taxonomy)
+
+    for rendered in (readme, site):
+        positions = [
+            rendered.index("Zulu newer"),
+            rendered.index("alpha paper"),
+            rendered.index("Beta paper"),
+        ]
+        assert positions == sorted(positions)
 
 
 def _parse_table(table: str) -> list[list[tuple[str, list[str]]]]:
