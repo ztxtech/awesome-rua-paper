@@ -116,11 +116,18 @@ def load_taxonomy(path: Path | str) -> Taxonomy:
     if not file_path.exists():
         raise ValidationError([f"Taxonomy file not found: {file_path}"])
     try:
-        raw: Any = yaml.safe_load(file_path.read_text(encoding="utf-8"))
+        taxonomy_text = file_path.read_text(encoding="utf-8")
+    except UnicodeDecodeError as exc:
+        raise ValidationError([f"{file_path}: Taxonomy file is not valid UTF-8: {exc}"]) from exc
+    except OSError as exc:
+        raise ValidationError([f"{file_path}: Taxonomy file could not be read: {exc}"]) from exc
+    try:
+        raw: Any = yaml.safe_load(taxonomy_text)
     except yaml.YAMLError as exc:
-        raise ValidationError([f"Taxonomy YAML is invalid: {exc}"]) from exc
+        detail = " ".join(str(exc).split())
+        raise ValidationError([f"{file_path}: Taxonomy YAML is invalid: {detail}"]) from exc
     if not isinstance(raw, dict):
-        raise ValidationError(["Taxonomy file must contain a mapping."])
+        raise ValidationError([f"{file_path}: Taxonomy file must contain a mapping."])
 
     errors: list[str] = []
     schema_version = raw.get("schema_version")
@@ -132,7 +139,8 @@ def load_taxonomy(path: Path | str) -> Taxonomy:
         errors.append("Taxonomy 'schema_version' must be 1.")
     dimensions_raw = raw.get("dimensions")
     if not isinstance(dimensions_raw, dict) or not dimensions_raw:
-        raise ValidationError(errors + ["Taxonomy 'dimensions' must be a non-empty mapping."])
+        messages = errors + ["Taxonomy 'dimensions' must be a non-empty mapping."]
+        raise ValidationError([f"{file_path}: {message}" for message in messages])
 
     dimensions: dict[str, dict[str, str]] = {}
     tags: dict[str, Tag] = {}
@@ -185,7 +193,7 @@ def load_taxonomy(path: Path | str) -> Taxonomy:
             )
 
     if errors:
-        raise ValidationError(errors)
+        raise ValidationError([f"{file_path}: {message}" for message in errors])
     return Taxonomy(schema_version=1, dimensions=dimensions, tags=tags)
 
 

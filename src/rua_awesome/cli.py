@@ -258,7 +258,12 @@ def command_stats(root: Path) -> int:
     """
     from .build import build_stats
 
-    state = load_repository(root, strict_heat=False)
+    try:
+        state = load_repository(root, strict_heat=False)
+    except ValidationError as exc:
+        for message in exc.errors:
+            print(f"error: {message}", file=sys.stderr)
+        return 1
     stats = build_stats(
         state.entries,
         state.records,
@@ -523,7 +528,12 @@ def command_new(root: Path, args: argparse.Namespace) -> int:
     tldr = args.tldr or (
         f"Draft entry for {args.title.rstrip('.')}; replace this TLDR with one neutral sentence."
     )
-    taxonomy = load_taxonomy(paths.taxonomy_path)
+    try:
+        taxonomy = load_taxonomy(paths.taxonomy_path)
+    except ValidationError as exc:
+        for message in exc.errors:
+            print(f"error: {message}", file=sys.stderr)
+        return 1
     tags = list(args.tags) or ["topic/robot-use-agents"]
     unknown = [tag for tag in tags if tag not in taxonomy.tag_ids]
     if unknown:
