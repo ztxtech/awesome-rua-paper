@@ -350,7 +350,8 @@ def sort_entries_for_display(entries: list[Entry]) -> list[Entry]:
         sort_entries_for_display(entries)
         ```
     """
-    return sorted(entries, key=lambda item: (item.date, item.title.lower()), reverse=True)
+    ordered = sorted(entries, key=lambda item: item.title.lower())
+    return sorted(ordered, key=lambda item: item.date, reverse=True)
 
 
 def render_readme(
