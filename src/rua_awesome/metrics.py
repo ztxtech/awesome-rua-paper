@@ -33,6 +33,7 @@ DATE_OR_DATETIME_PATTERN = re.compile(
     r"^\d{4}-\d{2}-\d{2}(?:[T ]\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})?)?$"
 )
 _MISSING_METRICS_DIGEST = "missing"
+METRICS_TOP_LEVEL_KEYS = ("schema_version", "generated_at", "entries")
 
 
 def _metrics_text_digest(text: str) -> str:
@@ -429,10 +430,12 @@ def load_metrics(path: Path | str, *, strict_heat: bool = True) -> MetricsFile:
             Defaults to ``True``.
 
     Returns:
-        MetricsFile: Parsed metrics file; an empty file when the path does not exist.
+        MetricsFile: Parsed metrics file; an empty file when the path does not exist
+            or contains no mapping.
 
     Raises:
-        ValidationError: If the file is malformed.
+        ValidationError: If the file is malformed, has unknown top-level fields,
+            or omits the required ``entries`` mapping.
 
     Examples:
         ```python
@@ -463,6 +466,13 @@ def load_metrics(path: Path | str, *, strict_heat: bool = True) -> MetricsFile:
     if not isinstance(raw, dict):
         raise ValidationError(["Metrics file must contain a mapping."])
     errors: list[str] = []
+    unknown_top = sorted(set(raw) - set(METRICS_TOP_LEVEL_KEYS), key=str)
+    if unknown_top:
+        errors.append(
+            "Metrics has unknown top-level field(s) "
+            f"{', '.join(str(key) for key in unknown_top)}; "
+            f"allowed: {', '.join(METRICS_TOP_LEVEL_KEYS)}."
+        )
     schema_version = raw.get("schema_version")
     if (
         isinstance(schema_version, bool)
@@ -473,7 +483,11 @@ def load_metrics(path: Path | str, *, strict_heat: bool = True) -> MetricsFile:
     generated_at = raw.get("generated_at", "")
     if not isinstance(generated_at, str) or not generated_at:
         errors.append("Metrics 'generated_at' must be an ISO timestamp string.")
-    entries_raw = raw.get("entries", {})
+    if "entries" not in raw:
+        errors.append("Metrics is missing required top-level field 'entries'.")
+        entries_raw: Any = {}
+    else:
+        entries_raw = raw["entries"]
     if not isinstance(entries_raw, dict):
         raise ValidationError(errors + ["Metrics 'entries' must be a mapping."])
     records: dict[str, MetricsRecord] = {}

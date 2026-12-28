@@ -683,3 +683,101 @@ def test_discover_and_refresh_preserve_both_updates(
     loaded = load_metrics(paths.metrics_path, strict_heat=True)
     assert _star_value(loaded.entries["demo"]) == 101
     assert loaded.entries[entry_id].citations == 0
+
+
+def _write_metrics_mapping(paths: RepoPaths, payload: Any) -> None:
+    """Write a raw metrics YAML payload for load_metrics failure tests.
+
+    Args:
+        paths: Resolved paths of the temporary repository.
+        payload: YAML-serializable metrics document to write.
+
+    Returns:
+        None: Replaces ``data/metrics.yml`` in place.
+
+    Examples:
+        ```python
+        _write_metrics_mapping(paths, {"schema_version": 1})
+        ```
+    """
+    paths.metrics_path.write_text(
+        yaml.safe_dump(payload, sort_keys=False, allow_unicode=True), encoding="utf-8"
+    )
+
+
+def test_load_metrics_rejects_unknown_top_level_fields(tmp_path: Path) -> None:
+    """Unknown top-level metrics keys fail instead of clearing every record.
+
+    Args:
+        tmp_path: Pytest temporary directory.
+
+    Returns:
+        None: Asserts ValidationError names the unknown top-level key.
+
+    Examples:
+        ```python
+        test_load_metrics_rejects_unknown_top_level_fields(tmp_path)
+        ```
+    """
+    paths = _write_repo(tmp_path)
+    payload = yaml.safe_load(paths.metrics_path.read_text(encoding="utf-8"))
+    payload["entires"] = payload.pop("entries")
+    paths.metrics_path.write_text(
+        yaml.safe_dump(payload, sort_keys=False, allow_unicode=True), encoding="utf-8"
+    )
+
+    with pytest.raises(ValidationError) as exc_info:
+        load_metrics(paths.metrics_path, strict_heat=True)
+    assert any("unknown top-level field" in message for message in exc_info.value.errors)
+    assert any("entires" in message for message in exc_info.value.errors)
+
+
+def test_load_metrics_rejects_missing_entries_mapping(tmp_path: Path) -> None:
+    """A metrics file without an entries key fails instead of loading empty.
+
+    Args:
+        tmp_path: Pytest temporary directory.
+
+    Returns:
+        None: Asserts ValidationError names the missing entries key.
+
+    Examples:
+        ```python
+        test_load_metrics_rejects_missing_entries_mapping(tmp_path)
+        ```
+    """
+    paths = _write_repo(tmp_path)
+    payload = yaml.safe_load(paths.metrics_path.read_text(encoding="utf-8"))
+    payload.pop("entries")
+    _write_metrics_mapping(paths, payload)
+
+    with pytest.raises(ValidationError) as exc_info:
+        load_metrics(paths.metrics_path, strict_heat=True)
+    assert any(
+        "missing required top-level field 'entries'" in message
+        for message in exc_info.value.errors
+    )
+
+
+def test_load_metrics_empty_file_still_returns_empty_entries(tmp_path: Path) -> None:
+    """An empty metrics file keeps the documented empty-snapshot fallback.
+
+    Args:
+        tmp_path: Pytest temporary directory.
+
+    Returns:
+        None: Asserts an empty file loads as zero entries.
+
+    Examples:
+        ```python
+        test_load_metrics_empty_file_still_returns_empty_entries(tmp_path)
+        ```
+    """
+    paths = _write_repo(tmp_path)
+    paths.metrics_path.write_text("", encoding="utf-8")
+
+    loaded = load_metrics(paths.metrics_path, strict_heat=True)
+
+    assert loaded.schema_version == 1
+    assert loaded.generated_at.endswith("Z")
+    assert loaded.entries == {}

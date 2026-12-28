@@ -155,6 +155,7 @@ Top-level rules:
 - `schema_version` must be `1`.
 - `generated_at` must be a non-empty ISO timestamp string.
 - `entries` is a mapping from entry id to metrics record.
+- Unknown top-level fields are rejected and `entries` is required; an empty file still loads as an empty snapshot.
 
 Record rules:
 

@@ -10,6 +10,7 @@ import os
 import sqlite3
 import subprocess
 import sys
+from collections.abc import Callable
 from contextlib import redirect_stderr, redirect_stdout
 from html.parser import HTMLParser
 from pathlib import Path
@@ -1472,3 +1473,139 @@ def test_cli_refresh_offline_success_output_unchanged(tmp_path: Path) -> None:
         f"README: {root / 'README.md'}",
         f"Exports: {root / 'data' / 'exports'}",
     ]
+
+
+def _rewrite_metrics_top_level(
+    root: Path, mutate: Callable[[dict[str, object]], None]
+) -> None:
+    """Rewrite the top-level metrics mapping of a temporary repository.
+
+    Args:
+        root: Temporary repository root.
+        mutate: Callback receiving the parsed metrics mapping and mutating it.
+
+    Returns:
+        None: Writes the mutated metrics back to ``data/metrics.yml``.
+
+    Examples:
+        ```python
+        _rewrite_metrics_top_level(root, lambda data: data.pop("entries"))
+        ```
+    """
+    metrics_path = root / "data" / "metrics.yml"
+    payload = yaml.safe_load(metrics_path.read_text(encoding="utf-8"))
+    mutate(payload)
+    metrics_path.write_text(
+        yaml.safe_dump(payload, sort_keys=False, allow_unicode=True), encoding="utf-8"
+    )
+
+
+@pytest.mark.parametrize(
+    ("mutation", "expected_error"),
+    [
+        (
+            lambda data: data.__setitem__("entires", data.pop("entries")),
+            "Metrics has unknown top-level field(s) entires; "
+            "allowed: schema_version, generated_at, entries.",
+        ),
+        (
+            lambda data: data.pop("entries"),
+            "Metrics is missing required top-level field 'entries'.",
+        ),
+    ],
+    ids=["typo-top-level-key", "missing-entries-key"],
+)
+def test_cli_validate_json_and_build_reject_invalid_metrics_top_level(
+    tmp_path: Path,
+    mutation: Callable[[dict[str, object]], None],
+    expected_error: str,
+) -> None:
+    """Invalid metrics top-level keys fail validation and block builds.
+
+    Args:
+        tmp_path: Pytest temporary directory.
+        mutation: Callback producing the invalid top-level metrics mapping.
+        expected_error: Error fragment identifying the top-level problem.
+
+    Returns:
+        None: Asserts stable exit codes, JSON errors, and an unchanged repository.
+
+    Examples:
+        ```python
+        test_cli_validate_json_and_build_reject_invalid_metrics_top_level(
+            tmp_path, lambda data: data.pop("entries"), "missing"
+        )
+        ```
+    """
+    root = _make_search_cli_repo(tmp_path)
+    _rewrite_metrics_top_level(root, mutation)
+    expected_message = f"data/metrics.yml: {expected_error}"
+    before = _tree_hashes(root)
+
+    validate = _run_cli(root, "validate", "--json")
+    assert validate.returncode == 1
+    assert validate.stderr == ""
+    assert "Traceback" not in validate.stdout
+    report = json.loads(validate.stdout)
+    assert report["ok"] is False
+    assert expected_message in report["errors"]
+    assert _tree_hashes(root) == before
+
+    build = _run_cli(root, "build")
+    assert build.returncode == 1
+    assert "Traceback" not in build.stderr
+    assert f"error: {expected_message}" in build.stderr
+    assert _tree_hashes(root) == before
+
+
+def test_cli_valid_and_empty_metrics_keep_success_behavior(tmp_path: Path) -> None:
+    """Valid metrics build normally and an empty metrics file still loads.
+
+    Args:
+        tmp_path: Pytest temporary directory.
+
+    Returns:
+        None: Asserts valid metrics succeed and an empty file is an empty snapshot.
+
+    Examples:
+        ```python
+        test_cli_valid_and_empty_metrics_keep_success_behavior(tmp_path)
+        ```
+    """
+    root = _make_search_cli_repo(tmp_path)
+
+    validate = _run_cli(root, "validate", "--json")
+    assert validate.returncode == 0
+    assert validate.stderr == ""
+    report = json.loads(validate.stdout)
+    assert report["ok"] is True
+    assert report["errors"] == []
+    assert report["missing_metrics"] == []
+
+    build = _run_cli(root, "build")
+    assert build.returncode == 0, build.stderr
+    stats = json.loads(
+        (root / "data" / "exports" / "stats.json").read_text(encoding="utf-8")
+    )
+    assert stats["total_citations"] == 19
+    assert "Traceback" not in build.stderr
+
+    empty_root = tmp_path / "empty-metrics"
+    empty_root.mkdir()
+    (empty_root / "data" / "metrics.yml").parent.mkdir(parents=True)
+    (empty_root / "data" / "metrics.yml").write_text("", encoding="utf-8")
+    (empty_root / "data" / "taxonomy.yml").write_text(
+        (root / "data" / "taxonomy.yml").read_text(encoding="utf-8"), encoding="utf-8"
+    )
+    for source_type in ("blog", "journal", "conference"):
+        destination = empty_root / "data" / "entries" / source_type
+        destination.mkdir(parents=True)
+        for entry_file in (root / "data" / "entries" / source_type).glob("*.yml"):
+            destination.joinpath(entry_file.name).write_bytes(entry_file.read_bytes())
+    empty_validate = _run_cli(empty_root, "validate", "--json")
+    assert empty_validate.returncode == 0
+    assert empty_validate.stderr == ""
+    empty_report = json.loads(empty_validate.stdout)
+    assert empty_report["ok"] is True
+    assert empty_report["errors"] == []
+    assert len(empty_report["missing_metrics"]) == 5
