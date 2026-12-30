@@ -515,6 +515,98 @@ def test_is_valid_http_url_accepts_http_and_ipv6_urls() -> None:
         ) == []
 
 
+BAD_HOST_AND_PORT_URLS = (
+    "http://:80",
+    "https://user@",
+    "http://.",
+    "http://..",
+    "http://.com",
+    "http://com.",
+    "http://a..b.com",
+    "http://-bad.com",
+    "http://bad-.com",
+    "http://exa%20mple.com",
+    "https://example.com:99999",
+    "http://example.com:65536",
+    "http://example.com:abc",
+    "http://example.com:-1",
+    "http://example.com:+80",
+    "http://user@:80",
+    "http://::1/x",
+)
+
+
+def test_is_valid_http_url_rejects_bad_hosts_and_ports() -> None:
+    """Missing hosts, invalid host labels, and bad ports are rejected.
+
+    Returns:
+        None: Asserts direct URL checks and entry validation reject bad URLs.
+
+    Examples:
+        ```python
+        test_is_valid_http_url_rejects_bad_hosts_and_ports()
+        ```
+    """
+    for url in BAD_HOST_AND_PORT_URLS:
+        assert is_valid_http_url(url) is False
+        assert validate_entry(
+            make_entry(url=url),
+            tag_ids=TAG_IDS,
+            today=date(2026, 12, 16),
+        ) == ["Field 'url' must be an absolute http(s) URL."]
+
+
+def test_validate_entry_rejects_bad_hosts_and_ports_in_links() -> None:
+    """Malformed links are rejected on the same host and port rules.
+
+    Returns:
+        None: Asserts entry links use the strict URL check.
+
+    Examples:
+        ```python
+        test_validate_entry_rejects_bad_hosts_and_ports_in_links()
+        ```
+    """
+    for url in BAD_HOST_AND_PORT_URLS:
+        assert is_valid_http_url(url) is False
+        assert validate_entry(
+            make_entry(links={"code": url}),
+            tag_ids=TAG_IDS,
+            today=date(2026, 12, 16),
+        ) == ["Link 'code' must be an absolute http(s) URL."]
+
+
+def test_is_valid_http_url_accepts_ports_and_unicode_delimited_urls() -> None:
+    """Valid ports, IPv6 hosts, and delimited/Unicode URLs remain accepted.
+
+    Returns:
+        None: Asserts valid URL forms pass direct checks and entry validation.
+
+    Examples:
+        ```python
+        test_is_valid_http_url_accepts_ports_and_unicode_delimited_urls()
+        ```
+    """
+    good_urls = (
+        "https://[::1]:8080/x",
+        "https://example.com:0/x",
+        "https://example.com:65535/x",
+        "http://localhost:8080/status",
+        "http://127.0.0.1:8080/x",
+        "http://中文.example/路径?q=中",
+        "https://example.com/a|b",
+        "https://example.com/paper(v1)",
+        "https://example.com/a)[forged](https://evil.example/",
+    )
+    for url in good_urls:
+        assert is_valid_http_url(url) is True
+        assert validate_entry(
+            make_entry(url=url),
+            tag_ids=TAG_IDS,
+            today=date(2026, 12, 16),
+        ) == []
+
+
 def test_validate_metrics_record_rejects_malformed_ipv6_citation_urls() -> None:
     """Malformed IPv6 bracket citation URLs fail metrics validation without raising.
 
