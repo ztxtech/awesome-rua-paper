@@ -1061,6 +1061,103 @@ def test_cli_validate_json_and_build_accept_http_and_ipv6_urls(
     assert "Traceback" not in build.stderr
 
 
+@pytest.mark.parametrize(
+    "bad_url",
+    [
+        "http://:80",
+        "https://user@",
+        "http://.",
+        "https://example.com:99999",
+    ],
+)
+def test_cli_validate_json_and_build_reject_bad_hosts_and_ports(
+    tmp_path: Path, bad_url: str
+) -> None:
+    """Bad hosts and ports fail validation and block builds without writing.
+
+    Args:
+        tmp_path: Pytest temporary directory.
+        bad_url: Malformed URL written into the entry file.
+
+    Returns:
+        None: Asserts stable exit codes, JSON errors, and an unchanged tree.
+
+    Examples:
+        ```python
+        test_cli_validate_json_and_build_reject_bad_hosts_and_ports(tmp_path, "http://:80")
+        ```
+    """
+    root = make_cli_repo(tmp_path)
+    entry_path = root / "data" / "entries" / "journal" / "cli-entry.yml"
+    payload = yaml.safe_load(entry_path.read_text(encoding="utf-8"))
+    payload["url"] = bad_url
+    entry_path.write_text(
+        yaml.safe_dump(payload, sort_keys=False, allow_unicode=True), encoding="utf-8"
+    )
+    expected_error = (
+        "data/entries/journal/cli-entry.yml: Field 'url' must be an absolute http(s) URL."
+    )
+    before = _tree_hashes(root)
+
+    validate = _run_cli(root, "validate", "--json")
+    assert validate.returncode == 1
+    assert "Traceback" not in validate.stderr
+    report = json.loads(validate.stdout)
+    assert report["ok"] is False
+    assert expected_error in report["errors"]
+    assert _tree_hashes(root) == before
+
+    build = _run_cli(root, "build")
+    assert build.returncode == 1
+    assert "Traceback" not in build.stderr
+    assert expected_error in build.stderr
+    assert _tree_hashes(root) == before
+
+
+def test_cli_validate_json_and_build_reject_bad_hosts_and_ports_in_links(tmp_path: Path) -> None:
+    """Malformed link URLs fail validation and block builds without writing.
+
+    Args:
+        tmp_path: Pytest temporary directory.
+
+    Returns:
+        None: Asserts link field errors and an unchanged repository tree.
+
+    Examples:
+        ```python
+        test_cli_validate_json_and_build_reject_bad_hosts_and_ports_in_links(tmp_path)
+        ```
+    """
+    root = make_cli_repo(tmp_path)
+    entry_path = root / "data" / "entries" / "journal" / "cli-entry.yml"
+    payload = yaml.safe_load(entry_path.read_text(encoding="utf-8"))
+    payload["links"] = {"code": "https://user@", "project": "http://:80"}
+    entry_path.write_text(
+        yaml.safe_dump(payload, sort_keys=False, allow_unicode=True), encoding="utf-8"
+    )
+    expected_errors = (
+        "data/entries/journal/cli-entry.yml: Link 'code' must be an absolute http(s) URL.",
+        "data/entries/journal/cli-entry.yml: Link 'project' must be an absolute http(s) URL.",
+    )
+    before = _tree_hashes(root)
+
+    validate = _run_cli(root, "validate", "--json")
+    assert validate.returncode == 1
+    assert "Traceback" not in validate.stderr
+    report = json.loads(validate.stdout)
+    assert report["ok"] is False
+    for expected in expected_errors:
+        assert expected in report["errors"]
+    assert _tree_hashes(root) == before
+
+    build = _run_cli(root, "build")
+    assert build.returncode == 1
+    assert "Traceback" not in build.stderr
+    for expected in expected_errors:
+        assert expected in build.stderr
+    assert _tree_hashes(root) == before
+
+
 def test_cli_query_document_search_example(tmp_path: Path) -> None:
     """The documented hyphenated search command succeeds with heat ordering.
 

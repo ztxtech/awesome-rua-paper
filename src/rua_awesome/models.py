@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import ipaddress
 import re
 import unicodedata
 from dataclasses import dataclass, field
@@ -467,19 +468,98 @@ def arxiv_id_from_url(url: str) -> str | None:
     return candidate
 
 
+def _is_valid_hostname(hostname: str) -> bool:
+    """Check that a parsed URL hostname is structurally usable as a host.
+
+    Rejects empty hostnames, leading/trailing or repeated dots, empty labels,
+    labels longer than 63 characters, labels that start or end with a hyphen,
+    and brackets or percent-encoding that are not valid hostname characters.
+    IPv6 literals and other colon-bearing hosts are handled by the caller
+    because ``urlparse`` removes the literal brackets before exposing
+    ``parsed.hostname``.
+
+    Args:
+        hostname: Lower-cased host from ``urlparse(...).hostname``.
+
+    Returns:
+        bool: ``True`` when every dot-separated label is valid.
+
+    Examples:
+        ```python
+        _is_valid_hostname("example.com")
+        # True
+        _is_valid_hostname(".")
+        # False
+        ```
+    """
+    if not hostname or len(hostname) > 253:
+        return False
+    if ":" in hostname:
+        return _is_valid_ipv6_literal(hostname)
+    if hostname.startswith(".") or hostname.endswith(".") or ".." in hostname:
+        return False
+    if any(char in hostname for char in "[]%"):
+        return False
+    labels = hostname.split(".")
+    for label in labels:
+        if not label or len(label) > 63:
+            return False
+        if label.startswith("-") or label.endswith("-"):
+            return False
+        if not all(char.isalnum() or char in {"-", "_"} for char in label):
+            return False
+    return True
+
+
+def _is_valid_ipv6_literal(hostname: str) -> bool:
+    """Return whether a colon-bearing hostname is a valid IPv6 literal.
+
+    ``urlparse`` removes the square brackets around an IPv6 literal before
+    exposing ``parsed.hostname``, so a colon-bearing host is accepted only
+    when ``ipaddress.IPv6Address`` can parse it.
+
+    Args:
+        hostname: Host that contains a colon.
+
+    Returns:
+        bool: ``True`` when the host is a valid IPv6 literal.
+
+    Examples:
+        ```python
+        _is_valid_ipv6_literal("::1")
+        # True
+        _is_valid_ipv6_literal("::1:bad")
+        # False
+        ```
+    """
+    try:
+        ipaddress.IPv6Address(hostname)
+    except ValueError:
+        return False
+    return True
+
+
 def is_valid_http_url(value: str) -> bool:
-    """Check that a string is an absolute HTTP(S) URL with a host.
+    """Check that a string is an absolute HTTP(S) URL with a valid host and port.
+
+    The scheme must be ``http`` or ``https``; the URL must carry a non-empty,
+    structurally valid hostname, and any explicit port must parse to an
+    integer in the 0-65535 range. Malformed IPv6 brackets, missing hosts,
+    invalid host labels, and out-of-range or non-numeric ports return
+    ``False`` instead of raising.
 
     Args:
         value: Candidate URL string.
 
     Returns:
-        bool: True when the URL can be used as an external link.
+        bool: True when the URL can be used as an external link safely.
 
     Examples:
         ```python
         is_valid_http_url("https://example.com")
         # True
+        is_valid_http_url("https://example.com:99999")
+        # False
         ```
     """
     if not isinstance(value, str) or not value.strip():
@@ -491,9 +571,17 @@ def is_valid_http_url(value: str) -> bool:
         return False
     try:
         parsed = urlparse(value.strip())
+        hostname = parsed.hostname
+        _port = parsed.port
     except ValueError:
         return False
-    return parsed.scheme in {"http", "https"} and bool(parsed.netloc)
+    if parsed.scheme not in {"http", "https"}:
+        return False
+    if not hostname:
+        return False
+    if not _is_valid_hostname(hostname):
+        return False
+    return True
 
 
 def validate_entry(
