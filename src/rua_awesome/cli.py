@@ -15,7 +15,7 @@ import yaml
 
 from .build import build_all, load_repository
 from .config import DEFAULT_ROOT, RepoPaths
-from .models import ID_PATTERN, SOURCE_TYPES, ValidationError, slugify
+from .models import ID_PATTERN, SOURCE_TYPES, ValidationError, slugify, validate_entry
 from .render import (
     escape_cell,
     escape_link_target,
@@ -545,6 +545,11 @@ def command_new(root: Path, args: argparse.Namespace) -> int:
         "language": "en",
         "featured": bool(args.featured),
     }
+    entry_errors = validate_entry(entry, tag_ids=taxonomy.tag_ids)
+    if entry_errors:
+        for message in entry_errors:
+            print(f"error: {message}", file=sys.stderr)
+        return 1
     destination.parent.mkdir(parents=True, exist_ok=True)
     destination.write_text(
         yaml.safe_dump(entry, sort_keys=False, allow_unicode=True, width=100),
