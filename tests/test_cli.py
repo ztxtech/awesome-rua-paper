@@ -409,6 +409,117 @@ def test_cli_new_creates_valid_draft(tmp_path: Path) -> None:
     assert data["venue_type"] == "blog"
     assert data["tags"] == ["topic/robot-use-agents"]
 
+
+def test_cli_new_draft_passes_validate_and_build(tmp_path: Path) -> None:
+    """A draft created with default values passes validate and build.
+
+    Args:
+        tmp_path: Pytest temporary directory.
+
+    Returns:
+        None: Asserts the draft validates and builds successfully.
+
+    Examples:
+        ```python
+        test_cli_new_draft_passes_validate_and_build(tmp_path)
+        ```
+    """
+    root = make_cli_repo(tmp_path)
+    created = _run_cli(
+        root,
+        "new",
+        "--source-type",
+        "blog",
+        "--title",
+        "A Validated Draft Entry",
+        "--url",
+        "https://example.com/validated-draft",
+        "--authors",
+        "Test Author",
+    )
+    assert created.returncode == 0, created.stderr
+    assert created.stderr == ""
+
+    validate = _run_cli(root, "validate", "--json")
+    assert validate.returncode == 0, validate.stderr
+    assert validate.stderr == ""
+    report = json.loads(validate.stdout)
+    assert report["ok"] is True
+    assert report["errors"] == []
+
+    build = _run_cli(root, "build")
+    assert build.returncode == 0, build.stderr
+    assert (root / "data" / "entries" / "blog" / "a-validated-draft-entry.yml").exists()
+
+
+@pytest.mark.parametrize(
+    ("source_type", "overrides", "expected_error"),
+    [
+        (
+            "blog",
+            ["--date", "2026-13-40"],
+            "Field 'date' is not a valid calendar date: '2026-13-40'.",
+        ),
+        (
+            "blog",
+            ["--url", "example.com/paper"],
+            "Field 'url' must be an absolute http(s) URL.",
+        ),
+        (
+            "journal",
+            ["--venue-type", "conference"],
+            "Field 'venue_type' must be one of journal, preprint for source_type 'journal'.",
+        ),
+    ],
+    ids=["invalid-date", "invalid-url", "mismatched-venue-type"],
+)
+def test_cli_new_rejects_invalid_entry_fields_without_writing(
+    tmp_path: Path,
+    source_type: str,
+    overrides: list[str],
+    expected_error: str,
+) -> None:
+    """Invalid entry fields fail before creating any directory or draft file.
+
+    Args:
+        tmp_path: Pytest temporary directory.
+        source_type: Source type passed to ``--source-type``.
+        overrides: CLI flags overriding one invalid entry field.
+        expected_error: Validation message expected in stderr.
+
+    Returns:
+        None: Asserts exit code, stderr, and unchanged filesystem.
+
+    Examples:
+        ```python
+        test_cli_new_rejects_invalid_entry_fields_without_writing(
+            tmp_path, "blog", ["--date", "2026-13-40"], expected_error
+        )
+        ```
+    """
+    root = make_cli_repo(tmp_path)
+    before = _tree_snapshot(tmp_path)
+    result = _run_cli(
+        root,
+        "new",
+        "--source-type",
+        source_type,
+        "--title",
+        "Invalid Draft Entry",
+        "--url",
+        "https://example.com/invalid-draft",
+        "--authors",
+        "Test Author",
+        *overrides,
+    )
+
+    assert result.returncode == 1
+    assert result.stdout == ""
+    assert f"error: {expected_error}" in result.stderr
+    assert "Traceback" not in result.stderr
+    assert _tree_snapshot(tmp_path) == before
+
+
 def _run_new_cli(root: Path, output: str) -> tuple[int, str, str]:
     """Run the new command with a custom output path.
 
