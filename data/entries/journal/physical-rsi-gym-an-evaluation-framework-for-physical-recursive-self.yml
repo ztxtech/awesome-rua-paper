@@ -1,0 +1,40 @@
+id: physical-rsi-gym-an-evaluation-framework-for-physical-recursive-self
+source_type: journal
+kind: paper
+title: 'Physical RSI Gym: An Evaluation Framework for Physical Recursive-Self-Improvement'
+authors:
+- Fan Yang
+- Junsong Wu
+- Yihui Cai
+- Chenyang Fu
+- Ruiyuan Zhang
+- Xianyang Liu
+- Ge Yan
+- Qian Feng
+- Xinyang Han
+- Jiankai Sun
+- Guanchu Wang
+- Boyi Li
+- Tianyu Shi
+- Zhenya Lin
+- Guang Chen
+- Weinan Zhang
+- Xia Hu
+- Jun Wang
+- Shangding Gu
+date: '2026-12-31'
+venue: arXiv
+venue_type: preprint
+url: https://arxiv.org/abs/2612.50975
+tldr: Introduces Physical RSI Gym, a unified framework that decouples physical RSI methods from their
+  supporting infrastructure. This decoupling enables us to integrate seven physical RSI methods and three
+  robotic benchmarks into Physical RSI Gym while preserving each method's native execution and.
+links: {}
+tags:
+- artifact/paper
+- platform/arxiv
+- topic/robot-use-agents
+- artifact/benchmark
+arxiv: '2612.50975'
+language: en
+featured: false

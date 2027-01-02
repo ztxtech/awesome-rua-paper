@@ -1,0 +1,27 @@
+id: stickrua-from-mind-to-humanoid-motion-with-stick-figures
+source_type: journal
+kind: paper
+title: 'StickRUA: From Mind to Humanoid Motion with Stick Figures'
+authors:
+- Liang Qin
+- Haolin Song
+- Sen Xu
+- Delong Li
+- Min Wang
+- Wengang Zhou
+- Zhihui Peng
+- Houqiang Li
+date: '2026-12-31'
+venue: arXiv
+venue_type: preprint
+url: https://arxiv.org/abs/2612.50021
+tldr: Presents StickRUA, a framework that lets a reasoning agent (System 2) program whole-body motion
+  directly from language and onboard observations.
+links: {}
+tags:
+- artifact/paper
+- platform/arxiv
+- topic/robot-use-agents
+arxiv: '2612.50021'
+language: en
+featured: false

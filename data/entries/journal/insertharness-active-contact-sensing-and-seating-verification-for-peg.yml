@@ -1,0 +1,25 @@
+id: insertharness-active-contact-sensing-and-seating-verification-for-peg
+source_type: journal
+kind: paper
+title: 'InsertHarness: Active Contact Sensing and Seating Verification for Peg-in-Hole Assembly with a
+  Frozen Robot-Use Agent'
+authors:
+- Yubo Wang
+- Yunkai Ma
+- Fengshui Jing
+date: '2026-12-31'
+venue: arXiv
+venue_type: preprint
+url: https://arxiv.org/abs/2612.49932
+tldr: Presents InsertHarness, a tool interface that lets a frozen vision--language agent test which way
+  to move and whether to stop. For recovery, the robot probes opposite directions about an estimated tip,
+  preserving the load change during each excursion and the drift after return.
+links: {}
+tags:
+- artifact/paper
+- platform/arxiv
+- topic/robot-use-agents
+- topic/safety-reliability
+arxiv: '2612.49932'
+language: en
+featured: false

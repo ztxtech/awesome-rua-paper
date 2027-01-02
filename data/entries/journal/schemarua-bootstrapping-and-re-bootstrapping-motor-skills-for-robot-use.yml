@@ -1,0 +1,25 @@
+id: schemarua-bootstrapping-and-re-bootstrapping-motor-skills-for-robot-use
+source_type: journal
+kind: paper
+title: 'SchemaRUA: Bootstrapping and Re-Bootstrapping Motor Skills for Robot-Use Agents'
+authors:
+- Dongze He
+- Qianqian Xu
+- Zitai Wang
+- Cong Hua
+- Qingming Huang
+date: '2026-12-29'
+venue: arXiv
+venue_type: preprint
+url: https://arxiv.org/abs/2612.45878
+tldr: Introduces SchemaRUA, a two-timescale RUA framework that builds a library of local joint-control
+  programs with a frozen foundation model and no between-stage resets.
+links: {}
+tags:
+- artifact/paper
+- platform/arxiv
+- topic/robot-use-agents
+- interface/skill-orchestration
+arxiv: '2612.45878'
+language: en
+featured: false

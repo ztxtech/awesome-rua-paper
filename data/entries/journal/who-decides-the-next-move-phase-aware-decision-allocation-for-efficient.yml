@@ -1,0 +1,28 @@
+id: who-decides-the-next-move-phase-aware-decision-allocation-for-efficient
+source_type: journal
+kind: paper
+title: Who Decides the Next Move? Phase-Aware Decision Allocation for Efficient Robot-Use Agents
+authors:
+- Jinghong Xu
+- Shengdong Du
+- Xiuwen Yi
+- Jie Hu
+- Yan Yang
+- Tianrui Li
+date: '2026-12-30'
+venue: arXiv
+venue_type: preprint
+url: https://arxiv.org/abs/2612.48877
+tldr: Introduces PhaseRUA, a phase-aware decision allocation framework that determines when the VLM should
+  intervene and what it needs to decide. The VLM generates an action phase plan online from the instruction
+  and scene observations.
+links: {}
+tags:
+- artifact/paper
+- platform/arxiv
+- topic/robot-use-agents
+- interface/skill-orchestration
+- topic/manipulation
+arxiv: '2612.48877'
+language: en
+featured: false

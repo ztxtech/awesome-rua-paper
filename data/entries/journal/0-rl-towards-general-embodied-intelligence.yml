@@ -1,0 +1,24 @@
+id: 0-rl-towards-general-embodied-intelligence
+source_type: journal
+kind: paper
+title: $η_0$-RL Towards General Embodied Intelligence
+authors:
+- OpenETA Team
+date: '2026-12-28'
+venue: arXiv
+venue_type: preprint
+url: https://arxiv.org/abs/2612.45317
+tldr: Introduces η_0 -RL, a general Robot-Use Agent (RUA) trained from Qwen3.8-27B purely via simulation
+  reinforcement learning with verifiable rewards (RLVR) and no human demonstrations.
+links: {}
+tags:
+- artifact/paper
+- platform/arxiv
+- topic/robot-use-agents
+- interface/generated-code
+- topic/agent-harness
+- topic/manipulation
+- topic/perception
+arxiv: '2612.45317'
+language: en
+featured: false

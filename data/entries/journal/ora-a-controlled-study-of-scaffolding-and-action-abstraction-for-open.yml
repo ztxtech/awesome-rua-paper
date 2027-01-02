@@ -1,0 +1,34 @@
+id: ora-a-controlled-study-of-scaffolding-and-action-abstraction-for-open
+source_type: journal
+kind: paper
+title: 'ORA: A Controlled Study of Scaffolding and Action Abstraction for Open Robot-Use Agents'
+authors:
+- Yuanbo Yang
+- Yulun Wu
+- Shaoxiong Duan
+- Quanquan Peng
+- Junda Chen
+- Yi Sun
+- Siyi Chen
+- Zhaoning Wang
+- Yu-Yang Qian
+- Jun Gao
+- Hao Zhang
+date: '2026-12-28'
+venue: arXiv
+venue_type: preprint
+url: https://arxiv.org/abs/2612.45193
+tldr: Presents ORA, an open and modular robot-use harness, and study what the harness should provide and
+  at what level of abstraction the model should act.
+links: {}
+tags:
+- artifact/paper
+- platform/arxiv
+- topic/robot-use-agents
+- interface/generated-code
+- topic/agent-harness
+- topic/manipulation
+- topic/perception
+arxiv: '2612.45193'
+language: en
+featured: false

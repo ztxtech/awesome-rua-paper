@@ -1,0 +1,33 @@
+id: instant-rua-less-reasoning-through-skill-and-program-reuse
+source_type: journal
+kind: paper
+title: 'Instant-RUA: Less Reasoning through Skill and Program Reuse'
+authors:
+- Kangjie Chen
+- Xiangyu Li
+- Boyi Sun
+- Wenxuan Zeng
+- Choo Sin Wai
+- Dake Zhong
+- Puyi Wang
+- Jinlong Wang
+- Dongbin Zhang
+- Yu Zhang
+- Xianming Liu
+- Boyang Wang
+date: '2026-12-29'
+venue: arXiv
+venue_type: preprint
+url: https://arxiv.org/abs/2612.46283
+tldr: Robot-use agents (RUAs) reduce latency through speculative decoding or by overlapping inference
+  with motion. Yet they may still plan the same task from scratch each time.
+links: {}
+tags:
+- artifact/paper
+- platform/arxiv
+- topic/robot-use-agents
+- interface/generated-code
+- interface/skill-orchestration
+arxiv: '2612.46283'
+language: en
+featured: false

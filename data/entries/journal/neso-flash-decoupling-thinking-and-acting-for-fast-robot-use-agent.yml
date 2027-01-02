@@ -1,0 +1,37 @@
+id: neso-flash-decoupling-thinking-and-acting-for-fast-robot-use-agent
+source_type: journal
+kind: paper
+title: 'Neso-Flash: Decoupling Thinking and Acting for Fast Robot-Use Agent'
+authors:
+- Pengchong Qiao
+- Kehan Li
+- Zesen Cheng
+- Minghao Zhu
+- Kun Xiang
+- Bohan Hou
+- Xin Li
+- Siteng Huang
+- Minghua Zeng
+- Min Fu
+- Yaxi Zhao
+- Siheng Li
+- Chengju Liu
+- Jianfei Yang
+- Deli Zhao
+- Mingxiu Chen
+date: '2026-12-30'
+venue: arXiv
+venue_type: preprint
+url: https://arxiv.org/abs/2612.49170
+tldr: Introduces Neso-Flash, a unified robot-use agent that integrates a Thinker-Actor paradigm into a
+  single multimodal policy. Neso-Flash plans the task as a main Thinker agent that spawns an Actor subagent
+  for one subtask at a time.
+links: {}
+tags:
+- artifact/paper
+- platform/arxiv
+- topic/robot-use-agents
+- topic/manipulation
+arxiv: '2612.49170'
+language: en
+featured: false

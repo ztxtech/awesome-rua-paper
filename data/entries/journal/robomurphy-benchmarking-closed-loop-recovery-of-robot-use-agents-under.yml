@@ -1,0 +1,27 @@
+id: robomurphy-benchmarking-closed-loop-recovery-of-robot-use-agents-under
+source_type: journal
+kind: paper
+title: 'RoboMurphy: Benchmarking Closed-Loop Recovery of Robot-Use Agents under Chained Physical Traps'
+authors:
+- Zhiquan Wu
+- Kaining Ying
+- Guanglu Wan
+- Jie Hu
+- Henghui Ding
+date: '2026-12-30'
+venue: arXiv
+venue_type: preprint
+url: https://arxiv.org/abs/2612.47970
+tldr: Introduces RoboMurphy, a benchmark measuring whether RUAs can detect such failures, infer their
+  physical cause, and recover through pure continuous control.
+links: {}
+tags:
+- artifact/paper
+- platform/arxiv
+- topic/robot-use-agents
+- artifact/benchmark
+- topic/safety-reliability
+- topic/manipulation
+arxiv: '2612.47970'
+language: en
+featured: false

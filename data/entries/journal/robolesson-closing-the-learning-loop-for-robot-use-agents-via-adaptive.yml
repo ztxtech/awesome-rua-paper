@@ -1,0 +1,29 @@
+id: robolesson-closing-the-learning-loop-for-robot-use-agents-via-adaptive
+source_type: journal
+kind: paper
+title: 'RoboLesson: Closing the Learning Loop for Robot-Use Agents via Adaptive Curricula'
+authors:
+- Rongkang Chen
+- Yuchen Kang
+- Ning Zhang
+- Yu Qiu
+- Chenhui Wang
+- Xiaoyu Yue
+- Lei Yi
+- Wenwei Zhang
+- Yixiao Ge
+date: '2026-12-31'
+venue: arXiv
+venue_type: preprint
+url: https://arxiv.org/abs/2612.50057
+tldr: Presents RoboLesson, a closed-loop learning system that connects weakness diagnosis, on-demand practice
+  supply, model updates, and independent re-evaluation in an automated pipeline.
+links: {}
+tags:
+- artifact/paper
+- platform/arxiv
+- topic/robot-use-agents
+- artifact/benchmark
+arxiv: '2612.50057'
+language: en
+featured: false
