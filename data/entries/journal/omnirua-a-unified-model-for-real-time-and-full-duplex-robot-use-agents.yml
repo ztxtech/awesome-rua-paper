@@ -1,0 +1,31 @@
+id: omnirua-a-unified-model-for-real-time-and-full-duplex-robot-use-agents
+source_type: journal
+kind: paper
+title: 'OmniRUA: A Unified Model for Real-Time and Full-Duplex Robot-Use Agents'
+authors:
+- Yixiang Zhu
+- Chenxi Xu
+- Jiangtao Xu
+- Yonghan Jiang
+- Ruilong Wu
+- Yusong Hu
+- Xinyu Chen
+date: '2026-12-28'
+venue: arXiv
+venue_type: preprint
+url: https://arxiv.org/abs/2612.45239
+tldr: Introduces OmniRUA, a unified hybrid vision-language model combining a vocabulary-anchored speech
+  bridge with token-gated adapters that preserve non-audio outputs, mid-depth early exit with asynchronous
+  KV backfill, and O(1) tiered memory with interruption rollback.
+links: {}
+tags:
+- artifact/paper
+- platform/arxiv
+- topic/robot-use-agents
+- media/full-duplex
+- media/real-time
+- system/asynchronous
+- topic/safety-reliability
+arxiv: '2612.45239'
+language: en
+featured: false

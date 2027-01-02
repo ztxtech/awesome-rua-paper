@@ -1,0 +1,29 @@
+id: recoverscope-physical-state-scoped-skill-recovery-for-robot-use-agents
+source_type: journal
+kind: paper
+title: 'RecoverScope: Physical-State Scoped Skill Recovery for Robot-Use Agents'
+authors:
+- Jiaqi Fan
+- Xuyu Fan
+- Rui Xu
+- Qing Wang
+- Xu Li
+- Yili Fu
+date: '2026-12-31'
+venue: arXiv
+venue_type: preprint
+url: https://arxiv.org/abs/2612.49571
+tldr: Proposes RecoverScope, a two-stage recovery framework for frozen off-the-shelf VLMs requiring zero
+  target-task demonstrations or fine-tuning.
+links: {}
+tags:
+- artifact/paper
+- platform/arxiv
+- topic/robot-use-agents
+- interface/generated-code
+- interface/skill-orchestration
+- topic/safety-reliability
+- topic/manipulation
+arxiv: '2612.49571'
+language: en
+featured: false

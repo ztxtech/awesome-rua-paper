@@ -1,0 +1,38 @@
+id: robota-pd-compressing-reasoning-and-accelerating-training-in-robot-use
+source_type: journal
+kind: paper
+title: 'Robota-PD: Compressing Reasoning and Accelerating Training in Robot-Use Agents via Privileged
+  Distillation'
+authors:
+- Peiran Wu
+- Yunze Liu
+- Jing Wang
+- Haonan Ge
+- Yuchao Gu
+- Jin Cao
+- Yunong Liu
+- Zhuoyang Zhang
+- Wenkun He
+- Yecheng Wu
+- Dantong Niu
+- Zhen Dong
+- Yuke Zhu
+- Linxi Fan
+- Song Han
+- Han Cai
+date: '2026-12-29'
+venue: arXiv
+venue_type: preprint
+url: https://arxiv.org/abs/2612.46308
+tldr: Introduces Robota-PD, a privileged distillation method that reduces both costs within pure RL. A
+  student and a frozen teacher from the same VLM family start from the same state.
+links: {}
+tags:
+- artifact/paper
+- platform/arxiv
+- topic/robot-use-agents
+- topic/agent-harness
+- topic/perception
+arxiv: '2612.46308'
+language: en
+featured: false

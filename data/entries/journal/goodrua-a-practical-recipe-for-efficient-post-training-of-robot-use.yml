@@ -1,0 +1,24 @@
+id: goodrua-a-practical-recipe-for-efficient-post-training-of-robot-use
+source_type: journal
+kind: paper
+title: 'GoodRUA: A Practical Recipe for Efficient Post-Training of Robot-Use Agents'
+authors:
+- Jianlei Chang
+- Weiyu Guo
+- Xiangyu Xu
+date: '2026-12-28'
+venue: arXiv
+venue_type: preprint
+url: https://arxiv.org/abs/2612.44628
+tldr: In this work, we systematically explore practical strategies to address these challenges and establish
+  GoodRUA, a strong and efficient baseline for RUA post-training.
+links: {}
+tags:
+- artifact/paper
+- platform/arxiv
+- topic/robot-use-agents
+- interface/generated-code
+- topic/manipulation
+arxiv: '2612.44628'
+language: en
+featured: false

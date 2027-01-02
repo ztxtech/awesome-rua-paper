@@ -1,0 +1,37 @@
+id: reflex-rua-fast-and-cost-effective-robot-use-agents-via-co-evolved
+source_type: journal
+kind: paper
+title: 'Reflex-RUA: Fast and Cost-Effective Robot Use Agents via Co-Evolved Wrappers and Mixture-of-Policies'
+authors:
+- Weifeng Lin
+- Xuecheng Wu
+- Ruiqi Yan
+- Chaojun Ni
+- Haotian Hou
+- Ganlong Zhao
+- Yuning Zhang
+- Yufei Liu
+- Hao Li
+- Huangxuan Lin
+- Xuanyao Tian
+- Yitao Huang
+- Siyuan Huang
+- Jianbo Liu
+- Xiaogang Wang
+- Hongsheng Li
+date: '2026-12-30'
+venue: arXiv
+venue_type: preprint
+url: https://arxiv.org/abs/2612.47935
+tldr: Presents Reflex-RUA, an efficient hierarchical RUA built on three core designs.
+links: {}
+tags:
+- artifact/paper
+- platform/arxiv
+- topic/robot-use-agents
+- topic/agent-harness
+- topic/safety-reliability
+- topic/manipulation
+arxiv: '2612.47935'
+language: en
+featured: false

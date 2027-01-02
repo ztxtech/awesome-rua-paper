@@ -1,0 +1,26 @@
+id: cellrua-a-shared-runtime-for-industrial-robot-use-agents
+source_type: journal
+kind: paper
+title: 'CellRUA: A shared runtime for industrial robot-use agents'
+authors:
+- Fan Mo
+- Yichen Jiang
+- Tian Lyu
+date: '2026-12-30'
+venue: arXiv
+venue_type: preprint
+url: https://arxiv.org/abs/2612.47752
+tldr: Presents CellRUA, a shared runtime that coordinates dispatch, optional sensing and operation-specific
+  report acceptance after order release.
+links: {}
+tags:
+- artifact/paper
+- platform/arxiv
+- topic/robot-use-agents
+- media/real-time
+- system/scheduling
+- interface/skill-orchestration
+- topic/safety-reliability
+arxiv: '2612.47752'
+language: en
+featured: false

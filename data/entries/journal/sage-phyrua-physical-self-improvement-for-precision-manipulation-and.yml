@@ -1,0 +1,38 @@
+id: sage-phyrua-physical-self-improvement-for-precision-manipulation-and
+source_type: journal
+kind: paper
+title: 'SAGE-PhyRUA: Physical Self-Improvement for Precision Manipulation and Force Control'
+authors:
+- Wei Xiao
+- Qi Zhang
+- Jianan Li
+- Yunfan Zhang
+- Maokai Qing
+- Xiang Zhang
+- Xuan Hou
+- Zehui Kong
+- Yiqing Wang
+- Jisong Cai
+- Li Zhang
+- Yao Mu
+- Yong Li
+- Hansen Zhong
+- Fuxian Huang
+- Weinan Zhang
+date: '2026-12-27'
+venue: arXiv
+venue_type: preprint
+url: https://arxiv.org/abs/2612.43622
+tldr: Presents SAGE-PhyRUA, a framework that enables robot-use agents to develop precision manipulation
+  and force-control skills through physical self-improvement.
+links: {}
+tags:
+- artifact/paper
+- platform/arxiv
+- topic/robot-use-agents
+- interface/generated-code
+- interface/skill-orchestration
+- topic/manipulation
+arxiv: '2612.43622'
+language: en
+featured: false

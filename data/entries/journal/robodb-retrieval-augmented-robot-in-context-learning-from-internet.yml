@@ -1,0 +1,23 @@
+id: robodb-retrieval-augmented-robot-in-context-learning-from-internet
+source_type: journal
+kind: paper
+title: 'RoboDB: Retrieval-Augmented Robot In-Context Learning from Internet Demonstrations'
+authors:
+- Wenqi Jiang
+- Qi Wen
+date: '2026-12-30'
+venue: arXiv
+venue_type: preprint
+url: https://arxiv.org/abs/2612.48582
+tldr: Frontier models such as GPT-6 Astra and Claude Opus 5.6 have shown strong robotics capabilities,
+  controlling real robots directly without robot-specific training. Shows that robots can instead benefit
+  from experience retrieved from internet-scale robot data, an approach we call Robot RAG.
+links: {}
+tags:
+- artifact/paper
+- platform/arxiv
+- topic/robot-use-agents
+- artifact/dataset
+arxiv: '2612.48582'
+language: en
+featured: false

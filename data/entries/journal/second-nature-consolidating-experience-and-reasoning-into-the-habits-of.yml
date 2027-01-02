@@ -1,0 +1,33 @@
+id: second-nature-consolidating-experience-and-reasoning-into-the-habits-of
+source_type: journal
+kind: paper
+title: 'Second Nature: Consolidating Experience and Reasoning into the Habits of a Robot-Use Agent'
+authors:
+- Lijie Wang
+- Yiming Wang
+- Xiaoyu Wang
+- Zheng Lu
+- Zhengbo Zhang
+- Yi Xiong
+- Yizhou Hong
+- Chenqing Wang
+- Fan Yang
+- Wei Shan
+date: '2026-12-30'
+venue: arXiv
+venue_type: preprint
+url: https://arxiv.org/abs/2612.47702
+tldr: Introduces Second Nature, a framework that combines two modes of robotic control in a single model.
+  The agent practices in thinking mode, reasoning through each action, and consolidates its own successful
+  experience into a fast habitual mode that acts without explicit reasoning.
+links: {}
+tags:
+- artifact/paper
+- platform/arxiv
+- topic/robot-use-agents
+- interface/generated-code
+- interface/skill-orchestration
+- topic/safety-reliability
+arxiv: '2612.47702'
+language: en
+featured: false

@@ -1,0 +1,27 @@
+id: the-weight-of-intelligence-how-many-experts-does-a-robot-need
+source_type: journal
+kind: paper
+title: 'The Weight of Intelligence: How Many Experts Does a Robot Need?'
+authors:
+- Zaijia Yang
+- Chuanrui Zhang
+- Dikai Liu
+- Lu Shi
+- Ruihua Zhang
+- Duomin Wang
+- Ziwei Wang
+date: '2026-12-31'
+venue: arXiv
+venue_type: preprint
+url: https://arxiv.org/abs/2612.51082
+tldr: 'Large language models (LLMs) are a promising path to general robots: as robot-use agents (RUAs),
+  they take on new tasks without any robot-specific training. The capable ones, however, are very large.'
+links: {}
+tags:
+- artifact/paper
+- platform/arxiv
+- topic/robot-use-agents
+- topic/memory
+arxiv: '2612.51082'
+language: en
+featured: false

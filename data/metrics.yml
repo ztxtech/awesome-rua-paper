@@ -1,6 +1,17 @@
 schema_version: 1
-generated_at: '2026-12-23T14:16:33Z'
+generated_at: '2027-01-02T14:49:07Z'
 entries:
+  0-rl-towards-general-embodied-intelligence:
+    updated_at: '2027-01-02'
+    citations:
+      count: 0
+      source: none
+      updated_at: '2027-01-02'
+    heat:
+      score: 0.0
+      level: cold
+      updated_at: '2027-01-02'
+    signals: []
   agent-as-policy:
     updated_at: '2026-12-23'
     citations:
@@ -443,6 +454,17 @@ entries:
       value: 144
       url: https://github.com/capgym/cap-x
       collected_at: '2026-12-23T14:16:37Z'
+  cellrua-a-shared-runtime-for-industrial-robot-use-agents:
+    updated_at: '2027-01-02'
+    citations:
+      count: 0
+      source: none
+      updated_at: '2027-01-02'
+    heat:
+      score: 0.0
+      level: cold
+      updated_at: '2027-01-02'
+    signals: []
   chatgpt-for-robotics:
     updated_at: '2026-12-23'
     citations:
@@ -628,6 +650,28 @@ entries:
       score: 4.4
       level: cold
       updated_at: '2026-12-23'
+    signals: []
+  duorua-full-duplex-human-robot-interaction-while-acting:
+    updated_at: '2027-01-02'
+    citations:
+      count: 0
+      source: none
+      updated_at: '2027-01-02'
+    heat:
+      score: 0.0
+      level: cold
+      updated_at: '2027-01-02'
+    signals: []
+  e5prit-explore-envision-execute-evaluate-and-evolve-in-4d-for-robot-use:
+    updated_at: '2027-01-02'
+    citations:
+      count: 0
+      source: none
+      updated_at: '2027-01-02'
+    heat:
+      score: 0.0
+      level: cold
+      updated_at: '2027-01-02'
     signals: []
   ellsa:
     updated_at: '2026-12-23'
@@ -885,6 +929,28 @@ entries:
       level: cold
       updated_at: '2026-12-23'
     signals: []
+  generalization-under-imperfect-geometry-an-empirical-study-of-llm-based:
+    updated_at: '2027-01-02'
+    citations:
+      count: 0
+      source: none
+      updated_at: '2027-01-02'
+    heat:
+      score: 0.0
+      level: cold
+      updated_at: '2027-01-02'
+    signals: []
+  goodrua-a-practical-recipe-for-efficient-post-training-of-robot-use:
+    updated_at: '2027-01-02'
+    citations:
+      count: 0
+      source: none
+      updated_at: '2027-01-02'
+    heat:
+      score: 0.0
+      level: cold
+      updated_at: '2027-01-02'
+    signals: []
   hacker-news-skydive:
     updated_at: '2026-12-23'
     citations:
@@ -1076,6 +1142,28 @@ entries:
       value: 1
       url: https://news.ycombinator.com/item?id=32358477
       collected_at: '2026-12-23T14:16:37Z'
+  insertharness-active-contact-sensing-and-seating-verification-for-peg:
+    updated_at: '2027-01-02'
+    citations:
+      count: 0
+      source: none
+      updated_at: '2027-01-02'
+    heat:
+      score: 0.0
+      level: cold
+      updated_at: '2027-01-02'
+    signals: []
+  instant-rua-less-reasoning-through-skill-and-program-reuse:
+    updated_at: '2027-01-02'
+    citations:
+      count: 0
+      source: none
+      updated_at: '2027-01-02'
+    heat:
+      score: 0.0
+      level: cold
+      updated_at: '2027-01-02'
+    signals: []
   insync:
     updated_at: '2026-12-23'
     citations:
@@ -1488,6 +1576,17 @@ entries:
       value: 0
       url: https://github.com/leilegelei1/nav-rua
       collected_at: '2026-12-23T14:16:37Z'
+  neso-flash-decoupling-thinking-and-acting-for-fast-robot-use-agent:
+    updated_at: '2027-01-02'
+    citations:
+      count: 0
+      source: none
+      updated_at: '2027-01-02'
+    heat:
+      score: 0.0
+      level: cold
+      updated_at: '2027-01-02'
+    signals: []
   ok-robot:
     updated_at: '2026-12-23'
     citations:
@@ -1509,6 +1608,17 @@ entries:
       value: 44
       url: https://github.com/ok-robot/ok-robot
       collected_at: '2026-12-23T14:16:37Z'
+  omnirua-a-unified-model-for-real-time-and-full-duplex-robot-use-agents:
+    updated_at: '2027-01-02'
+    citations:
+      count: 0
+      source: none
+      updated_at: '2027-01-02'
+    heat:
+      score: 0.0
+      level: cold
+      updated_at: '2027-01-02'
+    signals: []
   one-more-look-and-it-ll-explode-llm-controlled-robots-lose-reachable:
     updated_at: '2026-12-23'
     citations:
@@ -1578,6 +1688,17 @@ entries:
       value: 11
       url: https://github.com/terminalworld/OpenRUA
       collected_at: '2026-12-23T14:16:37Z'
+  ora-a-controlled-study-of-scaffolding-and-action-abstraction-for-open:
+    updated_at: '2027-01-02'
+    citations:
+      count: 0
+      source: none
+      updated_at: '2027-01-02'
+    heat:
+      score: 0.0
+      level: cold
+      updated_at: '2027-01-02'
+    signals: []
   partnr:
     updated_at: '2026-12-23'
     citations:
@@ -1693,6 +1814,17 @@ entries:
       level: cold
       updated_at: '2026-12-23'
     signals: []
+  physical-rsi-gym-an-evaluation-framework-for-physical-recursive-self:
+    updated_at: '2027-01-02'
+    citations:
+      count: 0
+      source: none
+      updated_at: '2027-01-02'
+    heat:
+      score: 0.0
+      level: cold
+      updated_at: '2027-01-02'
+    signals: []
   plami:
     updated_at: '2026-12-23'
     citations:
@@ -1714,6 +1846,17 @@ entries:
       value: 0
       url: https://github.com/sarapieri/plami
       collected_at: '2026-12-23T14:16:37Z'
+  poderua-pointing-and-coding-turn-small-vlms-into-robot-use-agents:
+    updated_at: '2027-01-02'
+    citations:
+      count: 0
+      source: none
+      updated_at: '2027-01-02'
+    heat:
+      score: 0.0
+      level: cold
+      updated_at: '2027-01-02'
+    signals: []
   priora:
     updated_at: '2026-12-23'
     citations:
@@ -1829,6 +1972,17 @@ entries:
       value: 1
       url: https://github.com/InternRobotics/REAL
       collected_at: '2026-12-23T14:16:37Z'
+  recoverscope-physical-state-scoped-skill-recovery-for-robot-use-agents:
+    updated_at: '2027-01-02'
+    citations:
+      count: 0
+      source: none
+      updated_at: '2027-01-02'
+    heat:
+      score: 0.0
+      level: cold
+      updated_at: '2027-01-02'
+    signals: []
   recursive-self-improvement-embodied:
     updated_at: '2026-12-23'
     citations:
@@ -1861,6 +2015,17 @@ entries:
       value: 11
       url: https://github.com/real-stanford/reflect
       collected_at: '2026-12-23T14:16:37Z'
+  reflex-rua-fast-and-cost-effective-robot-use-agents-via-co-evolved:
+    updated_at: '2027-01-02'
+    citations:
+      count: 0
+      source: none
+      updated_at: '2027-01-02'
+    heat:
+      score: 0.0
+      level: cold
+      updated_at: '2027-01-02'
+    signals: []
   rekep:
     updated_at: '2026-12-23'
     citations:
@@ -2080,6 +2245,17 @@ entries:
       level: cold
       updated_at: '2026-12-23'
     signals: []
+  robodb-retrieval-augmented-robot-in-context-learning-from-internet:
+    updated_at: '2027-01-02'
+    citations:
+      count: 0
+      source: none
+      updated_at: '2027-01-02'
+    heat:
+      score: 0.0
+      level: cold
+      updated_at: '2027-01-02'
+    signals: []
   roboego-system-card:
     updated_at: '2026-12-23'
     citations:
@@ -2090,6 +2266,28 @@ entries:
       score: 1.9
       level: cold
       updated_at: '2026-12-23'
+    signals: []
+  robolesson-closing-the-learning-loop-for-robot-use-agents-via-adaptive:
+    updated_at: '2027-01-02'
+    citations:
+      count: 0
+      source: none
+      updated_at: '2027-01-02'
+    heat:
+      score: 0.0
+      level: cold
+      updated_at: '2027-01-02'
+    signals: []
+  robomurphy-benchmarking-closed-loop-recovery-of-robot-use-agents-under:
+    updated_at: '2027-01-02'
+    citations:
+      count: 0
+      source: none
+      updated_at: '2027-01-02'
+    heat:
+      score: 0.0
+      level: cold
+      updated_at: '2027-01-02'
     signals: []
   roboparty-skydive-rua:
     updated_at: '2026-12-23'
@@ -2133,6 +2331,17 @@ entries:
       value: 5
       url: https://github.com/xiao-yang25/robot-harness
       collected_at: '2026-12-23T14:16:37Z'
+  robota-pd-compressing-reasoning-and-accelerating-training-in-robot-use:
+    updated_at: '2027-01-02'
+    citations:
+      count: 0
+      source: none
+      updated_at: '2027-01-02'
+    heat:
+      score: 0.0
+      level: cold
+      updated_at: '2027-01-02'
+    signals: []
   robota-rsi:
     updated_at: '2026-12-23'
     citations:
@@ -2208,6 +2417,17 @@ entries:
       level: cold
       updated_at: '2026-12-23'
     signals: []
+  sage-phyrua-physical-self-improvement-for-precision-manipulation-and:
+    updated_at: '2027-01-02'
+    citations:
+      count: 0
+      source: none
+      updated_at: '2027-01-02'
+    heat:
+      score: 0.0
+      level: cold
+      updated_at: '2027-01-02'
+    signals: []
   saycan:
     updated_at: '2026-12-23'
     citations:
@@ -2282,6 +2502,28 @@ entries:
       value: 5
       url: https://github.com/Red-Fairy/SceneRig
       collected_at: '2026-12-23T14:16:37Z'
+  schemarua-bootstrapping-and-re-bootstrapping-motor-skills-for-robot-use:
+    updated_at: '2027-01-02'
+    citations:
+      count: 0
+      source: none
+      updated_at: '2027-01-02'
+    heat:
+      score: 0.0
+      level: cold
+      updated_at: '2027-01-02'
+    signals: []
+  second-nature-consolidating-experience-and-reasoning-into-the-habits-of:
+    updated_at: '2027-01-02'
+    citations:
+      count: 0
+      source: none
+      updated_at: '2027-01-02'
+    heat:
+      score: 0.0
+      level: cold
+      updated_at: '2027-01-02'
+    signals: []
   self-improving-embodied-foundation-models:
     updated_at: '2026-12-23'
     citations:
@@ -2491,6 +2733,17 @@ entries:
       value: 217952
       url: https://x.com/i/status/2098427488787730636
       collected_at: '2026-12-23T14:16:37Z'
+  stickrua-from-mind-to-humanoid-motion-with-stick-figures:
+    updated_at: '2027-01-02'
+    citations:
+      count: 0
+      source: none
+      updated_at: '2027-01-02'
+    heat:
+      score: 0.0
+      level: cold
+      updated_at: '2027-01-02'
+    signals: []
   strands-robots:
     updated_at: '2026-12-23'
     citations:
@@ -2512,6 +2765,17 @@ entries:
       value: 44
       url: https://github.com/strands-labs/robots
       collected_at: '2026-12-23T14:16:37Z'
+  the-weight-of-intelligence-how-many-experts-does-a-robot-need:
+    updated_at: '2027-01-02'
+    citations:
+      count: 0
+      source: none
+      updated_at: '2027-01-02'
+    heat:
+      score: 0.0
+      level: cold
+      updated_at: '2027-01-02'
+    signals: []
   thinker-rsi:
     updated_at: '2026-12-23'
     citations:
@@ -2666,6 +2930,17 @@ entries:
       value: 245733
       url: https://x.com/i/status/2097801944119349455
       collected_at: '2026-12-23T14:16:37Z'
+  who-decides-the-next-move-phase-aware-decision-allocation-for-efficient:
+    updated_at: '2027-01-02'
+    citations:
+      count: 0
+      source: none
+      updated_at: '2027-01-02'
+    heat:
+      score: 0.0
+      level: cold
+      updated_at: '2027-01-02'
+    signals: []
   world-as-test-suite:
     updated_at: '2026-12-23'
     citations:

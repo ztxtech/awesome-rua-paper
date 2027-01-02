@@ -1,0 +1,30 @@
+id: duorua-full-duplex-human-robot-interaction-while-acting
+source_type: journal
+kind: paper
+title: 'DuoRUA: Full-Duplex Human-Robot Interaction While Acting'
+authors:
+- Yicheng Shi
+- Zhe Wu
+- Shiyuan Dong
+- Jianrong Cai
+- Yirui Sun
+- Xintao Chao
+- Peibo Sun
+- Yunkai Gao
+- Fang Chen
+- Yan Wang
+date: '2026-12-29'
+venue: arXiv
+venue_type: preprint
+url: https://arxiv.org/abs/2612.46803
+tldr: Each step stays open to change until the robot grasps or releases an object. Evaluates DuoRUA with
+  simulated people in the LIBERO and RoboTwin simulators.
+links: {}
+tags:
+- artifact/paper
+- platform/arxiv
+- topic/robot-use-agents
+- media/full-duplex
+arxiv: '2612.46803'
+language: en
+featured: false

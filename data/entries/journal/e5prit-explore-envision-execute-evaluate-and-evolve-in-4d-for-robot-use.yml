@@ -1,0 +1,40 @@
+id: e5prit-explore-envision-execute-evaluate-and-evolve-in-4d-for-robot-use
+source_type: journal
+kind: paper
+title: 'E5prit: Explore, Envision, Execute, Evaluate, and Evolve in 4D for Robot-Use Agents'
+authors:
+- Lingwei Dang
+- Yang Liu
+- Hanzhang Tu
+- Tianshun Han
+- Zhenhao Zhang
+- Ying Chai
+- Zhanfeng Liao
+- Jiajun Zhang
+- Chenghong Li
+- Rong Zhang
+- Hongwen Zhang
+- Yuxiang Zhang
+- Wenbin Ning
+- Kaida Shi
+- Pang Xiao
+- Yibing Zhou
+- Wei Min
+- Yebin Liu
+- Qingyao Wu
+date: '2026-12-27'
+venue: arXiv
+venue_type: preprint
+url: https://arxiv.org/abs/2612.43366
+tldr: Presents E5prit, a 4D-aware RUA framework that addresses this challenge with a 4D world action model
+  (WAM). The 4D WAM jointly generates an action and predicts the resulting 4D state of the scene, in the
+  same metric space as the actual state reached after execution.
+links: {}
+tags:
+- artifact/paper
+- platform/arxiv
+- topic/robot-use-agents
+- interface/skill-orchestration
+arxiv: '2612.43366'
+language: en
+featured: false

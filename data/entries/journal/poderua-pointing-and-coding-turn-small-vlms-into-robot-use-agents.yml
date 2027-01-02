@@ -1,0 +1,27 @@
+id: poderua-pointing-and-coding-turn-small-vlms-into-robot-use-agents
+source_type: journal
+kind: paper
+title: 'PodeRUA: Pointing and Coding Turn Small VLMs into Robot-Use Agents'
+authors:
+- Chongyu Fan
+- Gaowen Liu
+- Ramana Rao Kompella
+- Sijia Liu
+date: '2026-12-28'
+venue: arXiv
+venue_type: preprint
+url: https://arxiv.org/abs/2612.45377
+tldr: Introduces PodeRUA, a robot-use agent (RUA) built on code at every stage. Its 2B VLM, PodeRUA-2B,
+  runs without external detectors or frontier models.
+links: {}
+tags:
+- artifact/paper
+- platform/arxiv
+- topic/robot-use-agents
+- interface/generated-code
+- topic/agent-harness
+- topic/vla
+- topic/manipulation
+arxiv: '2612.45377'
+language: en
+featured: false
